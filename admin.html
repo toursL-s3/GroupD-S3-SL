@@ -58,7 +58,7 @@ input,textarea,select{width:100%;border:1px solid #d5def1;padding:11px 12px;back
 
 <header class="top">
   <div class="brand"><i class="crest"></i> GROUP D SL3 <span style="font-weight:500;letter-spacing:.06em;color:#b8c8ff">/ ADMIN</span></div>
-  <div class="topright"><span class="pill" id="connection">API belum dikonfigurasi</span><button class="btn secondary" id="reload">Muat ulang</button></div>
+  <div class="topright"><span class="pill" id="connection">MENUNGGU LOGIN</span><button class="btn secondary" id="reload">Muat ulang</button></div>
 </header>
 <div class="layout">
 <aside>
@@ -80,7 +80,7 @@ input,textarea,select{width:100%;border:1px solid #d5def1;padding:11px 12px;back
     <div class="stat"><small>JUMLAH TIM</small><strong id="statTeams">10</strong></div>
     <div class="stat"><small>HADIAH JUARA 1</small><strong id="statPrize">LKR 300K</strong></div>
     <div class="stat"><small>PERTANDINGAN</small><strong id="statMatches">0</strong></div>
-    <div class="stat"><small>STATUS API</small><strong id="statApi">OFFLINE</strong></div>
+    <div class="stat"><small>STATUS DATABASE</small><strong id="statApi">OFFLINE</strong></div>
   </div>
   <div class="panel"><h2>Selamat datang di Admin GROUP D SL3</h2><p class="sub">Gunakan menu untuk mengedit konten. Data yang disimpan akan masuk ke tabel Supabase dan dapat dibaca website utama.</p><div class="notice">Penting: jalankan SQL setup Supabase yang disediakan sebelum menyimpan perubahan pertama kali.</div><div class="preview"><div class="eyebrow" style="color:#b9caff">SL TOURNAMENT · S3</div><h2 id="previewTitle">GROUP D</h2><div id="previewDesc">Tournament Season 3 SL</div><div class="teamgrid" id="miniTeams"></div></div></div>
 </section>
@@ -190,7 +190,7 @@ const SUPABASE_URL="https://pdsvlarihrjsvvumygjm.supabase.co";
 const SUPABASE_ANON_KEY="sb_publishable_fwuTJA-n2EDqOvthJGpg4w_q793PlbQ";
 const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
 const ADMIN_UID="7c9d907c-b5d5-4cbf-85ca-5814bea313bd";
-let data=structuredClone(DEFAULT),apiUrl="",editingTeam=-1,editingMatch=-1,editingStanding=-1,editingPlayoff=-1;
+let data=structuredClone(DEFAULT),isConnected=false,editingTeam=-1,editingMatch=-1,editingStanding=-1,editingPlayoff=-1;
 const $=id=>document.getElementById(id),status=(msg,type="")=>{$("status").textContent=msg;$("status").className="status "+type};
 const pathGet=(obj,path)=>path.split(".").reduce((v,k)=>v?.[k],obj);
 const pathSet=(obj,path,val)=>{let parts=path.split("."),last=parts.pop(),cur=obj;for(const k of parts)cur=cur[k]??(cur[k]={});cur[last]=val};
@@ -199,7 +199,7 @@ function readFields(){document.querySelectorAll("[data-path]").forEach(el=>{let 
 function switchTab(name){document.querySelectorAll(".navbtn").forEach(b=>b.classList.toggle("active",b.dataset.tab===name));document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("active",t.id==="tab-"+name))}
 document.querySelectorAll(".navbtn").forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));
 function render(){
- $("statTeams").textContent=data.teams.length;$("statPrize").textContent=(data.prizes.currency||"LKR")+" "+Number(data.prizes.first||0).toLocaleString("en-US");$("statMatches").textContent=data.schedule.length;$("statApi").textContent=apiUrl?"CONNECTED?":"OFFLINE";
+ $("statTeams").textContent=data.teams.length;$("statPrize").textContent=(data.prizes.currency||"LKR")+" "+Number(data.prizes.first||0).toLocaleString("en-US");$("statMatches").textContent=data.schedule.length;$("statApi").textContent=isConnected?"ONLINE":"OFFLINE";
  $("previewTitle").textContent=data.home.title;$("previewDesc").textContent=data.home.description;
  $("miniTeams").innerHTML="";data.teams.forEach(t=>{let el=document.createElement("div");el.className="team";if(t.logo){let im=document.createElement("img");im.src=t.logo;im.alt="";el.append(im)}let tx=document.createElement("span");tx.textContent=t.code;el.append(tx);$("miniTeams").append(el)});
  renderTeams();renderMatches();renderStandings();renderPlayoff();fillTeamSelects();hydrate();
@@ -224,12 +224,19 @@ function editPlayoff(i){editingPlayoff=i;let m=data.playoff[i]||{};$("playoffEdi
 $("addPlayoff").onclick=()=>editPlayoff(-1);$("playCancel").onclick=()=>$("playoffEditor").hidden=true;
 $("playSave").onclick=()=>{let m={round:$("playRound").value,date:$("playDate").value,teamA:$("playA").value,teamB:$("playB").value,scoreA:$("playScoreA").value===""?null:+$("playScoreA").value,scoreB:$("playScoreB").value===""?null:+$("playScoreB").value,status:$("playStatus").value};if(editingPlayoff<0)data.playoff.push(m);else data.playoff[editingPlayoff]=m;$("playoffEditor").hidden=true;render();status("Playoff diubah di editor. Klik Simpan perubahan untuk menerbitkan.","ok")};
 async function loadContent(){
+ const {data:sessionData,error:sessionError}=await supabaseClient.auth.getSession();
+ if(sessionError) throw sessionError;
+ if(sessionData.session?.user?.id!==ADMIN_UID) throw new Error("Sesi admin tidak valid. Silakan login kembali.");
  const {data:row,error}=await supabaseClient.from("site_content").select("content").eq("id",1).maybeSingle();
  if(error) throw error;
  if(row?.content) data={...structuredClone(DEFAULT),...row.content};
+ isConnected=true;
  render();
 }
 async function saveContent(){
+ const {data:sessionData,error:sessionError}=await supabaseClient.auth.getSession();
+ if(sessionError) throw sessionError;
+ if(sessionData.session?.user?.id!==ADMIN_UID) throw new Error("Sesi admin tidak valid. Silakan login kembali.");
  readFields();
  const {error}=await supabaseClient.from("site_content").upsert({id:1,content:data,updated_at:new Date().toISOString()},{onConflict:"id"});
  if(error) throw error;
@@ -238,7 +245,7 @@ async function saveContent(){
 }
 $("saveAll").onclick=async()=>{try{await saveContent()}catch(e){status("Gagal menyimpan: "+e.message,"err")}};
 $("reload").onclick=async()=>{try{await loadContent();status("Data berhasil dimuat dari Supabase.","ok")}catch(e){status("Tidak dapat memuat data: "+e.message,"err")}};
-$("testApi").onclick=async()=>{try{await loadContent();$("connection").textContent="SUPABASE ONLINE";$("statApi").textContent="ONLINE";status("Koneksi Supabase berhasil.","ok")}catch(e){$("connection").textContent="SUPABASE ERROR";status("Tes koneksi gagal: "+e.message,"err")}};
+$("testApi").onclick=async()=>{try{await loadContent();$("connection").textContent="SUPABASE ONLINE";isConnected=true;$("statApi").textContent="ONLINE";status("Koneksi Supabase berhasil.","ok")}catch(e){$("connection").textContent="SUPABASE ERROR";status("Tes koneksi gagal: "+e.message,"err")}};
 $("logoutBtn").onclick=async()=>{await supabaseClient.auth.signOut();location.reload()};
 $("loginForm").addEventListener("submit",async e=>{
  e.preventDefault();$("loginMessage").textContent="Memeriksa akun...";
