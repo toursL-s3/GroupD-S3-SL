@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0D1E8C">
+<title>GROUP D SL3 | Admin Panel</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap');
+:root{--ice:#F4F7FD;--frost:#E7EDF9;--card:#fff;--navy:#0A1033;--muted:#56618A;--line:rgba(0,32,174,.13);--blue:#0020AE;--blue-hi:#2F57FF;--blue-grad:linear-gradient(180deg,#1E46F5 0%,#0020AE 55%,#0A1A80 100%);--gold:#ffc43d;--green:#16865b;--red:#c33b55;--display:"Chakra Petch",system-ui,sans-serif;--body:"Manrope",system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--ice);color:var(--navy);font:14px/1.6 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button,input,textarea,select{font:inherit}button{cursor:pointer}
+.top{height:74px;background:linear-gradient(160deg,#0D1E8C 0%,#08135A 58%,#050B36 100%);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 28px;position:sticky;top:0;z-index:10;border-bottom:1px solid rgba(170,190,255,.2);box-shadow:0 12px 35px rgba(0,20,100,.18)}
+.brand{font-family:var(--display);font-weight:700;letter-spacing:.14em;display:flex;align-items:center;gap:12px;font-size:19px;text-transform:uppercase}.crest{width:29px;height:32px;background:linear-gradient(145deg,#fff,#b9cbff);clip-path:polygon(50% 0,95% 20%,85% 78%,50% 100%,15% 78%,5% 20%);filter:drop-shadow(0 0 10px #8caaff)}
+.topright{display:flex;align-items:center;gap:10px}.pill{border:1px solid #ffffff55;padding:6px 12px;font-family:var(--display);letter-spacing:.1em;text-transform:uppercase;font-size:10px;color:#e4eaff}
+.layout{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:calc(100vh - 74px)}
+aside{background:linear-gradient(160deg,#0D1E8C 0%,#08135A 52%,#050B36 100%);color:#dce5ff;padding:24px 14px;position:relative;overflow:hidden}
+aside:after{content:"";position:absolute;width:220px;height:300px;right:-130px;bottom:0;background:linear-gradient(160deg,rgba(255,255,255,.2),transparent);clip-path:polygon(50% 0,100% 30%,30% 100%,0 55%);pointer-events:none}
+.aside-title{font-family:var(--display);font-size:10px;letter-spacing:.22em;color:#9DB3FF;padding:8px 13px 14px;font-weight:700;text-transform:uppercase}
+.navbtn{width:100%;border:1px solid transparent;background:transparent;color:#dce5ff;text-align:left;padding:12px 13px;margin:3px 0;font-family:var(--display);font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;display:flex;align-items:center;gap:11px;transition:.2s}
+.navbtn:hover,.navbtn.active{background:rgba(255,255,255,.12);border-color:rgba(190,210,255,.32);color:#fff;box-shadow:inset 3px 0 #9db3ff}
+.navbtn span:first-child{width:20px;text-align:center;font-size:16px}
+.aside-note{position:relative;z-index:1;margin:24px 8px 0;padding:13px;border:1px solid rgba(170,190,255,.24);color:#b7c6f4;font-size:11px;background:rgba(255,255,255,.05)}
+main{padding:30px;min-width:0;max-width:1500px;width:100%;margin:auto}
+.heading{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;margin-bottom:22px}.eyebrow{font-family:var(--display);font-size:11px;letter-spacing:.22em;font-weight:700;color:var(--blue);text-transform:uppercase}.heading h1{font-family:var(--display);text-transform:uppercase;letter-spacing:.025em;margin:5px 0 4px;font-size:clamp(27px,3vw,38px);line-height:1.1}.heading p{margin:0;color:var(--muted)}
+.actions{display:flex;gap:9px;flex-wrap:wrap}.btn{border:0;padding:11px 17px;background:var(--blue);color:#fff;font-family:var(--display);font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);transition:background .2s,transform .2s}.btn:hover{background:var(--blue-hi);transform:translateY(-1px)}.btn.secondary{background:#fff;color:var(--blue);box-shadow:inset 0 0 0 1px var(--line)}.btn.secondary:hover{background:var(--frost)}.btn.dark{background:#101b50}.btn.danger{background:var(--red)}.btn:disabled{opacity:.45;cursor:not-allowed}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-bottom:18px}.stat{background:#fff;border:1px solid var(--line);padding:17px;position:relative;overflow:hidden;box-shadow:0 10px 30px rgba(10,16,51,.045)}.stat:after{content:"";position:absolute;right:-26px;top:-36px;width:90px;height:120px;background:linear-gradient(160deg,rgba(47,87,255,.12),transparent);clip-path:polygon(50% 0,100% 30%,30% 100%,0 55%)}.stat small{font-family:var(--display);letter-spacing:.16em;color:var(--muted);font-weight:700;font-size:10px}.stat strong{font-family:var(--display);display:block;font-size:26px;margin-top:5px;color:var(--blue)}
+.panel{background:#fff;border:1px solid var(--line);padding:21px;margin-bottom:17px;box-shadow:0 12px 34px rgba(10,16,51,.045);position:relative}.panel h2{font-family:var(--display);font-size:19px;letter-spacing:.04em;text-transform:uppercase;margin:0 0 4px}.sub{color:var(--muted);margin:0 0 16px;font-size:12px}
+.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.field{min-width:0}.field.full{grid-column:1/-1}label{display:block;font-family:var(--display);font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;margin:0 0 6px;color:#27345f}
+input,textarea,select{width:100%;border:1px solid #d5def1;padding:11px 12px;background:#fbfcff;color:var(--navy);outline:none;border-radius:0}input:focus,textarea:focus,select:focus{border-color:var(--blue-hi);box-shadow:0 0 0 3px rgba(47,87,255,.1)}textarea{min-height:88px;resize:vertical}
+.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.row>*{flex:1}
+.notice{padding:12px 14px;background:#eaf0ff;color:#30457e;font-size:12px;margin:13px 0;border-left:3px solid var(--blue)}
+.status{margin-top:14px;padding:11px 14px;background:#eaf0ff;color:#30457e;font-size:12px;white-space:pre-wrap;border-left:3px solid #4165ed}.status.ok{background:#e8f7f0;color:#146c49;border-color:#16865b}.status.err{background:#fff0f1;color:#a42b42;border-color:#c33b55}
+.tab{display:none}.tab.active{display:block}
+.list{display:grid;gap:9px}.item{display:grid;grid-template-columns:54px minmax(0,1fr) auto;gap:13px;align-items:center;border:1px solid var(--line);padding:11px;background:#fff}
+.thumb{width:54px;height:54px;object-fit:cover;background:var(--frost)}.item strong{font-family:var(--display);font-size:14px;letter-spacing:.04em;text-transform:uppercase;display:block}.item small{color:var(--muted);font-size:11px}
+.item button{border:1px solid var(--line);background:#f4f7fd;color:var(--blue);padding:7px 11px;font-family:var(--display);font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:700}
+.preview{background:radial-gradient(ellipse 60% 55% at 80% 20%,rgba(77,114,255,.32),transparent 70%),linear-gradient(160deg,#0D1E8C 0%,#08135A 48%,#050B36 100%);color:#fff;padding:24px;overflow:hidden;position:relative}.preview h2{font-family:var(--display);font-size:clamp(27px,4vw,44px);margin:0 0 8px;color:#fff}.preview .teamgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:17px}.preview .team{background:#f5f7ff;color:#15204b;min-height:76px;padding:8px;text-align:center;font-family:var(--display);font-size:11px;font-weight:800;display:grid;place-items:center}.preview .team img{width:34px;height:34px;object-fit:contain}
+.footerhint{font-size:11px;color:var(--muted);margin-top:14px}
+@media(max-width:900px){.layout{grid-template-columns:1fr}aside{display:flex;overflow:auto;padding:8px;gap:4px;position:sticky;top:74px;z-index:8}.aside-title,.aside-note{display:none}.navbtn{white-space:nowrap;width:auto;margin:0;padding:10px 12px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}main{padding:20px}}
+@media(max-width:560px){.top{padding:0 14px}.brand{font-size:13px;letter-spacing:.1em}.topright .pill{display:none}main{padding:14px}.heading{display:block}.heading .actions{margin-top:13px}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.cards{gap:8px}.stat{padding:12px}.stat strong{font-size:21px}.panel{padding:15px}.preview .teamgrid{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}.preview .team{padding:5px;font-size:9px}.item{grid-template-columns:42px minmax(0,1fr) auto;gap:8px}.thumb{width:42px;height:42px}.btn{padding:10px 13px}}
+
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><i class="crest"></i> GROUP D SL3 <span style="font-weight:500;letter-spacing:.06em;color:#b8c8ff">/ ADMIN</span></div>
+  <div class="topright"><span class="pill" id="connection">API belum dikonfigurasi</span><button class="btn secondary" id="reload">Muat ulang</button></div>
+</header>
+<div class="layout">
+<aside>
+  <div class="aside-title">CONTENT MANAGEMENT</div>
+  <button class="navbtn active" data-tab="dashboard"><span>▦</span> Dashboard</button>
+  <button class="navbtn" data-tab="home"><span>⌂</span> Beranda</button>
+  <button class="navbtn" data-tab="teams"><span>♙</span> Tim</button>
+  <button class="navbtn" data-tab="schedule"><span>▤</span> Jadwal</button>
+  <button class="navbtn" data-tab="standings"><span>▥</span> Klasemen</button>
+  <button class="navbtn" data-tab="playoff"><span>⌘</span> Playoff</button>
+  <button class="navbtn" data-tab="prizes"><span>★</span> Prize Pool</button>
+  <button class="navbtn" data-tab="settings"><span>⚙</span> Pengaturan</button>
+  <div class="aside-note">Panel ini menggunakan API Cloudflare Worker. Lindungi route /admin dengan Cloudflare Access sebelum dipublikasikan.</div>
+</aside>
+<main>
+<section class="tab active" id="tab-dashboard">
+  <div class="heading"><div><div class="eyebrow">CONTROL CENTER</div><h1>Dashboard Admin</h1><p>Kelola konten GROUP D SL3 dari satu tempat.</p></div><div class="actions"><button class="btn" id="saveAll">Simpan perubahan</button></div></div>
+  <div class="cards">
+    <div class="stat"><small>JUMLAH TIM</small><strong id="statTeams">10</strong></div>
+    <div class="stat"><small>HADIAH JUARA 1</small><strong id="statPrize">LKR 300K</strong></div>
+    <div class="stat"><small>PERTANDINGAN</small><strong id="statMatches">0</strong></div>
+    <div class="stat"><small>STATUS API</small><strong id="statApi">OFFLINE</strong></div>
+  </div>
+  <div class="panel"><h2>Selamat datang di Admin GROUP D SL3</h2><p class="sub">Gunakan menu untuk mengedit konten. Data yang disimpan akan dikirim ke Cloudflare Worker, lalu Worker menyimpan ke Cloudflare D1.</p><div class="notice">Penting: HTML ini adalah antarmuka admin. Agar tombol simpan benar-benar menyimpan data, Worker API dan database D1 harus dibuat serta dihubungkan terlebih dahulu.</div><div class="preview"><div class="eyebrow" style="color:#b9caff">SL TOURNAMENT · S3</div><h2 id="previewTitle">GROUP D</h2><div id="previewDesc">Tournament Season 3 SL</div><div class="teamgrid" id="miniTeams"></div></div></div>
+</section>
+<section class="tab" id="tab-home">
+  <div class="heading"><div><div class="eyebrow">WEBSITE CONTENT</div><h1>Beranda</h1><p>Ubah judul utama, deskripsi, tombol, dan sponsor.</p></div></div>
+  <div class="panel"><h2>Hero utama</h2><p class="sub">Konten bagian paling atas website.</p><div class="formgrid">
+    <div class="field"><label>Judul utama</label><input data-path="home.title" value="GROUP D"></div>
+    <div class="field"><label>Teks kecil di atas judul</label><input data-path="home.kicker" value="SL TOURNAMENT · S3"></div>
+    <div class="field full"><label>Deskripsi</label><textarea data-path="home.description">GROUP D Tournament Season 3 SL</textarea></div>
+    <div class="field"><label>Tombol Jadwal — teks</label><input data-path="home.scheduleLabel" value="JADWAL"></div>
+    <div class="field"><label>Tombol Jadwal — tujuan</label><input data-path="home.scheduleHref" value="/jadwal"></div>
+    <div class="field"><label>Tombol Tim — teks</label><input data-path="home.teamsLabel" value="TIM"></div>
+    <div class="field"><label>Tombol Tim — tujuan</label><input data-path="home.teamsHref" value="/teams"></div>
+  </div></div>
+  <div class="panel"><h2>Sponsor & informasi</h2><div class="formgrid">
+    <div class="field"><label>Nama sponsor (pisahkan dengan koma)</label><input data-path="home.sponsors" value="BAGUS N, KO M·C, KO FERNANDOS"></div>
+    <div class="field"><label>Teks berjalan</label><input data-path="home.ticker" value="TERIMA KASIH SUDAH MENDUKUNG TOURNAMENT INI"></div>
+  </div></div>
+</section>
+<section class="tab" id="tab-teams">
+  <div class="heading"><div><div class="eyebrow">ROSTER MANAGEMENT</div><h1>Tim peserta</h1><p>Kelola 10 tim, logo, nama, dan identitas tim.</p></div><div class="actions"><button class="btn secondary" id="addTeam">+ Tambah tim</button></div></div>
+  <div class="panel"><div id="teamList" class="list"></div><div class="footerhint">Gunakan URL gambar logo yang dapat diakses publik (misalnya file dari Cloudflare R2).</div></div>
+  <div class="panel" id="teamEditor" hidden><h2 id="teamEditorTitle">Edit tim</h2><div class="formgrid">
+    <div class="field"><label>Kode tim</label><input id="teamCode"></div><div class="field"><label>Nama tim</label><input id="teamName"></div>
+    <div class="field full"><label>URL logo tim</label><input id="teamLogo" placeholder="https://..."></div>
+    <div class="field"><label>Warna utama</label><input id="teamColor" type="color" value="#244ce2"></div><div class="field"><label>Nama singkat / badge</label><input id="teamBadge"></div>
+    <div class="field full"><label>Deskripsi</label><textarea id="teamDesc"></textarea></div>
+  </div><div class="actions"><button class="btn" id="teamSave">Simpan tim</button><button class="btn secondary" id="teamCancel">Batal</button></div></div>
+</section>
+<section class="tab" id="tab-schedule">
+  <div class="heading"><div><div class="eyebrow">MATCH CENTER</div><h1>Jadwal pertandingan</h1><p>Atur waktu, grup, lawan, dan hasil pertandingan.</p></div><button class="btn" id="addMatch">+ Tambah pertandingan</button></div>
+  <div class="panel"><div id="matchList" class="list"></div></div>
+  <div class="panel" id="matchEditor" hidden><h2 id="matchEditorTitle">Pertandingan</h2><div class="formgrid">
+    <div class="field"><label>Grup / babak</label><input id="matchGroup" placeholder="GROUP A"></div><div class="field"><label>Tanggal & waktu</label><input id="matchDate" type="datetime-local"></div>
+    <div class="field"><label>Tim 1</label><select id="matchA"></select></div><div class="field"><label>Tim 2</label><select id="matchB"></select></div>
+    <div class="field"><label>Skor tim 1</label><input id="scoreA" type="number" min="0"></div><div class="field"><label>Skor tim 2</label><input id="scoreB" type="number" min="0"></div>
+    <div class="field"><label>Status</label><select id="matchStatus"><option>UPCOMING</option><option>LIVE</option><option>COMPLETED</option></select></div><div class="field"><label>Lokasi / catatan</label><input id="matchNote"></div>
+  </div><div class="actions"><button class="btn" id="matchSave">Simpan pertandingan</button><button class="btn secondary" id="matchCancel">Batal</button></div></div>
+</section>
+<section class="tab" id="tab-standings">
+  <div class="heading"><div><div class="eyebrow">LEAGUE TABLE</div><h1>Klasemen</h1><p>Kelola poin dan statistik tim per grup.</p></div><button class="btn" id="addStanding">+ Tambah baris</button></div>
+  <div class="panel"><div id="standingList" class="list"></div></div>
+  <div class="panel" id="standingEditor" hidden><h2>Edit klasemen</h2><div class="formgrid">
+    <div class="field"><label>Grup</label><input id="standingGroup" value="GROUP A"></div><div class="field"><label>Tim</label><select id="standingTeam"></select></div>
+    <div class="field"><label>Main</label><input id="standingPlayed" type="number" min="0"></div><div class="field"><label>Menang</label><input id="standingWon" type="number" min="0"></div>
+    <div class="field"><label>Seri</label><input id="standingDraw" type="number" min="0"></div><div class="field"><label>Kalah</label><input id="standingLost" type="number" min="0"></div>
+    <div class="field"><label>Selisih gol</label><input id="standingDiff" type="number"></div><div class="field"><label>Poin</label><input id="standingPoints" type="number" min="0"></div>
+  </div><div class="actions"><button class="btn" id="standingSave">Simpan</button><button class="btn secondary" id="standingCancel">Batal</button></div></div>
+</section>
+<section class="tab" id="tab-playoff">
+  <div class="heading"><div><div class="eyebrow">BRACKET MANAGER</div><h1>Playoff</h1><p>Atur pasangan pertandingan dan babak playoff.</p></div><button class="btn" id="addPlayoff">+ Tambah match playoff</button></div>
+  <div class="panel"><div id="playoffList" class="list"></div></div>
+  <div class="panel" id="playoffEditor" hidden><h2>Edit playoff</h2><div class="formgrid">
+    <div class="field"><label>Babak</label><input id="playRound" placeholder="UPPER BRACKET FINAL"></div><div class="field"><label>Waktu</label><input id="playDate" type="datetime-local"></div>
+    <div class="field"><label>Tim 1</label><select id="playA"></select></div><div class="field"><label>Tim 2</label><select id="playB"></select></div>
+    <div class="field"><label>Skor tim 1</label><input id="playScoreA" type="number" min="0"></div><div class="field"><label>Skor tim 2</label><input id="playScoreB" type="number" min="0"></div>
+    <div class="field"><label>Status</label><select id="playStatus"><option>UPCOMING</option><option>LIVE</option><option>COMPLETED</option></select></div>
+  </div><div class="actions"><button class="btn" id="playSave">Simpan playoff</button><button class="btn secondary" id="playCancel">Batal</button></div></div>
+</section>
+<section class="tab" id="tab-prizes">
+  <div class="heading"><div><div class="eyebrow">REWARDS MANAGER</div><h1>Prize Pool</h1><p>Ubah hadiah juara dan penghargaan khusus.</p></div></div>
+  <div class="panel"><div class="formgrid">
+    <div class="field"><label>Mata uang</label><input data-path="prizes.currency" value="LKR"></div>
+    <div class="field"><label>Juara 1</label><input data-path="prizes.first" type="number" value="300000"></div>
+    <div class="field"><label>Juara 2</label><input data-path="prizes.second" type="number" value="200000"></div>
+    <div class="field"><label>Juara 3</label><input data-path="prizes.third" type="number" value="100000"></div>
+    <div class="field"><label>TOP SAVAGE</label><input data-path="prizes.savage" type="number" value="20000"></div>
+    <div class="field"><label>TOP MVP</label><input data-path="prizes.mvp" type="number" value="20000"></div>
+    <div class="field"><label>Label juara 1</label><input data-path="prizes.firstLabel" value="CHAMPION"></div>
+    <div class="field"><label>Label juara 2</label><input data-path="prizes.secondLabel" value="RUNNER UP"></div>
+    <div class="field"><label>Label juara 3</label><input data-path="prizes.thirdLabel" value="3RD PLACE"></div>
+  </div></div>
+</section>
+<section class="tab" id="tab-settings">
+  <div class="heading"><div><div class="eyebrow">SITE CONFIGURATION</div><h1>Pengaturan website</h1><p>Identitas, tampilan, dan konfigurasi API.</p></div></div>
+  <div class="panel"><h2>Identitas website</h2><div class="formgrid">
+    <div class="field"><label>Nama website</label><input data-path="settings.siteName" value="GROUP D SL3"></div>
+    <div class="field"><label>URL logo website</label><input data-path="settings.logo" placeholder="https://..."></div>
+    <div class="field"><label>Warna utama</label><input data-path="settings.primaryColor" type="color" value="#244ce2"></div>
+    <div class="field"><label>Warna latar</label><input data-path="settings.backgroundColor" type="color" value="#0b1555"></div>
+  </div></div>
+  <div class="panel"><h2>Koneksi Cloudflare Worker</h2><p class="sub">Masukkan alamat Worker yang akan menangani API konten.</p>
+    <div class="field"><label>Worker API URL</label><input id="apiUrl" placeholder="https://groupd-admin-api.NAMA_AKUN.workers.dev"></div>
+    <div class="actions" style="margin-top:12px"><button class="btn secondary" id="testApi">Tes koneksi API</button><button class="btn" id="saveApi">Simpan URL API</button></div>
+    <div class="notice">Endpoint yang diharapkan: GET /api/content untuk membaca dan PUT /api/content untuk menyimpan. Proteksi admin sebaiknya memakai Cloudflare Access.</div>
+  </div>
+</section>
+<div class="status" id="status">Panel siap. Hubungkan Worker API di Pengaturan untuk memuat dan menyimpan data online.</div>
+</main>
+</div>
+<script>
+const DEFAULT={
+ home:{title:"GROUP D",kicker:"SL TOURNAMENT · S3",description:"GROUP D Tournament Season 3 SL",scheduleLabel:"JADWAL",scheduleHref:"/jadwal",teamsLabel:"TIM",teamsHref:"/teams",sponsors:"BAGUS N, KO M·C, KO FERNANDOS",ticker:"TERIMA KASIH SUDAH MENDUKUNG TOURNAMENT INI"},
+ teams:[
+  {code:"A1",name:"TEAM ALPHA",badge:"A1",logo:"",color:"#244ce2",description:"MLBB ESPORTS"},
+  {code:"A2",name:"TEAM BRAVO",badge:"A2",logo:"",color:"#2586d8",description:"MLBB ESPORTS"},
+  {code:"A3",name:"TEAM TITANS",badge:"A3",logo:"",color:"#6250d9",description:"MLBB ESPORTS"},
+  {code:"A4",name:"TEAM NOVA",badge:"A4",logo:"",color:"#159d9a",description:"MLBB ESPORTS"},
+  {code:"A5",name:"TEAM PHOENIX",badge:"A5",logo:"",color:"#c08a32",description:"MLBB ESPORTS"},
+  {code:"B1",name:"TEAM B1",badge:"B1",logo:"",color:"#c04b70",description:"MLBB ESPORTS"},
+  {code:"B2",name:"TEAM B2",badge:"B2",logo:"",color:"#26966a",description:"MLBB ESPORTS"},
+  {code:"B3",name:"TEAM B3",badge:"B3",logo:"",color:"#7554c7",description:"MLBB ESPORTS"},
+  {code:"B4",name:"TEAM B4",badge:"B4",logo:"",color:"#bb6637",description:"MLBB ESPORTS"},
+  {code:"B5",name:"TEAM B5",badge:"B5",logo:"",color:"#477fae",description:"MLBB ESPORTS"}
+ ],
+ schedule:[],standings:[],playoff:[],
+ prizes:{currency:"LKR",first:300000,second:200000,third:100000,savage:20000,mvp:20000,firstLabel:"CHAMPION",secondLabel:"RUNNER UP",thirdLabel:"3RD PLACE"},
+ settings:{siteName:"GROUP D SL3",logo:"",primaryColor:"#244ce2",backgroundColor:"#0b1555"}
+};
+let data=structuredClone(DEFAULT),apiUrl=localStorage.getItem("gd_worker_api")||"",editingTeam=-1,editingMatch=-1,editingStanding=-1,editingPlayoff=-1;
+const $=id=>document.getElementById(id),status=(msg,type="")=>{$("status").textContent=msg;$("status").className="status "+type};
+const pathGet=(obj,path)=>path.split(".").reduce((v,k)=>v?.[k],obj);
+const pathSet=(obj,path,val)=>{let parts=path.split("."),last=parts.pop(),cur=obj;for(const k of parts)cur=cur[k]??(cur[k]={});cur[last]=val};
+function hydrate(){document.querySelectorAll("[data-path]").forEach(el=>{let v=pathGet(data,el.dataset.path);if(v!==undefined)el.value=v})}
+function readFields(){document.querySelectorAll("[data-path]").forEach(el=>{let v=el.type==="number"?Number(el.value):el.value;pathSet(data,el.dataset.path,v)})}
+function switchTab(name){document.querySelectorAll(".navbtn").forEach(b=>b.classList.toggle("active",b.dataset.tab===name));document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("active",t.id==="tab-"+name))}
+document.querySelectorAll(".navbtn").forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));
+function render(){
+ $("statTeams").textContent=data.teams.length;$("statPrize").textContent=(data.prizes.currency||"LKR")+" "+Number(data.prizes.first||0).toLocaleString("en-US");$("statMatches").textContent=data.schedule.length;$("statApi").textContent=apiUrl?"CONNECTED?":"OFFLINE";
+ $("previewTitle").textContent=data.home.title;$("previewDesc").textContent=data.home.description;
+ $("miniTeams").innerHTML="";data.teams.forEach(t=>{let el=document.createElement("div");el.className="team";if(t.logo){let im=document.createElement("img");im.src=t.logo;im.alt="";el.append(im)}let tx=document.createElement("span");tx.textContent=t.code;el.append(tx);$("miniTeams").append(el)});
+ renderTeams();renderMatches();renderStandings();renderPlayoff();fillTeamSelects();hydrate();
+}
+function renderTeams(){$("teamList").innerHTML="";data.teams.forEach((t,i)=>{let el=document.createElement("div");el.className="item";let im=document.createElement("img");im.className="thumb";im.src=t.logo||"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='54' height='54'%3E%3Crect width='100%25' height='100%25' fill='%23e8edfb'/%3C/svg%3E";let info=document.createElement("div");let b=document.createElement("strong");b.textContent=t.code+" · "+t.name;let sm=document.createElement("small");sm.textContent=t.logo||"Logo belum dipasang";info.append(b,sm);let btn=document.createElement("button");btn.textContent="Edit";btn.onclick=()=>editTeam(i);el.append(im,info,btn);$("teamList").append(el)})}
+function fillTeamSelects(){["matchA","matchB","playA","playB","standingTeam"].forEach(id=>{let s=$(id),old=s.value;s.innerHTML="";data.teams.forEach(t=>{let o=document.createElement("option");o.value=t.code;o.textContent=t.code+" · "+t.name;s.append(o)});if(old)s.value=old})}
+function editTeam(i){editingTeam=i;let t=data.teams[i];$("teamEditor").hidden=false;$("teamEditorTitle").textContent="Edit "+t.code;$("teamCode").value=t.code;$("teamName").value=t.name;$("teamLogo").value=t.logo;$("teamColor").value=t.color||"#244ce2";$("teamBadge").value=t.badge||t.code;$("teamDesc").value=t.description||"";$("teamEditor").scrollIntoView({behavior:"smooth",block:"start"})}
+$("addTeam").onclick=()=>{editingTeam=-1;$("teamEditor").hidden=false;$("teamEditorTitle").textContent="Tambah tim";["teamCode","teamName","teamLogo","teamBadge","teamDesc"].forEach(id=>$(id).value="");$("teamColor").value="#244ce2"};
+$("teamSave").onclick=()=>{let t={code:$("teamCode").value.trim(),name:$("teamName").value.trim(),logo:$("teamLogo").value.trim(),color:$("teamColor").value,badge:$("teamBadge").value.trim(),description:$("teamDesc").value.trim()};if(!t.code||!t.name)return status("Kode dan nama tim wajib diisi.","err");if(editingTeam<0)data.teams.push(t);else data.teams[editingTeam]=t;$("teamEditor").hidden=true;render();status("Data tim diubah di editor. Klik Simpan perubahan untuk menerbitkan.","ok")};
+$("teamCancel").onclick=()=>{$("teamEditor").hidden=true};
+function listItem(title,detail,onEdit,onDelete){let el=document.createElement("div");el.className="item";let spacer=document.createElement("div");spacer.style.width="54px";let info=document.createElement("div"),b=document.createElement("strong"),sm=document.createElement("small");b.textContent=title;sm.textContent=detail;info.append(b,sm);let actions=document.createElement("div");actions.className="row";let e=document.createElement("button");e.textContent="Edit";e.onclick=onEdit;let d=document.createElement("button");d.textContent="Hapus";d.style.color="#a42b42";d.onclick=onDelete;actions.append(e,d);el.append(spacer,info,actions);return el}
+function renderMatches(){$("matchList").innerHTML="";data.schedule.forEach((m,i)=>$("matchList").append(listItem((m.group||"MATCH")+" · "+m.teamA+" vs "+m.teamB,(m.date||"Belum dijadwalkan")+" · "+m.status,()=>editMatch(i),()=>{if(confirm("Hapus pertandingan ini?")){data.schedule.splice(i,1);render()}})))}
+function editMatch(i){editingMatch=i;let m=data.schedule[i];$("matchEditor").hidden=false;$("matchEditorTitle").textContent=i<0?"Tambah pertandingan":"Edit pertandingan";$("matchGroup").value=m?.group||"";$("matchDate").value=m?.date||"";$("matchA").value=m?.teamA||data.teams[0]?.code;$("matchB").value=m?.teamB||data.teams[1]?.code;$("scoreA").value=m?.scoreA??"";$("scoreB").value=m?.scoreB??"";$("matchStatus").value=m?.status||"UPCOMING";$("matchNote").value=m?.note||"";$("matchEditor").scrollIntoView({behavior:"smooth"})}
+$("addMatch").onclick=()=>editMatch(-1);$("matchCancel").onclick=()=>$("matchEditor").hidden=true;
+$("matchSave").onclick=()=>{let m={group:$("matchGroup").value,date:$("matchDate").value,teamA:$("matchA").value,teamB:$("matchB").value,scoreA:$("scoreA").value===""?null:Number($("scoreA").value),scoreB:$("scoreB").value===""?null:Number($("scoreB").value),status:$("matchStatus").value,note:$("matchNote").value};if(editingMatch<0)data.schedule.push(m);else data.schedule[editingMatch]=m;$("matchEditor").hidden=true;render();status("Jadwal diubah di editor. Klik Simpan perubahan untuk menerbitkan.","ok")};
+function renderStandings(){$("standingList").innerHTML="";data.standings.forEach((m,i)=>$("standingList").append(listItem(m.group+" · "+m.team+" · "+m.points+" poin","M "+m.played+" | W "+m.won+" | D "+m.draw+" | L "+m.lost,()=>editStanding(i),()=>{data.standings.splice(i,1);render()})))}
+function editStanding(i){editingStanding=i;let m=data.standings[i]||{};$("standingEditor").hidden=false;["Group","Played","Won","Draw","Lost","Diff","Points"].forEach(k=>{let id="standing"+k;$(id).value=m[k.toLowerCase()]??(k==="Group"?"GROUP A":"")});$("standingTeam").value=m.team||data.teams[0]?.code;$("standingEditor").scrollIntoView({behavior:"smooth"})}
+$("addStanding").onclick=()=>editStanding(-1);$("standingCancel").onclick=()=>$("standingEditor").hidden=true;
+$("standingSave").onclick=()=>{let m={group:$("standingGroup").value,team:$("standingTeam").value,played:+$("standingPlayed").value,won:+$("standingWon").value,draw:+$("standingDraw").value,lost:+$("standingLost").value,diff:+$("standingDiff").value,points:+$("standingPoints").value};if(editingStanding<0)data.standings.push(m);else data.standings[editingStanding]=m;$("standingEditor").hidden=true;render()};
+function renderPlayoff(){$("playoffList").innerHTML="";data.playoff.forEach((m,i)=>$("playoffList").append(listItem(m.round+" · "+m.teamA+" vs "+m.teamB,(m.date||"Belum dijadwalkan")+" · "+m.status,()=>editPlayoff(i),()=>{data.playoff.splice(i,1);render()})))}
+function editPlayoff(i){editingPlayoff=i;let m=data.playoff[i]||{};$("playoffEditor").hidden=false;$("playRound").value=m.round||"";$("playDate").value=m.date||"";$("playA").value=m.teamA||data.teams[0]?.code;$("playB").value=m.teamB||data.teams[1]?.code;$("playScoreA").value=m.scoreA??"";$("playScoreB").value=m.scoreB??"";$("playStatus").value=m.status||"UPCOMING";$("playoffEditor").scrollIntoView({behavior:"smooth"})}
+$("addPlayoff").onclick=()=>editPlayoff(-1);$("playCancel").onclick=()=>$("playoffEditor").hidden=true;
+$("playSave").onclick=()=>{let m={round:$("playRound").value,date:$("playDate").value,teamA:$("playA").value,teamB:$("playB").value,scoreA:$("playScoreA").value===""?null:+$("playScoreA").value,scoreB:$("playScoreB").value===""?null:+$("playScoreB").value,status:$("playStatus").value};if(editingPlayoff<0)data.playoff.push(m);else data.playoff[editingPlayoff]=m;$("playoffEditor").hidden=true;render();status("Playoff diubah di editor. Klik Simpan perubahan untuk menerbitkan.","ok")};
+async function api(method="GET"){if(!apiUrl)return {error:"Worker API URL belum diisi di Pengaturan."};try{let r=await fetch(apiUrl.replace(/\/$/,"")+"/api/content",{method,headers:{"Content-Type":"application/json"},...(method==="PUT"?{body:JSON.stringify(data)}:{})});let j=await r.json().catch(()=>({}));if(!r.ok)throw Error(j.error||("HTTP "+r.status));return {data:j.content??j}}catch(e){return {error:e.message}}}
+$("saveAll").onclick=async()=>{readFields();let r=await api("PUT");if(r.error)status("Belum tersimpan: "+r.error+". Pastikan Worker API sudah dibuat dan Cloudflare Access mengizinkan sesi admin.","err");else status("Berhasil disimpan ke Cloudflare. Refresh website untuk melihat perubahan.","ok");render()};
+$("reload").onclick=async()=>{let r=await api("GET");if(r.error){status("Tidak dapat memuat data online: "+r.error,"err");return}data={...structuredClone(DEFAULT),...r.data};render();status("Data berhasil dimuat dari Cloudflare.","ok")};
+$("testApi").onclick=async()=>{let r=await api("GET");if(r.error){$("connection").textContent="API belum tersambung";status(r.error,"err")}else{$("connection").textContent="API tersambung";$("statApi").textContent="ONLINE";status("Koneksi Worker berhasil.","ok")}};
+$("saveApi").onclick=()=>{apiUrl=$("apiUrl").value.trim().replace(/\/$/,"");localStorage.setItem("gd_worker_api",apiUrl);$("connection").textContent=apiUrl?"URL API disimpan":"API belum dikonfigurasi";status("URL API disimpan di browser ini. Klik Tes koneksi API.","ok")};
+$("apiUrl").value=apiUrl;
+render();
+</script>
+</body></html>
