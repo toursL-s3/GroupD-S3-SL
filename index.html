@@ -3492,6 +3492,13 @@ footer .foot > div:nth-child(2) ul a{
 </style>
 
 
+<style id="schedule-date-time-display">
+.schedule-match .schedule-match-head:first-child{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.schedule-match .schedule-datetime{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:9px 12px;margin:0 0 8px;border:1px solid rgba(190,210,255,.28);background:rgba(255,255,255,.07);color:#eef4ff;font-size:12px;font-weight:700;letter-spacing:.04em}
+.schedule-match .schedule-datetime span{display:inline-flex;align-items:center;gap:5px}
+.schedule-match .schedule-datetime .schedule-date{color:#fff}
+.schedule-match .schedule-datetime .schedule-time{color:#c9d8ff}
+</style>
 </head>
 <body>
 <!-- ============ NAV ============ -->
@@ -7287,17 +7294,22 @@ footer .legal-co{margin-top:14px}
     root.innerHTML = Object.keys(groups).map(function (label, index) {
       var matches = groups[label];
       var cards = matches.map(function (m, i) {
-        var date = m.date ? new Date(m.date) : null;
-        var dateText = date && !isNaN(date.getTime())
-          ? date.toLocaleString("id-ID", {dateStyle:"medium", timeStyle:"short"})
-          : (m.date || "Waktu belum ditentukan");
+        var rawDate = String(m.date || "");
+        var datePart = rawDate.split("T")[0];
+        var timePart = String(m.time || rawDate.split("T")[1] || "").slice(0,5);
+        var dateObj = datePart ? new Date(datePart + "T00:00:00") : null;
+        var dateText = dateObj && !isNaN(dateObj.getTime())
+          ? dateObj.toLocaleDateString("id-ID", {day:"numeric",month:"long",year:"numeric"})
+          : "Tanggal belum ditentukan";
+        var timeText = timePart || "Jam belum ditentukan";
         var status = String(m.status || "UPCOMING").toUpperCase();
         var score = m.scoreA != null || m.scoreB != null
           ? '<b class="schedule-score">' + esc(m.scoreA == null ? "—" : m.scoreA) +
             ' : ' + esc(m.scoreB == null ? "—" : m.scoreB) + '</b>' : "";
         return '<article class="schedule-match"><div class="schedule-match-head"><span>' +
-          esc(m.group || "MATCH") + ' · ' + esc(dateText) + '</span><b>' +
-          esc(status) + '</b></div><div class="schedule-match-body">' +
+          esc(m.group || "MATCH") + '</span><b>' +
+          esc(status) + '</b></div><div class="schedule-datetime"><span class="schedule-date">▣ ' + esc(dateText) +
+          '</span><span class="schedule-time">◷ ' + esc(timeText) + ' (SLT)</span></div><div class="schedule-match-body">' +
           teamSide(m.teamA) + '<strong class="schedule-vs">VS</strong>' +
           teamSide(m.teamB) + '</div>' +
           (score ? '<div class="schedule-match-head">' + score + '</div>' : "") +
