@@ -7233,6 +7233,19 @@ footer .legal-co{margin-top:14px}
       if (entry.logo) updated.logo = entry.logo;
       if (entry.color) updated.color = entry.color;
       if (entry.badge) updated.badge = entry.badge;
+      if (Array.isArray(entry.players) && entry.players.length) {
+        var roles = ["EXP Lane", "Jungler", "Mid Lane", "Gold Lane", "Roamer"];
+        var oldPlayers = Array.isArray(existing.players) ? existing.players : [];
+        updated.players = roles.map(function (role, i) {
+          var incoming = entry.players[i];
+          var previous = oldPlayers[i] || {};
+          var ign = typeof incoming === "string" ? incoming : (incoming && incoming.ign);
+          return Object.assign({}, previous, incoming && typeof incoming === "object" ? incoming : {}, {
+            ign: String(ign || previous.ign || ("PLAYER " + c + " " + (i + 1))),
+            role: (incoming && incoming.role) || previous.role || role
+          });
+        });
+      }
       if (existingIndex >= 0) original[existingIndex] = updated;
       else original.push(updated);
     });
