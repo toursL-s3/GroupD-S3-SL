@@ -5298,7 +5298,7 @@ var heroFan=(function(){
       : '<div class="fan-placeholder team-placeholder"'+(sourceTeam?' style="--team-logo-image:url(&quot;'+esc(teamLogoSrc(sourceTeam))+'&quot;)"':'')+'><span class="fp-kicker">TOURNAMENT TEAM</span>'+(sourceTeam
           ? '<img class="fp-crest fp-crest-logo" src="'+esc(teamLogoSrc(sourceTeam))+'" alt="'+esc(sourceTeam.name)+' logo">'
           : '<span class="fp-crest">'+esc(p.crest||name.charAt(0))+'</span>')+'<strong class="fp-name">'+esc(name)+'</strong><span class="fp-role">'+esc(role)+'</span><span class="fp-brand">ARENA LEAGUE</span></div>';
-    return '<button type="button" class="fan-card'+(x.team==="dolls"?' dolls':'')+'" data-i="'+i+'"'+(sourceTeam?' data-team-logo="'+esc(teamLogoSrc(sourceTeam))+'"':'')+(p.photo?lqStyle(p.photo):'')+' aria-label="'+esc(name)+', '+esc(role)+'">'+art+'<span class="fan-shine"></span></button>';
+    return '<button type="button" class="fan-card'+(x.team==="dolls"?' dolls':'')+'" data-i="'+i+'"'+(sourceTeam?' data-team-id="'+esc(sourceTeam.id)+'" data-team-logo="'+esc(teamLogoSrc(sourceTeam))+'"':'')+(p.photo?lqStyle(p.photo):'')+' aria-label="'+esc(name)+', '+esc(role)+'">'+art+'<span class="fan-shine"></span></button>';
   }).join("");
   var cards=[].slice.call(fan.children); onImgs(fan);
 
@@ -7429,6 +7429,47 @@ footer .legal-co{margin-top:14px}
   } else {
     load();
   }
+})();
+</script>
+
+
+<script id="groupd-hero-team-logo-live-sync">
+/* Keep the existing home hero carousel in sync with team logos/names loaded from Supabase. */
+(function(){
+  "use strict";
+  function syncHeroTeamCards(){
+    var teams=window.TEAMS;
+    var fan=document.getElementById("hero-fan");
+    if(!fan || !Array.isArray(teams) || typeof window.teamLogoSrc!=="function") return;
+    fan.querySelectorAll(".fan-card[data-team-id]").forEach(function(card){
+      var id=card.getAttribute("data-team-id");
+      var team=teams.find(function(t){return t && String(t.id)===id;});
+      if(!team) return;
+      var logo=window.teamLogoSrc(team);
+      var img=card.querySelector(".fp-crest-logo");
+      var name=team.name || ("TEAM "+String(team.code||""));
+      var nameNode=card.querySelector(".fp-name");
+      if(img && logo){
+        if(img.getAttribute("src")!==logo) img.setAttribute("src",logo);
+        img.setAttribute("alt",name+" logo");
+      }
+      var placeholder=card.querySelector(".team-placeholder");
+      if(placeholder && logo) placeholder.style.setProperty("--team-logo-image",'url("'+String(logo).replace(/["\\\\]/g,"\\\\$&")+'")');
+      if(nameNode) nameNode.textContent=name;
+      card.setAttribute("aria-label",name+", MLBB ESPORTS");
+      card.setAttribute("data-team-logo",logo);
+    });
+    var centre=fan.querySelector(".fan-card.is-centre[data-team-id]");
+    if(centre){
+      var current=teams.find(function(t){return t && String(t.id)===centre.getAttribute("data-team-id");});
+      var cap=document.getElementById("fan-cap");
+      if(current && cap) cap.innerHTML="<b></b><span>OFFICIAL TEAM</span>", cap.querySelector("b").textContent=current.name || "TEAM";
+    }
+  }
+  document.addEventListener("groupd-supabase-content-loaded",syncHeroTeamCards);
+  window.addEventListener("team-data-updated",syncHeroTeamCards);
+  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",syncHeroTeamCards);
+  else syncHeroTeamCards();
 })();
 </script>
 
