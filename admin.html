@@ -103,7 +103,10 @@ input,textarea,select{width:100%;border:1px solid #d5def1;padding:11px 12px;back
   </div></div>
   <div class="panel"><h2>Sponsor & informasi</h2><div class="formgrid">
     <div class="field"><label>Nama sponsor (pisahkan dengan koma)</label><input data-path="home.sponsors" value="BAGUS N, KO M·C, KO FERNANDOS"></div>
-    <div class="field"><label>Teks berjalan</label><input data-path="home.ticker" value="TERIMA KASIH SUDAH MENDUKUNG TOURNAMENT INI"></div>
+    <div class="field full"><label>RUNNING TEXT BIRU — BARIS 1</label><textarea data-path="home.blueTicker1" placeholder="Tulisan berjalan biru baris pertama">SPONSOR BY · BAGUS N · KO M·C · KO FERNANDOS</textarea><small class="footerhint">Tulisan pertama pada running text biru. Terpisah dari baris kedua.</small></div>
+    <div class="field full"><label>RUNNING TEXT BIRU — BARIS 2</label><textarea data-path="home.blueTicker2" placeholder="Tulisan berjalan biru baris kedua">TERIMA KASIH SUDAH MENDUKUNG TOURNAMENT INI</textarea><small class="footerhint">Tulisan kedua pada running text biru. Bisa diisi dengan kalimat berbeda.</small></div>
+    <div class="field full"><label>RUNNING TEXT PINK — BARIS 1</label><textarea data-path="home.pinkTicker1" placeholder="Tulisan berjalan pink baris pertama">GROUP D SL3 · TOURNAMENT SEASON 3</textarea><small class="footerhint">Tulisan pertama pada running text pink. Terpisah dari baris kedua.</small></div>
+    <div class="field full"><label>RUNNING TEXT PINK — BARIS 2</label><textarea data-path="home.pinkTicker2" placeholder="Tulisan berjalan pink baris kedua">TERIMA KASIH KEPADA SEMUA TIM DAN SUPPORTER</textarea><small class="footerhint">Tulisan kedua pada running text pink. Bisa diisi dengan kalimat berbeda.</small></div>
   </div></div>
 </section>
 <section class="tab" id="tab-teams">
@@ -186,7 +189,7 @@ input,textarea,select{width:100%;border:1px solid #d5def1;padding:11px 12px;back
 </div>
 <script>
 const DEFAULT={
- home:{title:"GROUP D",kicker:"SL TOURNAMENT · S3",description:"GROUP D Tournament Season 3 SL",scheduleLabel:"JADWAL",scheduleHref:"/jadwal",teamsLabel:"TIM",teamsHref:"/teams",sponsors:"BAGUS N, KO M·C, KO FERNANDOS",ticker:"TERIMA KASIH SUDAH MENDUKUNG TOURNAMENT INI"},
+ home:{title:"GROUP D",kicker:"SL TOURNAMENT · S3",description:"GROUP D Tournament Season 3 SL",scheduleLabel:"JADWAL",scheduleHref:"/jadwal",teamsLabel:"TIM",teamsHref:"/teams",sponsors:"BAGUS N, KO M·C, KO FERNANDOS",blueTicker:"SPONSOR BY · BAGUS N · KO M·C · KO FERNANDOS",pinkTicker:"TERIMA KASIH SUDAH MENDUKUNG TOURNAMENT INI",blueTicker1:"SPONSOR BY · BAGUS N · KO M·C · KO FERNANDOS",blueTicker2:"TERIMA KASIH SUDAH MENDUKUNG TOURNAMENT INI",pinkTicker1:"GROUP D SL3 · TOURNAMENT SEASON 3",pinkTicker2:"TERIMA KASIH KEPADA SEMUA TIM DAN SUPPORTER",ticker:"TERIMA KASIH SUDAH MENDUKUNG TOURNAMENT INI"},
  teams:[
   {code:"A1",name:"TEAM ALPHA",badge:"A1",logo:"",color:"#244ce2",description:"MLBB ESPORTS"},
   {code:"A2",name:"TEAM BRAVO",badge:"A2",logo:"",color:"#2586d8",description:"MLBB ESPORTS"},
