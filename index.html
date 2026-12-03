@@ -3493,11 +3493,12 @@ footer .foot > div:nth-child(2) ul a{
 
 
 <style id="schedule-date-time-display">
-.schedule-match .schedule-match-head:first-child{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.schedule-match .schedule-datetime{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:9px 12px;margin:0 0 8px;border:1px solid rgba(190,210,255,.28);background:rgba(255,255,255,.07);color:#eef4ff;font-size:12px;font-weight:700;letter-spacing:.04em}
-.schedule-match .schedule-datetime span{display:inline-flex;align-items:center;gap:5px}
-.schedule-match .schedule-datetime .schedule-date{color:#fff}
-.schedule-match .schedule-datetime .schedule-time{color:#c9d8ff}
+.view[data-view="jadwal"] .schedule-match-head{display:flex;align-items:center;justify-content:space-between;gap:7px;flex-wrap:nowrap}
+.view[data-view="jadwal"] .schedule-match-head .schedule-inline-datetime{display:inline-flex;align-items:center;gap:7px;margin-left:auto;margin-right:5px;color:#dce7ff;font:600 8px var(--display);letter-spacing:.035em;white-space:nowrap}
+.view[data-view="jadwal"] .schedule-match-head .schedule-inline-date{color:#fff}
+.view[data-view="jadwal"] .schedule-match-head .schedule-inline-time{color:#c9d8ff}
+.view[data-view="jadwal"] .schedule-match-head b{flex:0 0 auto}
+@media(max-width:560px){.view[data-view="jadwal"] .schedule-match-head{gap:4px}.view[data-view="jadwal"] .schedule-match-head .schedule-inline-datetime{font-size:7px;gap:4px;margin-right:2px}}
 </style>
 </head>
 <body>
@@ -7281,44 +7282,55 @@ footer .legal-co{margin-top:14px}
     window.dispatchEvent(new Event("team-data-updated"));
   }
 
-  function renderSchedule(items) {
+  function renderSchedule(items, daySettings) {
     if (!Array.isArray(items) || !items.length) return;
     var root = document.querySelector('.view[data-view="jadwal"] .schedule-days');
     if (!root) return;
-
+    daySettings = daySettings || {};
+    function dayNumber(match) {
+      var source = String(match.day || match.group || match.label || "");
+      var explicit = source.match(/HARI\s*(\d+)/i);
+      if (explicit) return Number(explicit[1]);
+      var game = source.match(/\bG\s*0*(\d+)\b/i);
+      if (game) return Math.ceil(Number(game[1]) / 4);
+      return Number(match.dayNumber || 1);
+    }
+    function matchHeading(match, index) {
+      var source = String(match.label || match.matchLabel || match.group || ("MATCH " + (index + 1)));
+      if (/HARI\s*\d+/i.test(source)) {
+        var groupName = (source.match(/GROUP\s*[AB]/i) || ["GROUP A"])[0].toUpperCase();
+        return "G" + (index + 1) + " · " + groupName + " · BO3";
+      }
+      source = source.replace(/HARI\s*\d+\s*[·|:-]?\s*/i, "").trim();
+      return source || ("MATCH " + (index + 1));
+    }
     var groups = {};
-    items.forEach(function (m) {
-      var label = String(m.group || "JADWAL").trim() || "JADWAL";
-      (groups[label] = groups[label] || []).push(m);
+    items.forEach(function (m, index) {
+      var day = dayNumber(m);
+      (groups[day] = groups[day] || []).push({match:m,index:index});
     });
-    root.innerHTML = Object.keys(groups).map(function (label, index) {
-      var matches = groups[label];
-      var cards = matches.map(function (m, i) {
-        var rawDate = String(m.date || "");
-        var datePart = rawDate.split("T")[0];
-        var timePart = String(m.time || rawDate.split("T")[1] || "").slice(0,5);
-        var dateObj = datePart ? new Date(datePart + "T00:00:00") : null;
-        var dateText = dateObj && !isNaN(dateObj.getTime())
-          ? dateObj.toLocaleDateString("id-ID", {day:"numeric",month:"long",year:"numeric"})
-          : "Tanggal belum ditentukan";
-        var timeText = timePart || "Jam belum ditentukan";
-        var status = String(m.status || "UPCOMING").toUpperCase();
+    root.innerHTML = Object.keys(groups).sort(function(a,b){return Number(a)-Number(b);}).map(function (day) {
+      var matches = groups[day], setting = daySettings[String(day)] || {};
+      var dateText = "TANGGAL BELUM DITENTUKAN";
+      if (setting.date) {
+        var d = new Date(setting.date + "T00:00:00");
+        if (!isNaN(d.getTime())) dateText = d.toLocaleDateString("id-ID",{day:"numeric",month:"short",year:"numeric"}).toUpperCase();
+      }
+      var timeText = setting.time || "JAM BELUM DITENTUKAN";
+      var cards = matches.map(function (entry) {
+        var m = entry.match, status = String(m.status || "UPCOMING").toUpperCase();
         var score = m.scoreA != null || m.scoreB != null
-          ? '<b class="schedule-score">' + esc(m.scoreA == null ? "—" : m.scoreA) +
-            ' : ' + esc(m.scoreB == null ? "—" : m.scoreB) + '</b>' : "";
+          ? '<b class="schedule-score">' + esc(m.scoreA == null ? "—" : m.scoreA) + ' : ' + esc(m.scoreB == null ? "—" : m.scoreB) + '</b>' : "";
         return '<article class="schedule-match"><div class="schedule-match-head"><span>' +
-          esc(m.group || "MATCH") + '</span><b>' +
-          esc(status) + '</b></div><div class="schedule-datetime"><span class="schedule-date">▣ ' + esc(dateText) +
-          '</span><span class="schedule-time">◷ ' + esc(timeText) + ' (SLT)</span></div><div class="schedule-match-body">' +
-          teamSide(m.teamA) + '<strong class="schedule-vs">VS</strong>' +
-          teamSide(m.teamB) + '</div>' +
+          esc(matchHeading(m, entry.index)) + '</span><small class="schedule-inline-datetime"><span class="schedule-inline-date">▣ ' + esc(dateText) +
+          '</span><span class="schedule-inline-time">◷ ' + esc(timeText) + ' SLT</span></small><b>' +
+          esc(status) + '</b></div><div class="schedule-match-body">' +
+          teamSide(m.teamA) + '<strong class="schedule-vs">VS</strong>' + teamSide(m.teamB) + '</div>' +
           (score ? '<div class="schedule-match-head">' + score + '</div>' : "") +
-          (m.note ? '<p class="schedule-match-note">' + esc(m.note) + '</p>' : "") +
-          '</article>';
+          (m.note ? '<p class="schedule-match-note">' + esc(m.note) + '</p>' : "") + '</article>';
       }).join("");
-      return '<section class="schedule-day" aria-label="' + esc(label) + '">' +
-        '<div class="schedule-day-head"><h2>' + esc(label) +
-        '</h2><span>' + matches.length + ' MATCH</span></div>' +
+      return '<section class="schedule-day" aria-label="Hari ' + esc(day) + '">' +
+        '<div class="schedule-day-head"><h2>HARI ' + esc(day) + '</h2><span>' + matches.length + ' MATCH</span></div>' +
         '<div class="schedule-grid">' + cards + '</div></section>';
     }).join("");
   }
@@ -7447,7 +7459,7 @@ footer .legal-co{margin-top:14px}
       if (!content) return;
 
       refreshTeamData(content);
-      renderSchedule(content.schedule);
+      renderSchedule(content.schedule, content.scheduleDays);
       renderStandings(content.standings);
       renderPlayoff(content.playoff);
       renderPrizes(content.prizes);
