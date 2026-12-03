@@ -7406,18 +7406,20 @@ footer .legal-co{margin-top:14px}
     if (title && home.title) title.textContent = home.title;
     var desc = hero.querySelector(".hero-copy .lead, .hero .lead");
     if (desc && home.description) desc.textContent = home.description;
-    // Running text biru dan pink dikendalikan terpisah dari panel Admin.
-    function setRunningText(selector, value) {
-      if (!value) return;
-      var band = document.querySelector(selector);
-      if (!band) return;
-      band.querySelectorAll(".k-track").forEach(function (track) {
-        var spans = track.querySelectorAll("span");
-        spans.forEach(function (span) { span.textContent = value; });
+    // Empat baris running text dikelola terpisah: biru baris 1+2 dan pink baris 1+2.
+    function setRunningBand(selector, firstText, secondText, fallbackText) {
+      document.querySelectorAll(selector).forEach(function (band) {
+        var rows = band.querySelectorAll(".k-row");
+        [firstText || fallbackText, secondText || fallbackText].forEach(function (value, rowIndex) {
+          if (!value || !rows[rowIndex]) return;
+          rows[rowIndex].querySelectorAll(".k-track span").forEach(function (span) {
+            span.textContent = value;
+          });
+        });
       });
     }
-    setRunningText(".kinetic:not(.pinkband)", home.blueTicker || home.sponsors);
-    setRunningText(".kinetic.pinkband", home.pinkTicker || home.ticker);
+    setRunningBand(".kinetic:not(.pinkband):not(.goldband)", home.blueTicker1 || home.blueTicker || home.sponsors, home.blueTicker2 || home.blueTicker || home.sponsors, home.sponsors);
+    setRunningBand(".kinetic.pinkband", home.pinkTicker1 || home.pinkTicker || home.ticker, home.pinkTicker2 || home.pinkTicker || home.ticker, home.ticker);
     var ticker = hero.querySelector(".ticker-track");
     if (ticker && home.ticker) ticker.querySelectorAll("span").forEach(function (span) {
       span.textContent = home.ticker;
