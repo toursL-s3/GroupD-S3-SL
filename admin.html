@@ -41,8 +41,21 @@ input,textarea,select{width:100%;border:1px solid #d5def1;padding:11px 12px;back
 @media(max-width:560px){.top{padding:0 14px}.brand{font-size:13px;letter-spacing:.1em}.topright .pill{display:none}main{padding:14px}.heading{display:block}.heading .actions{margin-top:13px}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.cards{gap:8px}.stat{padding:12px}.stat strong{font-size:21px}.panel{padding:15px}.preview .teamgrid{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}.preview .team{padding:5px;font-size:9px}.item{grid-template-columns:42px minmax(0,1fr) auto;gap:8px}.thumb{width:42px;height:42px}.btn{padding:10px 13px}}
 
 </style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
+
+<div id="loginGate" style="position:fixed;inset:0;z-index:99999;background:linear-gradient(145deg,#0D1E8C,#050B36);display:grid;place-items:center;padding:20px">
+ <form id="loginForm" style="width:min(420px,100%);background:#fff;padding:28px;box-shadow:0 25px 80px #0005">
+  <div style="font:700 12px 'Chakra Petch';letter-spacing:.2em;color:#244ce2">GROUP D SL3 · ADMIN</div>
+  <h2 style="font:700 27px 'Chakra Petch';margin:8px 0 18px;color:#0A1033">LOGIN ADMIN</h2>
+  <label for="loginEmail">EMAIL ADMIN</label><input id="loginEmail" type="email" autocomplete="username" required value="admingroupd@gmail.com" style="width:100%;padding:12px;border:1px solid #d5def1;margin-bottom:14px">
+  <label for="loginPassword">PASSWORD</label><input id="loginPassword" type="password" autocomplete="current-password" required placeholder="Masukkan password Supabase" style="width:100%;padding:12px;border:1px solid #d5def1;margin-bottom:14px">
+  <button class="btn" type="submit" style="width:100%">MASUK</button>
+  <div id="loginMessage" style="margin-top:12px;color:#a42b42;font-size:12px"></div>
+ </form>
+</div>
+
 <header class="top">
   <div class="brand"><i class="crest"></i> GROUP D SL3 <span style="font-weight:500;letter-spacing:.06em;color:#b8c8ff">/ ADMIN</span></div>
   <div class="topright"><span class="pill" id="connection">API belum dikonfigurasi</span><button class="btn secondary" id="reload">Muat ulang</button></div>
@@ -58,7 +71,7 @@ input,textarea,select{width:100%;border:1px solid #d5def1;padding:11px 12px;back
   <button class="navbtn" data-tab="playoff"><span>⌘</span> Playoff</button>
   <button class="navbtn" data-tab="prizes"><span>★</span> Prize Pool</button>
   <button class="navbtn" data-tab="settings"><span>⚙</span> Pengaturan</button>
-  <div class="aside-note">Panel ini menggunakan API Cloudflare Worker. Lindungi route /admin dengan Cloudflare Access sebelum dipublikasikan.</div>
+  <div class="aside-note">Panel ini memakai Supabase Auth dan Database. Hanya akun admin yang diizinkan dapat masuk.</div>
 </aside>
 <main>
 <section class="tab active" id="tab-dashboard">
@@ -69,7 +82,7 @@ input,textarea,select{width:100%;border:1px solid #d5def1;padding:11px 12px;back
     <div class="stat"><small>PERTANDINGAN</small><strong id="statMatches">0</strong></div>
     <div class="stat"><small>STATUS API</small><strong id="statApi">OFFLINE</strong></div>
   </div>
-  <div class="panel"><h2>Selamat datang di Admin GROUP D SL3</h2><p class="sub">Gunakan menu untuk mengedit konten. Data yang disimpan akan dikirim ke Cloudflare Worker, lalu Worker menyimpan ke Cloudflare D1.</p><div class="notice">Penting: HTML ini adalah antarmuka admin. Agar tombol simpan benar-benar menyimpan data, Worker API dan database D1 harus dibuat serta dihubungkan terlebih dahulu.</div><div class="preview"><div class="eyebrow" style="color:#b9caff">SL TOURNAMENT · S3</div><h2 id="previewTitle">GROUP D</h2><div id="previewDesc">Tournament Season 3 SL</div><div class="teamgrid" id="miniTeams"></div></div></div>
+  <div class="panel"><h2>Selamat datang di Admin GROUP D SL3</h2><p class="sub">Gunakan menu untuk mengedit konten. Data yang disimpan akan masuk ke tabel Supabase dan dapat dibaca website utama.</p><div class="notice">Penting: jalankan SQL setup Supabase yang disediakan sebelum menyimpan perubahan pertama kali.</div><div class="preview"><div class="eyebrow" style="color:#b9caff">SL TOURNAMENT · S3</div><h2 id="previewTitle">GROUP D</h2><div id="previewDesc">Tournament Season 3 SL</div><div class="teamgrid" id="miniTeams"></div></div></div>
 </section>
 <section class="tab" id="tab-home">
   <div class="heading"><div><div class="eyebrow">WEBSITE CONTENT</div><h1>Beranda</h1><p>Ubah judul utama, deskripsi, tombol, dan sponsor.</p></div></div>
@@ -149,11 +162,7 @@ input,textarea,select{width:100%;border:1px solid #d5def1;padding:11px 12px;back
     <div class="field"><label>Warna utama</label><input data-path="settings.primaryColor" type="color" value="#244ce2"></div>
     <div class="field"><label>Warna latar</label><input data-path="settings.backgroundColor" type="color" value="#0b1555"></div>
   </div></div>
-  <div class="panel"><h2>Koneksi Cloudflare Worker</h2><p class="sub">Masukkan alamat Worker yang akan menangani API konten.</p>
-    <div class="field"><label>Worker API URL</label><input id="apiUrl" placeholder="https://groupd-admin-api.NAMA_AKUN.workers.dev"></div>
-    <div class="actions" style="margin-top:12px"><button class="btn secondary" id="testApi">Tes koneksi API</button><button class="btn" id="saveApi">Simpan URL API</button></div>
-    <div class="notice">Endpoint yang diharapkan: GET /api/content untuk membaca dan PUT /api/content untuk menyimpan. Proteksi admin sebaiknya memakai Cloudflare Access.</div>
-  </div>
+  <div class="panel"><h2>Koneksi Supabase</h2><p class="sub">Koneksi memakai Supabase Auth dan tabel site_content. URL dan publishable key sudah dipasang.</p><div class="notice">Login admin: admingroupd@gmail.com. Untuk mengubah password, gunakan Authentication → Users di dashboard Supabase.</div><div class="row"><button class="btn secondary" id="testApi" type="button">Tes koneksi</button><button class="btn danger" id="logoutBtn" type="button">Keluar</button></div></div>
 </section>
 <div class="status" id="status">Panel siap. Hubungkan Worker API di Pengaturan untuk memuat dan menyimpan data online.</div>
 </main>
@@ -177,7 +186,11 @@ const DEFAULT={
  prizes:{currency:"LKR",first:300000,second:200000,third:100000,savage:20000,mvp:20000,firstLabel:"CHAMPION",secondLabel:"RUNNER UP",thirdLabel:"3RD PLACE"},
  settings:{siteName:"GROUP D SL3",logo:"",primaryColor:"#244ce2",backgroundColor:"#0b1555"}
 };
-let data=structuredClone(DEFAULT),apiUrl=localStorage.getItem("gd_worker_api")||"",editingTeam=-1,editingMatch=-1,editingStanding=-1,editingPlayoff=-1;
+const SUPABASE_URL="https://pdsvlarihrjsvvumygjm.supabase.co";
+const SUPABASE_ANON_KEY="sb_publishable_fwuTJA-n2EDqOvthJGpg4w_q793PlbQ";
+const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+const ADMIN_UID="7c9d907c-b5d5-4cbf-85ca-5814bea313bd";
+let data=structuredClone(DEFAULT),apiUrl="",editingTeam=-1,editingMatch=-1,editingStanding=-1,editingPlayoff=-1;
 const $=id=>document.getElementById(id),status=(msg,type="")=>{$("status").textContent=msg;$("status").className="status "+type};
 const pathGet=(obj,path)=>path.split(".").reduce((v,k)=>v?.[k],obj);
 const pathSet=(obj,path,val)=>{let parts=path.split("."),last=parts.pop(),cur=obj;for(const k of parts)cur=cur[k]??(cur[k]={});cur[last]=val};
@@ -210,12 +223,37 @@ function renderPlayoff(){$("playoffList").innerHTML="";data.playoff.forEach((m,i
 function editPlayoff(i){editingPlayoff=i;let m=data.playoff[i]||{};$("playoffEditor").hidden=false;$("playRound").value=m.round||"";$("playDate").value=m.date||"";$("playA").value=m.teamA||data.teams[0]?.code;$("playB").value=m.teamB||data.teams[1]?.code;$("playScoreA").value=m.scoreA??"";$("playScoreB").value=m.scoreB??"";$("playStatus").value=m.status||"UPCOMING";$("playoffEditor").scrollIntoView({behavior:"smooth"})}
 $("addPlayoff").onclick=()=>editPlayoff(-1);$("playCancel").onclick=()=>$("playoffEditor").hidden=true;
 $("playSave").onclick=()=>{let m={round:$("playRound").value,date:$("playDate").value,teamA:$("playA").value,teamB:$("playB").value,scoreA:$("playScoreA").value===""?null:+$("playScoreA").value,scoreB:$("playScoreB").value===""?null:+$("playScoreB").value,status:$("playStatus").value};if(editingPlayoff<0)data.playoff.push(m);else data.playoff[editingPlayoff]=m;$("playoffEditor").hidden=true;render();status("Playoff diubah di editor. Klik Simpan perubahan untuk menerbitkan.","ok")};
-async function api(method="GET"){if(!apiUrl)return {error:"Worker API URL belum diisi di Pengaturan."};try{let r=await fetch(apiUrl.replace(/\/$/,"")+"/api/content",{method,headers:{"Content-Type":"application/json"},...(method==="PUT"?{body:JSON.stringify(data)}:{})});let j=await r.json().catch(()=>({}));if(!r.ok)throw Error(j.error||("HTTP "+r.status));return {data:j.content??j}}catch(e){return {error:e.message}}}
-$("saveAll").onclick=async()=>{readFields();let r=await api("PUT");if(r.error)status("Belum tersimpan: "+r.error+". Pastikan Worker API sudah dibuat dan Cloudflare Access mengizinkan sesi admin.","err");else status("Berhasil disimpan ke Cloudflare. Refresh website untuk melihat perubahan.","ok");render()};
-$("reload").onclick=async()=>{let r=await api("GET");if(r.error){status("Tidak dapat memuat data online: "+r.error,"err");return}data={...structuredClone(DEFAULT),...r.data};render();status("Data berhasil dimuat dari Cloudflare.","ok")};
-$("testApi").onclick=async()=>{let r=await api("GET");if(r.error){$("connection").textContent="API belum tersambung";status(r.error,"err")}else{$("connection").textContent="API tersambung";$("statApi").textContent="ONLINE";status("Koneksi Worker berhasil.","ok")}};
-$("saveApi").onclick=()=>{apiUrl=$("apiUrl").value.trim().replace(/\/$/,"");localStorage.setItem("gd_worker_api",apiUrl);$("connection").textContent=apiUrl?"URL API disimpan":"API belum dikonfigurasi";status("URL API disimpan di browser ini. Klik Tes koneksi API.","ok")};
-$("apiUrl").value=apiUrl;
-render();
+async function loadContent(){
+ const {data:row,error}=await supabaseClient.from("site_content").select("content").eq("id",1).maybeSingle();
+ if(error) throw error;
+ if(row?.content) data={...structuredClone(DEFAULT),...row.content};
+ render();
+}
+async function saveContent(){
+ readFields();
+ const {error}=await supabaseClient.from("site_content").upsert({id:1,content:data,updated_at:new Date().toISOString()},{onConflict:"id"});
+ if(error) throw error;
+ status("Berhasil disimpan ke Supabase. Website dapat mengambil data terbaru dari database.","ok");
+ render();
+}
+$("saveAll").onclick=async()=>{try{await saveContent()}catch(e){status("Gagal menyimpan: "+e.message,"err")}};
+$("reload").onclick=async()=>{try{await loadContent();status("Data berhasil dimuat dari Supabase.","ok")}catch(e){status("Tidak dapat memuat data: "+e.message,"err")}};
+$("testApi").onclick=async()=>{try{await loadContent();$("connection").textContent="SUPABASE ONLINE";$("statApi").textContent="ONLINE";status("Koneksi Supabase berhasil.","ok")}catch(e){$("connection").textContent="SUPABASE ERROR";status("Tes koneksi gagal: "+e.message,"err")}};
+$("logoutBtn").onclick=async()=>{await supabaseClient.auth.signOut();location.reload()};
+$("loginForm").addEventListener("submit",async e=>{
+ e.preventDefault();$("loginMessage").textContent="Memeriksa akun...";
+ const {data:authData,error}=await supabaseClient.auth.signInWithPassword({email:$("loginEmail").value.trim(),password:$("loginPassword").value});
+ if(error){$("loginMessage").textContent=error.message;return}
+ if(authData.user?.id!==ADMIN_UID){await supabaseClient.auth.signOut();$("loginMessage").textContent="Akun ini tidak memiliki akses admin.";return}
+ $("loginGate").style.display="none";$("connection").textContent="SUPABASE ONLINE";
+ try{await loadContent();status("Login berhasil. Data Supabase siap dikelola.","ok")}catch(err){status("Login berhasil, tetapi gagal memuat data: "+err.message,"err")}
+});
+(async()=>{
+ const {data:sessionData}=await supabaseClient.auth.getSession();
+ const user=sessionData.session?.user;
+ if(user?.id===ADMIN_UID){$("loginGate").style.display="none";$("connection").textContent="SUPABASE ONLINE";try{await loadContent();status("Sesi admin aktif. Data berhasil dimuat.","ok")}catch(e){status("Gagal memuat data: "+e.message,"err")}}
+ else {if(user) await supabaseClient.auth.signOut();$("loginGate").style.display="grid"}
+ render();
+})();
 </script>
 </body></html>
