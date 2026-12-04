@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GROUP D Esports | Tournament S3 SL </title>
+<title>ARENA Esports | Official Team & Tournament Hub</title>
 <meta name="description" content="Arena is a community-first Mobile Legends: Bang Bang esports organisation from the UK. Home of the ARENA Championship (LKR 300,000 first place prize) and ARENA Stats. Meet our teams, see our results and join tryouts.">
 <meta property="og:title" content="Arena Esports">
 <meta property="og:description" content="Community-first Mobile Legends: Bang Bang esports org. Meet Arena, ARENA Girls and ARENA Academy.">
@@ -3487,6 +3487,32 @@ footer .foot > div:nth-child(2) ul a{
 </style>
 
 
+
+<style id="group-d-restore-mobile-menu">
+/* Restore the visible hamburger while preserving the existing page menu. */
+@media (max-width:1100px){
+  #nav{display:block!important;visibility:visible!important;opacity:1!important}
+  #nav>.wrap{display:flex!important;align-items:center!important;justify-content:space-between!important;position:relative!important}
+  #nav #burger{
+    display:flex!important;visibility:visible!important;opacity:1!important;
+    position:relative!important;flex:0 0 44px!important;width:44px!important;height:44px!important;
+    margin-left:auto!important;z-index:10020!important;pointer-events:auto!important;
+    color:#fff!important;background:transparent!important;
+  }
+  #nav #burger span{
+    display:block!important;width:24px!important;height:2px!important;
+    background:#fff!important;opacity:1!important;border-radius:2px!important;
+  }
+  #nav.open #burger span{background:#10256f!important}
+  #nav .nav-links{pointer-events:auto!important}
+  #nav.open .nav-links{display:flex!important;visibility:visible!important;opacity:1!important}
+}
+@media (min-width:1101px){
+  #nav #burger{display:none!important}
+  #nav .nav-links{display:flex!important}
+}
+</style>
+
 </head>
 <body>
 <!-- ============ NAV ============ -->
@@ -5826,10 +5852,10 @@ document.querySelectorAll(".reveal").forEach(function(el){ io.observe(el); });
     window.addEventListener("resize",function(){if(!isCompact()) closeMenu();});
     window.addEventListener("orientationchange",function(){setTimeout(function(){if(!isCompact())closeMenu();},120);});
     window.addEventListener("pageshow",closeMenu);
-    // Do not close on touchend: mobile browsers synthesize the link click
-    // after touchend. Closing here can cancel that click before SPA routing runs.
-    // The delegated click handler above closes the menu after a real link click.
-
+    // Ensure internal menu links are reachable and close the panel on every navigation.
+    list.querySelectorAll("a").forEach(function(a){
+      a.addEventListener("touchend",function(){closeMenu();},{passive:true});
+    });
   }
   if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",initArenaMenu);
   else initArenaMenu();
