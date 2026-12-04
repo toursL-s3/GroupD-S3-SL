@@ -7661,5 +7661,109 @@ footer .legal-co{margin-top:14px}
 }
 </style>
 
+
+<!-- FINAL MOBILE HOME NAV FIX: keep the hamburger visible on the home page and every SPA view. -->
+<style id="groupd-mobile-home-nav-absolute-fix">
+@media screen and (max-width:1100px), screen and (pointer:coarse){
+  html body nav#nav,
+  html body nav#nav:not(.hide){
+    display:block!important;visibility:visible!important;opacity:1!important;
+    position:fixed!important;top:0!important;left:0!important;right:0!important;
+    z-index:2147483646!important;transform:translateY(0)!important;
+    width:100%!important;min-height:74px!important;
+  }
+  html body nav#nav>.wrap{
+    display:flex!important;align-items:center!important;justify-content:space-between!important;
+    position:relative!important;width:100%!important;height:74px!important;min-height:74px!important;
+    padding-left:16px!important;padding-right:16px!important;
+  }
+  html body nav#nav .brand{
+    display:flex!important;visibility:visible!important;opacity:1!important;
+    flex:1 1 auto!important;min-width:0!important;max-width:calc(100% - 60px)!important;
+  }
+  html body nav#nav .nav-links{display:none!important}
+  html body nav#nav .nav-right{display:none!important}
+  html body nav#nav>.wrap>button#burger,
+  html body nav#nav button#burger{
+    display:flex!important;visibility:visible!important;opacity:1!important;
+    position:relative!important;inset:auto!important;z-index:2147483647!important;
+    flex:0 0 46px!important;width:46px!important;min-width:46px!important;
+    height:46px!important;min-height:46px!important;margin:0 0 0 auto!important;
+    padding:8px!important;box-sizing:border-box!important;
+    flex-direction:column!important;align-items:center!important;justify-content:center!important;
+    gap:6px!important;border:1px solid rgba(255,255,255,.5)!important;border-radius:7px!important;
+    background:rgba(255,255,255,.12)!important;box-shadow:0 2px 12px rgba(0,0,0,.12)!important;
+    pointer-events:auto!important;touch-action:manipulation!important;cursor:pointer!important;
+    -webkit-tap-highlight-color:transparent!important;
+  }
+  html body nav#nav button#burger span{
+    display:block!important;visibility:visible!important;opacity:1!important;
+    position:static!important;width:24px!important;height:2px!important;min-height:2px!important;
+    margin:0!important;padding:0!important;border:0!important;border-radius:2px!important;
+    background:#fff!important;box-shadow:none!important;transform:none;
+  }
+  html body nav#nav.scrolled button#burger span,
+  html body nav#nav.open button#burger span{background:#0A1033!important}
+  html body nav#nav.open .nav-links{
+    display:flex!important;visibility:visible!important;opacity:1!important;
+    position:fixed!important;top:74px!important;left:0!important;right:0!important;
+    z-index:2147483645!important;width:100%!important;max-height:calc(100dvh - 74px)!important;
+    overflow-y:auto!important;flex-direction:column!important;align-items:stretch!important;gap:0!important;
+    margin:0!important;padding:8px 22px 22px!important;list-style:none!important;
+    background:rgba(255,255,255,.99)!important;color:#17265f!important;
+    border-bottom:1px solid rgba(0,32,174,.18)!important;box-shadow:0 18px 40px rgba(0,0,0,.22)!important;
+  }
+  html body nav#nav.open .nav-links li{display:block!important;width:100%!important}
+  html body nav#nav.open .nav-links a{
+    display:flex!important;align-items:center!important;min-height:52px!important;
+    padding:13px 4px!important;color:#17265f!important;background:transparent!important;
+    border-bottom:1px solid rgba(0,32,174,.13)!important;font-size:15px!important;
+    letter-spacing:.12em!important;text-decoration:none!important;
+  }
+  html body nav#nav.open button#burger span:nth-child(1){transform:translateY(8px) rotate(45deg)!important}
+  html body nav#nav.open button#burger span:nth-child(2){opacity:0!important}
+  html body nav#nav.open button#burger span:nth-child(3){transform:translateY(-8px) rotate(-45deg)!important}
+  body.arena-menu-open{overflow:hidden!important}
+}
+@media screen and (min-width:1101px) and (pointer:fine){
+  html body nav#nav button#burger{display:none!important}
+  html body nav#nav .nav-links{display:flex!important}
+}
+</style>
+<script id="groupd-mobile-home-nav-fallback">
+(function(){
+  function bindHomeNav(){
+    var nav=document.getElementById('nav');
+    if(!nav) return;
+    var btn=nav.querySelector('#burger');
+    var links=nav.querySelector('.nav-links');
+    if(!btn || !links) return;
+    btn.type='button';
+    btn.setAttribute('aria-controls','arena-primary-menu');
+    links.id='arena-primary-menu';
+    if(btn.dataset.homeFallbackBound==='1') return;
+    btn.dataset.homeFallbackBound='1';
+    btn.addEventListener('click',function(ev){
+      ev.preventDefault();ev.stopPropagation();
+      var opened=nav.classList.toggle('open');
+      nav.classList.remove('hide');
+      btn.setAttribute('aria-expanded',opened?'true':'false');
+      btn.setAttribute('aria-label',opened?'Tutup menu':'Buka menu');
+      document.body.classList.toggle('arena-menu-open',opened);
+    });
+    links.addEventListener('click',function(ev){
+      if(ev.target.closest('a')){
+        nav.classList.remove('open');
+        btn.setAttribute('aria-expanded','false');
+        document.body.classList.remove('arena-menu-open');
+      }
+    });
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',bindHomeNav);
+  else bindHomeNav();
+  window.addEventListener('pageshow',bindHomeNav);
+})();
+</script>
+
 </body>
 </html>
