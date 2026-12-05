@@ -8587,5 +8587,55 @@ footer .legal-co{margin-top:14px}
 })();
 </script>
 
+
+
+<style id="groupd-jadwal-pc-opponent-logo-right">
+/* PC ONLY: opponent label stays beside the score; opponent logo/badge sits
+   at the far-right edge of each match card, as marked in the reference. */
+@media screen and (min-width: 561px) {
+  html body .view[data-view="jadwal"] .schedule-match-body > .schedule-side:last-child {
+    display:flex !important;
+    flex-direction:row !important;
+    align-items:center !important;
+    justify-content:flex-end !important;
+    gap:9px !important;
+    min-width:0 !important;
+    width:100% !important;
+  }
+  html body .view[data-view="jadwal"] .schedule-match-body > .schedule-side:last-child > span {
+    order:1 !important;
+    flex:0 1 auto !important;
+    min-width:0 !important;
+    margin-left:auto !important;
+    text-align:left !important;
+  }
+  html body .view[data-view="jadwal"] .schedule-match-body > .schedule-side:last-child > .schedule-team-link,
+  html body .view[data-view="jadwal"] .schedule-match-body > .schedule-side:last-child > .schedule-code {
+    order:2 !important;
+    flex:0 0 36px !important;
+    width:36px !important;
+    height:36px !important;
+    margin-left:0 !important;
+  }
+  html body .view[data-view="jadwal"] .schedule-match-body > .schedule-side:last-child > .schedule-team-link {
+    display:grid !important;
+    place-items:center !important;
+    border-radius:5px !important;
+    clip-path:none !important;
+    background:#f4f7ff !important;
+    box-shadow:0 2px 8px rgba(0,0,0,.22) !important;
+    overflow:hidden !important;
+  }
+  html body .view[data-view="jadwal"] .schedule-match-body > .schedule-side:last-child > .schedule-team-link .schedule-team-logo {
+    width:27px !important;
+    height:27px !important;
+    object-fit:contain !important;
+  }
+  html body .view[data-view="jadwal"] .schedule-match-body > .schedule-side:last-child > .schedule-team-link > span {
+    display:none !important;
+  }
+}
+</style>
+
 </body>
 </html>
