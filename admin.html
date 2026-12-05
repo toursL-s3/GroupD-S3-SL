@@ -595,9 +595,12 @@ function recalculateStandingsFromBO3(){
   if(!Number.isInteger(sa)||!Number.isInteger(sb))return;
   // BO3 final result: 2-0 or 2-1. Ignore scores for unfinished games.
   if(Math.max(sa,sb)!==2||sa===sb||Math.min(sa,sb)<0)return;
-  a.played++;b.played++;
+  // MAIN = total game/map yang dimainkan dalam seri BO3.
+  // Skor 2-0 berarti 2 game; skor 2-1 berarti 3 game.
+  a.played += sa + sb;
+  b.played += sa + sb;
   a.diff+=sa-sb;b.diff+=sb-sa;
-  // One point for each map won: a 2-1 loser receives one point.
+  // Poin mengikuti jumlah map yang dimenangkan: pecundang 1-2 mendapat 1 poin.
   a.points+=sa;b.points+=sb;
   if(sa>sb){a.won++;b.lost++;}else{b.won++;a.lost++;}
  });
