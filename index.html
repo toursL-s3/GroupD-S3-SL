@@ -4147,6 +4147,82 @@ footer .foot > div:nth-child(2) ul a{
 }
 </style>
 
+
+
+<style id="schedule-desktop-logo-score-reference">
+@media (min-width: 561px) {
+  .view[data-view="jadwal"] .schedule-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .view[data-view="jadwal"] .schedule-match {
+    padding: 9px 10px 10px;
+    border: 1px solid rgba(190,210,255,.30);
+    border-left: 3px solid rgba(111,151,255,.95);
+    border-radius: 0;
+    background: rgba(255,255,255,.075);
+    box-shadow: none;
+  }
+  .view[data-view="jadwal"] .schedule-match-body {
+    grid-template-columns: minmax(0,1fr) 66px minmax(0,1fr);
+    gap: 8px;
+    padding-top: 9px;
+    min-height: 48px;
+  }
+  .view[data-view="jadwal"] .schedule-side { gap: 9px; }
+  .view[data-view="jadwal"] .schedule-side:last-child { justify-content: flex-start; }
+  .view[data-view="jadwal"] .schedule-team-link {
+    flex: 0 0 36px !important;
+    width: 36px !important;
+    height: 36px !important;
+    min-width: 36px !important;
+    padding: 3px !important;
+    clip-path: none !important;
+    border: 1px solid rgba(195,215,255,.62) !important;
+    border-radius: 5px !important;
+    background: linear-gradient(145deg,#fff,#dce8ff) !important;
+    box-shadow: 0 2px 7px rgba(0,0,0,.18) !important;
+  }
+  .view[data-view="jadwal"] .schedule-team-link img.schedule-team-logo {
+    display:block !important;
+    width:100% !important;
+    height:100% !important;
+    object-fit:contain !important;
+  }
+  .view[data-view="jadwal"] .schedule-team-link > span { display:none !important; }
+  .view[data-view="jadwal"] .schedule-code:not(.schedule-team-link) {
+    flex: 0 0 30px;
+    width:30px;
+    height:30px;
+    clip-path:polygon(20% 0,80% 0,100% 50%,80% 100%,20% 100%,0 50%);
+  }
+  .view[data-view="jadwal"] .schedule-side > span {
+    color:#f3f6ff;
+    font-size:11px;
+    font-weight:700;
+  }
+  .view[data-view="jadwal"] .schedule-vs-score {
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:3px;
+    line-height:1;
+  }
+  .view[data-view="jadwal"] .schedule-vs-score > span {
+    color:#ff718b;
+    font-size:9px;
+    letter-spacing:.08em;
+  }
+  .view[data-view="jadwal"] .schedule-vs-score .schedule-score {
+    color:#fff;
+    font:800 15px var(--display);
+    white-space:nowrap;
+    letter-spacing:.02em;
+  }
+}
+</style>
+
 </head>
 <body>
 <!-- ============ NAV ============ -->
@@ -8017,15 +8093,15 @@ footer .legal-co{margin-top:14px}
         var m = entry.match, status = String(m.status || "UPCOMING").toUpperCase();
         var matchDateText = formatDate(m.date) || dayDateText;
         var matchTimeText = m.time || (String(m.date || "").split("T")[1] || "").slice(0,5) || dayTimeText;
-        var score = m.scoreA != null || m.scoreB != null
-          ? '<b class="schedule-score">' + esc(m.scoreA == null ? "—" : m.scoreA) + ' : ' + esc(m.scoreB == null ? "—" : m.scoreB) + '</b>' : "";
+        var scoreA = m.scoreA == null || m.scoreA === "" ? 0 : m.scoreA;
+        var scoreB = m.scoreB == null || m.scoreB === "" ? 0 : m.scoreB;
+        var score = '<b class="schedule-score">' + esc(scoreA) + ' - ' + esc(scoreB) + '</b>';
         return '<article class="schedule-match"><div class="schedule-match-head"><span>' +
           esc(matchHeading(m, entry.index)) + '</span><b>' + esc(status) + '</b></div>' +
           '<div class="schedule-inline-datetime"><span class="schedule-inline-date">▣ ' + esc(matchDateText) +
           '</span><span class="schedule-inline-time">◷ ' + esc(matchTimeText) + ' SLT</span></div>' +
           '<div class="schedule-match-body">' +
-          teamSide(m.teamA) + '<strong class="schedule-vs">VS</strong>' + teamSide(m.teamB) + '</div>' +
-          (score ? '<div class="schedule-match-head">' + score + '</div>' : "") +
+          teamSide(m.teamA) + '<strong class="schedule-vs schedule-vs-score"><span>VS</span>' + score + '</strong>' + teamSide(m.teamB) + '</div>' +
           (m.note ? '<p class="schedule-match-note">' + esc(m.note) + '</p>' : "") + '</article>';
       }).join("");
       return '<section class="schedule-day" aria-label="Hari ' + esc(day) + '">' +
