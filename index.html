@@ -8375,5 +8375,68 @@ footer .legal-co{margin-top:14px}
   html body nav#nav .nav-links{display:flex!important}
 }
 </style>
+
+<script id="groupd-schedule-team-logo-live-sync">
+(function () {
+  "use strict";
+  function getLogo(team) {
+    if (!team) return "";
+    if (typeof window.teamLogoSrc === "function") {
+      var resolved = window.teamLogoSrc(team);
+      if (resolved) return resolved;
+    }
+    return team.logo || team.logoUrl || team.crestImage || team.badgeImage || "";
+  }
+  function syncScheduleLogos() {
+    var teams = window.TEAMS || window.teamData || [];
+    if (!Array.isArray(teams) || !teams.length) return;
+    document.querySelectorAll(
+      '.view[data-view="jadwal"] .schedule-team-link[data-team-id]'
+    ).forEach(function (link) {
+      var id = link.getAttribute("data-team-id");
+      var team = teams.find(function (item) {
+        return item && String(item.id) === String(id);
+      });
+      if (!team) return;
+      var img = link.querySelector(".schedule-team-logo");
+      var logo = getLogo(team);
+      if (img && logo) {
+        img.src = logo;
+        img.alt = (team.name || "Team") + " logo";
+        img.removeAttribute("aria-hidden");
+        link.classList.remove("logo-missing");
+      }
+      var label = link.parentElement &&
+        link.parentElement.querySelector(":scope > span");
+      if (label && team.name) label.textContent = team.name;
+      link.href = "/teams#" + encodeURIComponent(team.id);
+      link.setAttribute("title", "Lihat " + (team.name || "tim") + " di halaman Tim");
+    });
+  }
+  var queued = false;
+  function queueSync() {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(function () {
+      queued = false;
+      syncScheduleLogos();
+    });
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", queueSync);
+  } else {
+    queueSync();
+  }
+  window.addEventListener("load", queueSync);
+  window.addEventListener("team-data-updated", queueSync);
+  document.addEventListener("groupd-supabase-content-loaded", queueSync);
+  window.addEventListener("groupd-supabase-content-loaded", queueSync);
+  /* Recheck after asynchronous Supabase hydration in case it doesn't emit an event. */
+  [250, 700, 1400, 2500, 4500].forEach(function (delay) {
+    setTimeout(queueSync, delay);
+  });
+})();
+</script>
+
 </body>
 </html>
