@@ -3767,6 +3767,40 @@ footer .foot > div:nth-child(2) ul a{
 }
 </style>
 
+
+<style id="groupd-team-selector-two-rows-mobile">
+/* TEAM selector only: 10 teams arranged in exactly 2 rows on phones. */
+@media screen and (max-width: 520px) {
+  html body #tabs.tabs[aria-label="Teams"] {
+    display: grid !important;
+    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+    grid-template-rows: repeat(2, minmax(42px, auto)) !important;
+    gap: 6px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-bottom: 22px !important;
+    align-items: stretch !important;
+  }
+  html body #tabs.tabs[aria-label="Teams"] > button {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 42px !important;
+    padding: 7px 3px !important;
+    margin: 0 !important;
+    font-size: clamp(7px, 2.15vw, 10px) !important;
+    line-height: 1.15 !important;
+    letter-spacing: .035em !important;
+    text-align: center !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+    word-break: break-word !important;
+  }
+}
+</style>
+
 </head>
 <body>
 <!-- ============ NAV ============ -->
