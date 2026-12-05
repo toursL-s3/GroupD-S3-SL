@@ -284,6 +284,7 @@ input,textarea,select{width:100%;border:1px solid #d5def1;padding:11px 12px;back
       <div class="field full"><label>URL logo slot kanan (opsional)</label><input id="matchSlotLogo" type="url" placeholder="https://alamat-logo.png"></div>
       <div class="field"><label>Skor tim kiri</label><input id="scoreA" type="number" min="0"></div>
       <div class="field"><label>Skor tim kanan</label><input id="scoreB" type="number" min="0"></div>
+    <div class="field"><label>Total match (jumlah game)</label><input id="matchTotal" type="number" min="0" value="0" readonly><small>Otomatis: skor kiri + skor kanan. Contoh 2–1 = 3 match.</small></div>
       <div class="field"><label>Status</label><select id="matchStatus"><option>UPCOMING</option><option>LIVE</option><option>COMPLETED</option></select></div>
       <div class="field"><label>Lokasi / catatan</label><input id="matchNote"></div>
     </div>
@@ -537,12 +538,19 @@ function editMatch(i){
  $("matchSlotLogo").value=m.slotLogo||"";
  $("scoreA").value=m.scoreA??"";
  $("scoreB").value=m.scoreB??"";
+ $("matchTotal").value=Number.isFinite(Number(m.totalMatch))&&m.totalMatch!==null&&m.totalMatch!==""?Number(m.totalMatch):((Number.isInteger(Number(m.scoreA))&&Number.isInteger(Number(m.scoreB))&&m.scoreA!==null&&m.scoreB!==null)?Number(m.scoreA)+Number(m.scoreB):0);
  $("matchStatus").value=["UPCOMING","LIVE","COMPLETED"].includes(m.status)?m.status:"UPCOMING";
  $("matchNote").value=m.note||"";
  $("matchEditor").scrollIntoView({behavior:"instant",block:"start"});
 }
 $("addMatch").onclick=()=>editMatch(-1);
 $("matchCancel").onclick=()=>$("matchEditor").hidden=true;
+function updateMatchTotal(){
+ const left=Number($("scoreA").value),right=Number($("scoreB").value);
+ $("matchTotal").value=($("scoreA").value!==""&&$("scoreB").value!==""&&Number.isInteger(left)&&Number.isInteger(right)&&left>=0&&right>=0)?left+right:0;
+}
+$("scoreA").addEventListener("input",updateMatchTotal);
+$("scoreB").addEventListener("input",updateMatchTotal);
 $("matchSave").onclick=()=>{
  const matchDateValue=$("matchDate").value,matchTimeValue=$("matchTime").value;
  const previous=editingMatch>=0?(data.schedule[editingMatch]||{}):{};
@@ -562,6 +570,7 @@ $("matchSave").onclick=()=>{
   slotLogo:$("matchSlotLogo").value.trim(),
   scoreA:$("scoreA").value===""?null:Number($("scoreA").value),
   scoreB:$("scoreB").value===""?null:Number($("scoreB").value),
+  totalMatch:$("matchTotal").value===""?0:Number($("matchTotal").value),
   status:$("matchStatus").value,
   note:$("matchNote").value.trim()
  };
@@ -591,14 +600,16 @@ function recalculateStandingsFromBO3(){
  (Array.isArray(data.schedule)?data.schedule:[]).forEach(match=>{
   const a=stats.get(String(match.teamA||"")),b=stats.get(String(match.teamB||""));
   if(!a||!b||a===b)return;
+  if(String(match.status||"").toUpperCase()!=="COMPLETED")return;
   const sa=Number(match.scoreA),sb=Number(match.scoreB);
   if(!Number.isInteger(sa)||!Number.isInteger(sb))return;
-  // BO3 final result: 2-0 or 2-1. Ignore scores for unfinished games.
+  // Hanya seri BO3 selesai 2-0 atau 2-1 yang masuk klasemen.
   if(Math.max(sa,sb)!==2||sa===sb||Math.min(sa,sb)<0)return;
   // MAIN = total game/map yang dimainkan dalam seri BO3.
   // Skor 2-0 berarti 2 game; skor 2-1 berarti 3 game.
-  a.played += sa + sb;
-  b.played += sa + sb;
+  const totalMatch=Number.isInteger(Number(match.totalMatch))&&Number(match.totalMatch)>=0&&match.totalMatch!==null&&match.totalMatch!==""?Number(match.totalMatch):sa+sb;
+  a.played += totalMatch;
+  b.played += totalMatch;
   a.diff+=sa-sb;b.diff+=sb-sa;
   // Poin mengikuti jumlah map yang dimenangkan: pecundang 1-2 mendapat 1 poin.
   a.points+=sa;b.points+=sb;
