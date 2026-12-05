@@ -8263,8 +8263,9 @@ footer .legal-co{margin-top:14px}
       // POIN is maps won: loser in a 2-1 series receives 1 point.
       a.points += sa;
       b.points += sb;
-      if (sa > sb) { a.won += 1; b.lost += 1; }
-      else { b.won += 1; a.lost += 1; }
+      // MENANG/KALAH counts individual maps, not the BO3 series result.
+      a.won += sa; b.lost += sa;
+      b.won += sb; a.lost += sb;
     });
 
     return Object.keys(stats).map(function (key) { return stats[key]; }).sort(function (a, b) {
