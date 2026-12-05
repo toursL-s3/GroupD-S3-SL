@@ -3801,6 +3801,72 @@ footer .foot > div:nth-child(2) ul a{
 }
 </style>
 
+
+<style id="groupd-team-tabs-brand-style">
+/* Team selector: match the tournament site's Chakra Petch / royal-blue visual language. */
+#tabs[aria-label="Teams"] > button {
+  font-family: var(--display, "Chakra Petch", sans-serif) !important;
+  font-weight: 600 !important;
+  letter-spacing: .12em !important;
+  text-transform: uppercase !important;
+  color: #C9D6FF !important;
+  background: linear-gradient(180deg, rgba(255,255,255,.09), rgba(255,255,255,.035)) !important;
+  border: 1px solid rgba(157,179,255,.30) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.07), 0 5px 14px rgba(0,0,0,.12) !important;
+  clip-path: polygon(7px 0,100% 0,100% calc(100% - 7px),calc(100% - 7px) 100%,0 100%,0 7px) !important;
+  transition: background .2s ease, color .2s ease, border-color .2s ease, box-shadow .2s ease !important;
+}
+#tabs[aria-label="Teams"] > button .team-tab-kicker {
+  font-size: .62em;
+  font-weight: 600;
+  opacity: .72;
+  letter-spacing: .16em;
+}
+#tabs[aria-label="Teams"] > button .team-tab-name {
+  font: inherit;
+  color: inherit;
+}
+#tabs[aria-label="Teams"] > button[aria-selected="true"] {
+  color: #0D1E8C !important;
+  background: linear-gradient(180deg, #FFFFFF 0%, #DCE6FF 100%) !important;
+  border-color: #FFFFFF !important;
+  box-shadow: 0 7px 20px rgba(77,114,255,.28), inset 0 1px 0 #fff !important;
+}
+#tabs[aria-label="Teams"] > button:focus-visible {
+  outline: 2px solid #AFC3FF !important;
+  outline-offset: 2px !important;
+}
+@media screen and (max-width: 520px) {
+  #tabs[aria-label="Teams"] > button {
+    min-height: 44px !important;
+    padding: 5px 2px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 2px !important;
+    line-height: 1.05 !important;
+    letter-spacing: .07em !important;
+  }
+  #tabs[aria-label="Teams"] > button .team-tab-kicker {
+    display: block !important;
+    font-size: 6px !important;
+    line-height: 1 !important;
+    letter-spacing: .12em !important;
+  }
+  #tabs[aria-label="Teams"] > button .team-tab-name {
+    display: block !important;
+    max-width: 100% !important;
+    font-size: clamp(7px, 2.65vw, 10px) !important;
+    line-height: 1.05 !important;
+    letter-spacing: .035em !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+}
+</style>
+
 </head>
 <body>
 <!-- ============ NAV ============ -->
@@ -5504,7 +5570,7 @@ function renderTeam(i){
 var tabs=document.getElementById("tabs");
 TEAMS.forEach(function(t,i){
   if(!/^participant-[ab][1-5]$/.test(t.id)) return;
-  var b=document.createElement("button"); b.type="button"; b.role="tab"; b.id="tab-"+t.id; b.dataset.i=i; b.textContent=t.tab||t.name;
+  var b=document.createElement("button"); b.type="button"; b.role="tab"; b.id="tab-"+t.id; b.dataset.i=i; var fullLabel=t.tab||t.name||("TEAM "+(i+1)); var shortLabel=String(t.name||fullLabel).replace(/^TEAM\\s+/i,""); b.setAttribute("aria-label",fullLabel); b.title=fullLabel; b.innerHTML='<span class="team-tab-kicker">TEAM</span><strong class="team-tab-name">'+esc(shortLabel)+'</strong>';
   b.onclick=function(){ renderTeam(i); };
   tabs.appendChild(b);
 });
