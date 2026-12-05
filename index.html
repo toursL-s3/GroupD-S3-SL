@@ -3867,6 +3867,103 @@ footer .foot > div:nth-child(2) ul a{
 }
 </style>
 
+
+<style id="groupd-jadwal-mobile-long-cards">
+/* JADWAL MOBILE: retain two match cards per row, with longer readable cards. */
+@media screen and (max-width: 560px) {
+  html body .view[data-view="jadwal"] .schedule-page,
+  html body .view[data-view="jadwal"] .schedule-page > .wrap,
+  html body .view[data-view="jadwal"] .schedule-days,
+  html body .view[data-view="jadwal"] .schedule-day {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
+  html body .view[data-view="jadwal"] .schedule-page > .wrap {
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+  }
+  html body .view[data-view="jadwal"] .schedule-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    align-items: stretch !important;
+    gap: 9px 8px !important;
+    width: 100% !important;
+  }
+  html body .view[data-view="jadwal"] .schedule-match {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-start !important;
+    min-width: 0 !important;
+    min-height: 76px !important;
+    height: auto !important;
+    padding: 0 7px 9px !important;
+    box-sizing: border-box !important;
+  }
+  html body .view[data-view="jadwal"] .schedule-match-head {
+    min-width: 0 !important;
+    min-height: 27px !important;
+    height: auto !important;
+    gap: 3px !important;
+    font-size: 7px !important;
+    letter-spacing: .025em !important;
+  }
+  html body .view[data-view="jadwal"] .schedule-match-head > span {
+    min-width: 0 !important;
+    font-size: 7px !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+  html body .view[data-view="jadwal"] .schedule-match-head b {
+    flex: 0 0 auto !important;
+    font-size: 7px !important;
+    letter-spacing: 0 !important;
+  }
+  html body .view[data-view="jadwal"] .schedule-match-body {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) 16px minmax(0, 1fr) !important;
+    align-items: center !important;
+    gap: 2px !important;
+    min-height: 37px !important;
+    padding-top: 7px !important;
+  }
+  html body .view[data-view="jadwal"] .schedule-side {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 3px !important;
+    min-width: 0 !important;
+    overflow: hidden !important;
+  }
+  html body .view[data-view="jadwal"] .schedule-code {
+    flex: 0 0 21px !important;
+    width: 21px !important;
+    height: 24px !important;
+    font-size: 8px !important;
+  }
+  html body .view[data-view="jadwal"] .schedule-side > span {
+    display: block !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    color: #E1E8FF !important;
+    font-size: 8px !important;
+    line-height: 1.15 !important;
+    white-space: normal !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+    overflow-wrap: anywhere !important;
+    word-break: break-word !important;
+  }
+  html body .view[data-view="jadwal"] .schedule-vs {
+    font-size: 8px !important;
+    line-height: 1 !important;
+  }
+}
+</style>
+
 </head>
 <body>
 <!-- ============ NAV ============ -->
