@@ -3964,6 +3964,66 @@ footer .foot > div:nth-child(2) ul a{
 }
 </style>
 
+
+<style id="groupd-jadwal-mobile-one-match-per-row">
+/* MOBILE JADWAL: one full-width match card per row. */
+@media screen and (max-width: 560px) {
+  html body .view[data-view="jadwal"] .schedule-grid {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-auto-flow: row !important;
+    gap: 12px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+  html body .view[data-view="jadwal"] .schedule-match {
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 88px !important;
+    padding: 0 12px 12px !important;
+    box-sizing: border-box !important;
+  }
+  html body .view[data-view="jadwal"] .schedule-match-head {
+    min-height: 32px !important;
+    font-size: 9px !important;
+    letter-spacing: .10em !important;
+    gap: 8px !important;
+  }
+  html body .view[data-view="jadwal"] .schedule-match-head b {
+    font-size: 9px !important;
+  }
+  html body .view[data-view="jadwal"] .schedule-match-body {
+    grid-template-columns: minmax(0, 1fr) 34px minmax(0, 1fr) !important;
+    gap: 8px !important;
+    min-height: 43px !important;
+    padding-top: 10px !important;
+  }
+  html body .view[data-view="jadwal"] .schedule-side {
+    gap: 8px !important;
+    min-width: 0 !important;
+  }
+  html body .view[data-view="jadwal"] .schedule-code {
+    flex: 0 0 32px !important;
+    width: 32px !important;
+    height: 34px !important;
+    font-size: 10px !important;
+  }
+  html body .view[data-view="jadwal"] .schedule-side span {
+    min-width: 0 !important;
+    font-size: 11px !important;
+    line-height: 1.25 !important;
+    white-space: normal !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+    overflow-wrap: anywhere !important;
+  }
+  html body .view[data-view="jadwal"] .schedule-vs {
+    font-size: 11px !important;
+  }
+}
+</style>
+
 </head>
 <body>
 <!-- ============ NAV ============ -->
