@@ -173,6 +173,10 @@ input,textarea,select{width:100%;border:1px solid #d5def1;padding:11px 12px;back
 }
 </style>
 
+<style id="bo3-standings-info-style">
+.bo3-scoring-info{margin-top:14px;line-height:1.7}
+.bo3-scoring-info strong{letter-spacing:.1em;color:#17359b}
+</style>
 </head>
 <body>
 
@@ -296,6 +300,11 @@ input,textarea,select{width:100%;border:1px solid #d5def1;padding:11px 12px;back
     <div class="field"><label>Seri</label><input id="standingDraw" type="number" min="0"></div><div class="field"><label>Kalah</label><input id="standingLost" type="number" min="0"></div>
     <div class="field"><label>Selisih gol</label><input id="standingDiff" type="number"></div><div class="field"><label>Poin</label><input id="standingPoints" type="number" min="0"></div>
   </div><div class="actions"><button class="btn" id="standingSave">Simpan</button><button class="btn secondary" id="standingCancel">Batal</button></div></div>
+
+  <div class="notice bo3-scoring-info"><strong>SISTEM POIN BO3</strong><br>
+    Skor 2–0: pemenang 2 poin, lawan 0 poin. Skor 2–1: pemenang 2 poin, lawan tetap mendapat 1 poin.
+    Setiap hasil BO3 selesai menambah Main, Menang/Kalah, selisih game, dan poin klasemen.
+  </div>
 </section>
 <section class="tab" id="tab-playoff">
   <div class="heading"><div><div class="eyebrow">BRACKET MANAGER</div><h1>Playoff</h1><p>Atur pasangan pertandingan dan babak playoff.</p></div><button class="btn" id="addPlayoff">+ Tambah match playoff</button></div>
@@ -557,9 +566,46 @@ $("matchSave").onclick=()=>{
   note:$("matchNote").value.trim()
  };
  if(editingMatch<0)data.schedule.push(m);else data.schedule[editingMatch]=m;
+ recalculateStandingsFromBO3();
  $("matchEditor").hidden=true;render();
- status("Semua elemen kartu pertandingan disimpan di editor. Klik Simpan perubahan untuk menerbitkan.","ok");
+ status("Kartu pertandingan disimpan. Klasemen BO3 dihitung ulang otomatis. Klik Simpan perubahan untuk menerbitkan.","ok");
 };
+
+function recalculateStandingsFromBO3(){
+ const teams=Array.isArray(data.teams)?data.teams:[];
+ const stats=new Map();
+ const getGroup=(team)=>{
+  if(!team)return "";
+  const explicit=String(team.group||team.pool||"").toUpperCase();
+  if(explicit.includes("GROUP A"))return "GROUP A";
+  if(explicit.includes("GROUP B"))return "GROUP B";
+  const code=String(team.code||"").toUpperCase();
+  if(/^A\d+/.test(code))return "GROUP A";
+  if(/^B\d+/.test(code))return "GROUP B";
+  return "";
+ };
+ teams.forEach(team=>{
+  const group=getGroup(team);
+  if(group)stats.set(team.code,{group,team:team.code,played:0,won:0,draw:0,lost:0,diff:0,points:0});
+ });
+ (Array.isArray(data.schedule)?data.schedule:[]).forEach(match=>{
+  const a=stats.get(String(match.teamA||"")),b=stats.get(String(match.teamB||""));
+  if(!a||!b||a===b)return;
+  const sa=Number(match.scoreA),sb=Number(match.scoreB);
+  if(!Number.isInteger(sa)||!Number.isInteger(sb))return;
+  // BO3 final result: 2-0 or 2-1. Ignore scores for unfinished games.
+  if(Math.max(sa,sb)!==2||sa===sb||Math.min(sa,sb)<0)return;
+  a.played++;b.played++;
+  a.diff+=sa-sb;b.diff+=sb-sa;
+  // One point for each map won: a 2-1 loser receives one point.
+  a.points+=sa;b.points+=sb;
+  if(sa>sb){a.won++;b.lost++;}else{b.won++;a.lost++;}
+ });
+ data.standings=Array.from(stats.values()).sort((a,b)=>
+  a.group.localeCompare(b.group)||b.points-a.points||b.diff-a.diff||b.won-a.won
+ );
+}
+
 function renderStandings(){$("standingList").innerHTML="";data.standings.forEach((m,i)=>$("standingList").append(listItem(m.group+" · "+m.team+" · "+m.points+" poin","M "+m.played+" | W "+m.won+" | D "+m.draw+" | L "+m.lost,()=>editStanding(i),()=>{data.standings.splice(i,1);render()})))}
 function editStanding(i){editingStanding=i;let m=data.standings[i]||{};$("standingEditor").hidden=false;["Group","Played","Won","Draw","Lost","Diff","Points"].forEach(k=>{let id="standing"+k;$(id).value=m[k.toLowerCase()]??(k==="Group"?"GROUP A":"")});$("standingTeam").value=m.team||data.teams[0]?.code;$("standingEditor").scrollIntoView({behavior:"smooth"})}
 $("addStanding").onclick=()=>editStanding(-1);$("standingCancel").onclick=()=>$("standingEditor").hidden=true;
@@ -586,10 +632,12 @@ async function loadContent(){
      return {...p,...(current&&typeof current==="object"?current:{}),ign:ign||p.ign,role:(current&&current.role)||p.role};
    })};
  });
+ recalculateStandingsFromBO3();
  render();
 }
 async function saveContent(){
  readFields();
+ recalculateStandingsFromBO3();
  const {error}=await supabaseClient.from("site_content").upsert({id:1,content:data,updated_at:new Date().toISOString()},{onConflict:"id"});
  if(error) throw error;
  status("Berhasil disimpan ke Supabase. Website dapat mengambil data terbaru dari database.","ok");
