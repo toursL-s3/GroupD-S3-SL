@@ -4102,6 +4102,51 @@ footer .foot > div:nth-child(2) ul a{
 }
 </style>
 
+
+<style id="groupd-jadwal-full-team-logo-hide-code">
+/* Jadwal: show the team crest as one complete tile; hide the small A1/B1 code. */
+.view[data-view="jadwal"] .schedule-team-link {
+  display: flex !important;
+  flex: 0 0 42px !important;
+  width: 42px !important;
+  height: 42px !important;
+  min-width: 42px !important;
+  padding: 3px !important;
+  box-sizing: border-box !important;
+  align-items: center !important;
+  justify-content: center !important;
+  overflow: hidden !important;
+  gap: 0 !important;
+  clip-path: none !important;
+  border: 1px solid rgba(176,198,255,.38) !important;
+  border-radius: 5px !important;
+  background: linear-gradient(145deg,rgba(255,255,255,.98),rgba(218,230,255,.94)) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.8),0 3px 9px rgba(4,15,68,.2) !important;
+}
+.view[data-view="jadwal"] .schedule-team-link img.schedule-team-logo {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  object-fit: contain !important;
+  object-position: center !important;
+  margin: 0 !important;
+}
+.view[data-view="jadwal"] .schedule-team-link > span {
+  display: none !important;
+}
+@media screen and (max-width: 560px) {
+  .view[data-view="jadwal"] .schedule-team-link {
+    flex-basis: 40px !important;
+    width: 40px !important;
+    height: 40px !important;
+    min-width: 40px !important;
+    padding: 3px !important;
+  }
+}
+</style>
+
 </head>
 <body>
 <!-- ============ NAV ============ -->
