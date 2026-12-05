@@ -8003,20 +8003,26 @@ footer .legal-co{margin-top:14px}
     });
     root.innerHTML = Object.keys(groups).sort(function(a,b){return Number(a)-Number(b);}).map(function (day) {
       var matches = groups[day], setting = daySettings[String(day)] || {};
-      var dateText = "TANGGAL BELUM DITENTUKAN";
-      if (setting.date) {
-        var d = new Date(setting.date + "T00:00:00");
-        if (!isNaN(d.getTime())) dateText = d.toLocaleDateString("id-ID",{day:"numeric",month:"short",year:"numeric"}).toUpperCase();
+      function formatDate(value) {
+        if (!value) return "";
+        var raw = String(value).split("T")[0];
+        var d = new Date(raw + "T00:00:00");
+        return !isNaN(d.getTime())
+          ? d.toLocaleDateString("id-ID",{day:"numeric",month:"short",year:"numeric"}).toUpperCase()
+          : "";
       }
-      var timeText = setting.time || "JAM BELUM DITENTUKAN";
+      var dayDateText = formatDate(setting.date) || "TANGGAL MENYUSUL";
+      var dayTimeText = setting.time || "JAM MENYUSUL";
       var cards = matches.map(function (entry) {
         var m = entry.match, status = String(m.status || "UPCOMING").toUpperCase();
+        var matchDateText = formatDate(m.date) || dayDateText;
+        var matchTimeText = m.time || (String(m.date || "").split("T")[1] || "").slice(0,5) || dayTimeText;
         var score = m.scoreA != null || m.scoreB != null
           ? '<b class="schedule-score">' + esc(m.scoreA == null ? "—" : m.scoreA) + ' : ' + esc(m.scoreB == null ? "—" : m.scoreB) + '</b>' : "";
         return '<article class="schedule-match"><div class="schedule-match-head"><span>' +
           esc(matchHeading(m, entry.index)) + '</span><b>' + esc(status) + '</b></div>' +
-          '<div class="schedule-inline-datetime"><span class="schedule-inline-date">▣ ' + esc(dateText) +
-          '</span><span class="schedule-inline-time">◷ ' + esc(timeText) + ' SLT</span></div>' +
+          '<div class="schedule-inline-datetime"><span class="schedule-inline-date">▣ ' + esc(matchDateText) +
+          '</span><span class="schedule-inline-time">◷ ' + esc(matchTimeText) + ' SLT</span></div>' +
           '<div class="schedule-match-body">' +
           teamSide(m.teamA) + '<strong class="schedule-vs">VS</strong>' + teamSide(m.teamB) + '</div>' +
           (score ? '<div class="schedule-match-head">' + score + '</div>' : "") +
@@ -8164,10 +8170,32 @@ footer .legal-co{margin-top:14px}
     }
   }
 
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", load, {once:true});
-  } else {
+  function startLiveUpdates() {
     load();
+    // Realtime updates when Supabase Realtime is enabled for site_content.
+    if (client && typeof client.channel === "function") {
+      client.channel("groupd-site-content-live")
+        .on("postgres_changes", {
+          event: "*",
+          schema: "public",
+          table: "site_content",
+          filter: "id=eq.1"
+        }, function () { load(); })
+        .subscribe();
+    }
+    // Fallback refresh also works when Realtime publication is not enabled.
+    window.setInterval(function () {
+      if (document.visibilityState === "visible") load();
+    }, 30000);
+    document.addEventListener("visibilitychange", function () {
+      if (document.visibilityState === "visible") load();
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", startLiveUpdates, {once:true});
+  } else {
+    startLiveUpdates();
   }
 })();
 </script>
