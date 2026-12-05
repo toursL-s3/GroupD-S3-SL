@@ -4057,6 +4057,51 @@ footer .foot > div:nth-child(2) ul a{
 }
 </style>
 
+
+<style id="groupd-jadwal-date-time-display">
+/* Date/time information: compact tournament metadata row inside each match card. */
+.view[data-view="jadwal"] .schedule-inline-datetime {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  flex-wrap: wrap !important;
+  gap: 5px 12px !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  margin: 7px 0 2px !important;
+  padding: 5px 8px !important;
+  border: 1px solid rgba(177,198,255,.18) !important;
+  background: rgba(8,24,91,.28) !important;
+  color: #D7E2FF !important;
+  font-family: var(--display, "Chakra Petch", sans-serif) !important;
+  font-size: 9px !important;
+  font-weight: 600 !important;
+  letter-spacing: .07em !important;
+  line-height: 1.35 !important;
+  box-sizing: border-box !important;
+}
+.view[data-view="jadwal"] .schedule-inline-datetime span {
+  display: inline-flex !important;
+  align-items: center !important;
+  min-width: 0 !important;
+  color: inherit !important;
+  white-space: normal !important;
+}
+.view[data-view="jadwal"] .schedule-inline-time {
+  color: #FFFFFF !important;
+  margin-left: auto !important;
+}
+@media screen and (max-width: 560px) {
+  .view[data-view="jadwal"] .schedule-inline-datetime {
+    margin: 6px 0 2px !important;
+    padding: 5px 7px !important;
+    gap: 4px 8px !important;
+    font-size: 8px !important;
+    letter-spacing: .035em !important;
+  }
+}
+</style>
+
 </head>
 <body>
 <!-- ============ NAV ============ -->
@@ -4263,6 +4308,7 @@ footer .foot > div:nth-child(2) ul a{
       <div class="schedule-grid">
 <article class="schedule-match">
           <div class="schedule-match-head"><span>G1 · GRUP A · BO3</span><b>WASIT 1</b></div>
+          <div class="schedule-inline-datetime"><span>▣ TANGGAL MENYUSUL</span><span>◷ JAM MENYUSUL SLT</span></div>
           <div class="schedule-match-body">
             <div class="schedule-side"><a class="schedule-code schedule-team-link" data-team-id="participant-a2" href="/teams#participant-a2" aria-label="Lihat TEAM A2 di halaman Tim" title="Lihat TEAM A2 di halaman Tim"><img class="schedule-team-logo" src="" alt="" aria-hidden="true"><span>A2</span></a><span>TEAM A2</span></div>
             <strong class="schedule-vs">VS</strong>
@@ -4271,6 +4317,7 @@ footer .foot > div:nth-child(2) ul a{
         </article>
 <article class="schedule-match">
           <div class="schedule-match-head"><span>G2 · GRUP B · BO3</span><b>WASIT 2</b></div>
+          <div class="schedule-inline-datetime"><span>▣ TANGGAL MENYUSUL</span><span>◷ JAM MENYUSUL SLT</span></div>
           <div class="schedule-match-body">
             <div class="schedule-side"><a class="schedule-code schedule-team-link" data-team-id="participant-b2" href="/teams#participant-b2" aria-label="Lihat TEAM B2 di halaman Tim" title="Lihat TEAM B2 di halaman Tim"><img class="schedule-team-logo" src="" alt="" aria-hidden="true"><span>B2</span></a><span>TEAM B2</span></div>
             <strong class="schedule-vs">VS</strong>
@@ -4279,6 +4326,7 @@ footer .foot > div:nth-child(2) ul a{
         </article>
 <article class="schedule-match">
           <div class="schedule-match-head"><span>G3 · GRUP A · BO3</span><b>WASIT 3</b></div>
+          <div class="schedule-inline-datetime"><span>▣ TANGGAL MENYUSUL</span><span>◷ JAM MENYUSUL SLT</span></div>
           <div class="schedule-match-body">
             <div class="schedule-side"><a class="schedule-code schedule-team-link" data-team-id="participant-a5" href="/teams#participant-a5" aria-label="Lihat TEAM A5 di halaman Tim" title="Lihat TEAM A5 di halaman Tim"><img class="schedule-team-logo" src="" alt="" aria-hidden="true"><span>A5</span></a><span>TEAM A5</span></div>
             <strong class="schedule-vs">VS</strong>
@@ -4287,6 +4335,7 @@ footer .foot > div:nth-child(2) ul a{
         </article>
 <article class="schedule-match">
           <div class="schedule-match-head"><span>G4 · GRUP B · BO3</span><b>WASIT 4</b></div>
+          <div class="schedule-inline-datetime"><span>▣ TANGGAL MENYUSUL</span><span>◷ JAM MENYUSUL SLT</span></div>
           <div class="schedule-match-body">
             <div class="schedule-side"><a class="schedule-code schedule-team-link" data-team-id="participant-b5" href="/teams#participant-b5" aria-label="Lihat TEAM B5 di halaman Tim" title="Lihat TEAM B5 di halaman Tim"><img class="schedule-team-logo" src="" alt="" aria-hidden="true"><span>B5</span></a><span>TEAM B5</span></div>
             <strong class="schedule-vs">VS</strong>
@@ -4299,6 +4348,7 @@ footer .foot > div:nth-child(2) ul a{
       <div class="schedule-grid">
 <article class="schedule-match">
           <div class="schedule-match-head"><span>G5 · GRUP A · BO3</span><b>WASIT 1</b></div>
+          <div class="schedule-inline-datetime"><span>▣ TANGGAL MENYUSUL</span><span>◷ JAM MENYUSUL SLT</span></div>
           <div class="schedule-match-body">
             <div class="schedule-side"><a class="schedule-code schedule-team-link" data-team-id="participant-a1" href="/teams#participant-a1" aria-label="Lihat TEAM A1 di halaman Tim" title="Lihat TEAM A1 di halaman Tim"><img class="schedule-team-logo" src="" alt="" aria-hidden="true"><span>A1</span></a><span>TEAM A1</span></div>
             <strong class="schedule-vs">VS</strong>
@@ -4307,6 +4357,7 @@ footer .foot > div:nth-child(2) ul a{
         </article>
 <article class="schedule-match">
           <div class="schedule-match-head"><span>G6 · GRUP B · BO3</span><b>WASIT 2</b></div>
+          <div class="schedule-inline-datetime"><span>▣ TANGGAL MENYUSUL</span><span>◷ JAM MENYUSUL SLT</span></div>
           <div class="schedule-match-body">
             <div class="schedule-side"><a class="schedule-code schedule-team-link" data-team-id="participant-b1" href="/teams#participant-b1" aria-label="Lihat TEAM B1 di halaman Tim" title="Lihat TEAM B1 di halaman Tim"><img class="schedule-team-logo" src="" alt="" aria-hidden="true"><span>B1</span></a><span>TEAM B1</span></div>
             <strong class="schedule-vs">VS</strong>
@@ -4315,6 +4366,7 @@ footer .foot > div:nth-child(2) ul a{
         </article>
 <article class="schedule-match">
           <div class="schedule-match-head"><span>G7 · GRUP A · BO3</span><b>WASIT 3</b></div>
+          <div class="schedule-inline-datetime"><span>▣ TANGGAL MENYUSUL</span><span>◷ JAM MENYUSUL SLT</span></div>
           <div class="schedule-match-body">
             <div class="schedule-side"><a class="schedule-code schedule-team-link" data-team-id="participant-a3" href="/teams#participant-a3" aria-label="Lihat TEAM A3 di halaman Tim" title="Lihat TEAM A3 di halaman Tim"><img class="schedule-team-logo" src="" alt="" aria-hidden="true"><span>A3</span></a><span>TEAM A3</span></div>
             <strong class="schedule-vs">VS</strong>
@@ -4323,6 +4375,7 @@ footer .foot > div:nth-child(2) ul a{
         </article>
 <article class="schedule-match">
           <div class="schedule-match-head"><span>G8 · GRUP B · BO3</span><b>WASIT 4</b></div>
+          <div class="schedule-inline-datetime"><span>▣ TANGGAL MENYUSUL</span><span>◷ JAM MENYUSUL SLT</span></div>
           <div class="schedule-match-body">
             <div class="schedule-side"><a class="schedule-code schedule-team-link" data-team-id="participant-b3" href="/teams#participant-b3" aria-label="Lihat TEAM B3 di halaman Tim" title="Lihat TEAM B3 di halaman Tim"><img class="schedule-team-logo" src="" alt="" aria-hidden="true"><span>B3</span></a><span>TEAM B3</span></div>
             <strong class="schedule-vs">VS</strong>
@@ -4335,6 +4388,7 @@ footer .foot > div:nth-child(2) ul a{
       <div class="schedule-grid">
 <article class="schedule-match">
           <div class="schedule-match-head"><span>G9 · GRUP A · BO3</span><b>WASIT 1</b></div>
+          <div class="schedule-inline-datetime"><span>▣ TANGGAL MENYUSUL</span><span>◷ JAM MENYUSUL SLT</span></div>
           <div class="schedule-match-body">
             <div class="schedule-side"><a class="schedule-code schedule-team-link" data-team-id="participant-a1" href="/teams#participant-a1" aria-label="Lihat TEAM A1 di halaman Tim" title="Lihat TEAM A1 di halaman Tim"><img class="schedule-team-logo" src="" alt="" aria-hidden="true"><span>A1</span></a><span>TEAM A1</span></div>
             <strong class="schedule-vs">VS</strong>
@@ -4343,6 +4397,7 @@ footer .foot > div:nth-child(2) ul a{
         </article>
 <article class="schedule-match">
           <div class="schedule-match-head"><span>G10 · GRUP B · BO3</span><b>WASIT 2</b></div>
+          <div class="schedule-inline-datetime"><span>▣ TANGGAL MENYUSUL</span><span>◷ JAM MENYUSUL SLT</span></div>
           <div class="schedule-match-body">
             <div class="schedule-side"><a class="schedule-code schedule-team-link" data-team-id="participant-b1" href="/teams#participant-b1" aria-label="Lihat TEAM B1 di halaman Tim" title="Lihat TEAM B1 di halaman Tim"><img class="schedule-team-logo" src="" alt="" aria-hidden="true"><span>B1</span></a><span>TEAM B1</span></div>
             <strong class="schedule-vs">VS</strong>
@@ -4351,6 +4406,7 @@ footer .foot > div:nth-child(2) ul a{
         </article>
 <article class="schedule-match">
           <div class="schedule-match-head"><span>G11 · GRUP A · BO3</span><b>WASIT 3</b></div>
+          <div class="schedule-inline-datetime"><span>▣ TANGGAL MENYUSUL</span><span>◷ JAM MENYUSUL SLT</span></div>
           <div class="schedule-match-body">
             <div class="schedule-side"><a class="schedule-code schedule-team-link" data-team-id="participant-a5" href="/teams#participant-a5" aria-label="Lihat TEAM A5 di halaman Tim" title="Lihat TEAM A5 di halaman Tim"><img class="schedule-team-logo" src="" alt="" aria-hidden="true"><span>A5</span></a><span>TEAM A5</span></div>
             <strong class="schedule-vs">VS</strong>
@@ -4359,6 +4415,7 @@ footer .foot > div:nth-child(2) ul a{
         </article>
 <article class="schedule-match">
           <div class="schedule-match-head"><span>G12 · GRUP B · BO3</span><b>WASIT 4</b></div>
+          <div class="schedule-inline-datetime"><span>▣ TANGGAL MENYUSUL</span><span>◷ JAM MENYUSUL SLT</span></div>
           <div class="schedule-match-body">
             <div class="schedule-side"><a class="schedule-code schedule-team-link" data-team-id="participant-b5" href="/teams#participant-b5" aria-label="Lihat TEAM B5 di halaman Tim" title="Lihat TEAM B5 di halaman Tim"><img class="schedule-team-logo" src="" alt="" aria-hidden="true"><span>B5</span></a><span>TEAM B5</span></div>
             <strong class="schedule-vs">VS</strong>
@@ -4371,6 +4428,7 @@ footer .foot > div:nth-child(2) ul a{
       <div class="schedule-grid">
 <article class="schedule-match">
           <div class="schedule-match-head"><span>G13 · GRUP A · BO3</span><b>WASIT 1</b></div>
+          <div class="schedule-inline-datetime"><span>▣ TANGGAL MENYUSUL</span><span>◷ JAM MENYUSUL SLT</span></div>
           <div class="schedule-match-body">
             <div class="schedule-side"><a class="schedule-code schedule-team-link" data-team-id="participant-a3" href="/teams#participant-a3" aria-label="Lihat TEAM A3 di halaman Tim" title="Lihat TEAM A3 di halaman Tim"><img class="schedule-team-logo" src="" alt="" aria-hidden="true"><span>A3</span></a><span>TEAM A3</span></div>
             <strong class="schedule-vs">VS</strong>
@@ -4379,6 +4437,7 @@ footer .foot > div:nth-child(2) ul a{
         </article>
 <article class="schedule-match">
           <div class="schedule-match-head"><span>G14 · GRUP B · BO3</span><b>WASIT 2</b></div>
+          <div class="schedule-inline-datetime"><span>▣ TANGGAL MENYUSUL</span><span>◷ JAM MENYUSUL SLT</span></div>
           <div class="schedule-match-body">
             <div class="schedule-side"><a class="schedule-code schedule-team-link" data-team-id="participant-b3" href="/teams#participant-b3" aria-label="Lihat TEAM B3 di halaman Tim" title="Lihat TEAM B3 di halaman Tim"><img class="schedule-team-logo" src="" alt="" aria-hidden="true"><span>B3</span></a><span>TEAM B3</span></div>
             <strong class="schedule-vs">VS</strong>
@@ -4387,6 +4446,7 @@ footer .foot > div:nth-child(2) ul a{
         </article>
 <article class="schedule-match">
           <div class="schedule-match-head"><span>G15 · GRUP A · BO3</span><b>WASIT 3</b></div>
+          <div class="schedule-inline-datetime"><span>▣ TANGGAL MENYUSUL</span><span>◷ JAM MENYUSUL SLT</span></div>
           <div class="schedule-match-body">
             <div class="schedule-side"><a class="schedule-code schedule-team-link" data-team-id="participant-a4" href="/teams#participant-a4" aria-label="Lihat TEAM A4 di halaman Tim" title="Lihat TEAM A4 di halaman Tim"><img class="schedule-team-logo" src="" alt="" aria-hidden="true"><span>A4</span></a><span>TEAM A4</span></div>
             <strong class="schedule-vs">VS</strong>
@@ -4395,6 +4455,7 @@ footer .foot > div:nth-child(2) ul a{
         </article>
 <article class="schedule-match">
           <div class="schedule-match-head"><span>G16 · GRUP B · BO3</span><b>WASIT 4</b></div>
+          <div class="schedule-inline-datetime"><span>▣ TANGGAL MENYUSUL</span><span>◷ JAM MENYUSUL SLT</span></div>
           <div class="schedule-match-body">
             <div class="schedule-side"><a class="schedule-code schedule-team-link" data-team-id="participant-b4" href="/teams#participant-b4" aria-label="Lihat TEAM B4 di halaman Tim" title="Lihat TEAM B4 di halaman Tim"><img class="schedule-team-logo" src="" alt="" aria-hidden="true"><span>B4</span></a><span>TEAM B4</span></div>
             <strong class="schedule-vs">VS</strong>
@@ -4407,6 +4468,7 @@ footer .foot > div:nth-child(2) ul a{
       <div class="schedule-grid">
 <article class="schedule-match">
           <div class="schedule-match-head"><span>G17 · GRUP A · BO3</span><b>WASIT 1</b></div>
+          <div class="schedule-inline-datetime"><span>▣ TANGGAL MENYUSUL</span><span>◷ JAM MENYUSUL SLT</span></div>
           <div class="schedule-match-body">
             <div class="schedule-side"><a class="schedule-code schedule-team-link" data-team-id="participant-a1" href="/teams#participant-a1" aria-label="Lihat TEAM A1 di halaman Tim" title="Lihat TEAM A1 di halaman Tim"><img class="schedule-team-logo" src="" alt="" aria-hidden="true"><span>A1</span></a><span>TEAM A1</span></div>
             <strong class="schedule-vs">VS</strong>
@@ -4415,6 +4477,7 @@ footer .foot > div:nth-child(2) ul a{
         </article>
 <article class="schedule-match">
           <div class="schedule-match-head"><span>G18 · GRUP B · BO3</span><b>WASIT 2</b></div>
+          <div class="schedule-inline-datetime"><span>▣ TANGGAL MENYUSUL</span><span>◷ JAM MENYUSUL SLT</span></div>
           <div class="schedule-match-body">
             <div class="schedule-side"><a class="schedule-code schedule-team-link" data-team-id="participant-b1" href="/teams#participant-b1" aria-label="Lihat TEAM B1 di halaman Tim" title="Lihat TEAM B1 di halaman Tim"><img class="schedule-team-logo" src="" alt="" aria-hidden="true"><span>B1</span></a><span>TEAM B1</span></div>
             <strong class="schedule-vs">VS</strong>
@@ -4423,6 +4486,7 @@ footer .foot > div:nth-child(2) ul a{
         </article>
 <article class="schedule-match">
           <div class="schedule-match-head"><span>G19 · GRUP A · BO3</span><b>WASIT 3</b></div>
+          <div class="schedule-inline-datetime"><span>▣ TANGGAL MENYUSUL</span><span>◷ JAM MENYUSUL SLT</span></div>
           <div class="schedule-match-body">
             <div class="schedule-side"><a class="schedule-code schedule-team-link" data-team-id="participant-a2" href="/teams#participant-a2" aria-label="Lihat TEAM A2 di halaman Tim" title="Lihat TEAM A2 di halaman Tim"><img class="schedule-team-logo" src="" alt="" aria-hidden="true"><span>A2</span></a><span>TEAM A2</span></div>
             <strong class="schedule-vs">VS</strong>
@@ -4431,6 +4495,7 @@ footer .foot > div:nth-child(2) ul a{
         </article>
 <article class="schedule-match">
           <div class="schedule-match-head"><span>G20 · GRUP B · BO3</span><b>WASIT 4</b></div>
+          <div class="schedule-inline-datetime"><span>▣ TANGGAL MENYUSUL</span><span>◷ JAM MENYUSUL SLT</span></div>
           <div class="schedule-match-body">
             <div class="schedule-side"><a class="schedule-code schedule-team-link" data-team-id="participant-b2" href="/teams#participant-b2" aria-label="Lihat TEAM B2 di halaman Tim" title="Lihat TEAM B2 di halaman Tim"><img class="schedule-team-logo" src="" alt="" aria-hidden="true"><span>B2</span></a><span>TEAM B2</span></div>
             <strong class="schedule-vs">VS</strong>
@@ -4443,6 +4508,7 @@ footer .foot > div:nth-child(2) ul a{
       <div class="schedule-grid">
 <article class="schedule-match">
           <div class="schedule-match-head"><span>G21 · GRUP A · BO3</span><b>WASIT 1</b></div>
+          <div class="schedule-inline-datetime"><span>▣ TANGGAL MENYUSUL</span><span>◷ JAM MENYUSUL SLT</span></div>
           <div class="schedule-match-body">
             <div class="schedule-side"><a class="schedule-code schedule-team-link" data-team-id="participant-a2" href="/teams#participant-a2" aria-label="Lihat TEAM A2 di halaman Tim" title="Lihat TEAM A2 di halaman Tim"><img class="schedule-team-logo" src="" alt="" aria-hidden="true"><span>A2</span></a><span>TEAM A2</span></div>
             <strong class="schedule-vs">VS</strong>
@@ -4451,6 +4517,7 @@ footer .foot > div:nth-child(2) ul a{
         </article>
 <article class="schedule-match">
           <div class="schedule-match-head"><span>G22 · GRUP B · BO3</span><b>WASIT 2</b></div>
+          <div class="schedule-inline-datetime"><span>▣ TANGGAL MENYUSUL</span><span>◷ JAM MENYUSUL SLT</span></div>
           <div class="schedule-match-body">
             <div class="schedule-side"><a class="schedule-code schedule-team-link" data-team-id="participant-b2" href="/teams#participant-b2" aria-label="Lihat TEAM B2 di halaman Tim" title="Lihat TEAM B2 di halaman Tim"><img class="schedule-team-logo" src="" alt="" aria-hidden="true"><span>B2</span></a><span>TEAM B2</span></div>
             <strong class="schedule-vs">VS</strong>
@@ -4459,6 +4526,7 @@ footer .foot > div:nth-child(2) ul a{
         </article>
 <article class="schedule-match">
           <div class="schedule-match-head"><span>G23 · GRUP A · BO3</span><b>WASIT 3</b></div>
+          <div class="schedule-inline-datetime"><span>▣ TANGGAL MENYUSUL</span><span>◷ JAM MENYUSUL SLT</span></div>
           <div class="schedule-match-body">
             <div class="schedule-side"><b class="schedule-code">A6</b><span>Slot A6</span></div>
             <strong class="schedule-vs">VS</strong>
@@ -4467,6 +4535,7 @@ footer .foot > div:nth-child(2) ul a{
         </article>
 <article class="schedule-match">
           <div class="schedule-match-head"><span>G24 · GRUP B · BO3</span><b>WASIT 4</b></div>
+          <div class="schedule-inline-datetime"><span>▣ TANGGAL MENYUSUL</span><span>◷ JAM MENYUSUL SLT</span></div>
           <div class="schedule-match-body">
             <div class="schedule-side"><b class="schedule-code">B6</b><span>Slot B6</span></div>
             <strong class="schedule-vs">VS</strong>
@@ -4479,6 +4548,7 @@ footer .foot > div:nth-child(2) ul a{
       <div class="schedule-grid">
 <article class="schedule-match">
           <div class="schedule-match-head"><span>G25 · GRUP A · BO3</span><b>WASIT 1</b></div>
+          <div class="schedule-inline-datetime"><span>▣ TANGGAL MENYUSUL</span><span>◷ JAM MENYUSUL SLT</span></div>
           <div class="schedule-match-body">
             <div class="schedule-side"><a class="schedule-code schedule-team-link" data-team-id="participant-a1" href="/teams#participant-a1" aria-label="Lihat TEAM A1 di halaman Tim" title="Lihat TEAM A1 di halaman Tim"><img class="schedule-team-logo" src="" alt="" aria-hidden="true"><span>A1</span></a><span>TEAM A1</span></div>
             <strong class="schedule-vs">VS</strong>
@@ -4487,6 +4557,7 @@ footer .foot > div:nth-child(2) ul a{
         </article>
 <article class="schedule-match">
           <div class="schedule-match-head"><span>G26 · GRUP B · BO3</span><b>WASIT 2</b></div>
+          <div class="schedule-inline-datetime"><span>▣ TANGGAL MENYUSUL</span><span>◷ JAM MENYUSUL SLT</span></div>
           <div class="schedule-match-body">
             <div class="schedule-side"><a class="schedule-code schedule-team-link" data-team-id="participant-b1" href="/teams#participant-b1" aria-label="Lihat TEAM B1 di halaman Tim" title="Lihat TEAM B1 di halaman Tim"><img class="schedule-team-logo" src="" alt="" aria-hidden="true"><span>B1</span></a><span>TEAM B1</span></div>
             <strong class="schedule-vs">VS</strong>
@@ -4495,6 +4566,7 @@ footer .foot > div:nth-child(2) ul a{
         </article>
 <article class="schedule-match">
           <div class="schedule-match-head"><span>G27 · GRUP A · BO3</span><b>WASIT 3</b></div>
+          <div class="schedule-inline-datetime"><span>▣ TANGGAL MENYUSUL</span><span>◷ JAM MENYUSUL SLT</span></div>
           <div class="schedule-match-body">
             <div class="schedule-side"><a class="schedule-code schedule-team-link" data-team-id="participant-a4" href="/teams#participant-a4" aria-label="Lihat TEAM A4 di halaman Tim" title="Lihat TEAM A4 di halaman Tim"><img class="schedule-team-logo" src="" alt="" aria-hidden="true"><span>A4</span></a><span>TEAM A4</span></div>
             <strong class="schedule-vs">VS</strong>
@@ -4503,6 +4575,7 @@ footer .foot > div:nth-child(2) ul a{
         </article>
 <article class="schedule-match">
           <div class="schedule-match-head"><span>G28 · GRUP B · BO3</span><b>WASIT 4</b></div>
+          <div class="schedule-inline-datetime"><span>▣ TANGGAL MENYUSUL</span><span>◷ JAM MENYUSUL SLT</span></div>
           <div class="schedule-match-body">
             <div class="schedule-side"><a class="schedule-code schedule-team-link" data-team-id="participant-b4" href="/teams#participant-b4" aria-label="Lihat TEAM B4 di halaman Tim" title="Lihat TEAM B4 di halaman Tim"><img class="schedule-team-logo" src="" alt="" aria-hidden="true"><span>B4</span></a><span>TEAM B4</span></div>
             <strong class="schedule-vs">VS</strong>
@@ -4515,6 +4588,7 @@ footer .foot > div:nth-child(2) ul a{
       <div class="schedule-grid">
 <article class="schedule-match">
           <div class="schedule-match-head"><span>G29 · GRUP A · BO3</span><b>WASIT 1</b></div>
+          <div class="schedule-inline-datetime"><span>▣ TANGGAL MENYUSUL</span><span>◷ JAM MENYUSUL SLT</span></div>
           <div class="schedule-match-body">
             <div class="schedule-side"><a class="schedule-code schedule-team-link" data-team-id="participant-a1" href="/teams#participant-a1" aria-label="Lihat TEAM A1 di halaman Tim" title="Lihat TEAM A1 di halaman Tim"><img class="schedule-team-logo" src="" alt="" aria-hidden="true"><span>A1</span></a><span>TEAM A1</span></div>
             <strong class="schedule-vs">VS</strong>
@@ -4523,6 +4597,7 @@ footer .foot > div:nth-child(2) ul a{
         </article>
 <article class="schedule-match">
           <div class="schedule-match-head"><span>G30 · GRUP B · BO3</span><b>WASIT 2</b></div>
+          <div class="schedule-inline-datetime"><span>▣ TANGGAL MENYUSUL</span><span>◷ JAM MENYUSUL SLT</span></div>
           <div class="schedule-match-body">
             <div class="schedule-side"><a class="schedule-code schedule-team-link" data-team-id="participant-b1" href="/teams#participant-b1" aria-label="Lihat TEAM B1 di halaman Tim" title="Lihat TEAM B1 di halaman Tim"><img class="schedule-team-logo" src="" alt="" aria-hidden="true"><span>B1</span></a><span>TEAM B1</span></div>
             <strong class="schedule-vs">VS</strong>
@@ -4531,6 +4606,7 @@ footer .foot > div:nth-child(2) ul a{
         </article>
 <article class="schedule-match">
           <div class="schedule-match-head"><span>G31 · GRUP A · BO3</span><b>WASIT 3</b></div>
+          <div class="schedule-inline-datetime"><span>▣ TANGGAL MENYUSUL</span><span>◷ JAM MENYUSUL SLT</span></div>
           <div class="schedule-match-body">
             <div class="schedule-side"><a class="schedule-code schedule-team-link" data-team-id="participant-a2" href="/teams#participant-a2" aria-label="Lihat TEAM A2 di halaman Tim" title="Lihat TEAM A2 di halaman Tim"><img class="schedule-team-logo" src="" alt="" aria-hidden="true"><span>A2</span></a><span>TEAM A2</span></div>
             <strong class="schedule-vs">VS</strong>
@@ -4539,6 +4615,7 @@ footer .foot > div:nth-child(2) ul a{
         </article>
 <article class="schedule-match">
           <div class="schedule-match-head"><span>G32 · GRUP B · BO3</span><b>WASIT 4</b></div>
+          <div class="schedule-inline-datetime"><span>▣ TANGGAL MENYUSUL</span><span>◷ JAM MENYUSUL SLT</span></div>
           <div class="schedule-match-body">
             <div class="schedule-side"><a class="schedule-code schedule-team-link" data-team-id="participant-b2" href="/teams#participant-b2" aria-label="Lihat TEAM B2 di halaman Tim" title="Lihat TEAM B2 di halaman Tim"><img class="schedule-team-logo" src="" alt="" aria-hidden="true"><span>B2</span></a><span>TEAM B2</span></div>
             <strong class="schedule-vs">VS</strong>
@@ -4551,6 +4628,7 @@ footer .foot > div:nth-child(2) ul a{
       <div class="schedule-grid">
 <article class="schedule-match">
           <div class="schedule-match-head"><span>G33 · GRUP A · BO3</span><b>WASIT 1</b></div>
+          <div class="schedule-inline-datetime"><span>▣ TANGGAL MENYUSUL</span><span>◷ JAM MENYUSUL SLT</span></div>
           <div class="schedule-match-body">
             <div class="schedule-side"><a class="schedule-code schedule-team-link" data-team-id="participant-a2" href="/teams#participant-a2" aria-label="Lihat TEAM A2 di halaman Tim" title="Lihat TEAM A2 di halaman Tim"><img class="schedule-team-logo" src="" alt="" aria-hidden="true"><span>A2</span></a><span>TEAM A2</span></div>
             <strong class="schedule-vs">VS</strong>
@@ -4559,6 +4637,7 @@ footer .foot > div:nth-child(2) ul a{
         </article>
 <article class="schedule-match">
           <div class="schedule-match-head"><span>G34 · GRUP B · BO3</span><b>WASIT 2</b></div>
+          <div class="schedule-inline-datetime"><span>▣ TANGGAL MENYUSUL</span><span>◷ JAM MENYUSUL SLT</span></div>
           <div class="schedule-match-body">
             <div class="schedule-side"><a class="schedule-code schedule-team-link" data-team-id="participant-b2" href="/teams#participant-b2" aria-label="Lihat TEAM B2 di halaman Tim" title="Lihat TEAM B2 di halaman Tim"><img class="schedule-team-logo" src="" alt="" aria-hidden="true"><span>B2</span></a><span>TEAM B2</span></div>
             <strong class="schedule-vs">VS</strong>
@@ -4567,6 +4646,7 @@ footer .foot > div:nth-child(2) ul a{
         </article>
 <article class="schedule-match">
           <div class="schedule-match-head"><span>G35 · GRUP A · BO3</span><b>WASIT 3</b></div>
+          <div class="schedule-inline-datetime"><span>▣ TANGGAL MENYUSUL</span><span>◷ JAM MENYUSUL SLT</span></div>
           <div class="schedule-match-body">
             <div class="schedule-side"><a class="schedule-code schedule-team-link" data-team-id="participant-a3" href="/teams#participant-a3" aria-label="Lihat TEAM A3 di halaman Tim" title="Lihat TEAM A3 di halaman Tim"><img class="schedule-team-logo" src="" alt="" aria-hidden="true"><span>A3</span></a><span>TEAM A3</span></div>
             <strong class="schedule-vs">VS</strong>
@@ -4575,6 +4655,7 @@ footer .foot > div:nth-child(2) ul a{
         </article>
 <article class="schedule-match">
           <div class="schedule-match-head"><span>G36 · GRUP B · BO3</span><b>WASIT 4</b></div>
+          <div class="schedule-inline-datetime"><span>▣ TANGGAL MENYUSUL</span><span>◷ JAM MENYUSUL SLT</span></div>
           <div class="schedule-match-body">
             <div class="schedule-side"><a class="schedule-code schedule-team-link" data-team-id="participant-b3" href="/teams#participant-b3" aria-label="Lihat TEAM B3 di halaman Tim" title="Lihat TEAM B3 di halaman Tim"><img class="schedule-team-logo" src="" alt="" aria-hidden="true"><span>B3</span></a><span>TEAM B3</span></div>
             <strong class="schedule-vs">VS</strong>
@@ -4587,6 +4668,7 @@ footer .foot > div:nth-child(2) ul a{
       <div class="schedule-grid">
 <article class="schedule-match">
           <div class="schedule-match-head"><span>G37 · GRUP A · BO3</span><b>WASIT 1</b></div>
+          <div class="schedule-inline-datetime"><span>▣ TANGGAL MENYUSUL</span><span>◷ JAM MENYUSUL SLT</span></div>
           <div class="schedule-match-body">
             <div class="schedule-side"><a class="schedule-code schedule-team-link" data-team-id="participant-a1" href="/teams#participant-a1" aria-label="Lihat TEAM A1 di halaman Tim" title="Lihat TEAM A1 di halaman Tim"><img class="schedule-team-logo" src="" alt="" aria-hidden="true"><span>A1</span></a><span>TEAM A1</span></div>
             <strong class="schedule-vs">VS</strong>
@@ -4595,6 +4677,7 @@ footer .foot > div:nth-child(2) ul a{
         </article>
 <article class="schedule-match">
           <div class="schedule-match-head"><span>G38 · GRUP B · BO3</span><b>WASIT 2</b></div>
+          <div class="schedule-inline-datetime"><span>▣ TANGGAL MENYUSUL</span><span>◷ JAM MENYUSUL SLT</span></div>
           <div class="schedule-match-body">
             <div class="schedule-side"><a class="schedule-code schedule-team-link" data-team-id="participant-b1" href="/teams#participant-b1" aria-label="Lihat TEAM B1 di halaman Tim" title="Lihat TEAM B1 di halaman Tim"><img class="schedule-team-logo" src="" alt="" aria-hidden="true"><span>B1</span></a><span>TEAM B1</span></div>
             <strong class="schedule-vs">VS</strong>
@@ -4603,6 +4686,7 @@ footer .foot > div:nth-child(2) ul a{
         </article>
 <article class="schedule-match">
           <div class="schedule-match-head"><span>G39 · GRUP A · BO3</span><b>WASIT 3</b></div>
+          <div class="schedule-inline-datetime"><span>▣ TANGGAL MENYUSUL</span><span>◷ JAM MENYUSUL SLT</span></div>
           <div class="schedule-match-body">
             <div class="schedule-side"><a class="schedule-code schedule-team-link" data-team-id="participant-a4" href="/teams#participant-a4" aria-label="Lihat TEAM A4 di halaman Tim" title="Lihat TEAM A4 di halaman Tim"><img class="schedule-team-logo" src="" alt="" aria-hidden="true"><span>A4</span></a><span>TEAM A4</span></div>
             <strong class="schedule-vs">VS</strong>
@@ -4611,6 +4695,7 @@ footer .foot > div:nth-child(2) ul a{
         </article>
 <article class="schedule-match">
           <div class="schedule-match-head"><span>G40 · GRUP B · BO3</span><b>WASIT 4</b></div>
+          <div class="schedule-inline-datetime"><span>▣ TANGGAL MENYUSUL</span><span>◷ JAM MENYUSUL SLT</span></div>
           <div class="schedule-match-body">
             <div class="schedule-side"><a class="schedule-code schedule-team-link" data-team-id="participant-b4" href="/teams#participant-b4" aria-label="Lihat TEAM B4 di halaman Tim" title="Lihat TEAM B4 di halaman Tim"><img class="schedule-team-logo" src="" alt="" aria-hidden="true"><span>B4</span></a><span>TEAM B4</span></div>
             <strong class="schedule-vs">VS</strong>
@@ -4623,6 +4708,7 @@ footer .foot > div:nth-child(2) ul a{
       <div class="schedule-grid">
 <article class="schedule-match">
           <div class="schedule-match-head"><span>G41 · GRUP A · BO3</span><b>WASIT 1</b></div>
+          <div class="schedule-inline-datetime"><span>▣ TANGGAL MENYUSUL</span><span>◷ JAM MENYUSUL SLT</span></div>
           <div class="schedule-match-body">
             <div class="schedule-side"><a class="schedule-code schedule-team-link" data-team-id="participant-a3" href="/teams#participant-a3" aria-label="Lihat TEAM A3 di halaman Tim" title="Lihat TEAM A3 di halaman Tim"><img class="schedule-team-logo" src="" alt="" aria-hidden="true"><span>A3</span></a><span>TEAM A3</span></div>
             <strong class="schedule-vs">VS</strong>
@@ -4631,6 +4717,7 @@ footer .foot > div:nth-child(2) ul a{
         </article>
 <article class="schedule-match">
           <div class="schedule-match-head"><span>G42 · GRUP B · BO3</span><b>WASIT 2</b></div>
+          <div class="schedule-inline-datetime"><span>▣ TANGGAL MENYUSUL</span><span>◷ JAM MENYUSUL SLT</span></div>
           <div class="schedule-match-body">
             <div class="schedule-side"><a class="schedule-code schedule-team-link" data-team-id="participant-b3" href="/teams#participant-b3" aria-label="Lihat TEAM B3 di halaman Tim" title="Lihat TEAM B3 di halaman Tim"><img class="schedule-team-logo" src="" alt="" aria-hidden="true"><span>B3</span></a><span>TEAM B3</span></div>
             <strong class="schedule-vs">VS</strong>
@@ -7882,9 +7969,10 @@ footer .legal-co{margin-top:14px}
         var score = m.scoreA != null || m.scoreB != null
           ? '<b class="schedule-score">' + esc(m.scoreA == null ? "—" : m.scoreA) + ' : ' + esc(m.scoreB == null ? "—" : m.scoreB) + '</b>' : "";
         return '<article class="schedule-match"><div class="schedule-match-head"><span>' +
-          esc(matchHeading(m, entry.index)) + '</span><small class="schedule-inline-datetime"><span class="schedule-inline-date">▣ ' + esc(dateText) +
-          '</span><span class="schedule-inline-time">◷ ' + esc(timeText) + ' SLT</span></small><b>' +
-          esc(status) + '</b></div><div class="schedule-match-body">' +
+          esc(matchHeading(m, entry.index)) + '</span><b>' + esc(status) + '</b></div>' +
+          '<div class="schedule-inline-datetime"><span class="schedule-inline-date">▣ ' + esc(dateText) +
+          '</span><span class="schedule-inline-time">◷ ' + esc(timeText) + ' SLT</span></div>' +
+          '<div class="schedule-match-body">' +
           teamSide(m.teamA) + '<strong class="schedule-vs">VS</strong>' + teamSide(m.teamB) + '</div>' +
           (score ? '<div class="schedule-match-head">' + score + '</div>' : "") +
           (m.note ? '<p class="schedule-match-note">' + esc(m.note) + '</p>' : "") + '</article>';
