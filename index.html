@@ -4024,6 +4024,39 @@ footer .foot > div:nth-child(2) ul a{
 }
 </style>
 
+
+<style id="groupd-jadwal-mobile-opponent-logo-right">
+/* MOBILE JADWAL ONLY: move opponent/slot badge to the far right of its card,
+   after the slot label, matching the supplied reference screenshot. */
+@media screen and (max-width: 560px) {
+  html body .view[data-view="jadwal"] .schedule-match-body > .schedule-side:last-child {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    gap: 8px !important;
+    min-width: 0 !important;
+    width: 100% !important;
+  }
+  html body .view[data-view="jadwal"] .schedule-match-body > .schedule-side:last-child > span {
+    order: 1 !important;
+    flex: 0 1 auto !important;
+    min-width: 0 !important;
+    margin-left: auto !important;
+    text-align: right !important;
+    white-space: nowrap !important;
+  }
+  html body .view[data-view="jadwal"] .schedule-match-body > .schedule-side:last-child > .schedule-code,
+  html body .view[data-view="jadwal"] .schedule-match-body > .schedule-side:last-child > b {
+    order: 2 !important;
+    flex: 0 0 32px !important;
+    width: 32px !important;
+    height: 34px !important;
+    margin-left: 0 !important;
+  }
+}
+</style>
+
 </head>
 <body>
 <!-- ============ NAV ============ -->
