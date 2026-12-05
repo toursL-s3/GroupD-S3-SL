@@ -3689,6 +3689,84 @@ footer .foot > div:nth-child(2) ul a{
 }
 </style>
 
+
+<style id="groupd-standings-mobile-fit-only">
+/* MOBILE ONLY: fit the complete Group A/B standings table to the phone width. */
+@media screen and (max-width: 520px) {
+  .view[data-view="klasemen"] .tournament-page,
+  .view[data-view="klasemen"] .tournament-page > .wrap {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+  }
+  .view[data-view="klasemen"] .tournament-page > .wrap {
+    padding-left: 14px !important;
+    padding-right: 14px !important;
+  }
+  .view[data-view="klasemen"] .standings-group,
+  .view[data-view="klasemen"] .tournament-panel,
+  .view[data-view="klasemen"] .tournament-table-wrap {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
+  .view[data-view="klasemen"] .tournament-table-wrap {
+    overflow-x: hidden !important;
+  }
+  .view[data-view="klasemen"] .tournament-table {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    table-layout: fixed !important;
+    border-collapse: collapse !important;
+  }
+  .view[data-view="klasemen"] .tournament-table th,
+  .view[data-view="klasemen"] .tournament-table td {
+    min-width: 0 !important;
+    padding: 11px 3px !important;
+    font-size: 9px !important;
+    line-height: 1.25 !important;
+    letter-spacing: .015em !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+    word-break: break-word !important;
+    text-align: center !important;
+  }
+  .view[data-view="klasemen"] .tournament-table th {
+    font-size: 8px !important;
+    letter-spacing: 0 !important;
+  }
+  /* POS | NAMA TIM | MAIN | MENANG | KALAH | POIN */
+  .view[data-view="klasemen"] .tournament-table th:nth-child(1),
+  .view[data-view="klasemen"] .tournament-table td:nth-child(1) { width: 9% !important; }
+  .view[data-view="klasemen"] .tournament-table th:nth-child(2),
+  .view[data-view="klasemen"] .tournament-table td:nth-child(2) { width: 31% !important; }
+  .view[data-view="klasemen"] .tournament-table th:nth-child(3),
+  .view[data-view="klasemen"] .tournament-table td:nth-child(3) { width: 12% !important; }
+  .view[data-view="klasemen"] .tournament-table th:nth-child(4),
+  .view[data-view="klasemen"] .tournament-table td:nth-child(4) { width: 17% !important; }
+  .view[data-view="klasemen"] .tournament-table th:nth-child(5),
+  .view[data-view="klasemen"] .tournament-table td:nth-child(5) { width: 14% !important; }
+  .view[data-view="klasemen"] .tournament-table th:nth-child(6),
+  .view[data-view="klasemen"] .tournament-table td:nth-child(6) { width: 17% !important; }
+  .view[data-view="klasemen"] .tournament-table td:nth-child(2) strong,
+  .view[data-view="klasemen"] .tournament-table td:nth-child(2) a {
+    display: inline-block !important;
+    max-width: 100% !important;
+    font-size: 8.5px !important;
+    overflow-wrap: anywhere !important;
+  }
+  .view[data-view="klasemen"] .tournament-table td:nth-child(2) img {
+    width: 13px !important;
+    height: 13px !important;
+    max-width: 13px !important;
+    display: inline-block !important;
+    vertical-align: middle !important;
+  }
+}
+</style>
+
 </head>
 <body>
 <!-- ============ NAV ============ -->
