@@ -613,7 +613,9 @@ function recalculateStandingsFromBO3(){
   a.diff+=sa-sb;b.diff+=sb-sa;
   // Poin mengikuti jumlah map yang dimenangkan: pecundang 1-2 mendapat 1 poin.
   a.points+=sa;b.points+=sb;
-  if(sa>sb){a.won++;b.lost++;}else{b.won++;a.lost++;}
+  // MENANG/KALAH mengikuti jumlah map yang dimenangkan/dikalahkan.
+  a.won += sa; b.lost += sa;
+  b.won += sb; a.lost += sb;
  });
  data.standings=Array.from(stats.values()).sort((a,b)=>
   a.group.localeCompare(b.group)||b.points-a.points||b.diff-a.diff||b.won-a.won
