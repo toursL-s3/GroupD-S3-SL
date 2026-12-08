@@ -100,6 +100,7 @@ input,textarea,select{width:100%;border:1px solid #d5def1;padding:11px 12px;back
   <button class="navbtn" data-tab="standings"><span>▥</span> Klasemen</button>
   <button class="navbtn" data-tab="playoff"><span>⌘</span> Playoff</button>
   <button class="navbtn" data-tab="prizes"><span>★</span> Prize Pool</button>
+  <button class="navbtn" data-tab="sponsors"><span>▧</span> Album Sponsor</button>
   <button class="navbtn" data-tab="settings"><span>⚙</span> Pengaturan</button>
   <div class="aside-note">Panel ini memakai Supabase Auth dan Database. Hanya akun admin yang diizinkan dapat masuk.</div>
 </aside>
@@ -225,6 +226,27 @@ input,textarea,select{width:100%;border:1px solid #d5def1;padding:11px 12px;back
     <div class="field"><label>Label juara 3</label><input data-path="prizes.thirdLabel" value="3RD PLACE"></div>
   </div></div>
 </section>
+
+<section class="tab" id="tab-sponsors">
+  <div class="heading"><div><div class="eyebrow">SPONSOR GALLERY</div><h1>Album Sponsor</h1><p>Kelola foto, nama, dan keterangan sponsor yang tampil di halaman publik.</p></div><div class="actions"><button class="btn" id="addSponsor">+ Tambah foto sponsor</button></div></div>
+  <div class="panel">
+    <h2>Daftar foto sponsor</h2>
+    <p class="sub">Masukkan URL gambar publik (contoh: Cloudflare R2 atau image hosting). Perubahan tersimpan otomatis ke Supabase.</p>
+    <div id="sponsorList" class="list"></div>
+    <div class="notice">Tips: gunakan gambar JPG, PNG, atau WebP dengan URL publik. Foto akan tampil di halaman /sponsors.</div>
+  </div>
+  <div class="panel" id="sponsorEditor" hidden>
+    <h2 id="sponsorEditorTitle">Tambah foto sponsor</h2>
+    <div class="formgrid">
+      <div class="field"><label>Nama sponsor</label><input id="sponsorName" maxlength="80" placeholder="Nama sponsor"></div>
+      <div class="field"><label>Link sponsor (opsional)</label><input id="sponsorLink" type="url" placeholder="https://..."></div>
+      <div class="field full"><label>URL foto / poster sponsor</label><input id="sponsorImage" type="url" placeholder="https://alamat-gambar.jpg"></div>
+      <div class="field full"><label>Keterangan</label><textarea id="sponsorCaption" placeholder="Ucapan terima kasih atau keterangan sponsor"></textarea></div>
+    </div>
+    <div class="actions"><button class="btn" id="sponsorSave">Simpan foto</button><button class="btn secondary" id="sponsorCancel">Batal</button></div>
+  </div>
+</section>
+
 <section class="tab" id="tab-settings">
   <div class="heading"><div><div class="eyebrow">SITE CONFIGURATION</div><h1>Pengaturan website</h1><p>Identitas, tampilan, dan konfigurasi API.</p></div></div>
   <div class="panel"><h2>Identitas website</h2><div class="formgrid">
@@ -253,7 +275,7 @@ const DEFAULT={
   {code:"B4",name:"TEAM B4",badge:"B4",logo:"",color:"#bb6637",description:"MLBB ESPORTS"},
   {code:"B5",name:"TEAM B5",badge:"B5",logo:"",color:"#477fae",description:"MLBB ESPORTS"}
  ],
- schedule:[],scheduleDays:Object.fromEntries(Array.from({length:11},(_,i)=>[String(i+1),{date:"",time:""}])),standings:[],playoff:[],
+ sponsorsGallery:[],schedule:[],scheduleDays:Object.fromEntries(Array.from({length:11},(_,i)=>[String(i+1),{date:"",time:""}])),standings:[],playoff:[],
  prizes:{currency:"LKR",first:300000,second:200000,third:100000,savage:20000,mvp:20000,firstLabel:"CHAMPION",secondLabel:"RUNNER UP",thirdLabel:"3RD PLACE"},
  settings:{siteName:"GROUP D SL3",logo:"",primaryColor:"#244ce2",backgroundColor:"#0b1555"}
 };
@@ -261,7 +283,7 @@ const SUPABASE_URL="https://pdsvlarihrjsvvumygjm.supabase.co";
 const SUPABASE_ANON_KEY="sb_publishable_fwuTJA-n2EDqOvthJGpg4w_q793PlbQ";
 const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
 const ADMIN_UID="7c9d907c-b5d5-4cbf-85ca-5814bea313bd";
-let data=structuredClone(DEFAULT),apiUrl="",editingTeam=-1,editingMatch=-1,editingStanding=-1,editingPlayoff=-1;
+let data=structuredClone(DEFAULT),apiUrl="",editingTeam=-1,editingMatch=-1,editingStanding=-1,editingPlayoff=-1,editingSponsor=-1;
 const $=id=>document.getElementById(id),status=(msg,type="")=>{$("status").textContent=msg;$("status").className="status "+type};
 const pathGet=(obj,path)=>path.split(".").reduce((v,k)=>v?.[k],obj);
 const pathSet=(obj,path,val)=>{let parts=path.split("."),last=parts.pop(),cur=obj;for(const k of parts)cur=cur[k]??(cur[k]={});cur[last]=val};
@@ -273,7 +295,7 @@ function render(){
  $("statTeams").textContent=data.teams.length;$("statPrize").textContent=(data.prizes.currency||"LKR")+" "+Number(data.prizes.first||0).toLocaleString("en-US");$("statMatches").textContent=data.schedule.length;$("statApi").textContent="SUPABASE";
  $("previewTitle").textContent=data.home.title;$("previewDesc").textContent=data.home.description;
  $("miniTeams").innerHTML="";data.teams.forEach(t=>{let el=document.createElement("div");el.className="team";if(t.logo){let im=document.createElement("img");im.src=t.logo;im.alt="";el.append(im)}let tx=document.createElement("span");tx.textContent=t.code;el.append(tx);$("miniTeams").append(el)});
- renderTeams();renderMatches();renderScheduleDays();renderStandings();renderPlayoff();fillTeamSelects();hydrate();
+ renderTeams();renderMatches();renderScheduleDays();renderStandings();renderPlayoff();renderSponsors();fillTeamSelects();hydrate();
 }
 function renderTeams(){$("teamList").innerHTML="";data.teams.forEach((t,i)=>{let el=document.createElement("div");el.className="item";let im=document.createElement("img");im.className="thumb";im.src=t.logo||"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='54' height='54'%3E%3Crect width='100%25' height='100%25' fill='%23e8edfb'/%3C/svg%3E";let info=document.createElement("div");let b=document.createElement("strong");b.textContent=t.code+" · "+t.name;let sm=document.createElement("small");sm.textContent=t.logo||"Logo belum dipasang";info.append(b,sm);let btn=document.createElement("button");btn.textContent="Edit";btn.onclick=()=>editTeam(i);el.append(im,info,btn);$("teamList").append(el)})}
 function fillTeamSelects(){["matchA","matchB","playA","playB","standingTeam"].forEach(id=>{let s=$(id),old=s.value;s.innerHTML="";data.teams.forEach(t=>{let o=document.createElement("option");o.value=t.code;o.textContent=t.code+" · "+t.name;s.append(o)});if(id==="matchB"){let c=document.createElement("option");c.value="CUSTOM_SLOT";c.textContent="SLOT / LAWAN CUSTOM";s.append(c)}if(old)s.value=old})}
@@ -376,10 +398,44 @@ function renderPlayoff(){$("playoffList").innerHTML="";data.playoff.forEach((m,i
 function editPlayoff(i){editingPlayoff=i;let m=data.playoff[i]||{};$("playoffEditor").hidden=false;$("playRound").value=m.round||"";$("playDate").value=m.date||"";$("playA").value=m.teamA||data.teams[0]?.code;$("playB").value=m.teamB||data.teams[1]?.code;$("playScoreA").value=m.scoreA??"";$("playScoreB").value=m.scoreB??"";$("playStatus").value=m.status||"UPCOMING";$("playoffEditor").scrollIntoView({behavior:"auto"})}
 $("addPlayoff").onclick=()=>editPlayoff(-1);$("playCancel").onclick=()=>$("playoffEditor").hidden=true;
 $("playSave").onclick=()=>{let m={round:$("playRound").value,date:$("playDate").value,teamA:$("playA").value,teamB:$("playB").value,scoreA:$("playScoreA").value===""?null:+$("playScoreA").value,scoreB:$("playScoreB").value===""?null:+$("playScoreB").value,status:$("playStatus").value};if(editingPlayoff<0)data.playoff.push(m);else data.playoff[editingPlayoff]=m;$("playoffEditor").hidden=true;render();scheduleAutoSave()};
+
+function renderSponsors(){
+ const root=$("sponsorList"); if(!root)return; root.innerHTML="";
+ data.sponsorsGallery=Array.isArray(data.sponsorsGallery)?data.sponsorsGallery:[];
+ if(!data.sponsorsGallery.length){const empty=document.createElement("p");empty.className="sub";empty.textContent="Belum ada foto sponsor. Klik Tambah foto sponsor untuk mulai.";root.append(empty);return;}
+ data.sponsorsGallery.forEach((item,i)=>{
+  const el=document.createElement("div");el.className="item";
+  const im=document.createElement("img");im.className="thumb";im.src=item.image||"";
+  im.alt=item.name||"Foto sponsor";im.onerror=()=>{im.removeAttribute("src");};
+  const info=document.createElement("div"),b=document.createElement("strong"),sm=document.createElement("small");
+  b.textContent=item.name||("SPONSOR "+(i+1));sm.textContent=item.caption||item.image||"Tanpa keterangan";info.append(b,sm);
+  const actions=document.createElement("div");actions.className="row";
+  const edit=document.createElement("button");edit.textContent="Edit";edit.onclick=()=>editSponsor(i);
+  const del=document.createElement("button");del.textContent="Hapus";del.style.color="#a42b42";del.onclick=()=>{if(confirm("Hapus foto sponsor ini?")){data.sponsorsGallery.splice(i,1);renderSponsors();scheduleAutoSave();}};
+  actions.append(edit,del);el.append(im,info,actions);root.append(el);
+ });
+}
+function editSponsor(i){
+ editingSponsor=i;const item=i>=0?(data.sponsorsGallery[i]||{}):{};
+ $("sponsorEditorTitle").textContent=i<0?"Tambah foto sponsor":"Edit foto sponsor";
+ $("sponsorName").value=item.name||"";$("sponsorImage").value=item.image||"";
+ $("sponsorCaption").value=item.caption||"";$("sponsorLink").value=item.link||"";
+ $("sponsorEditor").hidden=false;$("sponsorEditor").scrollIntoView({behavior:"auto",block:"start"});
+}
+$("addSponsor").onclick=()=>editSponsor(-1);
+$("sponsorCancel").onclick=()=>{$("sponsorEditor").hidden=true;};
+$("sponsorSave").onclick=()=>{
+ const item={name:$("sponsorName").value.trim(),image:$("sponsorImage").value.trim(),caption:$("sponsorCaption").value.trim(),link:$("sponsorLink").value.trim()};
+ if(!item.name||!item.image){status("Nama sponsor dan URL foto wajib diisi.","err");return;}
+ if(editingSponsor<0)data.sponsorsGallery.push(item);else data.sponsorsGallery[editingSponsor]=item;
+ $("sponsorEditor").hidden=true;renderSponsors();scheduleAutoSave();
+};
+
 async function loadContent(){
  const {data:row,error}=await supabaseClient.from("site_content").select("content").eq("id",1).maybeSingle();
  if(error) throw error;
  if(row?.content) data={...structuredClone(DEFAULT),...row.content};
+ data.sponsorsGallery=Array.isArray(data.sponsorsGallery)?data.sponsorsGallery:[];
  data.scheduleDays={...structuredClone(DEFAULT.scheduleDays),...(data.scheduleDays||{})};
  data.teams=(data.teams||[]).map(t=>{
    const fallback=defaultRoster(t.code);
