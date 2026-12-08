@@ -66,116 +66,6 @@ input,textarea,select{width:100%;border:1px solid #d5def1;padding:11px 12px;back
  #matchEditor .actions .btn{width:100%}
 }
 </style>
-<style id="groupd-admin-one-card-per-match">
-#matchList {display:flex;flex-direction:column;gap:18px}
-.match-admin-day {display:flex;flex-direction:column;gap:10px}
-.match-admin-day-heading {
- display:flex;align-items:center;justify-content:space-between;gap:12px;
- padding:11px 14px;background:#0D1E8C;color:#fff;
- border-left:4px solid #4E75FF;
-}
-.match-admin-day-heading strong {
- font:700 16px var(--display,"Chakra Petch",sans-serif);
- letter-spacing:.14em;
-}
-.match-admin-day-heading span {
- padding:4px 9px;background:rgba(255,255,255,.13);
- border:1px solid rgba(255,255,255,.22);
- font:700 10px var(--display,"Chakra Petch",sans-serif);
- letter-spacing:.1em;
-}
-.match-admin-single-card {
- width:100%;min-width:0;box-sizing:border-box;
- padding:13px;background:#fff;
- border:1px solid #d8e0f2;
- box-shadow:0 5px 16px rgba(12,26,80,.055);
-}
-.match-admin-single-top {
- display:flex;align-items:center;justify-content:space-between;gap:10px;
- padding-bottom:9px;border-bottom:1px solid #e7ecf7;
-}
-.match-admin-single-top strong {
- color:#0D1E8C;font:700 12px var(--display,"Chakra Petch",sans-serif);
- letter-spacing:.09em;overflow-wrap:anywhere;
-}
-.match-admin-single-top span {
- color:#53618c;font:700 10px var(--display,"Chakra Petch",sans-serif);
- letter-spacing:.07em;text-align:right;
-}
-.match-admin-single-meta {
- display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;
- margin:9px 0;padding:7px 9px;background:#f1f4fc;
- color:#40517f;font:600 10px var(--display,"Chakra Petch",sans-serif);
-}
-.match-admin-single-versus {
- display:grid;grid-template-columns:minmax(0,1fr) 42px minmax(0,1fr);
- align-items:center;gap:8px;padding:10px 2px;text-align:center;
-}
-.match-admin-single-versus strong {
- color:#111b4b;font:700 13px var(--display,"Chakra Petch",sans-serif);
- overflow-wrap:anywhere;
-}
-.match-admin-single-versus b {
- color:#d34a61;font:700 11px var(--display,"Chakra Petch",sans-serif);
-}
-.match-admin-single-extra {
- display:flex;justify-content:space-between;gap:8px;
- color:#657195;font:600 9px var(--display,"Chakra Petch",sans-serif);
- letter-spacing:.08em;
-}
-.match-admin-single-actions {
- display:flex;gap:8px;margin-top:12px;
-}
-.match-admin-single-actions button {
- min-height:38px;flex:1 1 0;
- font:700 10px var(--display,"Chakra Petch",sans-serif);
- letter-spacing:.09em;
-}
-@media(max-width:620px){
- .match-admin-single-card{padding:10px}
- .match-admin-single-versus{grid-template-columns:minmax(0,1fr) 30px minmax(0,1fr);gap:5px}
- .match-admin-single-versus strong{font-size:11px}
- .match-admin-single-meta{font-size:9px}
- .match-admin-single-actions button{min-height:40px}
-}
-</style>
-
-
-<style id="groupd-admin-match-card-preview-logos">
-.match-admin-single-versus {
- display:grid;grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr);
- align-items:center;gap:8px;padding:11px 0;
-}
-.match-admin-side {
- display:flex;align-items:center;gap:8px;min-width:0;
-}
-.match-admin-side-right {justify-content:flex-end;text-align:right}
-.match-admin-logo {
- flex:0 0 38px;width:38px;height:38px;object-fit:contain;
- padding:3px;box-sizing:border-box;border-radius:5px;
- border:1px solid #d8e1f4;background:linear-gradient(145deg,#fff,#e8efff);
-}
-.match-admin-side strong {
- min-width:0;color:#111b4b;
- font:700 12px var(--display,"Chakra Petch",sans-serif);
- overflow-wrap:anywhere;
-}
-.match-admin-single-versus > b {
- color:#d34a61;text-align:center;
- font:700 11px var(--display,"Chakra Petch",sans-serif);
-}
-@media(max-width:620px){
- .match-admin-single-versus {grid-template-columns:minmax(0,1fr) 26px minmax(0,1fr);gap:5px}
- .match-admin-logo {flex-basis:32px;width:32px;height:32px}
- .match-admin-side {gap:5px}
- .match-admin-side strong {font-size:10px}
-}
-</style>
-
-<style id="bo3-standings-info-style">
-.bo3-scoring-info{margin-top:14px;line-height:1.7}
-.bo3-scoring-info strong{letter-spacing:.1em;color:#17359b}
-</style>
 </head>
 <body>
 
@@ -209,7 +99,7 @@ input,textarea,select{width:100%;border:1px solid #d5def1;padding:11px 12px;back
 </aside>
 <main>
 <section class="tab active" id="tab-dashboard">
-  <div class="heading"><div><div class="eyebrow">CONTROL CENTER</div><h1>Dashboard Admin</h1><p>Kelola konten GROUP D SL3 dari satu tempat.</p></div><div class="actions"><button class="btn" id="saveAll">Simpan perubahan</button></div></div>
+  <div class="heading"><div><div class="eyebrow">CONTROL CENTER</div><h1>Dashboard Admin</h1><p>Kelola konten GROUP D SL3 dari satu tempat.</p></div><div class="actions"><span class="notice" style="margin:0">AUTO-SAVE AKTIF · Tersimpan otomatis ke Supabase</span></div></div>
   <div class="cards">
     <div class="stat"><small>JUMLAH TIM</small><strong id="statTeams">10</strong></div>
     <div class="stat"><small>HADIAH JUARA 1</small><strong id="statPrize">LKR 300K</strong></div>
@@ -259,11 +149,16 @@ input,textarea,select{width:100%;border:1px solid #d5def1;padding:11px 12px;back
   </div><div class="actions"><button class="btn" id="teamSave">Simpan tim</button><button class="btn secondary" id="teamCancel">Batal</button></div></div>
 </section>
 <section class="tab" id="tab-schedule">
-  <div class="heading"><div><div class="eyebrow">MATCH CENTER</div><h1>Jadwal pertandingan</h1><p>Setiap pertandingan ditampilkan sebagai satu kartu tersendiri. Pilih EDIT KARTU INI untuk mengubah hanya pertandingan tersebut.</p></div><button class="btn" id="addMatch">+ Tambah pertandingan</button></div>
-  <div class="panel"><h2>Daftar kartu pertandingan</h2><p class="sub">Setiap pertandingan memiliki kartu dan tombol edit sendiri. Tanggal dan jam diatur langsung pada masing-masing kartu.</p><div id="matchList"></div></div>
+  <div class="heading"><div><div class="eyebrow">MATCH CENTER</div><h1>Jadwal pertandingan</h1><p>Atur waktu, grup, lawan, dan hasil pertandingan.</p></div><button class="btn" id="addMatch">+ Tambah pertandingan</button></div>
+  <div class="panel" id="scheduleDaysPanel">
+    <h2>Tanggal &amp; jam setiap hari</h2>
+    <p class="sub">Atur tanggal dan jam untuk Hari 1 sampai Hari 11. Informasi akan tampil di bagian atas setiap kotak pertandingan, tepat di samping kode pertandingan.</p>
+    <div id="scheduleDaysEditor" class="schedule-days-admin"></div>
+  </div>
+  <div class="panel"><div id="matchList" class="list"></div></div>
   <div class="panel" id="matchEditor" hidden>
     <h2 id="matchEditorTitle">Edit kartu pertandingan</h2>
-    <p class="sub">Atur semua teks dan elemen yang tampil pada satu kartu pertandingan, termasuk tanggal dan jam khusus untuk pertandingan ini.</p>
+    <p class="sub">Atur semua teks dan elemen yang tampil pada satu kartu pertandingan. Pengaturan tanggal dan jam setiap hari di atas tetap tersedia.</p>
     <div class="formgrid match-card-editor-grid">
       <div class="field"><label>Hari pertandingan</label><select id="matchDay">
         <option value="1">HARI 1</option><option value="2">HARI 2</option><option value="3">HARI 3</option>
@@ -283,7 +178,6 @@ input,textarea,select{width:100%;border:1px solid #d5def1;padding:11px 12px;back
       <div class="field full"><label>URL logo slot kanan (opsional)</label><input id="matchSlotLogo" type="url" placeholder="https://alamat-logo.png"></div>
       <div class="field"><label>Skor tim kiri</label><input id="scoreA" type="number" min="0"></div>
       <div class="field"><label>Skor tim kanan</label><input id="scoreB" type="number" min="0"></div>
-    <div class="field"><label>Total match (jumlah game)</label><input id="matchTotal" type="number" min="0" value="0" readonly><small>Otomatis: skor kiri + skor kanan. Contoh 2–1 = 3 match.</small></div>
       <div class="field"><label>Status</label><select id="matchStatus"><option>UPCOMING</option><option>LIVE</option><option>COMPLETED</option></select></div>
       <div class="field"><label>Lokasi / catatan</label><input id="matchNote"></div>
     </div>
@@ -300,11 +194,6 @@ input,textarea,select{width:100%;border:1px solid #d5def1;padding:11px 12px;back
     <div class="field"><label>Seri</label><input id="standingDraw" type="number" min="0"></div><div class="field"><label>Kalah</label><input id="standingLost" type="number" min="0"></div>
     <div class="field"><label>Selisih gol</label><input id="standingDiff" type="number"></div><div class="field"><label>Poin</label><input id="standingPoints" type="number" min="0"></div>
   </div><div class="actions"><button class="btn" id="standingSave">Simpan</button><button class="btn secondary" id="standingCancel">Batal</button></div></div>
-
-  <div class="notice bo3-scoring-info"><strong>SISTEM POIN BO3</strong><br>
-    Skor 2–0: pemenang 2 poin, lawan 0 poin. Skor 2–1: pemenang 2 poin, lawan tetap mendapat 1 poin.
-    Setiap hasil BO3 selesai menambah Main, Menang/Kalah, selisih game, dan poin klasemen.
-  </div>
 </section>
 <section class="tab" id="tab-playoff">
   <div class="heading"><div><div class="eyebrow">BRACKET MANAGER</div><h1>Playoff</h1><p>Atur pasangan pertandingan dan babak playoff.</p></div><button class="btn" id="addPlayoff">+ Tambah match playoff</button></div>
@@ -344,7 +233,6 @@ input,textarea,select{width:100%;border:1px solid #d5def1;padding:11px 12px;back
 </main>
 </div>
 <script>
-const BUILTIN_SCHEDULE_FROM_WEBSITE=[{"day":1,"group":"G1 · GRUP A · BO3","referee":"WASIT 1","teamA":"A2","teamB":"A7","slotLabel":"Slot A7","slotCode":"A7","versusLabel":"VS","status":"UPCOMING","scoreA":null,"scoreB":null},{"day":1,"group":"G2 · GRUP B · BO3","referee":"WASIT 2","teamA":"B2","teamB":"B7","slotLabel":"Slot B7","slotCode":"B7","versusLabel":"VS","status":"UPCOMING","scoreA":null,"scoreB":null},{"day":1,"group":"G3 · GRUP A · BO3","referee":"WASIT 3","teamA":"A5","teamB":"A6","slotLabel":"Slot A6","slotCode":"A6","versusLabel":"VS","status":"UPCOMING","scoreA":null,"scoreB":null},{"day":1,"group":"G4 · GRUP B · BO3","referee":"WASIT 4","teamA":"B5","teamB":"B6","slotLabel":"Slot B6","slotCode":"B6","versusLabel":"VS","status":"UPCOMING","scoreA":null,"scoreB":null},{"day":2,"group":"G5 · GRUP A · BO3","referee":"WASIT 1","teamA":"A1","teamB":"A4","slotLabel":"","slotCode":"","versusLabel":"VS","status":"UPCOMING","scoreA":null,"scoreB":null},{"day":2,"group":"G6 · GRUP B · BO3","referee":"WASIT 2","teamA":"B1","teamB":"B4","slotLabel":"","slotCode":"","versusLabel":"VS","status":"UPCOMING","scoreA":null,"scoreB":null},{"day":2,"group":"G7 · GRUP A · BO3","referee":"WASIT 3","teamA":"A3","teamB":"A6","slotLabel":"Slot A6","slotCode":"A6","versusLabel":"VS","status":"UPCOMING","scoreA":null,"scoreB":null},{"day":2,"group":"G8 · GRUP B · BO3","referee":"WASIT 4","teamA":"B3","teamB":"B6","slotLabel":"Slot B6","slotCode":"B6","versusLabel":"VS","status":"UPCOMING","scoreA":null,"scoreB":null},{"day":3,"group":"G9 · GRUP A · BO3","referee":"WASIT 1","teamA":"A1","teamB":"A2","slotLabel":"","slotCode":"","versusLabel":"VS","status":"UPCOMING","scoreA":null,"scoreB":null},{"day":3,"group":"G10 · GRUP B · BO3","referee":"WASIT 2","teamA":"B1","teamB":"B2","slotLabel":"","slotCode":"","versusLabel":"VS","status":"UPCOMING","scoreA":null,"scoreB":null},{"day":3,"group":"G11 · GRUP A · BO3","referee":"WASIT 3","teamA":"A5","teamB":"A7","slotLabel":"Slot A7","slotCode":"A7","versusLabel":"VS","status":"UPCOMING","scoreA":null,"scoreB":null},{"day":3,"group":"G12 · GRUP B · BO3","referee":"WASIT 4","teamA":"B5","teamB":"B7","slotLabel":"Slot B7","slotCode":"B7","versusLabel":"VS","status":"UPCOMING","scoreA":null,"scoreB":null},{"day":4,"group":"G13 · GRUP A · BO3","referee":"WASIT 1","teamA":"A3","teamB":"A7","slotLabel":"Slot A7","slotCode":"A7","versusLabel":"VS","status":"UPCOMING","scoreA":null,"scoreB":null},{"day":4,"group":"G14 · GRUP B · BO3","referee":"WASIT 2","teamA":"B3","teamB":"B7","slotLabel":"Slot B7","slotCode":"B7","versusLabel":"VS","status":"UPCOMING","scoreA":null,"scoreB":null},{"day":4,"group":"G15 · GRUP A · BO3","referee":"WASIT 3","teamA":"A4","teamB":"A6","slotLabel":"Slot A6","slotCode":"A6","versusLabel":"VS","status":"UPCOMING","scoreA":null,"scoreB":null},{"day":4,"group":"G16 · GRUP B · BO3","referee":"WASIT 4","teamA":"B4","teamB":"B6","slotLabel":"Slot B6","slotCode":"B6","versusLabel":"VS","status":"UPCOMING","scoreA":null,"scoreB":null},{"day":5,"group":"G17 · GRUP A · BO3","referee":"WASIT 1","teamA":"A1","teamB":"A5","slotLabel":"","slotCode":"","versusLabel":"VS","status":"UPCOMING","scoreA":null,"scoreB":null},{"day":5,"group":"G18 · GRUP B · BO3","referee":"WASIT 2","teamA":"B1","teamB":"B5","slotLabel":"","slotCode":"","versusLabel":"VS","status":"UPCOMING","scoreA":null,"scoreB":null},{"day":5,"group":"G19 · GRUP A · BO3","referee":"WASIT 3","teamA":"A2","teamB":"A4","slotLabel":"","slotCode":"","versusLabel":"VS","status":"UPCOMING","scoreA":null,"scoreB":null},{"day":5,"group":"G20 · GRUP B · BO3","referee":"WASIT 4","teamA":"B2","teamB":"B4","slotLabel":"","slotCode":"","versusLabel":"VS","status":"UPCOMING","scoreA":null,"scoreB":null},{"day":6,"group":"G21 · GRUP A · BO3","referee":"WASIT 1","teamA":"A2","teamB":"A3","slotLabel":"","slotCode":"","versusLabel":"VS","status":"UPCOMING","scoreA":null,"scoreB":null},{"day":6,"group":"G22 · GRUP B · BO3","referee":"WASIT 2","teamA":"B2","teamB":"B3","slotLabel":"","slotCode":"","versusLabel":"VS","status":"UPCOMING","scoreA":null,"scoreB":null},{"day":6,"group":"G23 · GRUP A · BO3","referee":"WASIT 3","teamA":"A6","teamB":"A7","slotLabel":"Slot A7","slotCode":"A7","versusLabel":"VS","status":"UPCOMING","scoreA":null,"scoreB":null},{"day":6,"group":"G24 · GRUP B · BO3","referee":"WASIT 4","teamA":"B6","teamB":"B7","slotLabel":"Slot B7","slotCode":"B7","versusLabel":"VS","status":"UPCOMING","scoreA":null,"scoreB":null},{"day":7,"group":"G25 · GRUP A · BO3","referee":"WASIT 1","teamA":"A1","teamB":"A7","slotLabel":"Slot A7","slotCode":"A7","versusLabel":"VS","status":"UPCOMING","scoreA":null,"scoreB":null},{"day":7,"group":"G26 · GRUP B · BO3","referee":"WASIT 2","teamA":"B1","teamB":"B7","slotLabel":"Slot B7","slotCode":"B7","versusLabel":"VS","status":"UPCOMING","scoreA":null,"scoreB":null},{"day":7,"group":"G27 · GRUP A · BO3","referee":"WASIT 3","teamA":"A4","teamB":"A5","slotLabel":"","slotCode":"","versusLabel":"VS","status":"UPCOMING","scoreA":null,"scoreB":null},{"day":7,"group":"G28 · GRUP B · BO3","referee":"WASIT 4","teamA":"B4","teamB":"B5","slotLabel":"","slotCode":"","versusLabel":"VS","status":"UPCOMING","scoreA":null,"scoreB":null},{"day":8,"group":"G29 · GRUP A · BO3","referee":"WASIT 1","teamA":"A1","teamB":"A3","slotLabel":"","slotCode":"","versusLabel":"VS","status":"UPCOMING","scoreA":null,"scoreB":null},{"day":8,"group":"G30 · GRUP B · BO3","referee":"WASIT 2","teamA":"B1","teamB":"B3","slotLabel":"","slotCode":"","versusLabel":"VS","status":"UPCOMING","scoreA":null,"scoreB":null},{"day":8,"group":"G31 · GRUP A · BO3","referee":"WASIT 3","teamA":"A2","teamB":"A6","slotLabel":"Slot A6","slotCode":"A6","versusLabel":"VS","status":"UPCOMING","scoreA":null,"scoreB":null},{"day":8,"group":"G32 · GRUP B · BO3","referee":"WASIT 4","teamA":"B2","teamB":"B6","slotLabel":"Slot B6","slotCode":"B6","versusLabel":"VS","status":"UPCOMING","scoreA":null,"scoreB":null},{"day":9,"group":"G33 · GRUP A · BO3","referee":"WASIT 1","teamA":"A2","teamB":"A5","slotLabel":"","slotCode":"","versusLabel":"VS","status":"UPCOMING","scoreA":null,"scoreB":null},{"day":9,"group":"G34 · GRUP B · BO3","referee":"WASIT 2","teamA":"B2","teamB":"B5","slotLabel":"","slotCode":"","versusLabel":"VS","status":"UPCOMING","scoreA":null,"scoreB":null},{"day":9,"group":"G35 · GRUP A · BO3","referee":"WASIT 3","teamA":"A3","teamB":"A4","slotLabel":"","slotCode":"","versusLabel":"VS","status":"UPCOMING","scoreA":null,"scoreB":null},{"day":9,"group":"G36 · GRUP B · BO3","referee":"WASIT 4","teamA":"B3","teamB":"B4","slotLabel":"","slotCode":"","versusLabel":"VS","status":"UPCOMING","scoreA":null,"scoreB":null},{"day":10,"group":"G37 · GRUP A · BO3","referee":"WASIT 1","teamA":"A1","teamB":"A6","slotLabel":"Slot A6","slotCode":"A6","versusLabel":"VS","status":"UPCOMING","scoreA":null,"scoreB":null},{"day":10,"group":"G38 · GRUP B · BO3","referee":"WASIT 2","teamA":"B1","teamB":"B6","slotLabel":"Slot B6","slotCode":"B6","versusLabel":"VS","status":"UPCOMING","scoreA":null,"scoreB":null},{"day":10,"group":"G39 · GRUP A · BO3","referee":"WASIT 3","teamA":"A4","teamB":"A7","slotLabel":"Slot A7","slotCode":"A7","versusLabel":"VS","status":"UPCOMING","scoreA":null,"scoreB":null},{"day":10,"group":"G40 · GRUP B · BO3","referee":"WASIT 4","teamA":"B4","teamB":"B7","slotLabel":"Slot B7","slotCode":"B7","versusLabel":"VS","status":"UPCOMING","scoreA":null,"scoreB":null},{"day":11,"group":"G41 · GRUP A · BO3","referee":"WASIT 1","teamA":"A3","teamB":"A5","slotLabel":"","slotCode":"","versusLabel":"VS","status":"UPCOMING","scoreA":null,"scoreB":null},{"day":11,"group":"G42 · GRUP B · BO3","referee":"WASIT 2","teamA":"B3","teamB":"B5","slotLabel":"","slotCode":"","versusLabel":"VS","status":"UPCOMING","scoreA":null,"scoreB":null}];
 const DEFAULT={
  home:{title:"GROUP D",kicker:"SL TOURNAMENT · S3",description:"GROUP D Tournament Season 3 SL",scheduleLabel:"JADWAL",scheduleHref:"/jadwal",teamsLabel:"TIM",teamsHref:"/teams",sponsors:"BAGUS N, KO M·C, KO FERNANDOS",blueTicker:"SPONSOR BY · BAGUS N · KO M·C · KO FERNANDOS",pinkTicker:"TERIMA KASIH SUDAH MENDUKUNG TOURNAMENT INI",blueTicker1:"SPONSOR BY · BAGUS N · KO M·C · KO FERNANDOS",blueTicker2:"TERIMA KASIH SUDAH MENDUKUNG TOURNAMENT INI",pinkTicker1:"GROUP D SL3 · TOURNAMENT SEASON 3",pinkTicker2:"TERIMA KASIH KEPADA SEMUA TIM DAN SUPPORTER",ticker:"TERIMA KASIH SUDAH MENDUKUNG TOURNAMENT INI"},
  teams:[
@@ -376,7 +264,7 @@ function readFields(){document.querySelectorAll("[data-path]").forEach(el=>{let 
 function switchTab(name){document.querySelectorAll(".navbtn").forEach(b=>b.classList.toggle("active",b.dataset.tab===name));document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("active",t.id==="tab-"+name))}
 document.querySelectorAll(".navbtn").forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));
 function render(){
- $("statTeams").textContent=data.teams.length;$("statPrize").textContent=(data.prizes.currency||"LKR")+" "+Number(data.prizes.first||0).toLocaleString("en-US");$("statMatches").textContent=data.schedule.length;$("statApi").textContent=apiUrl?"CONNECTED?":"OFFLINE";
+ $("statTeams").textContent=data.teams.length;$("statPrize").textContent=(data.prizes.currency||"LKR")+" "+Number(data.prizes.first||0).toLocaleString("en-US");$("statMatches").textContent=data.schedule.length;$("statApi").textContent="SUPABASE";
  $("previewTitle").textContent=data.home.title;$("previewDesc").textContent=data.home.description;
  $("miniTeams").innerHTML="";data.teams.forEach(t=>{let el=document.createElement("div");el.className="team";if(t.logo){let im=document.createElement("img");im.src=t.logo;im.alt="";el.append(im)}let tx=document.createElement("span");tx.textContent=t.code;el.append(tx);$("miniTeams").append(el)});
  renderTeams();renderMatches();renderScheduleDays();renderStandings();renderPlayoff();fillTeamSelects();hydrate();
@@ -388,9 +276,9 @@ function defaultRoster(code){return ROSTER_ROLES.map((x,i)=>({ign:"PLAYER "+code
 function rosterName(player){return typeof player==="string"?player:(player&&player.ign)||""}
 function editTeam(i){editingTeam=i;let t=data.teams[i];let players=Array.isArray(t.players)&&t.players.length?t.players:defaultRoster(t.code);$("teamEditor").hidden=false;$("teamEditorTitle").textContent="Edit "+t.code;$("teamCode").value=t.code;$("teamName").value=t.name;$("teamLogo").value=t.logo||"";$("teamColor").value=t.color||"#244ce2";$("teamBadge").value=t.badge||t.code;$("teamDesc").value=t.description||"";ROSTER_ROLES.forEach((r,k)=>$(r.id).value=rosterName(players[k])||("PLAYER "+t.code+" "+(k+1)));$("teamEditor").scrollIntoView({behavior:"smooth",block:"start"})}
 $("addTeam").onclick=()=>{editingTeam=-1;$("teamEditor").hidden=false;$("teamEditorTitle").textContent="Tambah tim";["teamCode","teamName","teamLogo","teamBadge","teamDesc"].forEach(id=>$(id).value="");$("teamColor").value="#244ce2";ROSTER_ROLES.forEach((r,k)=>$(r.id).value="PLAYER "+(k+1))};
-$("teamSave").onclick=()=>{let code=$("teamCode").value.trim().toUpperCase();let t={code:code,name:$("teamName").value.trim(),logo:$("teamLogo").value.trim(),color:$("teamColor").value,badge:$("teamBadge").value.trim(),description:$("teamDesc").value.trim(),players:ROSTER_ROLES.map(r=>({ign:$(r.id).value.trim(),role:r.role}))};if(!t.code||!t.name)return status("Kode dan nama tim wajib diisi.","err");if(editingTeam<0)data.teams.push(t);else{t.players=t.players.map((p,i)=>({ ...((data.teams[editingTeam].players||[])[i]||{}),...p }));data.teams[editingTeam]=t}$("teamEditor").hidden=true;render();status("Nama pemain tim diubah di editor. Klik Simpan perubahan untuk menerbitkan ke website.","ok")};
+$("teamSave").onclick=()=>{let code=$("teamCode").value.trim().toUpperCase();let t={code:code,name:$("teamName").value.trim(),logo:$("teamLogo").value.trim(),color:$("teamColor").value,badge:$("teamBadge").value.trim(),description:$("teamDesc").value.trim(),players:ROSTER_ROLES.map(r=>({ign:$(r.id).value.trim(),role:r.role}))};if(!t.code||!t.name)return status("Kode dan nama tim wajib diisi.","err");if(editingTeam<0)data.teams.push(t);else{t.players=t.players.map((p,i)=>({ ...((data.teams[editingTeam].players||[])[i]||{}),...p }));data.teams[editingTeam]=t}$("teamEditor").hidden=true;render();scheduleAutoSave()};
 $("teamCancel").onclick=()=>{$("teamEditor").hidden=true};
-function listItem(title,detail,onEdit,onDelete){let el=document.createElement("div");el.className="item";let spacer=document.createElement("div");spacer.style.width="54px";let info=document.createElement("div"),b=document.createElement("strong"),sm=document.createElement("small");b.textContent=title;sm.textContent=detail;info.append(b,sm);let actions=document.createElement("div");actions.className="row";let e=document.createElement("button");e.textContent="Edit";e.onclick=onEdit;let d=document.createElement("button");d.textContent="Hapus";d.style.color="#a42b42";d.onclick=onDelete;actions.append(e,d);el.append(spacer,info,actions);return el}
+function listItem(title,detail,onEdit,onDelete){let el=document.createElement("div");el.className="item";let spacer=document.createElement("div");spacer.style.width="54px";let info=document.createElement("div"),b=document.createElement("strong"),sm=document.createElement("small");b.textContent=title;sm.textContent=detail;info.append(b,sm);let actions=document.createElement("div");actions.className="row";let e=document.createElement("button");e.textContent="Edit";e.onclick=onEdit;let d=document.createElement("button");d.textContent="Hapus";d.style.color="#a42b42";d.onclick=()=>{onDelete();scheduleAutoSave()};actions.append(e,d);el.append(spacer,info,actions);return el}
 function renderScheduleDays(){
  const root=$("scheduleDaysEditor"); if(!root)return; root.innerHTML="";
  data.scheduleDays=data.scheduleDays||{};
@@ -403,126 +291,31 @@ function renderScheduleDays(){
   const date=document.createElement("input");date.type="date";date.value=value.date||"";
   const timeLabel=document.createElement("label");timeLabel.textContent="Jam (SLT)";
   const time=document.createElement("input");time.type="time";time.value=value.time||"";
-  date.addEventListener("change",()=>{data.scheduleDays[key]=data.scheduleDays[key]||{};data.scheduleDays[key].date=date.value;});
-  time.addEventListener("change",()=>{data.scheduleDays[key]=data.scheduleDays[key]||{};data.scheduleDays[key].time=time.value;});
+  date.addEventListener("change",()=>{data.scheduleDays[key]=data.scheduleDays[key]||{};data.scheduleDays[key].date=date.value;scheduleAutoSave();});
+  time.addEventListener("change",()=>{data.scheduleDays[key]=data.scheduleDays[key]||{};data.scheduleDays[key].time=time.value;scheduleAutoSave();});
   dateWrap.append(dateLabel,date);timeWrap.append(timeLabel,time);row.append(title,dateWrap,timeWrap);root.append(row);
 }
 }
 function renderMatches(){
- const root=$("matchList");
- root.innerHTML="";
- if(!Array.isArray(data.schedule)) data.schedule=[];
- if(!data.schedule.length){
-  const empty=document.createElement("div");
-  empty.className="notice";
-  empty.textContent="Belum ada pertandingan. Tekan + Tambah Pertandingan untuk membuat kartu pertama.";
-  root.append(empty);
-  return;
- }
- const grouped=new Map();
- data.schedule.forEach((match,index)=>{
-  const day=Number(match.day||Math.floor(index/4)+1);
-  if(!grouped.has(day)) grouped.set(day,[]);
-  grouped.get(day).push({match,index});
- });
- [...grouped.keys()].sort((a,b)=>a-b).forEach(day=>{
-  const entries=grouped.get(day);
-  const section=document.createElement("section");
-  section.className="match-admin-day";
-  const heading=document.createElement("div");
-  heading.className="match-admin-day-heading";
-  const title=document.createElement("strong");
-  title.textContent="HARI "+day;
-  const count=document.createElement("span");
-  count.textContent=entries.length+" MATCH";
-  heading.append(title,count);
-  section.append(heading);
-
-  entries.forEach(({match:m,index:i},position)=>{
-   const teamA=data.teams.find(t=>t.code===m.teamA);
-   const teamB=data.teams.find(t=>t.code===m.teamB);
-   const dateValue=m.date?String(m.date).split("T")[0]:"";
-   const timeValue=m.time||String(m.date||"").split("T")[1]||"";
-   const card=document.createElement("article");
-   card.className="match-admin-single-card";
-
-   const top=document.createElement("div");
-   top.className="match-admin-single-top";
-   const leftLabel=document.createElement("strong");
-   leftLabel.textContent=m.group||("MATCH "+(position+1));
-   const referee=document.createElement("span");
-   referee.textContent=m.referee||"WASIT BELUM DIATUR";
-   top.append(leftLabel,referee);
-
-   const meta=document.createElement("div");
-   meta.className="match-admin-single-meta";
-   const date=document.createElement("span");
-   date.textContent="▣ "+(dateValue||"TANGGAL MENYUSUL");
-   const time=document.createElement("span");
-   time.textContent="◷ "+(String(timeValue).slice(0,5)||"JAM MENYUSUL")+" SLT";
-   meta.append(date,time);
-
-   const versus=document.createElement("div");
-   versus.className="match-admin-single-versus";
-   const leftSide=document.createElement("div");leftSide.className="match-admin-side";
-   const leftLogo=document.createElement("img");leftLogo.className="match-admin-logo";
-   leftLogo.src=teamA?.logo||"";
-   leftLogo.alt="";
-   leftLogo.onerror=()=>{leftLogo.style.visibility="hidden"};
-   const a=document.createElement("strong");
-   a.textContent=teamA?teamA.name:(m.teamA||"TIM KIRI");
-   leftSide.append(leftLogo,a);
-   const vs=document.createElement("b");
-   vs.textContent=m.versusLabel||"VS";
-   const rightSide=document.createElement("div");rightSide.className="match-admin-side match-admin-side-right";
-   const rightLogo=document.createElement("img");rightLogo.className="match-admin-logo";
-   rightLogo.src=m.slotLogo||(teamB?.logo||"");
-   rightLogo.alt="";
-   rightLogo.onerror=()=>{rightLogo.style.visibility="hidden"};
-   const b=document.createElement("strong");
-   b.textContent=m.slotLabel||(teamB?teamB.name:(m.teamB||"SLOT KANAN"));
-   rightSide.append(rightLogo,b);
-   versus.append(leftSide,vs,rightSide);
-
-   const extra=document.createElement("div");
-   extra.className="match-admin-single-extra";
-   const code=document.createElement("span");
-   code.textContent=m.slotCode?"BADGE "+m.slotCode:"";
-   const statusText=document.createElement("span");
-   statusText.textContent=m.status||"UPCOMING";
-   extra.append(code,statusText);
-
-   const actions=document.createElement("div");
-   actions.className="match-admin-single-actions";
-   const edit=document.createElement("button");
-   edit.type="button";
-   edit.className="btn";
-   edit.textContent="EDIT KARTU INI";
-   edit.addEventListener("click",()=>editMatch(i));
-   const remove=document.createElement("button");
-   remove.type="button";
-   remove.className="btn secondary";
-   remove.textContent="HAPUS";
-   remove.addEventListener("click",()=>{
-    if(confirm("Hapus kartu pertandingan ini?")){
-     data.schedule.splice(i,1);
-     render();
-     status("Kartu pertandingan dihapus. Klik Simpan perubahan untuk menerbitkan.","ok");
-    }
-   });
-   actions.append(edit,remove);
-
-   card.append(top,meta,versus,extra,actions);
-   section.append(card);
-  });
-  root.append(section);
+ $("matchList").innerHTML="";
+ data.schedule.forEach((m,i)=>{
+  const teamA=data.teams.find(t=>t.code===m.teamA),teamB=data.teams.find(t=>t.code===m.teamB);
+  const dayLabel="HARI "+(m.day||Math.floor(i/4)+1);
+  const leftLabel=m.group||"LABEL MATCH BELUM DIISI";
+  const rightLabel=m.referee||"WASIT BELUM DIATUR";
+  const dateLabel=m.date?m.date.split("T")[0]:"Ikuti tanggal harian";
+  const timeLabel=m.time||"Ikuti jam harian";
+  const aLabel=teamA?teamA.name:(m.teamA||"TIM KIRI");
+  const bLabel=m.slotLabel|| (teamB?teamB.name:(m.teamB||"SLOT KANAN"));
+  const detail=dayLabel+" · "+leftLabel+" · "+rightLabel+" | "+dateLabel+" · "+timeLabel+" | "+aLabel+" "+(m.versusLabel||"VS")+" "+bLabel+(m.slotCode?" · "+m.slotCode:"");
+  $("matchList").append(listItem(leftLabel+" · "+aLabel+" vs "+bLabel,detail,()=>editMatch(i),()=>{if(confirm("Hapus pertandingan ini?")){data.schedule.splice(i,1);render()}}));
  });
 }
 function editMatch(i){
  editingMatch=i;let m=i>=0?(data.schedule[i]||{}):{};
  $("matchEditor").hidden=false;
  $("matchEditorTitle").textContent=i<0?"Tambah kartu pertandingan":"Edit seluruh kartu pertandingan";
- $("matchDay").value=String(m.day||((i>=0)?Math.floor(i/4)+1:(data.schedule.length?Number(data.schedule[data.schedule.length-1].day||Math.floor((data.schedule.length-1)/4)+1):1)));
+ $("matchDay").value=String(m.day||Math.floor(Math.max(i,0)/4)+1);
  $("matchGroup").value=m.group||"";
  $("matchReferee").value=m.referee||"";
  const dateParts=String(m.date||"").split("T");
@@ -537,19 +330,12 @@ function editMatch(i){
  $("matchSlotLogo").value=m.slotLogo||"";
  $("scoreA").value=m.scoreA??"";
  $("scoreB").value=m.scoreB??"";
- $("matchTotal").value=Number.isFinite(Number(m.totalMatch))&&m.totalMatch!==null&&m.totalMatch!==""?Number(m.totalMatch):((Number.isInteger(Number(m.scoreA))&&Number.isInteger(Number(m.scoreB))&&m.scoreA!==null&&m.scoreB!==null)?Number(m.scoreA)+Number(m.scoreB):0);
  $("matchStatus").value=["UPCOMING","LIVE","COMPLETED"].includes(m.status)?m.status:"UPCOMING";
  $("matchNote").value=m.note||"";
- $("matchEditor").scrollIntoView({behavior:"instant",block:"start"});
+ $("matchEditor").scrollIntoView({behavior:"smooth",block:"start"});
 }
 $("addMatch").onclick=()=>editMatch(-1);
 $("matchCancel").onclick=()=>$("matchEditor").hidden=true;
-function updateMatchTotal(){
- const left=Number($("scoreA").value),right=Number($("scoreB").value);
- $("matchTotal").value=($("scoreA").value!==""&&$("scoreB").value!==""&&Number.isInteger(left)&&Number.isInteger(right)&&left>=0&&right>=0)?left+right:0;
-}
-$("scoreA").addEventListener("input",updateMatchTotal);
-$("scoreB").addEventListener("input",updateMatchTotal);
 $("matchSave").onclick=()=>{
  const matchDateValue=$("matchDate").value,matchTimeValue=$("matchTime").value;
  const previous=editingMatch>=0?(data.schedule[editingMatch]||{}):{};
@@ -569,74 +355,25 @@ $("matchSave").onclick=()=>{
   slotLogo:$("matchSlotLogo").value.trim(),
   scoreA:$("scoreA").value===""?null:Number($("scoreA").value),
   scoreB:$("scoreB").value===""?null:Number($("scoreB").value),
-  totalMatch:$("matchTotal").value===""?0:Number($("matchTotal").value),
   status:$("matchStatus").value,
   note:$("matchNote").value.trim()
  };
  if(editingMatch<0)data.schedule.push(m);else data.schedule[editingMatch]=m;
- recalculateStandingsFromBO3();
  $("matchEditor").hidden=true;render();
- status("Kartu pertandingan disimpan. Klasemen BO3 dihitung ulang otomatis. Klik Simpan perubahan untuk menerbitkan.","ok");
+ scheduleAutoSave();
 };
-
-function recalculateStandingsFromBO3(){
- const teams=Array.isArray(data.teams)?data.teams:[];
- const stats=new Map();
- const getGroup=(team)=>{
-  if(!team)return "";
-  const explicit=String(team.group||team.pool||"").toUpperCase();
-  if(explicit.includes("GROUP A"))return "GROUP A";
-  if(explicit.includes("GROUP B"))return "GROUP B";
-  const code=String(team.code||"").toUpperCase();
-  if(/^A\d+/.test(code))return "GROUP A";
-  if(/^B\d+/.test(code))return "GROUP B";
-  return "";
- };
- teams.forEach(team=>{
-  const group=getGroup(team);
-  if(group)stats.set(team.code,{group,team:team.code,played:0,won:0,draw:0,lost:0,diff:0,points:0});
- });
- (Array.isArray(data.schedule)?data.schedule:[]).forEach(match=>{
-  const a=stats.get(String(match.teamA||"")),b=stats.get(String(match.teamB||""));
-  if(!a||!b||a===b)return;
-  if(String(match.status||"").toUpperCase()!=="COMPLETED")return;
-  const sa=Number(match.scoreA),sb=Number(match.scoreB);
-  if(!Number.isInteger(sa)||!Number.isInteger(sb))return;
-  // Hanya seri BO3 selesai 2-0 atau 2-1 yang masuk klasemen.
-  if(Math.max(sa,sb)!==2||sa===sb||Math.min(sa,sb)<0)return;
-  // MAIN = total game/map yang dimainkan dalam seri BO3.
-  // Skor 2-0 berarti 2 game; skor 2-1 berarti 3 game.
-  const totalMatch=Number.isInteger(Number(match.totalMatch))&&Number(match.totalMatch)>=0&&match.totalMatch!==null&&match.totalMatch!==""?Number(match.totalMatch):sa+sb;
-  a.played += totalMatch;
-  b.played += totalMatch;
-  a.diff+=sa-sb;b.diff+=sb-sa;
-  // Poin mengikuti jumlah map yang dimenangkan: pecundang 1-2 mendapat 1 poin.
-  a.points+=sa;b.points+=sb;
-  // MENANG/KALAH mengikuti jumlah map yang dimenangkan/dikalahkan.
-  a.won += sa; b.lost += sa;
-  b.won += sb; a.lost += sb;
- });
- data.standings=Array.from(stats.values()).sort((a,b)=>
-  a.group.localeCompare(b.group)||b.points-a.points||b.diff-a.diff||b.won-a.won
- );
-}
-
 function renderStandings(){$("standingList").innerHTML="";data.standings.forEach((m,i)=>$("standingList").append(listItem(m.group+" · "+m.team+" · "+m.points+" poin","M "+m.played+" | W "+m.won+" | D "+m.draw+" | L "+m.lost,()=>editStanding(i),()=>{data.standings.splice(i,1);render()})))}
 function editStanding(i){editingStanding=i;let m=data.standings[i]||{};$("standingEditor").hidden=false;["Group","Played","Won","Draw","Lost","Diff","Points"].forEach(k=>{let id="standing"+k;$(id).value=m[k.toLowerCase()]??(k==="Group"?"GROUP A":"")});$("standingTeam").value=m.team||data.teams[0]?.code;$("standingEditor").scrollIntoView({behavior:"smooth"})}
 $("addStanding").onclick=()=>editStanding(-1);$("standingCancel").onclick=()=>$("standingEditor").hidden=true;
-$("standingSave").onclick=()=>{let m={group:$("standingGroup").value,team:$("standingTeam").value,played:+$("standingPlayed").value,won:+$("standingWon").value,draw:+$("standingDraw").value,lost:+$("standingLost").value,diff:+$("standingDiff").value,points:+$("standingPoints").value};if(editingStanding<0)data.standings.push(m);else data.standings[editingStanding]=m;$("standingEditor").hidden=true;render()};
+$("standingSave").onclick=()=>{let m={group:$("standingGroup").value,team:$("standingTeam").value,played:+$("standingPlayed").value,won:+$("standingWon").value,draw:+$("standingDraw").value,lost:+$("standingLost").value,diff:+$("standingDiff").value,points:+$("standingPoints").value};if(editingStanding<0)data.standings.push(m);else data.standings[editingStanding]=m;$("standingEditor").hidden=true;render();scheduleAutoSave()};
 function renderPlayoff(){$("playoffList").innerHTML="";data.playoff.forEach((m,i)=>$("playoffList").append(listItem(m.round+" · "+m.teamA+" vs "+m.teamB,(m.date||"Belum dijadwalkan")+" · "+m.status,()=>editPlayoff(i),()=>{data.playoff.splice(i,1);render()})))}
 function editPlayoff(i){editingPlayoff=i;let m=data.playoff[i]||{};$("playoffEditor").hidden=false;$("playRound").value=m.round||"";$("playDate").value=m.date||"";$("playA").value=m.teamA||data.teams[0]?.code;$("playB").value=m.teamB||data.teams[1]?.code;$("playScoreA").value=m.scoreA??"";$("playScoreB").value=m.scoreB??"";$("playStatus").value=m.status||"UPCOMING";$("playoffEditor").scrollIntoView({behavior:"smooth"})}
 $("addPlayoff").onclick=()=>editPlayoff(-1);$("playCancel").onclick=()=>$("playoffEditor").hidden=true;
-$("playSave").onclick=()=>{let m={round:$("playRound").value,date:$("playDate").value,teamA:$("playA").value,teamB:$("playB").value,scoreA:$("playScoreA").value===""?null:+$("playScoreA").value,scoreB:$("playScoreB").value===""?null:+$("playScoreB").value,status:$("playStatus").value};if(editingPlayoff<0)data.playoff.push(m);else data.playoff[editingPlayoff]=m;$("playoffEditor").hidden=true;render();status("Playoff diubah di editor. Klik Simpan perubahan untuk menerbitkan.","ok")};
+$("playSave").onclick=()=>{let m={round:$("playRound").value,date:$("playDate").value,teamA:$("playA").value,teamB:$("playB").value,scoreA:$("playScoreA").value===""?null:+$("playScoreA").value,scoreB:$("playScoreB").value===""?null:+$("playScoreB").value,status:$("playStatus").value};if(editingPlayoff<0)data.playoff.push(m);else data.playoff[editingPlayoff]=m;$("playoffEditor").hidden=true;render();scheduleAutoSave()};
 async function loadContent(){
  const {data:row,error}=await supabaseClient.from("site_content").select("content").eq("id",1).maybeSingle();
  if(error) throw error;
- const savedContent=row?.content||{};
- data={...structuredClone(DEFAULT),...savedContent};
- if(!Array.isArray(savedContent.schedule)||savedContent.schedule.length===0){
-   data.schedule=structuredClone(BUILTIN_SCHEDULE_FROM_WEBSITE);
- }
+ if(row?.content) data={...structuredClone(DEFAULT),...row.content};
  data.scheduleDays={...structuredClone(DEFAULT.scheduleDays),...(data.scheduleDays||{})};
  data.teams=(data.teams||[]).map(t=>{
    const fallback=defaultRoster(t.code);
@@ -647,19 +384,31 @@ async function loadContent(){
      return {...p,...(current&&typeof current==="object"?current:{}),ign:ign||p.ign,role:(current&&current.role)||p.role};
    })};
  });
- recalculateStandingsFromBO3();
  render();
 }
+let autoSaveTimer=null;
+let autoSaveQueue=Promise.resolve();
 async function saveContent(){
  readFields();
- recalculateStandingsFromBO3();
  const {error}=await supabaseClient.from("site_content").upsert({id:1,content:data,updated_at:new Date().toISOString()},{onConflict:"id"});
  if(error) throw error;
- status("Berhasil disimpan ke Supabase. Website dapat mengambil data terbaru dari database.","ok");
- render();
 }
-$("saveAll").onclick=async()=>{try{await saveContent()}catch(e){status("Gagal menyimpan: "+e.message,"err")}};
-$("reload").onclick=async()=>{try{await loadContent();status("Data dimuat. Jika jadwal Supabase masih kosong, 42 kartu dari susunan website telah dimasukkan ke editor. Klik Simpan perubahan untuk menyimpannya.","ok")}catch(e){status("Tidak dapat memuat data: "+e.message,"err")}};
+function scheduleAutoSave(){
+ clearTimeout(autoSaveTimer);
+ status("Perubahan terdeteksi. Menyimpan otomatis ke Supabase...","ok");
+ autoSaveTimer=setTimeout(()=>{
+   autoSaveQueue=autoSaveQueue.then(async()=>{
+     await saveContent();
+     status("AUTO-SAVE BERHASIL · Perubahan sudah tersimpan di Supabase.","ok");
+   }).catch(e=>status("AUTO-SAVE GAGAL: "+e.message,"err"));
+ },700);
+}
+// Semua field konten umum tersimpan otomatis setelah pengguna berhenti mengetik.
+document.querySelectorAll("[data-path]").forEach(el=>{
+ el.addEventListener("input",scheduleAutoSave);
+ el.addEventListener("change",scheduleAutoSave);
+});
+$("reload").onclick=async()=>{try{await loadContent();status("Data berhasil dimuat dari Supabase.","ok")}catch(e){status("Tidak dapat memuat data: "+e.message,"err")}};
 $("testApi").onclick=async()=>{try{await loadContent();$("connection").textContent="SUPABASE ONLINE";$("statApi").textContent="ONLINE";status("Koneksi Supabase berhasil.","ok")}catch(e){$("connection").textContent="SUPABASE ERROR";status("Tes koneksi gagal: "+e.message,"err")}};
 $("logoutBtn").onclick=async()=>{await supabaseClient.auth.signOut();location.reload()};
 $("loginForm").addEventListener("submit",async e=>{
