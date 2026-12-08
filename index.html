@@ -4400,6 +4400,66 @@ footer .foot > div:nth-child(2) ul a{
 }
 </style>
 
+
+<style id="groupd-sponsor-card-3d-shadow">
+/* Premium 3D depth for sponsor cards only */
+[data-view="sponsors"] .sponsor-grid {
+  perspective: 1200px;
+}
+[data-view="sponsors"] .sponsor-card {
+  position: relative !important;
+  transform: translateY(0) translateZ(0);
+  transform-style: preserve-3d;
+  border: 1px solid rgba(68, 104, 220, .22) !important;
+  border-radius: 8px !important;
+  background: linear-gradient(145deg, #ffffff 0%, #f9fbff 62%, #edf2ff 100%) !important;
+  box-shadow:
+    0 2px 5px rgba(7, 17, 55, .05),
+    0 10px 18px rgba(7, 17, 55, .08),
+    0 22px 42px rgba(18, 42, 120, .13),
+    0 36px 65px rgba(18, 42, 120, .07),
+    inset 0 1px 0 rgba(255,255,255,.98) !important;
+  transition:
+    transform .32s cubic-bezier(.2,.75,.25,1),
+    box-shadow .32s ease,
+    border-color .32s ease !important;
+}
+[data-view="sponsors"] .sponsor-card:hover {
+  transform: translateY(-9px) rotateX(1.2deg) !important;
+  border-color: rgba(49, 91, 255, .62) !important;
+  box-shadow:
+    0 4px 8px rgba(7, 17, 55, .06),
+    0 16px 28px rgba(7, 17, 55, .12),
+    0 32px 58px rgba(18, 42, 120, .20),
+    0 48px 78px rgba(18, 42, 120, .10),
+    inset 0 1px 0 rgba(255,255,255,1) !important;
+}
+[data-view="sponsors"] .sponsor-photo {
+  filter: drop-shadow(0 2px 3px rgba(5, 16, 58, .10));
+}
+[data-view="sponsors"] .sponsor-card-body {
+  background: linear-gradient(180deg, rgba(255,255,255,.98), rgba(244,247,255,.98));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.95);
+}
+@media (hover: none) {
+  [data-view="sponsors"] .sponsor-card {
+    box-shadow:
+      0 2px 5px rgba(7, 17, 55, .05),
+      0 12px 24px rgba(7, 17, 55, .10),
+      0 26px 48px rgba(18, 42, 120, .14),
+      inset 0 1px 0 rgba(255,255,255,.98) !important;
+  }
+  [data-view="sponsors"] .sponsor-card:hover {
+    transform: none !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-view="sponsors"] .sponsor-card {
+    transition: none !important;
+  }
+}
+</style>
+
 </head>
 <body>
 <!-- ============ NAV ============ -->
