@@ -8555,6 +8555,47 @@ footer .legal-co{margin-top:14px}
     var special = root.querySelectorAll(".prize-special strong");
     if (special[0]) special[0].textContent = money(prizes.currency, prizes.savage);
     if (special[1]) special[1].textContent = money(prizes.currency, prizes.mvp);
+
+    // Keep the home hero's first-place prize strip synced with Admin > Prize Pool.
+    var heroPrize = document.querySelector('.view[data-view="home"] .cs2-prize');
+    if (heroPrize && prizes.first != null) {
+      var heroAmount = heroPrize.querySelector("em[data-cs], em");
+      var heroCurrency = heroPrize.querySelector("b > span");
+      var amountNumber = Number(prizes.first) || 0;
+      var formattedAmount = amountNumber.toLocaleString("en-US");
+      if (heroCurrency) heroCurrency.textContent = prizes.currency || "LKR";
+      if (heroAmount) {
+        heroAmount.dataset.cs = String(amountNumber);
+        heroAmount.textContent = formattedAmount;
+        heroAmount.style.minWidth = "";
+      }
+      heroPrize.setAttribute("aria-label",
+        "GROUP D SL3: " + (prizes.currency || "LKR") + " " +
+        formattedAmount + " first place prize");
+    }
+
+    // Keep the PRIZE POOL preview card on the home page in sync as well.
+    var homePrizePreview = document.querySelector('.view[data-view="home"] .d-cup2 .dc-prize b');
+    if (homePrizePreview && prizes.first != null) {
+      homePrizePreview.innerHTML = "";
+      var previewCurrency = document.createElement("span");
+      previewCurrency.textContent = prizes.currency || "LKR";
+      homePrizePreview.appendChild(previewCurrency);
+      homePrizePreview.appendChild(document.createTextNode(
+        Number(prizes.first || 0).toLocaleString("en-US")
+      ));
+    }
+
+    // Re-apply after the original hero number-count animation finishes,
+    // so its old hard-coded starting value cannot overwrite the Supabase value.
+    if (prizes.first != null) {
+      window.setTimeout(function () {
+        var currentHeroAmount = document.querySelector('.view[data-view="home"] .cs2-prize em[data-cs]');
+        if (!currentHeroAmount) return;
+        currentHeroAmount.dataset.cs = String(Number(prizes.first) || 0);
+        currentHeroAmount.textContent = Number(prizes.first || 0).toLocaleString("en-US");
+      }, 1800);
+    }
   }
 
   function renderHome(home) {
