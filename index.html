@@ -5139,19 +5139,11 @@ footer .foot > div:nth-child(2) ul a{
       <h1>KLASEMEN <em>TURNAMEN</em></h1>
       <p class="lead">Posisi dan perolehan poin seluruh tim peserta.</p>
 <div class="standings-groups"><div class="standings-group">
-        <div class="standings-group-head"><h2>GROUP A</h2><span>5 TEAMS</span></div>
+        <div class="standings-group-head"><h2>GROUP A</h2><span>9 TEAMS</span></div>
         <div class="tournament-panel tournament-table-wrap">
           <table class="tournament-table">
             <thead><tr><th>POS</th><th>NAMA TIM</th><th>MAIN</th><th>MENANG</th><th>KALAH</th><th>POIN</th></tr></thead>
-            <tbody><tr><td>1</td><td><strong>TEAM A1</strong></td><td>0</td><td>0</td><td>0</td><td><strong>0</strong></td></tr><tr><td>2</td><td><strong>TEAM A2</strong></td><td>0</td><td>0</td><td>0</td><td><strong>0</strong></td></tr><tr><td>3</td><td><strong>TEAM A3</strong></td><td>0</td><td>0</td><td>0</td><td><strong>0</strong></td></tr><tr><td>4</td><td><strong>TEAM A4</strong></td><td>0</td><td>0</td><td>0</td><td><strong>0</strong></td></tr><tr><td>5</td><td><strong>TEAM A5</strong></td><td>0</td><td>0</td><td>0</td><td><strong>0</strong></td></tr></tbody>
-          </table>
-        </div>
-      </div><div class="standings-group">
-        <div class="standings-group-head"><h2>GROUP B</h2><span>5 TEAMS</span></div>
-        <div class="tournament-panel tournament-table-wrap">
-          <table class="tournament-table">
-            <thead><tr><th>POS</th><th>NAMA TIM</th><th>MAIN</th><th>MENANG</th><th>KALAH</th><th>POIN</th></tr></thead>
-            <tbody><tr><td>1</td><td><strong>TEAM B1</strong></td><td>0</td><td>0</td><td>0</td><td><strong>0</strong></td></tr><tr><td>2</td><td><strong>TEAM B2</strong></td><td>0</td><td>0</td><td>0</td><td><strong>0</strong></td></tr><tr><td>3</td><td><strong>TEAM B3</strong></td><td>0</td><td>0</td><td>0</td><td><strong>0</strong></td></tr><tr><td>4</td><td><strong>TEAM B4</strong></td><td>0</td><td>0</td><td>0</td><td><strong>0</strong></td></tr><tr><td>5</td><td><strong>TEAM B5</strong></td><td>0</td><td>0</td><td>0</td><td><strong>0</strong></td></tr></tbody>
+            <tbody><tr><td>1</td><td><strong>TEAM A1</strong></td><td>0</td><td>0</td><td>0</td><td><strong>0</strong></td></tr><tr><td>2</td><td><strong>TEAM A2</strong></td><td>0</td><td>0</td><td>0</td><td><strong>0</strong></td></tr><tr><td>3</td><td><strong>TEAM A3</strong></td><td>0</td><td>0</td><td>0</td><td><strong>0</strong></td></tr><tr><td>4</td><td><strong>TEAM A4</strong></td><td>0</td><td>0</td><td>0</td><td><strong>0</strong></td></tr><tr><td>5</td><td><strong>TEAM A5</strong></td><td>0</td><td>0</td><td>0</td><td><strong>0</strong></td></tr><tr><td>6</td><td><strong>TEAM B1</strong></td><td>0</td><td>0</td><td>0</td><td><strong>0</strong></td></tr><tr><td>7</td><td><strong>TEAM B2</strong></td><td>0</td><td>0</td><td>0</td><td><strong>0</strong></td></tr><tr><td>8</td><td><strong>TEAM B3</strong></td><td>0</td><td>0</td><td>0</td><td><strong>0</strong></td></tr><tr><td>9</td><td><strong>TEAM B4</strong></td><td>0</td><td>0</td><td>0</td><td><strong>0</strong></td></tr></tbody>
           </table>
         </div>
       </div></div>
@@ -6097,7 +6089,10 @@ window.TEAMS = [
 window.HERO_PLAYERS = [];
 window.HERO_TEAM_CARDS = (window.TEAMS || [])
   .filter(function(team){
-    return /^participant-[ab][1-5]$/.test(String(team.id || ""));
+    return /^participant-[ab][1-5]$/.test(String(team.id || "")) &&
+      team.id !== "participant-b5" &&
+      String(team.code || "").trim().toUpperCase() !== "B5" &&
+      String(team.name || "").trim().toUpperCase() !== "PIJAT KAMI BANG";
   })
   .map(function(team){
     return {
@@ -6364,7 +6359,11 @@ addEventListener("keydown",function(e){ if(e.key==="Escape") closePlayer(); });
 /* hero poster carousel: centre card rotates through the roster */
 var heroFan=(function(){
   var pool=[];
-  (window.HERO_TEAM_CARDS||[]).forEach(function(p,k){
+  (window.HERO_TEAM_CARDS||[]).filter(function(p){
+    var id=String(p.teamId || "");
+    var name=String(p.ign || "").trim().toUpperCase();
+    return id !== "participant-b5" && name !== "PIJAT KAMI BANG";
+  }).forEach(function(p,k){
     p.sourceTeamId = p.teamId || "";
     pool.push({p:p,k:null,t:null,team:"arena",isTeamCard:true});
   });
@@ -8346,12 +8345,23 @@ footer .legal-co{margin-top:14px}
       esc(logo) + '" alt="" aria-hidden="true"><span>' + esc(code) +
       '</span></a><span>' + esc(t.name) + '</span></div>';
   }
+  // Removed participant: PIJAT KAMI BANG (Group B slot B5).
+  function isRemovedB5Code(value) {
+    var v = String(value || "").trim().toUpperCase();
+    return v === "B5" || v === "TEAM B5" || v === "PARTICIPANT-B5" ||
+      v === "PIJAT KAMI BANG";
+  }
+  function isRemovedB5Match(match) {
+    return !!match && (isRemovedB5Code(match.teamA) || isRemovedB5Code(match.teamB));
+  }
+
   function refreshTeamData(content) {
     if (!Array.isArray(content.teams) || !content.teams.length || !Array.isArray(window.TEAMS)) return;
 
-    var original = window.TEAMS.slice();
+    var original = window.TEAMS.slice().filter(function(t){ return t && t.id !== "participant-b5" && !isRemovedB5Code(t.code) && !isRemovedB5Code(t.name); });
     content.teams.forEach(function (entry) {
       var c = codeOf(entry.code);
+      if (isRemovedB5Code(c) || isRemovedB5Code(entry.name)) return;
       var id = teamId(c);
       if (!id) return;
       var existingIndex = original.findIndex(function (t) { return t && t.id === id; });
@@ -8389,7 +8399,7 @@ footer .legal-co{margin-top:14px}
     if (tabs) {
       tabs.innerHTML = "";
       original.forEach(function (t, i) {
-        if (!/^participant-[ab][1-5]$/.test(String(t.id || ""))) return;
+        if (!/^participant-[ab][1-5]$/.test(String(t.id || "")) || t.id === "participant-b5") return;
         var b = document.createElement("button");
         b.type = "button";
         b.setAttribute("role", "tab");
@@ -8402,7 +8412,7 @@ footer .legal-co{margin-top:14px}
         tabs.appendChild(b);
       });
       var start = original.findIndex(function (t) { return t && t.id === "participant-a1"; });
-      if (start < 0) start = original.findIndex(function (t) { return t && /^participant-[ab][1-5]$/.test(t.id); });
+      if (start < 0) start = original.findIndex(function (t) { return t && /^participant-[ab][1-5]$/.test(t.id) && t.id !== "participant-b5"; });
       if (start >= 0 && typeof window.renderTeam === "function") window.renderTeam(start);
     }
     window.dispatchEvent(new Event("team-data-updated"));
@@ -8474,11 +8484,10 @@ footer .legal-co{margin-top:14px}
     if (!Array.isArray(items) || !items.length) return;
     var root = document.querySelector('.view[data-view="klasemen"] .standings-groups');
     if (!root) return;
-    var groups = {"GROUP A": [], "GROUP B": []};
+    var groups = {"GROUP A": []};
     items.forEach(function (m) {
-      var g = String(m.group || "GROUP A").toUpperCase();
-      if (!groups[g]) groups[g] = [];
-      groups[g].push(m);
+      // The tournament now uses one combined group: all nine remaining teams belong to Group A.
+      groups["GROUP A"].push(Object.assign({}, m, {group:"GROUP A"}));
     });
     root.innerHTML = Object.keys(groups).filter(function (g) {
       return groups[g].length;
@@ -8628,20 +8637,18 @@ footer .legal-co{margin-top:14px}
 
 
   function standingsFromSchedule(content) {
-    var teams = Array.isArray(content.teams) ? content.teams : [];
-    var schedule = Array.isArray(content.schedule) ? content.schedule : [];
+    var teams = Array.isArray(content.teams) ? content.teams.filter(function(t){ return String(t.code || "").trim().toUpperCase() !== "B5"; }) : [];
+    var schedule = Array.isArray(content.schedule) ? content.schedule.filter(function(m){ return !isRemovedB5Match(m); }) : [];
     if (!teams.length || !schedule.length) return content.standings;
 
     var stats = {};
     teams.forEach(function (team) {
       var code = String(team.code || "").trim().toUpperCase();
       if (!code) return;
-      var explicit = String(team.group || team.pool || "").toUpperCase();
-      var group = explicit.indexOf("GROUP A") >= 0 ? "GROUP A" :
-        explicit.indexOf("GROUP B") >= 0 ? "GROUP B" :
-        (/^A\d+/.test(code) ? "GROUP A" : (/^B\d+/.test(code) ? "GROUP B" : ""));
-      if (!group) return;
-      stats[code] = {group:group, team:code, played:0, won:0, draw:0, lost:0, diff:0, points:0};
+      // All remaining participants are merged into the single Group A standings.
+      var isParticipant = /^[AB][1-5]$/.test(code);
+      if (!isParticipant || code === "B5") return;
+      stats[code] = {group:"GROUP A", team:code, played:0, won:0, draw:0, lost:0, diff:0, points:0};
     });
 
     schedule.forEach(function (match) {
@@ -8723,10 +8730,10 @@ footer .legal-co{margin-top:14px}
       if (!content) return;
 
       refreshTeamData(content);
-      renderSchedule(content.schedule, content.scheduleDays);
+      renderSchedule(Array.isArray(content.schedule) ? content.schedule.filter(function(m){ return !isRemovedB5Match(m); }) : content.schedule, content.scheduleDays);
       // Rebuild stats from completed BO3 scores to avoid stale saved standings.
       renderStandings(standingsFromSchedule(content));
-      renderPlayoff(content.playoff);
+      renderPlayoff(Array.isArray(content.playoff) ? content.playoff.filter(function(m){ return !isRemovedB5Match(m); }) : content.playoff);
       renderPrizes(content.prizes);
       renderHome(content.home);
       renderSponsorGallery(content.sponsorsGallery);
@@ -9127,6 +9134,37 @@ footer .legal-co{margin-top:14px}
   }
 }
 </style>
+
+
+<script id="groupd-remove-pijat-kami-bang-sitewide">
+(function(){
+  "use strict";
+  function removePijatTeamEverywhere(){
+    if(Array.isArray(window.TEAMS)){
+      window.TEAMS = window.TEAMS.filter(function(t){
+        var code=String(t && (t.code || "")).trim().toUpperCase();
+        var name=String(t && (t.name || "")).trim().toUpperCase();
+        return !(t && t.id==="participant-b5") && code!=="B5" && name!=="PIJAT KAMI BANG";
+      });
+    }
+    // Remove complete schedule cards containing the removed team, not just its logo/link.
+    document.querySelectorAll('.schedule-team-link[data-team-id="participant-b5"]').forEach(function(node){
+      var matchCard=node.closest(".schedule-match");
+      if(matchCard) matchCard.remove(); else node.remove();
+    });
+    document.querySelectorAll(
+      '[data-team-id="participant-b5"], #tab-participant-b5, [data-team-code="B5"], [data-team="B5"]'
+    ).forEach(function(node){ node.remove(); });
+    // Remove a carousel card if its source is the B5 participant.
+    document.querySelectorAll('.fan-card[data-team-id="participant-b5"]').forEach(function(node){node.remove();});
+  }
+  if(document.readyState==="loading"){
+    document.addEventListener("DOMContentLoaded", removePijatTeamEverywhere, {once:true});
+  } else { removePijatTeamEverywhere(); }
+  document.addEventListener("groupd-supabase-content-loaded", removePijatTeamEverywhere);
+  window.addEventListener("team-data-updated", removePijatTeamEverywhere);
+})();
+</script>
 
 </body>
 </html>
