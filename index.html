@@ -4223,6 +4223,87 @@ footer .foot > div:nth-child(2) ul a{
 }
 </style>
 
+
+<style id="groupd-completed-match-alignment">
+/* Completed match: align both team crests and the final score on one clean center line. */
+@media (min-width: 561px) {
+  .view[data-view="jadwal"] .schedule-match.schedule-completed .schedule-match-body {
+    display: grid !important;
+    grid-template-columns: minmax(0,1fr) 66px minmax(0,1fr) !important;
+    align-items: center !important;
+    gap: 8px !important;
+    min-height: 54px !important;
+    padding-top: 8px !important;
+  }
+  .view[data-view="jadwal"] .schedule-match.schedule-completed .schedule-side {
+    display: flex !important;
+    align-items: center !important;
+    min-width: 0 !important;
+    gap: 9px !important;
+  }
+  .view[data-view="jadwal"] .schedule-match.schedule-completed .schedule-side:first-child {
+    justify-content: flex-start !important;
+  }
+  .view[data-view="jadwal"] .schedule-match.schedule-completed .schedule-side:last-child {
+    justify-content: flex-end !important;
+    flex-direction: row-reverse !important;
+  }
+  .view[data-view="jadwal"] .schedule-match.schedule-completed .schedule-side > span {
+    min-width: 0 !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+    font-size: 11px !important;
+    line-height: 1.2 !important;
+  }
+  .view[data-view="jadwal"] .schedule-match.schedule-completed .schedule-team-link {
+    flex: 0 0 36px !important;
+    width: 36px !important;
+    height: 36px !important;
+    min-width: 36px !important;
+    align-self: center !important;
+  }
+  .view[data-view="jadwal"] .schedule-match.schedule-completed .schedule-vs-score {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 3px !important;
+    margin: 0 !important;
+    line-height: 1 !important;
+    text-align: center !important;
+  }
+  .view[data-view="jadwal"] .schedule-match.schedule-completed .schedule-score {
+    display: block !important;
+    color: #fff !important;
+    font: 800 15px var(--display) !important;
+    white-space: nowrap !important;
+    line-height: 1 !important;
+  }
+}
+@media (max-width: 560px) {
+  .view[data-view="jadwal"] .schedule-match.schedule-completed .schedule-match-body {
+    align-items: center !important;
+    min-height: 48px !important;
+    padding-top: 8px !important;
+  }
+  .view[data-view="jadwal"] .schedule-match.schedule-completed .schedule-side {
+    align-items: center !important;
+  }
+  .view[data-view="jadwal"] .schedule-match.schedule-completed .schedule-side:last-child {
+    justify-content: flex-end !important;
+    flex-direction: row-reverse !important;
+  }
+  .view[data-view="jadwal"] .schedule-match.schedule-completed .schedule-vs-score {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 3px !important;
+  }
+}
+</style>
+
 </head>
 <body>
 <!-- ============ NAV ============ -->
@@ -8099,7 +8180,7 @@ footer .legal-co{margin-top:14px}
         var dateTimeRow = status === "COMPLETED" ? "" :
           '<div class="schedule-inline-datetime"><span class="schedule-inline-date">▣ ' + esc(matchDateText) +
           '</span><span class="schedule-inline-time">◷ ' + esc(matchTimeText) + ' SLT</span></div>';
-        return '<article class="schedule-match"><div class="schedule-match-head"><span>' +
+        return '<article class="schedule-match' + (status === "COMPLETED" ? " schedule-completed" : "") + '"><div class="schedule-match-head"><span>' +
           esc(matchHeading(m, entry.index)) + '</span><b>' + esc(status) + '</b></div>' +
           dateTimeRow +
           '<div class="schedule-match-body">' +
