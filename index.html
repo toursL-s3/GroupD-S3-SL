@@ -4368,6 +4368,38 @@ footer .foot > div:nth-child(2) ul a{
 @media(prefers-reduced-motion:reduce){[data-view="sponsors"] .sponsor-card,[data-view="sponsors"] .sponsor-photo{transition:none}}
 </style>
 
+
+<style id="groupd-sponsor-lightbox-size-fix">
+/* Enlarge the clicked sponsor image to fit the viewport instead of its
+   small intrinsic dimensions. Keep the full image visible without cropping. */
+.sponsor-lightbox {
+  padding: 18px !important;
+  box-sizing: border-box !important;
+}
+.sponsor-lightbox img,
+#sponsorLightboxImage {
+  display: block !important;
+  width: min(1200px, 94vw) !important;
+  height: min(86vh, 900px) !important;
+  max-width: 94vw !important;
+  max-height: 86vh !important;
+  object-fit: contain !important;
+  object-position: center !important;
+}
+@media (max-width: 600px) {
+  .sponsor-lightbox {
+    padding: 12px !important;
+  }
+  .sponsor-lightbox img,
+  #sponsorLightboxImage {
+    width: 94vw !important;
+    height: 82vh !important;
+    max-width: 94vw !important;
+    max-height: 82vh !important;
+  }
+}
+</style>
+
 </head>
 <body>
 <!-- ============ NAV ============ -->
