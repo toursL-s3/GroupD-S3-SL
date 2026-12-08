@@ -6739,13 +6739,31 @@ document.querySelectorAll(".reveal").forEach(function(el){ io.observe(el); });
   var list=document.getElementById("team-roster-list");
   var close=document.getElementById("team-roster-close");
   function safe(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
-  function openTeam(team){
-    if(!team)return;
-    title.textContent=team.ign||"TEAM";
-    crest.textContent=team.crest||String(team.ign||"T").charAt(0);
-    var players=team.players||[];
+  function openTeam(cardTeam){
+    if(!cardTeam)return;
+    /* The hero carousel keeps a startup snapshot. Resolve the current team from
+       window.TEAMS each time so Supabase roster edits are always reflected. */
+    var teams=Array.isArray(window.TEAMS)?window.TEAMS:[];
+    var teamId=cardTeam.sourceTeamId||cardTeam.teamId||cardTeam.id||"";
+    var team=teams.find(function(t){return t && teamId && String(t.id)===String(teamId);});
+    if(!team){
+      var wanted=String(cardTeam.ign||cardTeam.name||"").trim().toUpperCase();
+      team=teams.find(function(t){return t && String(t.name||"").trim().toUpperCase()===wanted;});
+    }
+    team=team||cardTeam;
+    var teamName=team.name||team.ign||cardTeam.ign||"TEAM";
+    title.textContent=teamName;
+    crest.textContent=team.badge||team.crest||String(team.code||cardTeam.crest||teamName).replace(/^TEAM\s+/i,"").charAt(0);
+    var players=Array.isArray(team.players)?team.players:(Array.isArray(cardTeam.players)?cardTeam.players:[]);
+    var roles=["EXP Lane","Jungler","Mid Lane","Gold Lane","Roamer"];
+    if(!players.length){
+      var code=String(team.code||teamName.replace(/^TEAM\s+/i,"")).trim();
+      players=roles.map(function(role,i){return {ign:"PLAYER "+code+" "+(i+1),role:role};});
+    }
     list.innerHTML=players.map(function(p,i){
-      return '<div class="team-roster-player"><span class="team-roster-number">'+String(i+1).padStart(2,"0")+'</span><span><strong>'+safe(p.ign)+'</strong></span><small>'+safe(p.role)+'</small></div>';
+      if(typeof p==="string")p={ign:p,role:roles[i]||"Player"};
+      p=p||{};
+      return '<div class="team-roster-player"><span class="team-roster-number">'+String(i+1).padStart(2,"0")+'</span><span><strong>'+safe(p.ign||p.name||("PLAYER "+(i+1)))+'</strong></span><small>'+safe(p.role||roles[i]||"Player")+'</small></div>';
     }).join("");
     modal.classList.add("open");
     modal.setAttribute("aria-hidden","false");
@@ -6755,12 +6773,20 @@ document.querySelectorAll(".reveal").forEach(function(el){ io.observe(el); });
   function closeTeam(){
     modal.classList.remove("open");
     modal.setAttribute("aria-hidden","true");
+    modal.removeAttribute("data-team-id");
     document.body.style.overflow="";
   }
   close.addEventListener("click",closeTeam);
   modal.addEventListener("click",function(e){if(e.target===modal)closeTeam();});
   document.addEventListener("keydown",function(e){if(e.key==="Escape"&&modal.classList.contains("open"))closeTeam();});
   window.openArenaTeamRoster=openTeam;
+  document.addEventListener("groupd-supabase-content-loaded",function(e){
+    if(!modal.classList.contains("open"))return;
+    var activeId=modal.getAttribute("data-team-id");
+    if(!activeId)return;
+    var active=(window.TEAMS||[]).find(function(t){return t && String(t.id)===activeId;});
+    if(active)openTeam({sourceTeamId:activeId,ign:active.name});
+  });
 })();
 </script>
 
