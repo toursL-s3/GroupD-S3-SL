@@ -274,7 +274,7 @@ function fillTeamSelects(){["matchA","matchB","playA","playB","standingTeam"].fo
 const ROSTER_ROLES=[{id:"playerExp",role:"EXP Lane"},{id:"playerJungler",role:"Jungler"},{id:"playerMid",role:"Mid Lane"},{id:"playerGold",role:"Gold Lane"},{id:"playerRoam",role:"Roamer"}];
 function defaultRoster(code){return ROSTER_ROLES.map((x,i)=>({ign:"PLAYER "+code+" "+(i+1),role:x.role}))}
 function rosterName(player){return typeof player==="string"?player:(player&&player.ign)||""}
-function editTeam(i){editingTeam=i;let t=data.teams[i];let players=Array.isArray(t.players)&&t.players.length?t.players:defaultRoster(t.code);$("teamEditor").hidden=false;$("teamEditorTitle").textContent="Edit "+t.code;$("teamCode").value=t.code;$("teamName").value=t.name;$("teamLogo").value=t.logo||"";$("teamColor").value=t.color||"#244ce2";$("teamBadge").value=t.badge||t.code;$("teamDesc").value=t.description||"";ROSTER_ROLES.forEach((r,k)=>$(r.id).value=rosterName(players[k])||("PLAYER "+t.code+" "+(k+1)));$("teamEditor").scrollIntoView({behavior:"smooth",block:"start"})}
+function editTeam(i){editingTeam=i;let t=data.teams[i];let players=Array.isArray(t.players)&&t.players.length?t.players:defaultRoster(t.code);$("teamEditor").hidden=false;$("teamEditorTitle").textContent="Edit "+t.code;$("teamCode").value=t.code;$("teamName").value=t.name;$("teamLogo").value=t.logo||"";$("teamColor").value=t.color||"#244ce2";$("teamBadge").value=t.badge||t.code;$("teamDesc").value=t.description||"";ROSTER_ROLES.forEach((r,k)=>$(r.id).value=rosterName(players[k])||("PLAYER "+t.code+" "+(k+1)));$("teamEditor").scrollIntoView({behavior:"auto",block:"start"})}
 $("addTeam").onclick=()=>{editingTeam=-1;$("teamEditor").hidden=false;$("teamEditorTitle").textContent="Tambah tim";["teamCode","teamName","teamLogo","teamBadge","teamDesc"].forEach(id=>$(id).value="");$("teamColor").value="#244ce2";ROSTER_ROLES.forEach((r,k)=>$(r.id).value="PLAYER "+(k+1))};
 $("teamSave").onclick=()=>{let code=$("teamCode").value.trim().toUpperCase();let t={code:code,name:$("teamName").value.trim(),logo:$("teamLogo").value.trim(),color:$("teamColor").value,badge:$("teamBadge").value.trim(),description:$("teamDesc").value.trim(),players:ROSTER_ROLES.map(r=>({ign:$(r.id).value.trim(),role:r.role}))};if(!t.code||!t.name)return status("Kode dan nama tim wajib diisi.","err");if(editingTeam<0)data.teams.push(t);else{t.players=t.players.map((p,i)=>({ ...((data.teams[editingTeam].players||[])[i]||{}),...p }));data.teams[editingTeam]=t}$("teamEditor").hidden=true;render();scheduleAutoSave()};
 $("teamCancel").onclick=()=>{$("teamEditor").hidden=true};
@@ -332,7 +332,7 @@ function editMatch(i){
  $("scoreB").value=m.scoreB??"";
  $("matchStatus").value=["UPCOMING","LIVE","COMPLETED"].includes(m.status)?m.status:"UPCOMING";
  $("matchNote").value=m.note||"";
- $("matchEditor").scrollIntoView({behavior:"smooth",block:"start"});
+ $("matchEditor").scrollIntoView({behavior:"auto",block:"start"});
 }
 $("addMatch").onclick=()=>editMatch(-1);
 $("matchCancel").onclick=()=>$("matchEditor").hidden=true;
@@ -363,11 +363,11 @@ $("matchSave").onclick=()=>{
  scheduleAutoSave();
 };
 function renderStandings(){$("standingList").innerHTML="";data.standings.forEach((m,i)=>$("standingList").append(listItem(m.group+" · "+m.team+" · "+m.points+" poin","M "+m.played+" | W "+m.won+" | D "+m.draw+" | L "+m.lost,()=>editStanding(i),()=>{data.standings.splice(i,1);render()})))}
-function editStanding(i){editingStanding=i;let m=data.standings[i]||{};$("standingEditor").hidden=false;["Group","Played","Won","Draw","Lost","Diff","Points"].forEach(k=>{let id="standing"+k;$(id).value=m[k.toLowerCase()]??(k==="Group"?"GROUP A":"")});$("standingTeam").value=m.team||data.teams[0]?.code;$("standingEditor").scrollIntoView({behavior:"smooth"})}
+function editStanding(i){editingStanding=i;let m=data.standings[i]||{};$("standingEditor").hidden=false;["Group","Played","Won","Draw","Lost","Diff","Points"].forEach(k=>{let id="standing"+k;$(id).value=m[k.toLowerCase()]??(k==="Group"?"GROUP A":"")});$("standingTeam").value=m.team||data.teams[0]?.code;$("standingEditor").scrollIntoView({behavior:"auto"})}
 $("addStanding").onclick=()=>editStanding(-1);$("standingCancel").onclick=()=>$("standingEditor").hidden=true;
 $("standingSave").onclick=()=>{let m={group:$("standingGroup").value,team:$("standingTeam").value,played:+$("standingPlayed").value,won:+$("standingWon").value,draw:+$("standingDraw").value,lost:+$("standingLost").value,diff:+$("standingDiff").value,points:+$("standingPoints").value};if(editingStanding<0)data.standings.push(m);else data.standings[editingStanding]=m;$("standingEditor").hidden=true;render();scheduleAutoSave()};
 function renderPlayoff(){$("playoffList").innerHTML="";data.playoff.forEach((m,i)=>$("playoffList").append(listItem(m.round+" · "+m.teamA+" vs "+m.teamB,(m.date||"Belum dijadwalkan")+" · "+m.status,()=>editPlayoff(i),()=>{data.playoff.splice(i,1);render()})))}
-function editPlayoff(i){editingPlayoff=i;let m=data.playoff[i]||{};$("playoffEditor").hidden=false;$("playRound").value=m.round||"";$("playDate").value=m.date||"";$("playA").value=m.teamA||data.teams[0]?.code;$("playB").value=m.teamB||data.teams[1]?.code;$("playScoreA").value=m.scoreA??"";$("playScoreB").value=m.scoreB??"";$("playStatus").value=m.status||"UPCOMING";$("playoffEditor").scrollIntoView({behavior:"smooth"})}
+function editPlayoff(i){editingPlayoff=i;let m=data.playoff[i]||{};$("playoffEditor").hidden=false;$("playRound").value=m.round||"";$("playDate").value=m.date||"";$("playA").value=m.teamA||data.teams[0]?.code;$("playB").value=m.teamB||data.teams[1]?.code;$("playScoreA").value=m.scoreA??"";$("playScoreB").value=m.scoreB??"";$("playStatus").value=m.status||"UPCOMING";$("playoffEditor").scrollIntoView({behavior:"auto"})}
 $("addPlayoff").onclick=()=>editPlayoff(-1);$("playCancel").onclick=()=>$("playoffEditor").hidden=true;
 $("playSave").onclick=()=>{let m={round:$("playRound").value,date:$("playDate").value,teamA:$("playA").value,teamB:$("playB").value,scoreA:$("playScoreA").value===""?null:+$("playScoreA").value,scoreB:$("playScoreB").value===""?null:+$("playScoreB").value,status:$("playStatus").value};if(editingPlayoff<0)data.playoff.push(m);else data.playoff[editingPlayoff]=m;$("playoffEditor").hidden=true;render();scheduleAutoSave()};
 async function loadContent(){
