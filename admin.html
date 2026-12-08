@@ -72,6 +72,14 @@ input,textarea,select{width:100%;border:1px solid #d5def1;padding:11px 12px;back
  #matchEditor .actions .btn{width:100%}
 }
 </style>
+
+<style id="team-delete-style">
+.team-delete-btn{color:#a42b42!important;border-color:#e7b9c1!important;background:#fff!important}
+.team-delete-btn:hover{background:#fff1f2!important}
+#teamList .item .row{display:flex;gap:8px;align-items:center}
+@media(max-width:560px){#teamList .item .row{flex-direction:column;align-items:stretch}#teamList .item .row button{width:100%}}
+</style>
+
 </head>
 <body>
 
@@ -327,7 +335,45 @@ function render(){
  $("miniTeams").innerHTML="";data.teams.forEach(t=>{let el=document.createElement("div");el.className="team";if(t.logo){let im=document.createElement("img");im.src=t.logo;im.alt="";el.append(im)}let tx=document.createElement("span");tx.textContent=t.code;el.append(tx);$("miniTeams").append(el)});
  renderTeams();renderMatches();renderScheduleDays();renderStandings();renderPlayoff();renderSponsors();fillTeamSelects();renderRoundRobinBuilder();hydrate();
 }
-function renderTeams(){$("teamList").innerHTML="";data.teams.forEach((t,i)=>{let el=document.createElement("div");el.className="item";let im=document.createElement("img");im.className="thumb";im.src=t.logo||"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='54' height='54'%3E%3Crect width='100%25' height='100%25' fill='%23e8edfb'/%3C/svg%3E";let info=document.createElement("div");let b=document.createElement("strong");b.textContent=t.code+" · "+t.name;let sm=document.createElement("small");sm.textContent=t.logo||"Logo belum dipasang";info.append(b,sm);let btn=document.createElement("button");btn.textContent="Edit";btn.onclick=()=>editTeam(i);el.append(im,info,btn);$("teamList").append(el)})}
+function renderTeams(){
+ $("teamList").innerHTML="";
+ data.teams.forEach((t,i)=>{
+  let el=document.createElement("div");el.className="item";
+  let im=document.createElement("img");im.className="thumb";
+  im.src=t.logo||"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='54' height='54'%3E%3Crect width='100%25' height='100%25' fill='%23e8edfb'/%3E%3C/svg%3E";
+  let info=document.createElement("div");let b=document.createElement("strong");b.textContent=t.code+" · "+t.name;
+  let sm=document.createElement("small");sm.textContent=t.logo||"Logo belum dipasang";info.append(b,sm);
+  let actions=document.createElement("div");actions.className="row";
+  let edit=document.createElement("button");edit.textContent="Edit";edit.onclick=()=>editTeam(i);
+  let del=document.createElement("button");del.textContent="Hapus";del.className="team-delete-btn";del.type="button";
+  del.style.color="#a42b42";del.style.borderColor="#e8b8c0";del.onclick=()=>deleteTeam(i);
+  actions.append(edit,del);el.append(im,info,actions);$("teamList").append(el);
+ });
+}
+function deleteTeam(index){
+ const team=data.teams[index];if(!team)return;
+ const code=team.code;
+ const matchCount=data.schedule.filter(m=>m.teamA===code||m.teamB===code).length;
+ const standingCount=data.standings.filter(m=>m.team===code).length;
+ const playoffCount=data.playoff.filter(m=>m.teamA===code||m.teamB===code).length;
+ const warning="HAPUS TIM "+code+" · "+team.name+"?\n\n"+
+  "Tim ini akan dihapus dari daftar peserta."+
+  (matchCount?"\n• "+matchCount+" pertandingan terkait akan ikut dihapus.":"")+
+  (standingCount?"\n• "+standingCount+" data klasemen terkait akan ikut dihapus.":"")+
+  (playoffCount?"\n• "+playoffCount+" pertandingan playoff terkait akan ikut dihapus.":"")+
+  "\n\nTindakan ini tidak dapat dibatalkan.";
+ if(!confirm(warning))return;
+ data.teams.splice(index,1);
+ data.schedule=data.schedule.filter(m=>m.teamA!==code&&m.teamB!==code);
+ data.standings=data.standings.filter(m=>m.team!==code);
+ data.playoff=data.playoff.filter(m=>m.teamA!==code&&m.teamB!==code);
+ if(Array.isArray(data.scheduleParticipants))data.scheduleParticipants=data.scheduleParticipants.filter(c=>c!==code);
+ if(editingTeam===index){$("teamEditor").hidden=true;editingTeam=-1;}
+ else if(editingTeam>index)editingTeam--;
+ render();
+ scheduleAutoSave();
+ status("Tim "+code+" berhasil dihapus. Data jadwal, klasemen, dan playoff terkait juga dibersihkan.","ok");
+}
 function fillTeamSelects(){
  ["matchA","matchB","playA","playB","standingTeam","rrTeam1","rrTeam2","rrTeam3","rrTeam4","rrTeam5","rrTeam6","rrTeam7","rrTeam8"].forEach(id=>{
   let s=$(id);if(!s)return;let old=s.value;s.innerHTML="";
