@@ -8096,10 +8096,12 @@ footer .legal-co{margin-top:14px}
         var scoreA = m.scoreA == null || m.scoreA === "" ? 0 : m.scoreA;
         var scoreB = m.scoreB == null || m.scoreB === "" ? 0 : m.scoreB;
         var score = '<b class="schedule-score">' + esc(scoreA) + ' - ' + esc(scoreB) + '</b>';
+        var dateTimeRow = status === "COMPLETED" ? "" :
+          '<div class="schedule-inline-datetime"><span class="schedule-inline-date">▣ ' + esc(matchDateText) +
+          '</span><span class="schedule-inline-time">◷ ' + esc(matchTimeText) + ' SLT</span></div>';
         return '<article class="schedule-match"><div class="schedule-match-head"><span>' +
           esc(matchHeading(m, entry.index)) + '</span><b>' + esc(status) + '</b></div>' +
-          '<div class="schedule-inline-datetime"><span class="schedule-inline-date">▣ ' + esc(matchDateText) +
-          '</span><span class="schedule-inline-time">◷ ' + esc(matchTimeText) + ' SLT</span></div>' +
+          dateTimeRow +
           '<div class="schedule-match-body">' +
           teamSide(m.teamA) + '<strong class="schedule-vs schedule-vs-score"><span>VS</span>' + score + '</strong>' + teamSide(m.teamB) + '</div>' +
           (m.note ? '<p class="schedule-match-note">' + esc(m.note) + '</p>' : "") + '</article>';
