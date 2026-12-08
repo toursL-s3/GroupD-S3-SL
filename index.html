@@ -4312,6 +4312,30 @@ footer .foot > div:nth-child(2) ul a{
 }
 </style>
 
+
+<style id="groupd-sponsor-album-style">
+[data-view="sponsors"] .sponsor-album{min-height:100vh;padding:130px 0 100px;background:radial-gradient(ellipse at 80% 0%,rgba(47,87,255,.16),transparent 42%),linear-gradient(180deg,#fff 0%,#F4F7FD 45%,#E7EDF9 100%)}
+[data-view="sponsors"] .sponsor-head{display:flex;align-items:end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:38px}
+[data-view="sponsors"] .sponsor-head h1{font-size:clamp(42px,7vw,76px);margin:12px 0;color:#0A1033}
+[data-view="sponsors"] .sponsor-head p{max-width:600px;color:#56618A;font-size:17px}
+[data-view="sponsors"] .sponsor-count{font:700 12px "Chakra Petch",sans-serif;letter-spacing:.16em;color:#0020AE;border:1px solid rgba(0,32,174,.16);background:#fff;padding:12px 16px}
+[data-view="sponsors"] .sponsor-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+[data-view="sponsors"] .sponsor-card{background:#fff;border:1px solid rgba(0,32,174,.14);box-shadow:0 16px 40px rgba(10,16,51,.07);overflow:hidden;transition:transform .25s,border-color .25s,box-shadow .25s;min-width:0}
+[data-view="sponsors"] .sponsor-card:hover{transform:translateY(-4px);border-color:#2F57FF;box-shadow:0 22px 48px rgba(0,32,174,.14)}
+[data-view="sponsors"] .sponsor-photo{width:100%;aspect-ratio:4/3;object-fit:cover;background:linear-gradient(145deg,#0D1E8C,#050B36);cursor:zoom-in}
+[data-view="sponsors"] .sponsor-card-body{padding:19px 20px 22px}
+[data-view="sponsors"] .sponsor-card h2{font-size:21px;margin:0 0 7px;color:#0A1033}
+[data-view="sponsors"] .sponsor-card p{font-size:14px;color:#56618A;line-height:1.65}
+[data-view="sponsors"] .sponsor-empty{padding:54px 24px;text-align:center;border:1px dashed rgba(0,32,174,.25);background:#fff;color:#56618A}
+[data-view="sponsors"] .sponsor-empty strong{display:block;font:700 20px "Chakra Petch",sans-serif;color:#0A1033;margin-bottom:8px}
+.sponsor-lightbox{position:fixed;inset:0;z-index:2147483647;background:rgba(3,8,35,.94);display:none;align-items:center;justify-content:center;padding:24px}
+.sponsor-lightbox.open{display:flex}
+.sponsor-lightbox img{max-width:min(1100px,94vw);max-height:84vh;object-fit:contain;box-shadow:0 25px 80px #0008}
+.sponsor-lightbox button{position:absolute;top:18px;right:20px;width:46px;height:46px;border:1px solid #ffffff66;background:#ffffff18;color:#fff;font-size:30px;cursor:pointer}
+@media(max-width:900px){[data-view="sponsors"] .sponsor-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){[data-view="sponsors"] .sponsor-album{padding:105px 0 70px}[data-view="sponsors"] .sponsor-grid{grid-template-columns:1fr;gap:14px}[data-view="sponsors"] .sponsor-head{margin-bottom:24px}[data-view="sponsors"] .sponsor-card-body{padding:15px 16px 18px}}
+</style>
+
 </head>
 <body>
 <!-- ============ NAV ============ -->
@@ -4328,6 +4352,7 @@ footer .foot > div:nth-child(2) ul a{
       <li><a href="/prize-pool" data-page="prizepool">PRIZE POOL</a></li>
       <li><a href="/top-mvp" data-page="topmvp">TOP MVP</a></li>
       <li><a href="/top-savage" data-page="topsavage">TOP SAVAGE</a></li>
+      <li><a href="/sponsors" data-page="sponsors">ALBUM SPONSOR</a></li>
     </ul>
     <div class="nav-right">
       <a href="#join" class="nav-ig" data-link="instagram" aria-label="Arena on Instagram"><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2ZM12 0C8.7 0 8.3 0 7.1.1 2.7.3.3 2.7.1 7.1 0 8.3 0 8.7 0 12s0 3.7.1 4.9c.2 4.4 2.6 6.8 7 7 1.2.1 1.6.1 4.9.1s3.7 0 4.9-.1c4.4-.2 6.8-2.6 7-7 .1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.2-4.4-2.6-6.8-7-7C15.7 0 15.3 0 12 0Zm0 5.8a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4ZM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm6.4-11.8a1.4 1.4 0 1 0 0 2.9 1.4 1.4 0 0 0 0-2.9Z"/></svg><span>@watchvizion</span></a>
@@ -5786,6 +5811,25 @@ footer .foot > div:nth-child(2) ul a{
 
 </div>
 <!-- ============ FOOTER ============ -->
+
+<div class="view" data-view="sponsors" hidden>
+  <main class="sponsor-album">
+    <div class="wrap">
+      <header class="sponsor-head">
+        <div><div class="eyebrow">OUR PARTNERS · GROUP D SL3</div><h1>ALBUM <em>SPONSOR</em></h1><p>Apresiasi untuk para sponsor dan partner yang telah mendukung perjalanan GROUP D SL3 Tournament Season 3.</p></div>
+        <div class="sponsor-count" id="sponsorCount">0 FOTO SPONSOR</div>
+      </header>
+      <div class="sponsor-grid" id="sponsorGallery">
+        <div class="sponsor-empty" style="grid-column:1/-1"><strong>THANK YOU, SPONSORS</strong>Galeri foto sponsor akan ditampilkan di sini.</div>
+      </div>
+    </div>
+  </main>
+</div>
+<div class="sponsor-lightbox" id="sponsorLightbox" role="dialog" aria-modal="true" aria-label="Foto sponsor diperbesar">
+  <button type="button" id="sponsorLightboxClose" aria-label="Tutup">&times;</button>
+  <img id="sponsorLightboxImage" src="" alt="Foto sponsor">
+</div>
+
 <footer>
   <div class="wrap">
     <div class="foot">
@@ -5807,6 +5851,7 @@ footer .foot > div:nth-child(2) ul a{
           <li><a href="/prize-pool">PRIZE POOL</a></li>
           <li><a href="/top-mvp">TOP MVP</a></li>
           <li><a href="/top-savage">TOP SAVAGE</a></li>
+          <li><a href="/sponsors">ALBUM SPONSOR</a></li>
         </ul>
       </div>
       <div>
@@ -6508,9 +6553,9 @@ document.querySelectorAll(".reveal").forEach(function(el){ io.observe(el); });
    happens without a reload. Old links (/#cup, /#teams, /#journey ...) move to the page's own address. ===== */
 (function(){
   var views=[].slice.call(document.querySelectorAll(".view"));
-  var PATH={home:"/",jadwal:"/jadwal",klasemen:"/klasemen",playoff:"/playoff",peraturan:"/peraturan",prizepool:"/prize-pool",topmvp:"/top-mvp",topsavage:"/top-savage",teams:"/teams",results:"/results",cup:"/cup",lens:"/lens",statement:"/arena-cup-statement"};
-  var TOP={home:"top",jadwal:"jadwal",klasemen:"klasemen",playoff:"playoff",peraturan:"peraturan",prizepool:"prizepool",topmvp:"topmvp",topsavage:"topsavage",teams:"teams",results:"journey",cup:"cup",lens:"lens",statement:"statement"};
-  var TITLE={"home": "Arena Esports | Mobile Legends: Bang Bang", "cup": "ARENA Championship Season 1 | LKR 300,000 first place prize | Arena Esports", "lens": "ARENA Stats | Arena Esports", "teams": "Teams | Arena Esports", "results": "Results | Arena Esports", "jadwal":"Jadwal | ARENA", "klasemen":"Klasemen | ARENA", "playoff":"Playoff | ARENA", "peraturan":"Peraturan | ARENA", "prizepool":"Prize Pool | ARENA", "topmvp":"Top MVP | GROUP D SL3", "topsavage":"Top Savage | GROUP D SL3", "statement": "Statement on ARENA Championship Season 1 | Arena Esports"};
+  var PATH={home:"/",jadwal:"/jadwal",klasemen:"/klasemen",playoff:"/playoff",peraturan:"/peraturan",prizepool:"/prize-pool",topmvp:"/top-mvp",topsavage:"/top-savage",sponsors:"/sponsors",teams:"/teams",results:"/results",cup:"/cup",lens:"/lens",statement:"/arena-cup-statement"};
+  var TOP={home:"top",jadwal:"jadwal",klasemen:"klasemen",playoff:"playoff",peraturan:"peraturan",prizepool:"prizepool",topmvp:"topmvp",topsavage:"topsavage",sponsors:"sponsors",teams:"teams",results:"journey",cup:"cup",lens:"lens",statement:"statement"};
+  var TITLE={"home": "Arena Esports | Mobile Legends: Bang Bang", "cup": "ARENA Championship Season 1 | LKR 300,000 first place prize | Arena Esports", "lens": "ARENA Stats | Arena Esports", "teams": "Teams | Arena Esports", "results": "Results | Arena Esports", "jadwal":"Jadwal | ARENA", "klasemen":"Klasemen | ARENA", "playoff":"Playoff | ARENA", "peraturan":"Peraturan | ARENA", "prizepool":"Prize Pool | ARENA", "topmvp":"Top MVP | GROUP D SL3", "topsavage":"Top Savage | GROUP D SL3", "sponsors":"Album Sponsor | GROUP D SL3", "statement": "Statement on ARENA Championship Season 1 | Arena Esports"};
   var alias={home:"top",results:"journey",tryouts:"join"};
   var root=document.documentElement;
   function viewOf(id){ var el=id&&document.getElementById(id); var v=el&&el.closest(".view"); return v?v.dataset.view:null; }
@@ -8415,6 +8460,45 @@ footer .legal-co{margin-top:14px}
     });
   }
 
+
+  function renderSponsorGallery(items) {
+    var root = document.getElementById("sponsorGallery");
+    var count = document.getElementById("sponsorCount");
+    if (!root) return;
+    items = Array.isArray(items) ? items.filter(function(x){return x && x.image;}) : [];
+    if (count) count.textContent = items.length + " FOTO SPONSOR";
+    if (!items.length) {
+      root.innerHTML = '<div class="sponsor-empty" style="grid-column:1/-1"><strong>THANK YOU, SPONSORS</strong>Foto sponsor akan segera ditampilkan. Terima kasih atas dukungan Anda untuk GROUP D SL3.</div>';
+      return;
+    }
+    root.innerHTML = items.map(function(item, index) {
+      var card = '<article class="sponsor-card"><img class="sponsor-photo" src="' + esc(item.image) + '" alt="' + esc(item.name || ("Sponsor " + (index+1))) + '" loading="lazy" data-sponsor-full="' + esc(item.image) + '"><div class="sponsor-card-body"><h2>' + esc(item.name || ("SPONSOR " + (index+1))) + '</h2><p>' + esc(item.caption || "Terima kasih atas dukungan Anda untuk GROUP D SL3.") + '</p>';
+      if (item.link && /^https?:\/\//i.test(item.link)) card += '<a class="more-link" href="' + esc(item.link) + '" target="_blank" rel="noopener">KUNJUNGI SPONSOR →</a>';
+      return card + '</div></article>';
+    }).join("");
+  }
+  document.addEventListener("click", function(event) {
+    var image = event.target.closest(".sponsor-photo");
+    if (!image) return;
+    var modal = document.getElementById("sponsorLightbox");
+    var full = document.getElementById("sponsorLightboxImage");
+    if (!modal || !full) return;
+    full.src = image.getAttribute("data-sponsor-full") || image.src;
+    modal.classList.add("open");
+  });
+  function closeSponsorLightbox() {
+    var modal = document.getElementById("sponsorLightbox");
+    var full = document.getElementById("sponsorLightboxImage");
+    if (modal) modal.classList.remove("open");
+    if (full) full.src = "";
+  }
+  document.addEventListener("click", function(event) {
+    if (event.target.id === "sponsorLightboxClose" || event.target.id === "sponsorLightbox") closeSponsorLightbox();
+  });
+  document.addEventListener("keydown", function(event) {
+    if (event.key === "Escape") closeSponsorLightbox();
+  });
+
   async function load() {
     if (!client) return;
     try {
@@ -8430,6 +8514,7 @@ footer .legal-co{margin-top:14px}
       renderPlayoff(content.playoff);
       renderPrizes(content.prizes);
       renderHome(content.home);
+      renderSponsorGallery(content.sponsorsGallery);
 
       document.dispatchEvent(new CustomEvent("groupd-supabase-content-loaded", {detail:content}));
     } catch (error) {
