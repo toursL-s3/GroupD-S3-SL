@@ -6727,7 +6727,7 @@ document.querySelectorAll(".reveal").forEach(function(el){ io.observe(el); });
   <div class="team-roster-box" role="dialog" aria-modal="true" aria-labelledby="team-roster-title">
     <button class="team-roster-close" id="team-roster-close" type="button" aria-label="Tutup">&times;</button>
     <div class="team-roster-head">
-      <div class="team-roster-crest" id="team-roster-crest">A</div>
+      <div class="team-roster-crest" id="team-roster-crest" aria-label="Logo tim">A</div>
       <div class="team-roster-kicker">OFFICIAL TEAM ROSTER</div>
       <h2 id="team-roster-title">TEAM ALPHA</h2>
       <p>GROUP D ESPORTS · MLBB</p>
@@ -6736,6 +6736,12 @@ document.querySelectorAll(".reveal").forEach(function(el){ io.observe(el); });
     <div class="team-roster-footer">DISCIPLINE · UNITY · PROGRESS · VICTORY</div>
   </div>
 </div>
+
+<style id="team-roster-live-logo-style">
+#team-roster-crest{overflow:hidden;}
+#team-roster-crest img{width:100%;height:100%;object-fit:contain;display:block;padding:5px;clip-path:none;background:transparent;}
+#team-roster-crest.has-team-logo{background:transparent;}
+</style>
 <script id="arena-team-roster-popup-script">
 (function(){
   var modal=document.getElementById("team-roster-modal");
@@ -6759,7 +6765,25 @@ document.querySelectorAll(".reveal").forEach(function(el){ io.observe(el); });
     team=team||cardTeam;
     var teamName=team.name||team.ign||cardTeam.ign||"TEAM";
     title.textContent=teamName;
-    crest.textContent=team.badge||team.crest||String(team.code||cardTeam.crest||teamName).replace(/^TEAM\s+/i,"").charAt(0);
+    /* Match the popup crest to the logo saved for this team in Admin > TIM. */
+    var logo=(typeof window.teamLogoSrc==="function" ? window.teamLogoSrc(team) : "") ||
+      team.logo || team.logoUrl || team.crestImage || team.badgeImage || "";
+    crest.classList.remove("has-team-logo");
+    crest.textContent="";
+    if(logo){
+      var crestImg=document.createElement("img");
+      crestImg.src=logo;
+      crestImg.alt=(teamName||"Team")+" logo";
+      crestImg.onerror=function(){
+        crest.classList.remove("has-team-logo");
+        crest.textContent=team.badge||team.crest||String(team.code||teamName).replace(/^TEAM\\s+/i,"").charAt(0);
+      };
+      crest.classList.add("has-team-logo");
+      crest.appendChild(crestImg);
+    }else{
+      crest.textContent=team.badge||team.crest||String(team.code||cardTeam.crest||teamName).replace(/^TEAM\\s+/i,"").charAt(0);
+    }
+    if(team.id) modal.setAttribute("data-team-id",String(team.id));
     var players=Array.isArray(team.players)?team.players:(Array.isArray(cardTeam.players)?cardTeam.players:[]);
     var roles=["EXP Lane","Jungler","Mid Lane","Gold Lane","Roamer"];
     if(!players.length){
