@@ -4481,6 +4481,28 @@ footer .foot > div:nth-child(2) ul a{
 }
 </style>
 
+
+<style id="groupd-sponsor-footer-spacing-fix">
+/* Pull the site footer directly under the pink sponsor ticker on the
+   Sponsors page; remove the unused full-viewport blank area. */
+.view[data-view="sponsors"] .sponsor-album {
+  min-height: 0 !important;
+  padding-bottom: 18px !important;
+}
+.view[data-view="sponsors"] .sponsor-pinkband {
+  margin-bottom: 4px !important;
+}
+@media (max-width: 560px) {
+  .view[data-view="sponsors"] .sponsor-album {
+    min-height: 0 !important;
+    padding-bottom: 10px !important;
+  }
+  .view[data-view="sponsors"] .sponsor-pinkband {
+    margin-bottom: 0 !important;
+  }
+}
+</style>
+
 </head>
 <body>
 <!-- ============ NAV ============ -->
