@@ -4460,6 +4460,27 @@ footer .foot > div:nth-child(2) ul a{
 }
 </style>
 
+
+<style id="groupd-sponsor-pinkband-spacing">
+/* Sponsor page: retain the TEAM page's pink animated ticker, with spacing
+   tuned for the sponsor gallery section only. */
+[data-view="sponsors"] .sponsor-pinkband {
+  margin: 34px 0 22px !important;
+  padding: 28px 0 !important;
+  overflow: visible !important;
+}
+[data-view="sponsors"] .sponsor-pinkband .k-band {
+  margin-left: -4vw;
+  margin-right: -4vw;
+}
+@media (max-width: 560px) {
+  [data-view="sponsors"] .sponsor-pinkband {
+    margin: 24px 0 16px !important;
+    padding: 20px 0 !important;
+  }
+}
+</style>
+
 </head>
 <body>
 <!-- ============ NAV ============ -->
@@ -5946,7 +5967,13 @@ footer .foot > div:nth-child(2) ul a{
       <div class="sponsor-grid" id="sponsorGallery">
         <div class="sponsor-empty" style="grid-column:1/-1"><strong>OUR PARTNERS</strong>Foto sponsor akan ditampilkan di sini.</div>
       </div>
-      <div class="sponsor-thanks"><span class="sponsor-thanks-mark">✦</span><div><strong>BUILT TOGETHER.</strong><p>Terima kasih kepada seluruh sponsor dan partner yang telah menjadi bagian dari perjalanan GROUP D SL3.</p></div><span class="sponsor-thanks-tag">GROUP D · SEASON 3</span></div>
+      <!-- Pink sponsor running text, matching the TEAM page band -->
+      <div class="kinetic pinkband sponsor-pinkband" aria-hidden="true">
+        <div class="k-band">
+          <div class="k-row"><div class="k-track"><span>SPONSOR BY</span><span>BAGUS N</span><span>KO M•C</span><span>KO FERNANDOS</span><span>SPONSOR BY</span><span>BAGUS N</span><span>KO M•C</span><span>KO FERNANDOS</span><span>SPONSOR BY</span><span>BAGUS N</span><span>KO M•C</span><span>KO FERNANDOS</span></div></div>
+          <div class="k-row rev"><div class="k-track"><span>SPONSOR BY</span><span>BAGUS N</span><span>KO M•C</span><span>KO FERNANDOS</span><span>SPONSOR BY</span><span>BAGUS N</span><span>KO M•C</span><span>KO FERNANDOS</span><span>SPONSOR BY</span><span>BAGUS N</span><span>KO M•C</span><span>KO FERNANDOS</span></div></div>
+        </div>
+      </div>
     </div>
   </main>
 </div>
