@@ -157,9 +157,25 @@ input,textarea,select{width:100%;border:1px solid #d5def1;padding:11px 12px;back
 </section>
 <section class="tab" id="tab-schedule">
   <div class="heading"><div><div class="eyebrow">MATCH CENTER</div><h1>Jadwal pertandingan</h1><p>Atur waktu, grup, lawan, dan hasil pertandingan.</p></div><button class="btn" id="addMatch">+ Tambah pertandingan</button></div>
+  <div class="panel" id="roundRobinBuilderPanel">
+    <h2>Atur 8 peserta · 7 hari · 28 pertandingan</h2>
+    <p class="sub">Pilih sendiri 8 tim dari menu TIM. Sistem akan membuat 4 pertandingan per hari selama 7 hari, sehingga setiap tim bertemu semua lawan satu kali. Setelah dibuat, pasangan pertandingan tetap bisa diedit satu per satu di daftar jadwal.</p>
+    <div class="formgrid" id="roundRobinTeamPicker">
+      <div class="field"><label>Peserta 1</label><select id="rrTeam1"></select></div>
+      <div class="field"><label>Peserta 2</label><select id="rrTeam2"></select></div>
+      <div class="field"><label>Peserta 3</label><select id="rrTeam3"></select></div>
+      <div class="field"><label>Peserta 4</label><select id="rrTeam4"></select></div>
+      <div class="field"><label>Peserta 5</label><select id="rrTeam5"></select></div>
+      <div class="field"><label>Peserta 6</label><select id="rrTeam6"></select></div>
+      <div class="field"><label>Peserta 7</label><select id="rrTeam7"></select></div>
+      <div class="field"><label>Peserta 8</label><select id="rrTeam8"></select></div>
+    </div>
+    <div class="actions"><button class="btn" id="generateRoundRobin" type="button">Buat 28 pertandingan</button></div>
+    <small class="footerhint">Catatan: membuat jadwal baru akan mengganti daftar pertandingan yang sekarang. Data tim dan roster tidak dihapus.</small>
+  </div>
   <div class="panel" id="scheduleDaysPanel">
     <h2>Tanggal &amp; jam setiap hari</h2>
-    <p class="sub">Atur tanggal dan jam untuk Hari 1 sampai Hari 11. Informasi akan tampil di bagian atas setiap kotak pertandingan, tepat di samping kode pertandingan.</p>
+    <p class="sub">Atur tanggal dan jam untuk Hari 1 sampai Hari 7. Informasi akan tampil di bagian atas setiap kotak pertandingan, tepat di samping kode pertandingan.</p>
     <div id="scheduleDaysEditor" class="schedule-days-admin"></div>
   </div>
   <div class="panel"><div id="matchList" class="list"></div></div>
@@ -170,8 +186,7 @@ input,textarea,select{width:100%;border:1px solid #d5def1;padding:11px 12px;back
       <div class="field"><label>Hari pertandingan</label><select id="matchDay">
         <option value="1">HARI 1</option><option value="2">HARI 2</option><option value="3">HARI 3</option>
         <option value="4">HARI 4</option><option value="5">HARI 5</option><option value="6">HARI 6</option>
-        <option value="7">HARI 7</option><option value="8">HARI 8</option><option value="9">HARI 9</option>
-        <option value="10">HARI 10</option><option value="11">HARI 11</option>
+        <option value="7">HARI 7</option>
       </select></div>
       <div class="field"><label>Label pertandingan kiri atas</label><input id="matchGroup" placeholder="G1 · GROUP A · BO3"></div>
       <div class="field"><label>Label kanan atas / wasit</label><input id="matchReferee" placeholder="WASIT 1"></div>
@@ -275,7 +290,7 @@ const DEFAULT={
   {code:"B4",name:"TEAM B4",badge:"B4",logo:"",color:"#bb6637",description:"MLBB ESPORTS"},
   {code:"B5",name:"TEAM B5",badge:"B5",logo:"",color:"#477fae",description:"MLBB ESPORTS"}
  ],
- sponsorsGallery:[],schedule:[],scheduleDays:Object.fromEntries(Array.from({length:11},(_,i)=>[String(i+1),{date:"",time:""}])),standings:[],playoff:[],
+ sponsorsGallery:[],schedule:[],scheduleParticipants:[],scheduleDays:Object.fromEntries(Array.from({length:7},(_,i)=>[String(i+1),{date:"",time:""}])),standings:[],playoff:[],
  prizes:{currency:"LKR",first:300000,second:200000,third:100000,savage:20000,mvp:20000,firstLabel:"CHAMPION",secondLabel:"RUNNER UP",thirdLabel:"3RD PLACE"},
  settings:{siteName:"GROUP D SL3",logo:"",primaryColor:"#244ce2",backgroundColor:"#0b1555"}
 };
@@ -295,10 +310,18 @@ function render(){
  $("statTeams").textContent=data.teams.length;$("statPrize").textContent=(data.prizes.currency||"LKR")+" "+Number(data.prizes.first||0).toLocaleString("en-US");$("statMatches").textContent=data.schedule.length;$("statApi").textContent="SUPABASE";
  $("previewTitle").textContent=data.home.title;$("previewDesc").textContent=data.home.description;
  $("miniTeams").innerHTML="";data.teams.forEach(t=>{let el=document.createElement("div");el.className="team";if(t.logo){let im=document.createElement("img");im.src=t.logo;im.alt="";el.append(im)}let tx=document.createElement("span");tx.textContent=t.code;el.append(tx);$("miniTeams").append(el)});
- renderTeams();renderMatches();renderScheduleDays();renderStandings();renderPlayoff();renderSponsors();fillTeamSelects();hydrate();
+ renderTeams();renderMatches();renderScheduleDays();renderStandings();renderPlayoff();renderSponsors();fillTeamSelects();renderRoundRobinBuilder();hydrate();
 }
 function renderTeams(){$("teamList").innerHTML="";data.teams.forEach((t,i)=>{let el=document.createElement("div");el.className="item";let im=document.createElement("img");im.className="thumb";im.src=t.logo||"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='54' height='54'%3E%3Crect width='100%25' height='100%25' fill='%23e8edfb'/%3C/svg%3E";let info=document.createElement("div");let b=document.createElement("strong");b.textContent=t.code+" · "+t.name;let sm=document.createElement("small");sm.textContent=t.logo||"Logo belum dipasang";info.append(b,sm);let btn=document.createElement("button");btn.textContent="Edit";btn.onclick=()=>editTeam(i);el.append(im,info,btn);$("teamList").append(el)})}
-function fillTeamSelects(){["matchA","matchB","playA","playB","standingTeam"].forEach(id=>{let s=$(id),old=s.value;s.innerHTML="";data.teams.forEach(t=>{let o=document.createElement("option");o.value=t.code;o.textContent=t.code+" · "+t.name;s.append(o)});if(id==="matchB"){let c=document.createElement("option");c.value="CUSTOM_SLOT";c.textContent="SLOT / LAWAN CUSTOM";s.append(c)}if(old)s.value=old})}
+function fillTeamSelects(){
+ ["matchA","matchB","playA","playB","standingTeam","rrTeam1","rrTeam2","rrTeam3","rrTeam4","rrTeam5","rrTeam6","rrTeam7","rrTeam8"].forEach(id=>{
+  let s=$(id);if(!s)return;let old=s.value;s.innerHTML="";
+  if(id.indexOf("rrTeam")===0){let ph=document.createElement("option");ph.value="";ph.textContent="Pilih tim...";s.append(ph);}
+  data.teams.forEach(t=>{let o=document.createElement("option");o.value=t.code;o.textContent=t.code+" · "+t.name;s.append(o)});
+  if(id==="matchB"){let c=document.createElement("option");c.value="CUSTOM_SLOT";c.textContent="SLOT / LAWAN CUSTOM";s.append(c)}
+  if(old)s.value=old;
+ });
+}
 const ROSTER_ROLES=[{id:"playerExp",role:"EXP Lane"},{id:"playerJungler",role:"Jungler"},{id:"playerMid",role:"Mid Lane"},{id:"playerGold",role:"Gold Lane"},{id:"playerRoam",role:"Roamer"}];
 function defaultRoster(code){return ROSTER_ROLES.map((x,i)=>({ign:"PLAYER "+code+" "+(i+1),role:x.role}))}
 function rosterName(player){return typeof player==="string"?player:(player&&player.ign)||""}
@@ -307,10 +330,51 @@ $("addTeam").onclick=()=>{editingTeam=-1;$("teamEditor").hidden=false;$("teamEdi
 $("teamSave").onclick=()=>{let code=$("teamCode").value.trim().toUpperCase();let t={code:code,name:$("teamName").value.trim(),logo:$("teamLogo").value.trim(),color:$("teamColor").value,badge:$("teamBadge").value.trim(),description:$("teamDesc").value.trim(),players:ROSTER_ROLES.map(r=>({ign:$(r.id).value.trim(),role:r.role}))};if(!t.code||!t.name)return status("Kode dan nama tim wajib diisi.","err");if(editingTeam<0)data.teams.push(t);else{t.players=t.players.map((p,i)=>({ ...((data.teams[editingTeam].players||[])[i]||{}),...p }));data.teams[editingTeam]=t}$("teamEditor").hidden=true;render();scheduleAutoSave()};
 $("teamCancel").onclick=()=>{$("teamEditor").hidden=true};
 function listItem(title,detail,onEdit,onDelete){let el=document.createElement("div");el.className="item";let spacer=document.createElement("div");spacer.style.width="54px";let info=document.createElement("div"),b=document.createElement("strong"),sm=document.createElement("small");b.textContent=title;sm.textContent=detail;info.append(b,sm);let actions=document.createElement("div");actions.className="row";let e=document.createElement("button");e.textContent="Edit";e.onclick=onEdit;let d=document.createElement("button");d.textContent="Hapus";d.style.color="#a42b42";d.onclick=()=>{onDelete();scheduleAutoSave()};actions.append(e,d);el.append(spacer,info,actions);return el}
+function renderRoundRobinBuilder(){
+ const saved=Array.isArray(data.scheduleParticipants)?data.scheduleParticipants:[];
+ for(let i=1;i<=8;i++){
+  const select=$("rrTeam"+i);if(!select)continue;
+  const value=saved[i-1]||data.teams[i-1]?.code||"";
+  select.value=value;
+  select.onchange=()=>{
+   data.scheduleParticipants=Array.from({length:8},(_,k)=>$("rrTeam"+(k+1)).value);
+   scheduleAutoSave();
+  };
+ }
+}
+$("generateRoundRobin").onclick=()=>{
+ const participants=Array.from({length:8},(_,i)=>$("rrTeam"+(i+1)).value.trim());
+ if(participants.some(v=>!v)){status("Pilih 8 tim terlebih dahulu.","err");return;}
+ if(new Set(participants).size!==8){status("Setiap peserta harus berbeda. Ada tim yang dipilih lebih dari sekali.","err");return;}
+ if(data.schedule.length && !confirm("Daftar jadwal saat ini akan diganti dengan 28 pertandingan baru. Lanjutkan?"))return;
+ const rounds=[],rotation=participants.slice();
+ for(let round=0;round<7;round++){
+  const matches=[];
+  for(let i=0;i<4;i++){
+   const a=rotation[i],b=rotation[7-i];
+   matches.push({
+    day:round+1,group:"G"+(round*4+i+1)+" · GROUP A · BO3",
+    referee:"",date:"",time:"",teamA:a,teamB:b,versusLabel:"VS",
+    slotLabel:"",slotCode:"",slotLogo:"",scoreA:null,scoreB:null,
+    status:"UPCOMING",note:""
+   });
+  }
+  rounds.push(...matches);
+  rotation.splice(1,0,rotation.pop());
+ }
+ data.schedule=rounds;
+ data.scheduleParticipants=participants;
+ data.scheduleDays=data.scheduleDays||{};
+ for(let d=1;d<=7;d++)data.scheduleDays[String(d)]=data.scheduleDays[String(d)]||{date:"",time:""};
+ $("matchEditor").hidden=true;
+ render();
+ scheduleAutoSave();
+ status("28 pertandingan berhasil dibuat · 4 pertandingan per hari selama 7 hari.","ok");
+};
 function renderScheduleDays(){
  const root=$("scheduleDaysEditor"); if(!root)return; root.innerHTML="";
  data.scheduleDays=data.scheduleDays||{};
- for(let day=1;day<=11;day++){
+ for(let day=1;day<=7;day++){
   const key=String(day),value=data.scheduleDays[key]||{date:"",time:""};
   const row=document.createElement("div");row.className="schedule-day-admin";
   const title=document.createElement("strong");title.textContent="HARI "+day;
@@ -436,7 +500,7 @@ async function loadContent(){
  if(error) throw error;
  if(row?.content) data={...structuredClone(DEFAULT),...row.content};
  data.sponsorsGallery=Array.isArray(data.sponsorsGallery)?data.sponsorsGallery:[];
- data.scheduleDays={...structuredClone(DEFAULT.scheduleDays),...(data.scheduleDays||{})};
+ data.scheduleDays={...structuredClone(DEFAULT.scheduleDays),...(data.scheduleDays||{})};for(let day=8;day<=11;day++)delete data.scheduleDays[String(day)];
  data.teams=(data.teams||[]).map(t=>{
    const fallback=defaultRoster(t.code);
    if(!Array.isArray(t.players)||!t.players.length) return {...t,players:fallback};
