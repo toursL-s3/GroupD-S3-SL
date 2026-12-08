@@ -4503,6 +4503,20 @@ footer .foot > div:nth-child(2) ul a{
 }
 </style>
 
+
+<style id="groupd-jadwal-right-team-logo-alignment">
+/* Keep the right-side team badge at the far right edge of every match card,
+   matching the existing layout; only changes the right team's logo position. */
+.view[data-view="jadwal"] .schedule-match-body > .schedule-side:last-child{
+  flex-direction:row-reverse !important;
+  justify-content:flex-start !important;
+  text-align:right !important;
+}
+.view[data-view="jadwal"] .schedule-match-body > .schedule-side:last-child > span{
+  text-align:right !important;
+}
+</style>
+
 </head>
 <body>
 <!-- ============ NAV ============ -->
