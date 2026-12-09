@@ -5946,7 +5946,7 @@ footer .foot > div:nth-child(2) ul a{
     <div class="wrap">
       <header class="sponsor-head">
         <div><div class="eyebrow">TERIMA KASIH KO SUDAH</div><h1><em>SPONSOR</em></h1><p>Apresiasi untuk para sponsor dan partner yang telah mendukung perjalanan GROUP D SL3 Tournament Season 3.</p></div>
-        <div class="sponsor-count" id="sponsorCount"><span>0</span> PARTNERS</div>
+        <div class="sponsor-count" id="sponsorCount">SPONSOR</div>
       </header>
       <div class="sponsor-grid" id="sponsorGallery">
         <div class="sponsor-empty" style="grid-column:1/-1"><strong>OUR PARTNERS</strong>Foto sponsor akan ditampilkan di sini.</div>
@@ -8681,7 +8681,7 @@ footer .legal-co{margin-top:14px}
     var count = document.getElementById("sponsorCount");
     if (!root) return;
     items = Array.isArray(items) ? items.filter(function(x){return x && x.image;}) : [];
-    if (count) count.textContent = items.length + " FOTO SPONSOR";
+    if (count) count.textContent = "SPONSOR";
     if (!items.length) {
       root.innerHTML = '<div class="sponsor-empty" style="grid-column:1/-1"><strong>THANK YOU, SPONSORS</strong>Foto sponsor akan segera ditampilkan. Terima kasih atas dukungan Anda untuk GROUP D SL3.</div>';
       return;
