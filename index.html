@@ -5138,23 +5138,7 @@ footer .foot > div:nth-child(2) ul a{
       <div class="eyebrow">TOURNAMENT STANDINGS</div>
       <h1>KLASEMEN <em>TURNAMEN</em></h1>
       <p class="lead">Posisi dan perolehan poin seluruh tim peserta.</p>
-<div class="standings-groups"><div class="standings-group">
-        <div class="standings-group-head"><h2>GROUP A</h2><span>5 TEAMS</span></div>
-        <div class="tournament-panel tournament-table-wrap">
-          <table class="tournament-table">
-            <thead><tr><th>POS</th><th>NAMA TIM</th><th>MAIN</th><th>MENANG</th><th>KALAH</th><th>POIN</th></tr></thead>
-            <tbody><tr><td>1</td><td><strong>TEAM A1</strong></td><td>0</td><td>0</td><td>0</td><td><strong>0</strong></td></tr><tr><td>2</td><td><strong>TEAM A2</strong></td><td>0</td><td>0</td><td>0</td><td><strong>0</strong></td></tr><tr><td>3</td><td><strong>TEAM A3</strong></td><td>0</td><td>0</td><td>0</td><td><strong>0</strong></td></tr><tr><td>4</td><td><strong>TEAM A4</strong></td><td>0</td><td>0</td><td>0</td><td><strong>0</strong></td></tr><tr><td>5</td><td><strong>TEAM A5</strong></td><td>0</td><td>0</td><td>0</td><td><strong>0</strong></td></tr></tbody>
-          </table>
-        </div>
-      </div><div class="standings-group">
-        <div class="standings-group-head"><h2>GROUP B</h2><span>5 TEAMS</span></div>
-        <div class="tournament-panel tournament-table-wrap">
-          <table class="tournament-table">
-            <thead><tr><th>POS</th><th>NAMA TIM</th><th>MAIN</th><th>MENANG</th><th>KALAH</th><th>POIN</th></tr></thead>
-            <tbody><tr><td>1</td><td><strong>TEAM B1</strong></td><td>0</td><td>0</td><td>0</td><td><strong>0</strong></td></tr><tr><td>2</td><td><strong>TEAM B2</strong></td><td>0</td><td>0</td><td>0</td><td><strong>0</strong></td></tr><tr><td>3</td><td><strong>TEAM B3</strong></td><td>0</td><td>0</td><td>0</td><td><strong>0</strong></td></tr><tr><td>4</td><td><strong>TEAM B4</strong></td><td>0</td><td>0</td><td>0</td><td><strong>0</strong></td></tr><tr><td>5</td><td><strong>TEAM B5</strong></td><td>0</td><td>0</td><td>0</td><td><strong>0</strong></td></tr></tbody>
-          </table>
-        </div>
-      </div></div>
+<div class="standings-groups"><div class="standings-group"><div class="standings-group-head"><h2>GROUP A</h2><span>10 TEAMS</span></div><div class="tournament-panel tournament-table-wrap"><table class="tournament-table"><thead><tr><th>POS</th><th>NAMA TIM</th><th>MAIN</th><th>MENANG</th><th>KALAH</th><th>POIN</th></tr></thead><tbody><tr><td>1</td><td><strong>TEAM A1</strong></td><td>0</td><td>0</td><td>0</td><td><strong>0</strong></td></tr><tr><td>2</td><td><strong>TEAM A2</strong></td><td>0</td><td>0</td><td>0</td><td><strong>0</strong></td></tr><tr><td>3</td><td><strong>TEAM A3</strong></td><td>0</td><td>0</td><td>0</td><td><strong>0</strong></td></tr><tr><td>4</td><td><strong>TEAM A4</strong></td><td>0</td><td>0</td><td>0</td><td><strong>0</strong></td></tr><tr><td>5</td><td><strong>TEAM A5</strong></td><td>0</td><td>0</td><td>0</td><td><strong>0</strong></td></tr><tr><td>6</td><td><strong>TEAM B1</strong></td><td>0</td><td>0</td><td>0</td><td><strong>0</strong></td></tr><tr><td>7</td><td><strong>TEAM B2</strong></td><td>0</td><td>0</td><td>0</td><td><strong>0</strong></td></tr><tr><td>8</td><td><strong>TEAM B3</strong></td><td>0</td><td>0</td><td>0</td><td><strong>0</strong></td></tr><tr><td>9</td><td><strong>TEAM B4</strong></td><td>0</td><td>0</td><td>0</td><td><strong>0</strong></td></tr><tr><td>10</td><td><strong>TEAM B5</strong></td><td>0</td><td>0</td><td>0</td><td><strong>0</strong></td></tr></tbody></table></div></div></div>
     </section>
   </main>
 
@@ -8491,37 +8475,28 @@ footer .legal-co{margin-top:14px}
     if (!Array.isArray(items) || !items.length) return;
     var root = document.querySelector('.view[data-view="klasemen"] .standings-groups');
     if (!root) return;
-    var groups = {"GROUP A": [], "GROUP B": []};
-    items.forEach(function (m) {
-      var g = String(m.group || "GROUP A").toUpperCase();
-      if (!groups[g]) groups[g] = [];
-      groups[g].push(m);
-    });
-    root.innerHTML = Object.keys(groups).filter(function (g) {
-      return groups[g].length;
-    }).map(function (g) {
-      var rows = groups[g].slice().sort(function (a, b) {
-        return Number(b.points || 0) - Number(a.points || 0) ||
-          Number(b.diff || 0) - Number(a.diff || 0);
-      }).map(function (m, i) {
-        var t = findTeam(m.team), id = t && t.id ? t.id : teamId(m.team);
-        var logo = t && typeof window.teamLogoSrc === "function" ? window.teamLogoSrc(t) : (t && t.logo || "");
-        var nameCell = t && id
-          ? '<a class="standings-team-link" href="/teams#' + encodeURIComponent(id) +
-            '"><img src="' + esc(logo) + '" alt="" aria-hidden="true"><strong>' +
-            esc(t.name) + '</strong></a>'
-          : '<strong>' + esc(teamLabel(m.team)) + '</strong>';
-        return '<tr><td>' + (i + 1) + '</td><td class="standings-team-cell">' +
-          nameCell + '</td><td>' + Number(m.played || 0) + '</td><td>' +
-          Number(m.won || 0) + '</td><td>' + Number(m.lost || 0) +
-          '</td><td><strong>' + Number(m.points || 0) + '</strong></td></tr>';
-      }).join("");
-      return '<div class="standings-group"><div class="standings-group-head"><h2>' +
-        esc(g) + '</h2><span>' + groups[g].length + ' TEAMS</span></div>' +
-        '<div class="tournament-panel tournament-table-wrap"><table class="tournament-table">' +
-        '<thead><tr><th>POS</th><th>NAMA TIM</th><th>MAIN</th><th>MENANG</th><th>KALAH</th><th>POIN</th></tr></thead>' +
-        '<tbody>' + rows + '</tbody></table></div></div>';
+    var rows = items.slice().sort(function (a, b) {
+      return Number(b.points || 0) - Number(a.points || 0) ||
+        Number(b.diff || 0) - Number(a.diff || 0) ||
+        Number(b.won || 0) - Number(a.won || 0);
+    }).map(function (m, i) {
+      var t = findTeam(m.team), id = t && t.id ? t.id : teamId(m.team);
+      var logo = t && typeof window.teamLogoSrc === "function" ? window.teamLogoSrc(t) : (t && t.logo || "");
+      var nameCell = t && id
+        ? '<a class="standings-team-link" href="/teams#' + encodeURIComponent(id) +
+          '"><img src="' + esc(logo) + '" alt="" aria-hidden="true"><strong>' +
+          esc(t.name) + '</strong></a>'
+        : '<strong>' + esc(teamLabel(m.team)) + '</strong>';
+      return '<tr><td>' + (i + 1) + '</td><td class="standings-team-cell">' +
+        nameCell + '</td><td>' + Number(m.played || 0) + '</td><td>' +
+        Number(m.won || 0) + '</td><td>' + Number(m.lost || 0) +
+        '</td><td><strong>' + Number(m.points || 0) + '</strong></td></tr>';
     }).join("");
+    root.innerHTML = '<div class="standings-group"><div class="standings-group-head"><h2>GROUP A</h2><span>' +
+      items.length + ' TEAMS</span></div>' +
+      '<div class="tournament-panel tournament-table-wrap"><table class="tournament-table">' +
+      '<thead><tr><th>POS</th><th>NAMA TIM</th><th>MAIN</th><th>MENANG</th><th>KALAH</th><th>POIN</th></tr></thead>' +
+      '<tbody>' + rows + '</tbody></table></div></div>';
   }
 
   function renderPlayoff(items) {
@@ -8606,18 +8581,13 @@ footer .legal-co{margin-top:14px}
   function standingsFromSchedule(content) {
     var teams = Array.isArray(content.teams) ? content.teams : [];
     var schedule = Array.isArray(content.schedule) ? content.schedule : [];
-    if (!teams.length || !schedule.length) return content.standings;
+    if (!teams.length) return content.standings;
 
     var stats = {};
     teams.forEach(function (team) {
       var code = String(team.code || "").trim().toUpperCase();
       if (!code) return;
-      var explicit = String(team.group || team.pool || "").toUpperCase();
-      var group = explicit.indexOf("GROUP A") >= 0 ? "GROUP A" :
-        explicit.indexOf("GROUP B") >= 0 ? "GROUP B" :
-        (/^A\d+/.test(code) ? "GROUP A" : (/^B\d+/.test(code) ? "GROUP B" : ""));
-      if (!group) return;
-      stats[code] = {group:group, team:code, played:0, won:0, draw:0, lost:0, diff:0, points:0};
+      stats[code] = {group:"GROUP A", team:code, played:0, won:0, draw:0, lost:0, diff:0, points:0};
     });
 
     schedule.forEach(function (match) {
@@ -8646,8 +8616,7 @@ footer .legal-co{margin-top:14px}
     });
 
     return Object.keys(stats).map(function (key) { return stats[key]; }).sort(function (a, b) {
-      return a.group.localeCompare(b.group) ||
-        b.points - a.points || b.diff - a.diff || b.won - a.won;
+      return b.points - a.points || b.diff - a.diff || b.won - a.won;
     });
   }
 
