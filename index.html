@@ -8479,7 +8479,7 @@ footer .legal-co{margin-top:14px}
       }).join("");
       return '<section class="schedule-day" aria-label="Hari ' + esc(day) + '">' +
         '<div class="schedule-day-head"><h2>HARI ' + esc(day) + '</h2><span>' + matches.length + ' MATCH' +
-        (byeTeam ? ' · LIBUR: ' + esc(byeTeam) : '') + '</span></div>' +
+        (byeTeam ? ' · LIBUR: ' + esc(teamLabel(byeTeam)) : '') + '</span></div>' +
         '<div class="schedule-grid">' + cards + '</div></section>';
     }).join("");
   }
