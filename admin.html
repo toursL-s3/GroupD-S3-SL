@@ -19,7 +19,7 @@ button,input,textarea,select{font:inherit}button{cursor:pointer}
 .top{height:74px;background:linear-gradient(160deg,#0D1E8C 0%,#08135A 58%,#050B36 100%);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 28px;position:sticky;top:0;z-index:10;border-bottom:1px solid rgba(170,190,255,.2);box-shadow:0 12px 35px rgba(0,20,100,.18)}
 .brand{font-family:var(--display);font-weight:700;letter-spacing:.14em;display:flex;align-items:center;gap:12px;font-size:19px;text-transform:uppercase}.crest{width:29px;height:32px;background:linear-gradient(145deg,#fff,#b9cbff);clip-path:polygon(50% 0,95% 20%,85% 78%,50% 100%,15% 78%,5% 20%);filter:drop-shadow(0 0 10px #8caaff)}
 .topright{display:flex;align-items:center;gap:10px}.pill{border:1px solid #ffffff55;padding:6px 12px;font-family:var(--display);letter-spacing:.1em;text-transform:uppercase;font-size:10px;color:#e4eaff}
-.layout{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:calc(100vh - 74px)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr);min-height:calc(100vh - 74px)}
 aside{background:linear-gradient(160deg,#0D1E8C 0%,#08135A 52%,#050B36 100%);color:#dce5ff;padding:24px 14px;position:relative;overflow:hidden}
 aside:after{content:"";position:absolute;width:220px;height:300px;right:-130px;bottom:0;background:linear-gradient(160deg,rgba(255,255,255,.2),transparent);clip-path:polygon(50% 0,100% 30%,30% 100%,0 55%);pointer-events:none}
 .aside-title{font-family:var(--display);font-size:10px;letter-spacing:.22em;color:#9DB3FF;padding:8px 13px 14px;font-weight:700;text-transform:uppercase}
@@ -55,7 +55,7 @@ input,textarea,select{width:100%;border:1px solid #d5def1;padding:11px 12px;back
 .roster-admin-grid .field label{font-size:10px}
 @media(max-width:900px){.roster-admin-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
-@media(max-width:900px){.layout{grid-template-columns:1fr}aside{display:flex;overflow:auto;padding:8px;gap:4px;position:sticky;top:74px;z-index:8}.aside-title,.aside-note{display:none}.navbtn{white-space:nowrap;width:auto;margin:0;padding:10px 12px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}main{padding:20px}}
+@media(max-width:900px){.layout{grid-template-columns:minmax(0,1fr)}aside{display:flex;overflow:auto;padding:8px;gap:4px;position:sticky;top:74px;z-index:8}.aside-title,.aside-note{display:none}.navbtn{white-space:nowrap;width:auto;margin:0;padding:10px 12px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}main{padding:20px}}
 @media(max-width:560px){.top{padding:0 14px}.brand{font-size:13px;letter-spacing:.1em}.topright .pill{display:none}main{padding:14px}.heading{display:block}.heading .actions{margin-top:13px}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.cards{gap:8px}.stat{padding:12px}.stat strong{font-size:21px}.panel{padding:15px}.preview .teamgrid{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}.preview .team{padding:5px;font-size:9px}.item{grid-template-columns:42px minmax(0,1fr) auto;gap:8px}.thumb{width:42px;height:42px}.btn{padding:10px 13px}}
 
 </style>
@@ -80,6 +80,38 @@ input,textarea,select{width:100%;border:1px solid #d5def1;padding:11px 12px;back
 @media(max-width:560px){#teamList .item .row{flex-direction:column;align-items:stretch}#teamList .item .row button{width:100%}}
 </style>
 
+
+<style id="admin-top-menu-dropdown-style">
+.admin-menu-wrap{position:relative;width:230px;align-self:stretch;display:flex;flex-direction:column;justify-content:center}
+.admin-menu-toggle{
+ width:100%;min-width:230px;display:flex;align-items:center;justify-content:center;gap:8px;
+ border:1px solid rgba(190,210,255,.3);border-bottom:0;border-radius:0;
+ background:linear-gradient(160deg,#0D1E8C 0%,#08135A 100%);color:#fff;
+}
+.admin-menu-dropdown{
+ position:absolute;right:0;top:100%;width:230px;padding:9px;
+ background:linear-gradient(160deg,#0D1E8C 0%,#08135A 58%,#050B36 100%);
+ border:1px solid rgba(190,210,255,.3);border-top:0;border-radius:0 0 8px 8px;
+ box-shadow:0 18px 45px rgba(0,10,60,.35);z-index:1000
+}
+.admin-menu-dropdown[hidden]{display:none}
+.admin-menu-title{padding:8px 10px 10px;color:#9DB3FF;font:700 10px var(--display);letter-spacing:.2em}
+.admin-menu-dropdown button{
+ display:block;width:100%;padding:11px 12px;border:1px solid transparent;background:transparent;
+ color:#e7edff;text-align:left;text-transform:uppercase;font:700 12px var(--display);
+ letter-spacing:.1em;cursor:pointer
+}
+.admin-menu-dropdown button:hover,.admin-menu-dropdown button.active{
+ background:rgba(255,255,255,.13);border-color:rgba(190,210,255,.28);color:#fff;
+ box-shadow:inset 3px 0 #9db3ff
+}
+@media(max-width:900px){
+ .admin-menu-wrap{margin-left:auto;width:min(230px,calc(100vw - 28px))}
+ .admin-menu-toggle{width:100%;min-width:0}
+ .admin-menu-dropdown{position:absolute;top:100%;right:0;width:100%;max-height:calc(100vh - 90px);overflow:auto}
+}
+</style>
+
 </head>
 <body>
 
@@ -96,22 +128,27 @@ input,textarea,select{width:100%;border:1px solid #d5def1;padding:11px 12px;back
 
 <header class="top">
   <div class="brand"><i class="crest"></i> GROUP D SL3 <span style="font-weight:500;letter-spacing:.06em;color:#b8c8ff">/ ADMIN</span></div>
-  <div class="topright"><span class="pill" id="connection">API belum dikonfigurasi</span><button class="btn secondary" id="reload">Muat ulang</button></div>
+  <div class="topright admin-menu-wrap">
+    <!-- Hidden compatibility hooks used by the existing Supabase login/status code -->
+    <span class="pill" id="connection" hidden aria-hidden="true"></span>
+    <button id="reload" type="button" hidden aria-hidden="true" tabindex="-1"></button>
+    <button class="btn secondary admin-menu-toggle" id="adminMenuToggle" type="button" aria-expanded="false" aria-controls="adminMenuDropdown">☰ MENU</button>
+    <div class="admin-menu-dropdown" id="adminMenuDropdown" hidden>
+      <div class="admin-menu-title">CONTENT MANAGEMENT</div>
+      <button type="button" data-admin-tab="dashboard">▦ Dashboard</button>
+      <button type="button" data-admin-tab="home">⌂ Beranda</button>
+      <button type="button" data-admin-tab="teams">♙ Tim</button>
+      <button type="button" data-admin-tab="schedule">▤ Jadwal</button>
+      <button type="button" data-admin-tab="standings">▥ Klasemen</button>
+      <button type="button" data-admin-tab="playoff">⌘ Playoff</button>
+      <button type="button" data-admin-tab="prizes">★ Prize Pool</button>
+      <button type="button" data-admin-tab="sponsors">▧ Album Sponsor</button>
+      <button type="button" data-admin-tab="settings">⚙ Pengaturan</button>
+    </div>
+  </div>
 </header>
 <div class="layout">
-<aside>
-  <div class="aside-title">CONTENT MANAGEMENT</div>
-  <button class="navbtn active" data-tab="dashboard"><span>▦</span> Dashboard</button>
-  <button class="navbtn" data-tab="home"><span>⌂</span> Beranda</button>
-  <button class="navbtn" data-tab="teams"><span>♙</span> Tim</button>
-  <button class="navbtn" data-tab="schedule"><span>▤</span> Jadwal</button>
-  <button class="navbtn" data-tab="standings"><span>▥</span> Klasemen</button>
-  <button class="navbtn" data-tab="playoff"><span>⌘</span> Playoff</button>
-  <button class="navbtn" data-tab="prizes"><span>★</span> Prize Pool</button>
-  <button class="navbtn" data-tab="sponsors"><span>▧</span> Album Sponsor</button>
-  <button class="navbtn" data-tab="settings"><span>⚙</span> Pengaturan</button>
-  <div class="aside-note">Panel ini memakai Supabase Auth dan Database. Hanya akun admin yang diizinkan dapat masuk.</div>
-</aside>
+
 <main>
 <section class="tab active" id="tab-dashboard">
   <div class="heading"><div><div class="eyebrow">CONTROL CENTER</div><h1>Dashboard Admin</h1><p>Kelola konten GROUP D SL3 dari satu tempat.</p></div><div class="actions"><span class="notice" style="margin:0">AUTO-SAVE AKTIF · Tersimpan otomatis ke Supabase</span></div></div>
@@ -315,6 +352,28 @@ function hydrate(){document.querySelectorAll("[data-path]").forEach(el=>{let v=p
 function readFields(){document.querySelectorAll("[data-path]").forEach(el=>{let v=el.type==="number"?Number(el.value):el.value;pathSet(data,el.dataset.path,v)})}
 function switchTab(name){document.querySelectorAll(".navbtn").forEach(b=>b.classList.toggle("active",b.dataset.tab===name));document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("active",t.id==="tab-"+name))}
 document.querySelectorAll(".navbtn").forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));
+const adminMenuToggle=$("adminMenuToggle"),adminMenuDropdown=$("adminMenuDropdown");
+if(adminMenuToggle&&adminMenuDropdown){
+ adminMenuToggle.addEventListener("click",()=>{
+  const opening=adminMenuDropdown.hidden;
+  adminMenuDropdown.hidden=!opening;
+  adminMenuToggle.setAttribute("aria-expanded",String(opening));
+ });
+ adminMenuDropdown.querySelectorAll("[data-admin-tab]").forEach(button=>{
+  button.addEventListener("click",()=>{
+   switchTab(button.dataset.adminTab);
+   adminMenuDropdown.querySelectorAll("[data-admin-tab]").forEach(item=>item.classList.toggle("active",item===button));
+   adminMenuDropdown.hidden=true;
+   adminMenuToggle.setAttribute("aria-expanded","false");
+  });
+ });
+ document.addEventListener("click",event=>{
+  if(!adminMenuDropdown.hidden&&!event.target.closest(".admin-menu-wrap")){
+   adminMenuDropdown.hidden=true;
+   adminMenuToggle.setAttribute("aria-expanded","false");
+  }
+ });
+}
 function normalizeScheduleDay(match,index){
  const raw=match&&match.day;
  if(raw!==undefined&&raw!==null&&String(raw).trim()!==""){
