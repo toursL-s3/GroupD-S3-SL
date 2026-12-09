@@ -719,6 +719,41 @@ async function loadContent(){
      presetScheduleUpdated=true;
    }
  }
+
+ // GROUP D SL3 schedule adjustment: KING EMYU must rest on Day 8.
+ // Keep all 36 round-robin pairings intact; exchange the complete rounds so
+ // the team that rested on Day 8 moves to KING EMYU's previous bye day.
+ if(presetTeams.every(Boolean) && data.schedule.length===36){
+   const kingEmyu=presetTeams[1];
+   const participantCodes=presetTeams.map(team=>String(team.code));
+   const byeForDay=day=>{
+     const played=new Set();
+     data.schedule.filter(match=>Number(match.day)===day).forEach(match=>{
+       played.add(String(match.teamA||""));
+       played.add(String(match.teamB||""));
+     });
+     return participantCodes.find(code=>!played.has(code))||"";
+   };
+   const kingByeDay=Array.from({length:9},(_,i)=>i+1).find(day=>byeForDay(day)===String(kingEmyu.code));
+   if(kingByeDay && kingByeDay!==8){
+     const roundA=data.schedule.filter(match=>Number(match.day)===kingByeDay);
+     const roundB=data.schedule.filter(match=>Number(match.day)===8);
+     if(roundA.length===4 && roundB.length===4){
+       roundA.forEach(match=>match.day=8);
+       roundB.forEach(match=>match.day=kingByeDay);
+       data.schedule.forEach(match=>{
+         const day=Number(match.day);
+         const dayMatches=data.schedule.filter(item=>Number(item.day)===day);
+         const position=dayMatches.indexOf(match);
+         if(typeof match.group==="string"){
+           match.group=match.group.replace(/G\\d+/,"G"+((day-1)*4+position+1));
+         }
+       });
+       data.schedule.sort((x,y)=>Number(x.day)-Number(y.day));
+       presetScheduleUpdated=true;
+     }
+   }
+ }
  if(presetScheduleUpdated) await saveContent();
  render();
  if(presetScheduleUpdated) await saveContent();
