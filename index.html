@@ -9588,7 +9588,7 @@ footer .legal-co{margin-top:14px}
 
 
 <style id="wasit-tournament-banner-style">
-/* Tournament Banner — matching the selected Style 8 reference. */
+/* Tournament Banner — soft white-neon finish, preserving the same emblem layout. */
 .view[data-view="jadwal"] .schedule-match-head b.schedule-referee-label{
   position:relative;
   display:inline-flex;
@@ -9601,19 +9601,21 @@ footer .legal-co{margin-top:14px}
   overflow:visible;
   white-space:nowrap;
   text-overflow:ellipsis;
-  color:#f4f7ff !important;
+  color:rgba(247,250,255,.96) !important;
   font-family:var(--display,inherit);
   font-size:clamp(8px, .72vw, 10px);
   font-weight:900;
   line-height:1.1;
   letter-spacing:.09em;
   text-transform:uppercase;
-  text-shadow:0 1px 2px rgba(0,0,0,.65);
-  border:1px solid rgba(224,177,75,.95);
-  border-left:3px solid #f0c56d;
+  text-shadow:0 1px 2px rgba(0,0,0,.48),0 0 3px rgba(235,243,255,.18);
+  border:1px solid rgba(224,236,255,.78);
+  border-left:3px solid rgba(246,250,255,.92);
   border-radius:2px;
-  background:linear-gradient(100deg,#10234f 0%,#071638 52%,#142b5a 100%);
-  box-shadow:inset 0 0 0 1px rgba(255,225,155,.12),0 2px 7px rgba(0,0,0,.34),0 0 5px rgba(224,177,75,.18);
+  background:linear-gradient(100deg,rgba(20,39,82,.96) 0%,rgba(8,22,53,.98) 52%,rgba(27,48,91,.96) 100%);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.07),
+             0 1px 4px rgba(0,0,0,.24),
+             0 0 4px rgba(226,238,255,.16);
   clip-path:polygon(0 0,100% 0,100% 82%,96% 100%,0 100%);
 }
 .view[data-view="jadwal"] .schedule-match-head b.schedule-referee-label::before{
@@ -9628,15 +9630,15 @@ footer .legal-co{margin-top:14px}
   justify-content:center;
   box-sizing:border-box;
   padding-bottom:4px;
-  color:#13264d;
+  color:rgba(20,37,72,.96);
   font-size:8px;
   font-weight:1000;
   letter-spacing:.08em;
-  text-shadow:none;
-  background:linear-gradient(180deg,#fff1c7 0%,#dcae51 52%,#9b6a24 100%);
-  border:1px solid rgba(255,240,190,.9);
+  text-shadow:0 1px 0 rgba(255,255,255,.38);
+  background:linear-gradient(180deg,#ffffff 0%,#e9eff8 55%,#cbd7e8 100%);
+  border:1px solid rgba(255,255,255,.9);
   clip-path:polygon(0 0,100% 0,100% 78%,50% 100%,0 78%);
-  box-shadow:0 1px 3px rgba(0,0,0,.35);
+  box-shadow:0 1px 3px rgba(0,0,0,.22),0 0 3px rgba(255,255,255,.18);
 }
 .view[data-view="jadwal"] .schedule-match-head b.schedule-referee-label::after{
   content:"";
@@ -9645,8 +9647,8 @@ footer .legal-co{margin-top:14px}
   top:5px;
   bottom:5px;
   width:1px;
-  background:linear-gradient(180deg,transparent,#f8d78f 20%,#f8d78f 80%,transparent);
-  opacity:.9;
+  background:linear-gradient(180deg,transparent,rgba(245,249,255,.92) 20%,rgba(245,249,255,.92) 80%,transparent);
+  opacity:.78;
 }
 @media(max-width:560px){
   .view[data-view="jadwal"] .schedule-match-head b.schedule-referee-label{
