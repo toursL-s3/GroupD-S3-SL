@@ -9399,6 +9399,67 @@ footer .legal-co{margin-top:14px}
 })();
 </script>
 
+
+<style id="groupd-mobile-score-fix">
+/* Mobile schedule: reserve enough center width so VS and 0 - 0 never wrap. */
+@media screen and (max-width: 560px) {
+  html body .view[data-view="jadwal"] .schedule-match-body {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) 52px minmax(0, 1fr) !important;
+    align-items: center !important;
+    column-gap: 4px !important;
+  }
+  html body .view[data-view="jadwal"] .schedule-vs-score {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-width: 52px !important;
+    width: 52px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    line-height: 1 !important;
+    white-space: nowrap !important;
+    text-align: center !important;
+    overflow: visible !important;
+  }
+  html body .view[data-view="jadwal"] .schedule-vs-score > span {
+    display: block !important;
+    font-size: 8px !important;
+    line-height: 1 !important;
+    letter-spacing: .08em !important;
+    white-space: nowrap !important;
+  }
+  html body .view[data-view="jadwal"] .schedule-vs-score .schedule-score {
+    display: block !important;
+    margin: 3px 0 0 !important;
+    font-family: var(--display, "Chakra Petch", sans-serif) !important;
+    font-size: 13px !important;
+    font-weight: 800 !important;
+    line-height: 1 !important;
+    letter-spacing: 0 !important;
+    white-space: nowrap !important;
+    word-break: keep-all !important;
+  }
+  html body .view[data-view="jadwal"] .schedule-side {
+    min-width: 0 !important;
+    overflow: hidden !important;
+    gap: 4px !important;
+  }
+  html body .view[data-view="jadwal"] .schedule-side > span {
+    min-width: 0 !important;
+    font-size: 9px !important;
+    line-height: 1.15 !important;
+    overflow-wrap: anywhere !important;
+  }
+  html body .view[data-view="jadwal"] .schedule-team-link {
+    flex: 0 0 27px !important;
+    width: 27px !important;
+    min-width: 27px !important;
+    height: 29px !important;
+  }
+}
+</style>
 </body>
 </html>
 
