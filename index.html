@@ -8744,6 +8744,68 @@ footer .legal-co{margin-top:14px}
       if (!content) return;
 
       refreshTeamData(content);
+
+      // Enforce the approved 9-team round-robin change on the website render:
+      // KING EMYU must be the bye team on Day 8. Swap complete rounds so no
+      // pairing is lost or duplicated. This also protects the website if an
+      // older schedule is still stored in Supabase.
+      (function enforceKingEmyuDay8Bye(){
+        if (!Array.isArray(content.schedule) || content.schedule.length !== 36 ||
+            !Array.isArray(content.teams) || content.teams.length < 9) return;
+
+        function normName(value){
+          return String(value || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+            .toUpperCase().replace(/[^A-Z0-9]+/g, " ").trim();
+        }
+        var king = content.teams.find(function(team){
+          return normName(team.name) === "KING EMYU";
+        });
+        if (!king || !king.code) return;
+
+        function getDay(match){
+          var day = Number(match.day);
+          if (Number.isFinite(day) && day >= 1 && day <= 9) return Math.floor(day);
+          var matchNo = String(match.group || "").match(/\bG\s*0*(\d+)/i);
+          return matchNo ? Math.ceil(Number(matchNo[1]) / 4) : 0;
+        }
+        var codes = content.teams.slice(0, 9).map(function(team){ return String(team.code); });
+        function byeForDay(day){
+          var playing = new Set();
+          content.schedule.forEach(function(match){
+            if (getDay(match) === day) {
+              playing.add(String(match.teamA || ""));
+              playing.add(String(match.teamB || ""));
+            }
+          });
+          return codes.find(function(code){ return !playing.has(code); }) || "";
+        }
+
+        var kingByeDay = 0;
+        for (var day = 1; day <= 9; day++) {
+          if (byeForDay(day) === String(king.code)) { kingByeDay = day; break; }
+        }
+        if (!kingByeDay || kingByeDay === 8) return;
+
+        var round8 = content.schedule.filter(function(match){ return getDay(match) === 8; });
+        var kingRound = content.schedule.filter(function(match){ return getDay(match) === kingByeDay; });
+        if (round8.length !== 4 || kingRound.length !== 4) return;
+
+        round8.forEach(function(match){ match.day = kingByeDay; });
+        kingRound.forEach(function(match){ match.day = 8; });
+        content.schedule.sort(function(a,b){ return getDay(a) - getDay(b); });
+
+        for (var d = 1; d <= 9; d++) {
+          var matches = content.schedule.filter(function(match){ return getDay(match) === d; });
+          matches.forEach(function(match,index){
+            var number = (d - 1) * 4 + index + 1;
+            var current = String(match.group || "");
+            match.group = current.match(/^G\s*\d+/i)
+              ? current.replace(/^G\s*\d+/i, "G" + number)
+              : "G" + number + " · GROUP A · BO3";
+          });
+        }
+      })();
+
       renderSchedule(content.schedule, content.scheduleDays);
       // Rebuild stats from completed BO3 scores to avoid stale saved standings.
       renderStandings(standingsFromSchedule(content));
