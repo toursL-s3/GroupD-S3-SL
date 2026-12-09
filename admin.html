@@ -720,36 +720,36 @@ async function loadContent(){
    }
  }
 
- // GROUP D SL3 schedule adjustment: KING EMYU must rest on Day 8.
- // Keep all 36 round-robin pairings intact; exchange the complete rounds so
- // the team that rested on Day 8 moves to KING EMYU's previous bye day.
+ // Force KING EMYU to have the Day 8 bye in the live 9-team round robin.
+ // Exchange the complete Day 8 round with KING EMYU's current bye round.
  if(presetTeams.every(Boolean) && data.schedule.length===36){
-   const kingEmyu=presetTeams[1];
+   const kingEmyuCode=String(presetTeams[1].code);
    const participantCodes=presetTeams.map(team=>String(team.code));
-   const byeForDay=day=>{
-     const played=new Set();
+   const getByeForDay=function(day){
+     const playing=new Set();
      data.schedule.filter(match=>Number(match.day)===day).forEach(match=>{
-       played.add(String(match.teamA||""));
-       played.add(String(match.teamB||""));
+       playing.add(String(match.teamA||""));
+       playing.add(String(match.teamB||""));
      });
-     return participantCodes.find(code=>!played.has(code))||"";
+     return participantCodes.find(code=>!playing.has(code))||"";
    };
-   const kingByeDay=Array.from({length:9},(_,i)=>i+1).find(day=>byeForDay(day)===String(kingEmyu.code));
-   if(kingByeDay && kingByeDay!==8){
-     const roundA=data.schedule.filter(match=>Number(match.day)===kingByeDay);
-     const roundB=data.schedule.filter(match=>Number(match.day)===8);
-     if(roundA.length===4 && roundB.length===4){
-       roundA.forEach(match=>match.day=8);
-       roundB.forEach(match=>match.day=kingByeDay);
-       data.schedule.forEach(match=>{
-         const day=Number(match.day);
-         const dayMatches=data.schedule.filter(item=>Number(item.day)===day);
-         const position=dayMatches.indexOf(match);
-         if(typeof match.group==="string"){
-           match.group=match.group.replace(/G\\d+/,"G"+((day-1)*4+position+1));
-         }
-       });
-       data.schedule.sort((x,y)=>Number(x.day)-Number(y.day));
+   const kingEmyuByeDay=Array.from({length:9},(_,i)=>i+1)
+     .find(day=>getByeForDay(day)===kingEmyuCode);
+   if(kingEmyuByeDay && kingEmyuByeDay!==8){
+     const dayEight=data.schedule.filter(match=>Number(match.day)===8);
+     const kingByeRound=data.schedule.filter(match=>Number(match.day)===kingEmyuByeDay);
+     if(dayEight.length===4 && kingByeRound.length===4){
+       dayEight.forEach(match=>match.day=kingEmyuByeDay);
+       kingByeRound.forEach(match=>match.day=8);
+       data.schedule.sort((a,b)=>Number(a.day)-Number(b.day));
+       for(let day=1;day<=9;day++){
+         const round=data.schedule.filter(match=>Number(match.day)===day);
+         round.forEach((match,index)=>{
+           const newNumber=(day-1)*4+index+1;
+           match.group=String(match.group||"G"+newNumber+" · GROUP A · BO3")
+             .replace(/^G\\d+/, "G"+newNumber);
+         });
+       }
        presetScheduleUpdated=true;
      }
    }
