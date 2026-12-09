@@ -6362,7 +6362,7 @@ var heroFan=(function(){
   var fan=document.getElementById("hero-fan"), cap=document.getElementById("fan-cap");
   fan.innerHTML=seq.map(function(x,i){
     var p=x.p, role=String(p.role||"PLAYER").toUpperCase(), name=String(p.ign||"ARENA PLAYER");
-    var sourceTeam = x.isTeamCard ? TEAMS.filter(function(t){return t.id===p.sourceTeamId;})[0] : null;
+    var sourceTeam = x.isTeamCard ? (window.TEAMS||TEAMS).filter(function(t){return String(t.id)===String(p.sourceTeamId);})[0] : null;
     var art=sourceTeam
       ? '<div class="fan-team-logo-wrap"><img class="fan-team-logo" src="'+esc(teamLogoSrc(sourceTeam))+'" alt="'+esc(sourceTeam.name)+' logo" decoding="async"><span class="fan-team-name">'+esc(sourceTeam.name)+'</span></div>'
       : p.photo
@@ -6444,11 +6444,20 @@ var heroFan=(function(){
       c.tabIndex=a>2?-1:0;
     });
     var x=seq[cur], p=x.p, isD=x.team==="dolls";
-    cap.innerHTML='<b>'+esc(p.ign)+'</b><span>'+(x.isTeamCard?'OFFICIAL TEAM':esc(p.role)+(isD?' · ARENA Girls':''))+'</span>';
+    function heroDisplayName(item){
+      if(item && item.isTeamCard){
+        var source=(window.TEAMS||[]).find(function(t){return t && t.id===item.p.sourceTeamId;});
+        if(source && source.name) return source.name;
+        var raw=String(item.p.ign||"");
+        return /^TEAM\\s+[A-Z0-9_-]+$/i.test(raw) ? "PESERTA" : raw;
+      }
+      return item && item.p ? String(item.p.ign||"") : "";
+    }
+    cap.innerHTML='<b>'+esc(heroDisplayName(x))+'</b><span>'+(x.isTeamCard?'OFFICIAL TEAM':esc(p.role)+(isD?' · ARENA Girls':''))+'</span>';
     [].forEach.call(dots.children,function(d,i){ d.classList.toggle("on",i===cur); });
     heroEl.classList.toggle("is-dolls",isD); document.body.classList.toggle("dolls-mode",isD);
     var nx=seq[(cur+1)%N].team, pv=seq[(cur-1+N)%N].team;
-    prevL.textContent=seq[(cur-1+N)%N].p.ign; nextL.textContent=seq[(cur+1)%N].p.ign;
+    prevL.textContent=heroDisplayName(seq[(cur-1+N)%N]); nextL.textContent=heroDisplayName(seq[(cur+1)%N]);
     prevL.className="fan-lbl"+(pv==="dolls"?" d":""); nextL.className="fan-lbl"+(nx==="dolls"?" d":"");
     window.__heroPink=isD;
   }
@@ -6460,6 +6469,52 @@ var heroFan=(function(){
   document.getElementById("fan-prev").onclick=function(){ go(-1); };
   document.getElementById("fan-next").onclick=function(){ go(1); };
   layout();
+
+  // Replace the starter carousel with the exact participant list hydrated from
+  // Supabase. Removed/default slots (e.g. TEAM B5) disappear; only live teams remain.
+  function rebuildLiveTeamCarousel(){
+    var liveTeams=(window.TEAMS||[]).filter(function(team){
+      return team && String(team.id||"").indexOf("participant-")===0;
+    });
+    if(!liveTeams.length) return;
+
+    var signature=liveTeams.map(function(team){return String(team.id)+":"+String(team.name||"");}).join("|");
+    if(signature===fan.getAttribute("data-live-team-signature")) return;
+    fan.setAttribute("data-live-team-signature",signature);
+
+    seq=liveTeams.map(function(team){
+      var item={
+        ign:team.name||("TEAM "+String(team.code||"")),
+        role:"MLBB ESPORTS",
+        crest:String(team.name||"").replace(/^TEAM\\s+/i,""),
+        sourceTeamId:String(team.id),
+        teamId:String(team.id),
+        players:Array.isArray(team.players)?team.players:[]
+      };
+      return {p:item,k:null,t:null,team:"arena",isTeamCard:true};
+    });
+    N=seq.length;
+    half=Math.floor(N/2);
+    cur=Math.min(cur,Math.max(0,N-1));
+
+    fan.innerHTML=seq.map(function(item,i){
+      var team=liveTeams[i], name=team.name||"TEAM";
+      var logo=(typeof window.teamLogoSrc==="function"?window.teamLogoSrc(team):(team.logo||""));
+      return '<button type="button" class="fan-card" data-i="'+i+'" data-team-id="'+esc(team.id)+'" data-team-logo="'+esc(logo)+'" aria-label="'+esc(name)+', MLBB ESPORTS">'+
+        '<div class="fan-team-logo-wrap"><img class="fan-team-logo" src="'+esc(logo)+'" alt="'+esc(name)+' logo" decoding="async"><span class="fan-team-name">'+esc(name)+'</span></div>'+
+        '<span class="fan-shine"></span></button>';
+    }).join("");
+
+    cards=[].slice.call(fan.children);
+    onImgs(fan);
+    cards.forEach(function(card){colourCardFromLogo(card,card.getAttribute("data-team-logo"));});
+    dots.innerHTML=seq.map(function(){return "<i></i>";}).join("");
+    layout();
+  }
+
+  document.addEventListener("groupd-supabase-content-loaded",rebuildLiveTeamCarousel);
+  window.addEventListener("team-data-updated",rebuildLiveTeamCarousel);
+
   var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches, paused=false, timer;
   function tick(){ if(!paused && !document.hidden && Date.now()-lastMove>5000){ cur=(cur+1)%N; layout(); } }
   timer=setInterval(tick,reduce?5200:3200);
@@ -9168,6 +9223,69 @@ footer .legal-co{margin-top:14px}
   #hero-stage .fan-ctrl,
   #hero-stage .fan-dots,
   #hero-stage .hero-copy{top:-10px}
+}
+</style>
+
+
+<style id="hero-carousel-3d-depth-shadows">
+/* Soft floor shadow beneath the fan of cards */
+#hero-fan::after{
+  content:"";
+  position:absolute;
+  left:50%;
+  top:91%;
+  width:78%;
+  height:24%;
+  transform:translate(-50%,-50%);
+  border-radius:50%;
+  background:
+    radial-gradient(ellipse at 50% 48%,
+      rgba(0,0,0,.66) 0%,
+      rgba(0,0,0,.48) 24%,
+      rgba(0,0,0,.24) 48%,
+      rgba(0,0,0,.09) 66%,
+      transparent 79%);
+  filter:blur(22px);
+  pointer-events:none;
+  z-index:0;
+}
+#hero-fan::before{
+  content:"";
+  position:absolute;
+  left:50%;
+  top:88%;
+  width:54%;
+  height:9%;
+  transform:translate(-50%,-50%);
+  border-radius:50%;
+  background:rgba(0,0,0,.34);
+  filter:blur(12px);
+  pointer-events:none;
+  z-index:0;
+}
+/* Give every card a cast shadow; the centre card gets stronger depth */
+#hero-fan .fan-card{
+  filter:drop-shadow(0 17px 13px rgba(0,0,0,.48))
+         drop-shadow(0 5px 5px rgba(0,0,0,.28));
+}
+#hero-fan .fan-card.is-centre{
+  filter:drop-shadow(0 24px 18px rgba(0,0,0,.58))
+         drop-shadow(0 8px 7px rgba(0,0,0,.32));
+  box-shadow:0 26px 48px rgba(0,0,0,.38),
+             0 0 0 1px rgba(255,255,255,.24),
+             0 0 42px rgba(150,180,255,.24)!important;
+}
+@media(max-width:620px){
+  #hero-fan::after{top:92%;width:82%;height:22%;filter:blur(18px)}
+  #hero-fan::before{top:89%;width:62%;height:10%;filter:blur(10px)}
+  #hero-fan .fan-card{
+    filter:drop-shadow(0 13px 10px rgba(0,0,0,.46))
+           drop-shadow(0 4px 4px rgba(0,0,0,.26));
+  }
+  #hero-fan .fan-card.is-centre{
+    filter:drop-shadow(0 18px 13px rgba(0,0,0,.55))
+           drop-shadow(0 6px 5px rgba(0,0,0,.3));
+  }
 }
 </style>
 
