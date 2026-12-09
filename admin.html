@@ -351,7 +351,7 @@ function renderTeams(){
   actions.append(edit,del);el.append(im,info,actions);$("teamList").append(el);
  });
 }
-function deleteTeam(index){
+async function deleteTeam(index){
  const team=data.teams[index];if(!team)return;
  const code=team.code;
  const matchCount=data.schedule.filter(m=>m.teamA===code||m.teamB===code).length;
@@ -372,8 +372,14 @@ function deleteTeam(index){
  if(editingTeam===index){$("teamEditor").hidden=true;editingTeam=-1;}
  else if(editingTeam>index)editingTeam--;
  render();
- scheduleAutoSave();
- status("Tim "+code+" berhasil dihapus. Data jadwal, klasemen, dan playoff terkait juga dibersihkan.","ok");
+ try{
+  clearTimeout(autoSaveTimer);
+  await autoSaveQueue;
+  await saveContent();
+  status("TIM "+team.name+" BERHASIL DIHAPUS · Perubahan sudah tersinkron ke Supabase.","ok");
+ }catch(error){
+  status("Tim dihapus di tampilan, tetapi sinkronisasi Supabase gagal: "+error.message,"err");
+ }
 }
 function fillTeamSelects(){
  ["matchA","matchB","playA","playB","standingTeam","rrTeam1","rrTeam2","rrTeam3","rrTeam4","rrTeam5","rrTeam6","rrTeam7","rrTeam8","rrTeam9"].forEach(id=>{
