@@ -8435,13 +8435,13 @@ footer .legal-co{margin-top:14px}
       var day = dayNumber(m);
       (groups[day] = groups[day] || []).push({match:m,index:index});
     });
-    // Always render the seven configured days in order; matches are grouped by
+    // Always render all nine configured days in order; matches are grouped by
     // their explicit Admin Panel day value, not collapsed into Hari 1.
     for (var dayIndex = 1; dayIndex <= 9; dayIndex++) {
       if (!groups[dayIndex]) groups[dayIndex] = [];
     }
     root.innerHTML = Object.keys(groups).filter(function(day) {
-      return Number(day) >= 1 && Number(day) <= 7;
+      return Number(day) >= 1 && Number(day) <= 9;
     }).sort(function(a,b){return Number(a)-Number(b);}).map(function (day) {
       var matches = groups[day], setting = daySettings[String(day)] || {};
       var playing = [];
