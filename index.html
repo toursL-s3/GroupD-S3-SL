@@ -9289,6 +9289,55 @@ footer .legal-co{margin-top:14px}
 }
 </style>
 
+
+<script id="groupd-home-first-prize-live-sync">
+(function(){
+  "use strict";
+  var prizeLink=document.querySelector("#cupstrip .cs2-prize");
+  if(!prizeLink) return;
+  var amountNode=prizeLink.querySelector("[data-cs]");
+  var labelNode=prizeLink.querySelector(".cs2-dia");
+
+  function formatAmount(currency,value){
+    var number=Number(value);
+    if(!Number.isFinite(number)) return null;
+    var formatted=Math.round(number).toLocaleString("en-US");
+    var code=String(currency||"LKR").trim().toUpperCase();
+    return (code ? code+" " : "")+formatted;
+  }
+  function syncFirstPrize(prizes){
+    if(!prizes || prizes.first===undefined || prizes.first===null || prizes.first==="") return;
+    var display=formatAmount(prizes.currency,prizes.first);
+    if(!display) return;
+    var currency=String(prizes.currency||"LKR").trim().toUpperCase();
+    var numberText=Math.round(Number(prizes.first)).toLocaleString("en-US");
+    if(amountNode){
+      amountNode.textContent=numberText;
+      amountNode.setAttribute("data-cs",String(prizes.first));
+    }
+    var currencyNode=prizeLink.querySelector("b span");
+    if(currencyNode) currencyNode.textContent=currency;
+    prizeLink.setAttribute("aria-label","GROUP D Tournament: "+display+" first place prize");
+    if(labelNode) labelNode.textContent=prizes.firstLabel || "1ST PLACE PRIZE";
+    var doorPrize=document.querySelector(".door.d-cup2 .dc-prize b");
+    if(doorPrize) doorPrize.textContent=display;
+    var meta=document.querySelector('meta[name="description"]');
+    if(meta){
+      var desc=meta.getAttribute("content")||"";
+      desc=desc.replace(/LKR\\s*[\\d,]+\\s+first place prize/i,display+" first place prize");
+      meta.setAttribute("content",desc);
+    }
+  }
+  document.addEventListener("groupd-supabase-content-loaded",function(event){
+    var content=event && event.detail;
+    if(content && content.prizes) syncFirstPrize(content.prizes);
+  });
+  window.addEventListener("groupd-prizes-updated",function(event){
+    if(event && event.detail) syncFirstPrize(event.detail);
+  });
+})();
+</script>
+
 </body>
 </html>
 
