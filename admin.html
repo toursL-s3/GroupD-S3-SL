@@ -143,7 +143,7 @@ input,textarea,select{width:100%;border:1px solid #d5def1;padding:11px 12px;back
   </div></div>
 </section>
 <section class="tab" id="tab-teams">
-  <div class="heading"><div><div class="eyebrow">ROSTER MANAGEMENT</div><h1>Tim peserta</h1><p>Kelola 10 tim, logo, nama, dan identitas tim.</p></div><div class="actions"><button class="btn secondary" id="addTeam">+ Tambah tim</button></div></div>
+  <div class="heading"><div><div class="eyebrow">ROSTER MANAGEMENT</div><h1>Tim peserta</h1><p>Kelola tim peserta, logo, nama, dan identitas tim.</p></div><div class="actions"><button class="btn secondary" id="addTeam">+ Tambah tim</button></div></div>
   <div class="panel"><div id="teamList" class="list"></div><div class="footerhint">Gunakan URL gambar logo yang dapat diakses publik (misalnya file dari Cloudflare R2).</div></div>
   <div class="panel" id="teamEditor" hidden><h2 id="teamEditorTitle">Edit tim</h2><div class="formgrid">
     <div class="field"><label>Kode tim</label><input id="teamCode"></div><div class="field"><label>Nama tim</label><input id="teamName"></div>
@@ -612,20 +612,32 @@ async function loadContent(){
    })};
  });
 
- // Preset GROUP D SL3: 9 named teams, one group, 9 days, 4 matches/day.
+ // Preset GROUP D SL3: use the nine named teams and enforce unique team codes.
  const presetNames=["WHY U BOHONG ME","KING EMYU","TIM YANG KALAH","SAWALDEKSS","ECM","CABE RAWIT","TIM KIBO","BON APPÉTIT","NASDAQ REAPERS"];
- const normalizeTeamName=value=>String(value||"").normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").toUpperCase().replace(/[^A-Z0-9]+/g," ").trim();
+ const normalizeTeamName=value=>String(value||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toUpperCase().replace(/[^A-Z0-9]+/g," ").trim();
  const presetTeams=presetNames.map(name=>data.teams.find(team=>normalizeTeamName(team.name)===normalizeTeamName(name)));
  let presetScheduleUpdated=false;
- if(presetTeams.every(Boolean)){
+ if(presetTeams.every(Boolean) && new Set(presetTeams).size===9){
+   // The old Supabase records can contain duplicate/blank team codes. Give only
+   // duplicated codes stable unique IDs so each match resolves to the right team.
+   const codes=presetTeams.map(team=>String(team.code||"").trim());
+   if(codes.some(code=>!code) || new Set(codes).size!==9){
+     presetTeams.forEach((team,index)=>{team.code="D"+(index+1);team.badge=team.badge||team.code;});
+     presetScheduleUpdated=true;
+   }
    const participants=presetTeams.map(team=>team.code);
+   const expectedPairs=new Set();
+   for(let i=0;i<participants.length;i++)for(let j=i+1;j<participants.length;j++)expectedPairs.add([participants[i],participants[j]].sort().join("|"));
+   const actualPairs=new Set((data.schedule||[]).map(match=>[String(match.teamA||""),String(match.teamB||"")].sort().join("|")));
+   const validSchedule=data.schedule.length===36 &&
+     data.schedule.every((match,index)=>Number(match.day)===Math.floor(index/4)+1 && match.teamA!==match.teamB && participants.includes(match.teamA) && participants.includes(match.teamB)) &&
+     actualPairs.size===36 && [...expectedPairs].every(pair=>actualPairs.has(pair));
    const currentParticipants=Array.isArray(data.scheduleParticipants)?data.scheduleParticipants:[];
    const currentIsPreset=currentParticipants.length===9&&participants.every((code,i)=>currentParticipants[i]===code);
-   const currentScheduleIsPreset=data.schedule.length===36&&data.schedule.every((match,index)=>Number(match.day)===Math.floor(index/4)+1);
-   if(!currentIsPreset||!currentScheduleIsPreset){
+   if(!currentIsPreset||!validSchedule||presetScheduleUpdated){
      const rotation=participants.concat(["__BYE__"]),matches=[];
      for(let round=0;round<9;round++){
-       let dayMatches=[];
+       const dayMatches=[];
        for(let i=0;i<5;i++){
          const a=rotation[i],b=rotation[9-i];
          if(a==="__BYE__"||b==="__BYE__")continue;
@@ -642,6 +654,7 @@ async function loadContent(){
      presetScheduleUpdated=true;
    }
  }
+ if(presetScheduleUpdated) await saveContent();
  render();
  if(presetScheduleUpdated) await saveContent();
 }
