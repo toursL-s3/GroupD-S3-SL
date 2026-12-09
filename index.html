@@ -2809,7 +2809,7 @@ header.hero, .hero{
   border-bottom-color:rgba(0,32,174,.12);
   color:#68739A;
 }
-.view[data-view="jadwal"] .schedule-match-head b{color:#1742D1}
+.view[data-view="jadwal"] .schedule-match-head b.schedule-referee-label{color:#C8D6FF;font-size:9px;font-weight:700;white-space:nowrap;text-transform:uppercase;letter-spacing:.06em;}\n.view[data-view="jadwal"] .schedule-match-head b{color:#1742D1}
 .view[data-view="jadwal"] .schedule-code{
   color:#fff;
   background:linear-gradient(145deg,#4770FF 0%,#1737C6 62%,#09218E 100%);
@@ -8513,7 +8513,8 @@ footer .legal-co{margin-top:14px}
           '<div class="schedule-inline-datetime"><span class="schedule-inline-date">▣ ' + esc(matchDateText) +
           '</span><span class="schedule-inline-time">◷ ' + esc(matchTimeText) + ' SLT</span></div>';
         return '<article class="schedule-match' + (status === "COMPLETED" ? " schedule-completed" : "") + '"><div class="schedule-match-head"><span>' +
-          esc(matchHeading(m, entry.index)) + '</span><b>' + esc(status) + '</b></div>' +
+          esc(matchHeading(m, entry.index)) + '</span><b class="schedule-referee-label">' +
+          esc(String(m.referee || "WASIT BELUM DIATUR").trim()) + '</b></div>' +
           dateTimeRow +
           '<div class="schedule-match-body">' +
           teamSide(m.teamA) + '<strong class="schedule-vs schedule-vs-score"><span>VS</span>' + score + '</strong>' + teamSide(m.teamB) + '</div>' +
