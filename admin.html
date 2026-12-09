@@ -331,7 +331,7 @@ function normalizeScheduleDay(match,index){
  return Math.min(9,Math.max(1,Math.floor(index/4)+1));
 }
 function render(){
- $("statTeams").textContent=data.teams.length;$("statPrize").textContent=(data.prizes.currency||"LKR")+" "+Number(data.prizes.first||0).toLocaleString("en-US");$("statMatches").textContent=data.schedule.length+"/28";$("statApi").textContent="SUPABASE";
+ $("statTeams").textContent=data.teams.length;$("statPrize").textContent=(data.prizes.currency||"LKR")+" "+Number(data.prizes.first||0).toLocaleString("en-US");$("statMatches").textContent=data.schedule.length+"/36";$("statApi").textContent="SUPABASE";
  $("previewTitle").textContent=data.home.title;$("previewDesc").textContent=data.home.description;
  $("miniTeams").innerHTML="";data.teams.forEach(t=>{let el=document.createElement("div");el.className="team";if(t.logo){let im=document.createElement("img");im.src=t.logo;im.alt="";el.append(im)}let tx=document.createElement("span");tx.textContent=t.code;el.append(tx);$("miniTeams").append(el)});
  renderTeams();renderMatches();renderScheduleDays();renderStandings();renderPlayoff();renderSponsors();fillTeamSelects();renderRoundRobinBuilder();hydrate();
@@ -601,7 +601,7 @@ async function loadContent(){
  data.schedule=Array.isArray(data.schedule)?data.schedule:[];
  data.schedule=data.schedule.map((match,index)=>({...match,day:normalizeScheduleDay(match,index)}));
  data.sponsorsGallery=Array.isArray(data.sponsorsGallery)?data.sponsorsGallery:[];
- data.scheduleDays={...structuredClone(DEFAULT.scheduleDays),...(data.scheduleDays||{})};for(let day=8;day<=11;day++)delete data.scheduleDays[String(day)];
+ data.scheduleDays={...structuredClone(DEFAULT.scheduleDays),...(data.scheduleDays||{})};for(let day=10;day<=11;day++)delete data.scheduleDays[String(day)];
  data.teams=(data.teams||[]).map(t=>{
    const fallback=defaultRoster(t.code);
    if(!Array.isArray(t.players)||!t.players.length) return {...t,players:fallback};
@@ -611,7 +611,39 @@ async function loadContent(){
      return {...p,...(current&&typeof current==="object"?current:{}),ign:ign||p.ign,role:(current&&current.role)||p.role};
    })};
  });
+
+ // Preset GROUP D SL3: 9 named teams, one group, 9 days, 4 matches/day.
+ const presetNames=["WHY U BOHONG ME","KING EMYU","TIM YANG KALAH","SAWALDEKSS","ECM","CABE RAWIT","TIM KIBO","BON APPÉTIT","NASDAQ REAPERS"];
+ const normalizeTeamName=value=>String(value||"").normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").toUpperCase().replace(/[^A-Z0-9]+/g," ").trim();
+ const presetTeams=presetNames.map(name=>data.teams.find(team=>normalizeTeamName(team.name)===normalizeTeamName(name)));
+ let presetScheduleUpdated=false;
+ if(presetTeams.every(Boolean)){
+   const participants=presetTeams.map(team=>team.code);
+   const currentParticipants=Array.isArray(data.scheduleParticipants)?data.scheduleParticipants:[];
+   const currentIsPreset=currentParticipants.length===9&&participants.every((code,i)=>currentParticipants[i]===code);
+   const currentScheduleIsPreset=data.schedule.length===36&&data.schedule.every((match,index)=>Number(match.day)===Math.floor(index/4)+1);
+   if(!currentIsPreset||!currentScheduleIsPreset){
+     const rotation=participants.concat(["__BYE__"]),matches=[];
+     for(let round=0;round<9;round++){
+       let dayMatches=[];
+       for(let i=0;i<5;i++){
+         const a=rotation[i],b=rotation[9-i];
+         if(a==="__BYE__"||b==="__BYE__")continue;
+         const number=round*4+dayMatches.length+1;
+         dayMatches.push({day:round+1,group:"G"+number+" · GROUP A · BO3",referee:"",date:"",time:"",teamA:a,teamB:b,versusLabel:"VS",slotLabel:"",slotCode:"",slotLogo:"",scoreA:null,scoreB:null,status:"UPCOMING",note:""});
+       }
+       matches.push(...dayMatches);
+       rotation.splice(1,0,rotation.pop());
+     }
+     data.schedule=matches;
+     data.scheduleParticipants=participants;
+     data.scheduleDays={...structuredClone(DEFAULT.scheduleDays),...(data.scheduleDays||{})};
+     for(let day=10;day<=11;day++)delete data.scheduleDays[String(day)];
+     presetScheduleUpdated=true;
+   }
+ }
  render();
+ if(presetScheduleUpdated) await saveContent();
 }
 let autoSaveTimer=null;
 let autoSaveQueue=Promise.resolve();
