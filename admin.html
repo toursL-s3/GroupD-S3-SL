@@ -558,7 +558,7 @@ function renderMatches(){
    const timeLabel=m.time||"Ikuti jam harian";
    const aLabel=teamA?teamA.name:(m.teamA||"TIM KIRI");
    const bLabel=m.slotLabel||(teamB?teamB.name:(m.teamB||"SLOT KANAN"));
-   const detail=leftLabel+" · "+rightLabel+" | "+dateLabel+" · "+timeLabel+" | "+aLabel+" "+(m.versusLabel||"VS")+" "+bLabel+(m.slotCode?" · "+m.slotCode:"");
+   const detail=leftLabel+" · WASIT: "+rightLabel+" | "+dateLabel+" · "+timeLabel+" | "+aLabel+" "+(m.versusLabel||"VS")+" "+bLabel+(m.slotCode?" · "+m.slotCode:"");
    list.append(listItem(leftLabel+" · "+aLabel+" vs "+bLabel,detail,()=>editMatch(i),()=>{
     if(confirm("Hapus pertandingan ini?")){data.schedule.splice(i,1);render();}
    }));
