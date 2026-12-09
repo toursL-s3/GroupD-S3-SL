@@ -4483,6 +4483,55 @@ footer .foot > div:nth-child(2) ul a{
 }
 </style>
 
+
+<style id="groupd-top6-playoff-bracket">
+.gdpo-live-bracket{width:100%;margin-top:24px}
+.gdpo-board-scroll{width:100%;overflow-x:auto;padding:2px 0 12px;scrollbar-color:rgba(180,205,255,.45) rgba(255,255,255,.06)}
+.gdpo-board{display:grid;grid-template-columns:minmax(190px,.92fr) repeat(4,minmax(205px,1fr));gap:12px;min-width:1080px;align-items:stretch}
+.gdpo-seeds,.gdpo-day{min-width:0;border:1px solid rgba(180,205,255,.25);background:linear-gradient(180deg,rgba(20,38,91,.88),rgba(5,14,49,.92));box-shadow:0 12px 28px rgba(0,0,0,.18)}
+.gdpo-day-head{display:flex;flex-direction:column;gap:5px;min-height:74px;padding:12px 13px;background:linear-gradient(145deg,rgba(35,58,119,.95),rgba(11,25,67,.98));border-bottom:1px solid rgba(205,222,255,.24)}
+.gdpo-day-head small{font:700 9px var(--display);letter-spacing:.16em;color:#b9ccff}
+.gdpo-day-head b{font:700 14px var(--display);letter-spacing:.045em;color:#fff;line-height:1.2}
+.gdpo-day-head span{font:700 9px var(--display);letter-spacing:.1em;color:#d2ddff}
+.gdpo-seed-row{display:grid;grid-template-columns:28px minmax(0,1fr);gap:5px 8px;align-items:center;padding:12px 10px;border-bottom:1px solid rgba(185,205,255,.14);min-height:65px}
+.gdpo-seed-row>b{display:grid;place-items:center;width:26px;height:26px;background:rgba(103,145,255,.2);border:1px solid rgba(190,210,255,.34);color:#fff;font:700 11px var(--display)}
+.gdpo-seed-row>span{font:700 11px var(--display);color:#fff;line-height:1.25}
+.gdpo-seed-row>small{grid-column:2;color:#aebfe9;font:700 8px var(--display);letter-spacing:.1em}
+.gdpo-match{margin:10px 8px;padding:10px 9px;border:1px solid rgba(180,205,255,.22);background:linear-gradient(145deg,rgba(255,255,255,.075),rgba(4,13,44,.55));box-shadow:0 7px 16px rgba(0,0,0,.15);min-width:0}
+.gdpo-match header{display:flex;justify-content:space-between;align-items:flex-start;gap:6px;padding-bottom:8px;margin-bottom:8px;border-bottom:1px solid rgba(190,210,255,.16)}
+.gdpo-match header b{font:700 10px var(--display);color:#fff;letter-spacing:.05em;line-height:1.25}
+.gdpo-match header span{font:700 8px var(--display);color:#c2d1ff;letter-spacing:.06em;text-align:right}
+.gdpo-date{font:600 9px var(--display);color:#aebfe9;margin:-2px 0 7px}
+.gdpo-match-body{display:grid;grid-template-columns:minmax(0,1fr) 35px minmax(0,1fr);align-items:center;gap:4px}
+.gdpo-team{display:flex;align-items:center;gap:5px;min-width:0}
+.gdpo-team img,.gdpo-logo-empty{width:25px;height:25px;flex:0 0 25px;object-fit:contain;padding:2px;border:1px solid rgba(210,226,255,.42);border-radius:4px;background:rgba(255,255,255,.94)}
+.gdpo-logo-empty{display:grid;place-items:center;color:#7586b2;font-size:12px}
+.gdpo-team div{display:flex;flex-direction:column;min-width:0}
+.gdpo-team small{font:700 7px var(--display);letter-spacing:.07em;color:#a8bbea;line-height:1.2}
+.gdpo-team b{font:700 9px var(--display);color:#fff;line-height:1.25;overflow-wrap:anywhere}
+.gdpo-scores{display:flex;justify-content:center;align-items:center;gap:3px;color:#fff;font:700 12px var(--display)}
+.gdpo-scores i{font-style:normal;color:#91a9ef;font-size:9px}
+.gdpo-winner{margin-top:8px;padding-top:6px;border-top:1px solid rgba(185,210,255,.15);font:700 8px var(--display);letter-spacing:.08em;color:#cfe6ff}
+.gdpo-match.is-complete{border-color:rgba(172,215,255,.48);box-shadow:0 0 9px rgba(128,177,255,.10),0 8px 18px rgba(0,0,0,.18)}
+.gdpo-champion{margin:14px 8px;padding:18px 10px;text-align:center;border:1px solid rgba(226,238,255,.5);background:linear-gradient(145deg,rgba(223,235,255,.14),rgba(255,255,255,.045));box-shadow:0 0 10px rgba(225,238,255,.12)}
+.gdpo-champion small{display:block;font:700 9px var(--display);letter-spacing:.16em;color:#dce8ff;margin-bottom:8px}
+.gdpo-champion b{font:700 17px var(--display);color:#fff;overflow-wrap:anywhere}
+.gdpo-note{margin:12px 2px 0;color:#b8c8ef;font-size:12px;line-height:1.65}
+@media(max-width:760px){
+ .gdpo-board{min-width:0;grid-template-columns:1fr;gap:12px}
+ .gdpo-board-scroll{overflow:visible}
+ .gdpo-day,.gdpo-seeds{width:100%}
+ .gdpo-match{margin:9px 10px;padding:12px}
+ .gdpo-match-body{grid-template-columns:minmax(0,1fr) 48px minmax(0,1fr);gap:8px}
+ .gdpo-team img,.gdpo-logo-empty{width:30px;height:30px;flex-basis:30px}
+ .gdpo-team b{font-size:11px}
+ .gdpo-team small{font-size:8px}
+ .gdpo-scores{font-size:14px}
+ .gdpo-match header b{font-size:11px}
+ .gdpo-match header span{font-size:9px}
+}
+</style>
+
 </head>
 <body>
 <!-- ============ NAV ============ -->
@@ -4682,7 +4731,7 @@ footer .foot > div:nth-child(2) ul a{
     <section class="wrap">
       <div class="eyebrow">FASE GRUP</div>
       <h1>JADWAL</h1>
-      <p class="lead schedule-lead">Setiap Pagi 09:15–10:30, Waktu Sri Lanka (UTC+5:30). Tanggal pasti diumumkan saat technical meeting.</p>
+      <p class="lead schedule-lead">Setiap malam 21:15–22:30, Waktu Sri Lanka (UTC+5:30). Tanggal pasti diumumkan saat technical meeting.</p>
       <div class="schedule-days">
         <section class="schedule-day" aria-label="Hari 1">
       <div class="schedule-day-head"><h2>HARI 1</h2><span>4 MATCH</span></div>
@@ -8556,34 +8605,140 @@ footer .legal-co{margin-top:14px}
       '<tbody>' + rows + '</tbody></table></div></div>';
   }
 
-  function renderPlayoff(items) {
-    if (!Array.isArray(items) || !items.length) return;
+  function renderPlayoff(items, standings, teams) {
     var root = document.querySelector('.view[data-view="playoff"] .playoff-format');
     if (!root) return;
-    var old = root.querySelector(".admin-playoff-live");
-    if (old) old.remove();
-    root.querySelectorAll(".diagram-section:not(.admin-playoff-live)").forEach(function (section) {
-      section.hidden = true;
+
+    items = Array.isArray(items) ? items : [];
+    standings = Array.isArray(standings) ? standings.slice() : [];
+    teams = Array.isArray(teams) ? teams : (Array.isArray(window.TEAMS) ? window.TEAMS : []);
+
+    standings.sort(function(a,b){
+      return Number(b.points||0)-Number(a.points||0) ||
+        Number(b.diff||0)-Number(a.diff||0) ||
+        Number(b.won||0)-Number(a.won||0);
     });
 
-    var cards = items.map(function (m) {
-      var date = m.date ? new Date(m.date) : null;
-      var dateText = date && !isNaN(date.getTime())
-        ? date.toLocaleString("id-ID", {dateStyle:"medium", timeStyle:"short"})
-        : (m.date || "Waktu belum ditentukan");
-      return '<article class="diagram-match"><div class="diagram-match-head"><span>' +
-        esc(m.round || "PLAYOFF") + ' · ' + esc(dateText) + '</span><b>' +
-        esc(m.status || "UPCOMING") + '</b></div>' +
-        '<div class="diagram-team"><span>' + esc(teamLabel(m.teamA)) +
-        '</span><strong>' + esc(m.teamA || "TBD") + '</strong><i>' +
-        esc(m.scoreA == null ? "—" : m.scoreA) + '</i></div>' +
-        '<div class="diagram-team"><span>' + esc(teamLabel(m.teamB)) +
-        '</span><strong>' + esc(m.teamB || "TBD") + '</strong><i>' +
-        esc(m.scoreB == null ? "—" : m.scoreB) + '</i></div></article>';
+    function teamCode(row){
+      var raw = row && (row.team || row.code || row.name);
+      var t = teams.find(function(x){
+        return x && (String(x.code||"").toUpperCase()===String(raw||"").toUpperCase() ||
+          String(x.name||"").toUpperCase()===String(raw||"").toUpperCase());
+      });
+      return t ? String(t.code||t.name) : String(raw||"");
+    }
+    function teamInfo(code){
+      if(!code) return null;
+      return teams.find(function(t){
+        return t && (String(t.code||"").toUpperCase()===String(code).toUpperCase() ||
+          String(t.name||"").toUpperCase()===String(code).toUpperCase());
+      }) || null;
+    }
+    function teamName(code){
+      var t=teamInfo(code);
+      return t ? (t.name||t.code) : (code || "TBD");
+    }
+    function teamLogo(code){
+      var t=teamInfo(code);
+      if(!t) return "";
+      return typeof window.teamLogoSrc==="function" ? window.teamLogoSrc(t) : (t.logo||"");
+    }
+    function findMatch(id){
+      return items.find(function(m){
+        var label=String(m.round||"").toUpperCase().replace(/[^A-Z0-9]+/g," ");
+        return new RegExp("(^| )"+id+"( |$)").test(label);
+      }) || null;
+    }
+    function scoreValue(m,key){
+      if(!m || m[key]===null || m[key]===undefined || m[key]==="") return "—";
+      return String(m[key]);
+    }
+    function outcome(id){
+      var m=findMatch(id);
+      if(!m || String(m.status||"").toUpperCase()!=="COMPLETED") return null;
+      var a=Number(m.scoreA), b=Number(m.scoreB);
+      if(!Number.isFinite(a)||!Number.isFinite(b)||a===b) return null;
+      return a>b ? {winner:m.teamA,loser:m.teamB} : {winner:m.teamB,loser:m.teamA};
+    }
+    function validExpected(code, fallback){
+      if(!code || code==="TBD") return fallback||"TBD";
+      return code;
+    }
+    var ranked=standings.slice(0,6).map(teamCode);
+    while(ranked.length<6) ranked.push("");
+    var r1=ranked[0],r2=ranked[1],r3=ranked[2],r4=ranked[3],r5=ranked[4],r6=ranked[5];
+
+    var m1=findMatch("M1"),m2=findMatch("M2"),m3=findMatch("M3"),m4=findMatch("M4"),
+        m5=findMatch("M5"),m6=findMatch("M6"),m7=findMatch("M7"),m8=findMatch("M8");
+    var o1=outcome("M1"),o2=outcome("M2"),o3=outcome("M3"),o4=outcome("M4"),
+        o5=outcome("M5"),o6=outcome("M6"),o7=outcome("M7"),o8=outcome("M8");
+
+    var w1=o1?o1.winner:"", w2=o2?o2.winner:"";
+    var w3=o3?o3.winner:"", w4=o4?o4.winner:"";
+    var l3=o3?o3.loser:"", l4=o4?o4.loser:"";
+    var w5=o5?o5.winner:"", l5=o5?o5.loser:"";
+    var w6=o6?o6.winner:"", w7=o7?o7.winner:"";
+
+    function slot(code, hint){
+      var name=code?teamName(code):"TBD";
+      var logo=code?teamLogo(code):"";
+      return '<div class="gdpo-team">'+(logo?'<img src="'+esc(logo)+'" alt="" loading="lazy">':'<span class="gdpo-logo-empty">—</span>')+
+        '<div><small>'+esc(hint||"PESERTA")+'</small><b>'+esc(name)+'</b></div></div>';
+    }
+    function matchCard(id,title,bo,a,b,hintA,hintB){
+      var m=findMatch(id);
+      var status=m ? String(m.status||"UPCOMING").toUpperCase() : "UPCOMING";
+      var date=m&&m.date ? new Date(m.date) : null;
+      var dateText=date&&!isNaN(date.getTime()) ? date.toLocaleDateString("id-ID",{day:"2-digit",month:"short"}) : "";
+      var scores=m ? '<div class="gdpo-scores"><b>'+esc(scoreValue(m,"scoreA"))+'</b><i>:</i><b>'+esc(scoreValue(m,"scoreB"))+'</b></div>' : '<div class="gdpo-scores"><b>—</b><i>:</i><b>—</b></div>';
+      var winner=outcome(id);
+      return '<article class="gdpo-match '+(winner?'is-complete':'')+'"><header><b>'+esc(id)+' · '+esc(title)+'</b><span>'+esc(bo)+' · '+esc(status)+'</span></header>'+
+        (dateText?'<div class="gdpo-date">'+esc(dateText)+'</div>':'')+
+        '<div class="gdpo-match-body">'+slot(a,hintA)+scores+slot(b,hintB)+'</div>'+
+        (winner?'<div class="gdpo-winner">WINNER · '+esc(teamName(winner.winner))+'</div>':'')+
+        '</article>';
+    }
+    function dayCol(day,title,sub,content){
+      return '<section class="gdpo-day"><div class="gdpo-day-head"><small>'+esc(day)+'</small><b>'+esc(title)+'</b><span>'+esc(sub)+'</span></div>'+content+'</section>';
+    }
+
+    var seedRows=ranked.map(function(code,i){
+      var label=code?teamName(code):"MENUNGGU KLASEMEN";
+      var status=i<2?"UPPER SEMI":(i===2||i===5?"PLAY-IN 1":"PLAY-IN 2");
+      return '<div class="gdpo-seed-row"><b>#'+(i+1)+'</b><span>'+esc(label)+'</span><small>'+status+'</small></div>';
     }).join("");
-    var live = document.createElement("section");
-    live.className = "diagram-section admin-playoff-live";
-    live.innerHTML = '<h3>DATA PLAYOFF TERBARU</h3><div class="upper-diagram"><div class="diagram-column">' + cards + '</div></div>';
+
+    var day1=matchCard("M1","PLAY-IN 1","BO3",r3,r6,"RANK 3","RANK 6")+
+             matchCard("M2","PLAY-IN 2","BO3",r4,r5,"RANK 4","RANK 5");
+    var day2=matchCard("M3","UPPER SEMI 1","BO3",r2,w1||"","RANK 2","WINNER M1")+
+             matchCard("M4","UPPER SEMI 2","BO3",r1,w2||"","RANK 1","WINNER M2");
+    var day3=matchCard("M5","UPPER FINAL","BO5",w3||"",""+(w4||""),"WINNER M3","WINNER M4")+
+             matchCard("M6","LOWER SEMI · LOSER ELIMINATED","BO3",l3||"",l4||"","LOSER M3","LOSER M4")+
+             matchCard("M7","LOWER FINAL","BO5",l5||"",w6||"","LOSER M5","WINNER M6");
+    var day4=matchCard("M8","GRAND FINAL","BO5",w5||"",w7||"","WINNER M5","WINNER M7")+
+             '<div class="gdpo-champion"><small>MPL CHAMPION</small><b>'+(o8?esc(teamName(o8.winner)):"TBD")+'</b></div>';
+
+    var old=root.querySelector(".gdpo-live-bracket");
+    if(old) old.remove();
+    root.querySelectorAll(".diagram-section:not(.gdpo-live-bracket)").forEach(function(section){section.hidden=true;});
+    var intro=root.querySelector(".playoff-format-head");
+    if(intro){
+      var kicker=intro.querySelector(".playoff-kicker");
+      var title=intro.querySelector("h2");
+      var desc=intro.querySelector("p");
+      if(kicker) kicker.textContent="TOP 6 GROUP A · DOUBLE ELIMINATION";
+      if(title) title.innerHTML='ROAD TO <em>GRAND FINAL</em>';
+      if(desc) desc.textContent="Rank 1–2 langsung ke Upper Semi. Rank 3–6 memulai perjuangan dari Play-In.";
+    }
+    var live=document.createElement("section");
+    live.className="gdpo-live-bracket";
+    live.innerHTML='<div class="gdpo-board-scroll"><div class="gdpo-board">'+
+      '<section class="gdpo-seeds"><div class="gdpo-day-head"><small>REGULAR SEASON</small><b>DAFTAR SEED</b><span>RANK 1–6</span></div>'+seedRows+'</section>'+
+      dayCol("DAY 1","PLAY-INS","BO3",day1)+
+      dayCol("DAY 2","UPPER SEMIS","BO3",day2)+
+      dayCol("DAY 3","FINALS BRACKET","BO3 / BO5",day3)+
+      dayCol("DAY 4","GRAND FINAL","BO5",day4)+
+      '</div></div><p class="gdpo-note">Rank 3 vs 6 dan Rank 4 vs 5: yang kalah langsung gugur. Pemenang M1/M2 menghadapi Rank 2/Rank 1 di M3/M4. Pemenang M3/M4 maju ke M5; yang kalah bertemu di M6, dan yang kalah M6 gugur. Kalah M5 turun menghadapi pemenang M6 di M7. Pemenang M5 dan M7 bertemu di Grand Final.</p>';
     root.appendChild(live);
   }
 
@@ -8790,7 +8945,7 @@ footer .legal-co{margin-top:14px}
       renderSchedule(content.schedule, content.scheduleDays);
       // Rebuild stats from completed BO3 scores to avoid stale saved standings.
       renderStandings(standingsFromSchedule(content));
-      renderPlayoff(content.playoff);
+      renderPlayoff(content.playoff, standingsFromSchedule(content), content.teams);
       renderPrizes(content.prizes);
       renderHome(content.home);
       renderSponsorGallery(content.sponsorsGallery);
