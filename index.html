@@ -8403,17 +8403,17 @@ footer .legal-co{margin-top:14px}
       var rawDay = match.day;
       if (rawDay !== undefined && rawDay !== null && String(rawDay).trim() !== "") {
         var numericDay = Number(rawDay);
-        if (Number.isFinite(numericDay) && numericDay >= 1 && numericDay <= 7) {
+        if (Number.isFinite(numericDay) && numericDay >= 1 && numericDay <= 9) {
           return Math.floor(numericDay);
         }
       }
       var source = String(rawDay || match.group || match.label || match.matchLabel || "");
       var explicit = source.match(/HARI\s*0*(\d+)/i);
-      if (explicit) return Math.min(7, Math.max(1, Number(explicit[1])));
+      if (explicit) return Math.min(9, Math.max(1, Number(explicit[1])));
       var game = source.match(/\bG\s*0*(\d+)\b/i);
       if (game) return Math.min(7, Math.max(1, Math.ceil(Number(game[1]) / 4)));
       var fallback = Number(match.dayNumber || 1);
-      return Number.isFinite(fallback) ? Math.min(7, Math.max(1, Math.floor(fallback))) : 1;
+      return Number.isFinite(fallback) ? Math.min(9, Math.max(1, Math.floor(fallback))) : 1;
     }
     function matchHeading(match, index) {
       var source = String(match.label || match.matchLabel || match.group || ("MATCH " + (index + 1)));
@@ -8425,19 +8425,31 @@ footer .legal-co{margin-top:14px}
       return source || ("MATCH " + (index + 1));
     }
     var groups = {};
+    var allTeams = [];
+    items.forEach(function (m) {
+      [m.teamA, m.teamB].forEach(function (code) {
+        if (code && allTeams.indexOf(code) < 0) allTeams.push(code);
+      });
+    });
     items.forEach(function (m, index) {
       var day = dayNumber(m);
       (groups[day] = groups[day] || []).push({match:m,index:index});
     });
     // Always render the seven configured days in order; matches are grouped by
     // their explicit Admin Panel day value, not collapsed into Hari 1.
-    for (var dayIndex = 1; dayIndex <= 7; dayIndex++) {
+    for (var dayIndex = 1; dayIndex <= 9; dayIndex++) {
       if (!groups[dayIndex]) groups[dayIndex] = [];
     }
     root.innerHTML = Object.keys(groups).filter(function(day) {
       return Number(day) >= 1 && Number(day) <= 7;
     }).sort(function(a,b){return Number(a)-Number(b);}).map(function (day) {
       var matches = groups[day], setting = daySettings[String(day)] || {};
+      var playing = [];
+      matches.forEach(function (entry) {
+        if (entry.match.teamA) playing.push(entry.match.teamA);
+        if (entry.match.teamB) playing.push(entry.match.teamB);
+      });
+      var byeTeam = allTeams.find(function (code) { return playing.indexOf(code) < 0; });
       function formatDate(value) {
         if (!value) return "";
         var raw = String(value).split("T")[0];
@@ -8466,7 +8478,8 @@ footer .legal-co{margin-top:14px}
           (m.note ? '<p class="schedule-match-note">' + esc(m.note) + '</p>' : "") + '</article>';
       }).join("");
       return '<section class="schedule-day" aria-label="Hari ' + esc(day) + '">' +
-        '<div class="schedule-day-head"><h2>HARI ' + esc(day) + '</h2><span>' + matches.length + ' MATCH</span></div>' +
+        '<div class="schedule-day-head"><h2>HARI ' + esc(day) + '</h2><span>' + matches.length + ' MATCH' +
+        (byeTeam ? ' · LIBUR: ' + esc(byeTeam) : '') + '</span></div>' +
         '<div class="schedule-grid">' + cards + '</div></section>';
     }).join("");
   }
