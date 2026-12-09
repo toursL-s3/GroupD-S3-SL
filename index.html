@@ -8305,7 +8305,8 @@ footer .legal-co{margin-top:14px}
   }
   function teamId(code) {
     var c = codeOf(code);
-    return /^([AB][1-5])$/.test(c) ? "participant-" + c.toLowerCase() : "";
+    if (!c) return "";
+    return "participant-" + c.toLowerCase().replace(/[^a-z0-9_-]+/g, "-");
   }
   function findTeam(code) {
     var c = codeOf(code);
@@ -8331,27 +8332,33 @@ footer .legal-co{margin-top:14px}
       '</span></a><span>' + esc(t.name) + '</span></div>';
   }
   function refreshTeamData(content) {
-    if (!Array.isArray(content.teams) || !content.teams.length || !Array.isArray(window.TEAMS)) return;
+    // Supabase is the source of truth: replace the participant list, do not
+    // merge into the hard-coded starter list (which can resurrect deleted teams).
+    if (!Array.isArray(content.teams) || !Array.isArray(window.TEAMS)) return;
 
-    var original = window.TEAMS.slice();
-    content.teams.forEach(function (entry) {
-      var c = codeOf(entry.code);
+    var existingTeams = window.TEAMS.slice();
+    var nonParticipants = existingTeams.filter(function (team) {
+      return !team || !String(team.id || "").startsWith("participant-");
+    });
+
+    var participants = content.teams.map(function (entry, index) {
+      var c = codeOf(entry.code || ("TEAM" + (index + 1)));
       var id = teamId(c);
-      if (!id) return;
-      var existingIndex = original.findIndex(function (t) { return t && t.id === id; });
-      var existing = existingIndex >= 0 ? original[existingIndex] : {};
+      var existing = existingTeams.find(function (team) {
+        return team && (team.id === id || codeOf(team.code) === c);
+      }) || {};
       var updated = Object.assign({}, existing, {
         id: id,
         code: c,
         name: entry.name || existing.name || ("TEAM " + c),
         tab: entry.name || existing.tab || ("TEAM " + c),
-        tags: [c.charAt(0) === "A" ? "Group A" : "Group B", "Peserta"],
+        tags: ["Group A", "Peserta"],
         note: entry.description || existing.note || ""
       });
-      if (entry.logo) updated.logo = entry.logo;
+      if (entry.logo !== undefined) updated.logo = entry.logo || "";
       if (entry.color) updated.color = entry.color;
       if (entry.badge) updated.badge = entry.badge;
-      if (Array.isArray(entry.players) && entry.players.length) {
+      if (Array.isArray(entry.players)) {
         var roles = ["EXP Lane", "Jungler", "Mid Lane", "Gold Lane", "Roamer"];
         var oldPlayers = Array.isArray(existing.players) ? existing.players : [];
         updated.players = roles.map(function (role, i) {
@@ -8364,30 +8371,32 @@ footer .legal-co{margin-top:14px}
           });
         });
       }
-      if (existingIndex >= 0) original[existingIndex] = updated;
-      else original.push(updated);
+      return updated;
     });
 
-    window.TEAMS = original;
+    window.TEAMS = nonParticipants.concat(participants);
     var tabs = document.getElementById("tabs");
     if (tabs) {
       tabs.innerHTML = "";
-      original.forEach(function (t, i) {
-        if (!/^participant-[ab][1-5]$/.test(String(t.id || ""))) return;
+      participants.forEach(function (team) {
+        var i = window.TEAMS.indexOf(team);
         var b = document.createElement("button");
         b.type = "button";
         b.setAttribute("role", "tab");
-        b.id = "tab-" + t.id;
+        b.id = "tab-" + team.id;
         b.dataset.i = String(i);
-        b.textContent = t.tab || t.name;
+        b.textContent = team.tab || team.name;
         b.addEventListener("click", function () {
           if (typeof window.renderTeam === "function") window.renderTeam(i);
         });
         tabs.appendChild(b);
       });
-      var start = original.findIndex(function (t) { return t && t.id === "participant-a1"; });
-      if (start < 0) start = original.findIndex(function (t) { return t && /^participant-[ab][1-5]$/.test(t.id); });
-      if (start >= 0 && typeof window.renderTeam === "function") window.renderTeam(start);
+      if (participants.length && typeof window.renderTeam === "function") {
+        window.renderTeam(window.TEAMS.indexOf(participants[0]));
+      } else {
+        var panel = document.getElementById("team-panel");
+        if (panel) panel.innerHTML = '<p class="team-note">Belum ada tim peserta yang terdaftar.</p>';
+      }
     }
     window.dispatchEvent(new Event("team-data-updated"));
   }
