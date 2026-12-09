@@ -6363,11 +6363,11 @@ var heroFan=(function(){
   fan.innerHTML=seq.map(function(x,i){
     var p=x.p, role=String(p.role||"PLAYER").toUpperCase(), name=String(p.ign||"ARENA PLAYER");
     var sourceTeam = x.isTeamCard ? TEAMS.filter(function(t){return t.id===p.sourceTeamId;})[0] : null;
-    var art=p.photo
-      ? '<img class="lq" src="'+esc(p.photo)+'" alt="" decoding="async"'+(Math.abs(i)<2||i>=N-1?' fetchpriority="high"':' loading="lazy"')+'>'
-      : '<div class="fan-placeholder team-placeholder"'+(sourceTeam?' style="--team-logo-image:url(&quot;'+esc(teamLogoSrc(sourceTeam))+'&quot;)"':'')+'><span class="fp-kicker">TOURNAMENT TEAM</span>'+(sourceTeam
-          ? '<img class="fp-crest fp-crest-logo" src="'+esc(teamLogoSrc(sourceTeam))+'" alt="'+esc(sourceTeam.name)+' logo">'
-          : '<span class="fp-crest">'+esc(p.crest||name.charAt(0))+'</span>')+'<strong class="fp-name">'+esc(name)+'</strong><span class="fp-role">'+esc(role)+'</span><span class="fp-brand">ARENA LEAGUE</span></div>';
+    var art=sourceTeam
+      ? '<div class="fan-team-logo-wrap"><img class="fan-team-logo" src="'+esc(teamLogoSrc(sourceTeam))+'" alt="'+esc(sourceTeam.name)+' logo" decoding="async"><span class="fan-team-name">'+esc(sourceTeam.name)+'</span></div>'
+      : p.photo
+        ? '<img class="lq" src="'+esc(p.photo)+'" alt="" decoding="async"'+(Math.abs(i)<2||i>=N-1?' fetchpriority="high"':' loading="lazy"')+'>'
+        : '<div class="fan-placeholder team-placeholder"><span class="fp-kicker">TOURNAMENT TEAM</span><span class="fp-crest">'+esc(p.crest||name.charAt(0))+'</span><strong class="fp-name">'+esc(name)+'</strong><span class="fp-role">'+esc(role)+'</span><span class="fp-brand">ARENA LEAGUE</span></div>';
     return '<button type="button" class="fan-card'+(x.team==="dolls"?' dolls':'')+'" data-i="'+i+'"'+(sourceTeam?' data-team-id="'+esc(sourceTeam.id)+'" data-team-logo="'+esc(teamLogoSrc(sourceTeam))+'"':'')+(p.photo?lqStyle(p.photo):'')+' aria-label="'+esc(name)+', '+esc(role)+'">'+art+'<span class="fan-shine"></span></button>';
   }).join("");
   var cards=[].slice.call(fan.children); onImgs(fan);
@@ -8748,7 +8748,7 @@ footer .legal-co{margin-top:14px}
       var team=teams.find(function(t){return t && String(t.id)===id;});
       if(!team) return;
       var logo=window.teamLogoSrc(team);
-      var img=card.querySelector(".fp-crest-logo");
+      var img=card.querySelector(".fan-team-logo");
       var name=team.name || ("TEAM "+String(team.code||""));
       var nameNode=card.querySelector(".fp-name");
       if(img && logo){
@@ -9095,5 +9095,121 @@ footer .legal-co{margin-top:14px}
 }
 </style>
 
+
+<style id="hero-team-logo-edge-to-edge-no-white">
+/* Keep the existing carousel card dimensions and transforms, but let the team
+   logo fill the whole card edge-to-edge with no white frame or white panel. */
+#hero-fan .fan-card:has(.fan-team-logo-wrap){
+  overflow:hidden!important;
+  padding:0!important;
+  background:transparent!important;
+  border:0!important;
+  box-shadow:0 18px 38px rgba(2,8,38,.32)!important;
+}
+#hero-fan .fan-card .fan-team-logo-wrap{
+  position:absolute!important;
+  inset:0!important;
+  width:100%!important;
+  height:100%!important;
+  display:block!important;
+  overflow:hidden!important;
+  padding:0!important;
+  margin:0!important;
+  background:transparent!important;
+}
+#hero-fan .fan-card .fan-team-logo{
+  position:absolute!important;
+  inset:0!important;
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  max-width:none!important;
+  max-height:none!important;
+  object-fit:cover!important;
+  object-position:center!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  clip-path:none!important;
+  filter:none!important;
+}
+/* Logo is the artwork; do not put a white name strip over it. */
+#hero-fan .fan-card .fan-team-name{display:none!important}
+#hero-fan .fan-card:has(.fan-team-logo-wrap) .fan-shine{
+  z-index:3!important;
+  pointer-events:none!important;
+  opacity:.12!important;
+}
+@media(max-width:560px){
+  #hero-fan .fan-card .fan-team-logo-wrap{padding:0!important}
+}
+</style>
+
 </body>
 </html>
+
+<style id="hero-team-logo-full-card-style">
+/* Team cards now display the official logo as the main card artwork.
+   The outer fan-card keeps its existing width, 4:5 ratio, rotation and carousel positions. */
+#hero-fan .fan-card:has(.fan-team-logo-wrap){
+  overflow:hidden;
+  padding:0;
+  background:#fff;
+  border:1px solid rgba(255,255,255,.92);
+}
+#hero-fan .fan-card .fan-team-logo-wrap{
+  position:absolute;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+  padding:7%;
+  background:
+    radial-gradient(ellipse at 50% 38%,rgba(83,119,255,.12),transparent 66%),
+    linear-gradient(155deg,#fff 0%,#f3f6ff 100%);
+}
+#hero-fan .fan-card .fan-team-logo{
+  display:block;
+  width:100%;
+  height:100%;
+  max-width:100%;
+  max-height:100%;
+  object-fit:contain;
+  object-position:center;
+  margin:0;
+  padding:0;
+  border:0;
+  border-radius:0;
+  clip-path:none!important;
+  filter:drop-shadow(0 7px 12px rgba(13,31,91,.14));
+}
+#hero-fan .fan-card .fan-team-name{
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:0;
+  min-height:22%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:8% 8% 6%;
+  color:#10276f;
+  background:linear-gradient(180deg,transparent,rgba(255,255,255,.94) 42%,#fff 100%);
+  font-family:var(--display);
+  font-weight:900;
+  font-size:clamp(8px,1vw,13px);
+  letter-spacing:.08em;
+  line-height:1.2;
+  text-align:center;
+  text-transform:uppercase;
+  overflow-wrap:anywhere;
+}
+#hero-fan .fan-card:has(.fan-team-logo-wrap) .fan-shine{z-index:3;pointer-events:none}
+@media(max-width:560px){
+  #hero-fan .fan-card .fan-team-logo-wrap{padding:6%}
+  #hero-fan .fan-card .fan-team-name{font-size:clamp(7px,2vw,10px)}
+}
+</style>
