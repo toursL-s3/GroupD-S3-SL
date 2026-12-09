@@ -4485,51 +4485,41 @@ footer .foot > div:nth-child(2) ul a{
 
 
 <style id="groupd-top6-playoff-bracket">
-.gdpo-live-bracket{width:100%;margin-top:24px}
-.gdpo-board-scroll{width:100%;overflow-x:auto;padding:2px 0 12px;scrollbar-color:rgba(180,205,255,.45) rgba(255,255,255,.06)}
-.gdpo-board{display:grid;grid-template-columns:minmax(190px,.92fr) repeat(4,minmax(205px,1fr));gap:12px;min-width:1080px;align-items:stretch}
-.gdpo-seeds,.gdpo-day{min-width:0;border:1px solid rgba(180,205,255,.25);background:linear-gradient(180deg,rgba(20,38,91,.88),rgba(5,14,49,.92));box-shadow:0 12px 28px rgba(0,0,0,.18)}
-.gdpo-day-head{display:flex;flex-direction:column;gap:5px;min-height:74px;padding:12px 13px;background:linear-gradient(145deg,rgba(35,58,119,.95),rgba(11,25,67,.98));border-bottom:1px solid rgba(205,222,255,.24)}
-.gdpo-day-head small{font:700 9px var(--display);letter-spacing:.16em;color:#b9ccff}
-.gdpo-day-head b{font:700 14px var(--display);letter-spacing:.045em;color:#fff;line-height:1.2}
-.gdpo-day-head span{font:700 9px var(--display);letter-spacing:.1em;color:#d2ddff}
-.gdpo-seed-row{display:grid;grid-template-columns:28px minmax(0,1fr);gap:5px 8px;align-items:center;padding:12px 10px;border-bottom:1px solid rgba(185,205,255,.14);min-height:65px}
-.gdpo-seed-row>b{display:grid;place-items:center;width:26px;height:26px;background:rgba(103,145,255,.2);border:1px solid rgba(190,210,255,.34);color:#fff;font:700 11px var(--display)}
-.gdpo-seed-row>span{font:700 11px var(--display);color:#fff;line-height:1.25}
-.gdpo-seed-row>small{grid-column:2;color:#aebfe9;font:700 8px var(--display);letter-spacing:.1em}
-.gdpo-match{margin:10px 8px;padding:10px 9px;border:1px solid rgba(180,205,255,.22);background:linear-gradient(145deg,rgba(255,255,255,.075),rgba(4,13,44,.55));box-shadow:0 7px 16px rgba(0,0,0,.15);min-width:0}
-.gdpo-match header{display:flex;justify-content:space-between;align-items:flex-start;gap:6px;padding-bottom:8px;margin-bottom:8px;border-bottom:1px solid rgba(190,210,255,.16)}
-.gdpo-match header b{font:700 10px var(--display);color:#fff;letter-spacing:.05em;line-height:1.25}
-.gdpo-match header span{font:700 8px var(--display);color:#c2d1ff;letter-spacing:.06em;text-align:right}
-.gdpo-date{font:600 9px var(--display);color:#aebfe9;margin:-2px 0 7px}
-.gdpo-match-body{display:grid;grid-template-columns:minmax(0,1fr) 35px minmax(0,1fr);align-items:center;gap:4px}
-.gdpo-team{display:flex;align-items:center;gap:5px;min-width:0}
-.gdpo-team img,.gdpo-logo-empty{width:25px;height:25px;flex:0 0 25px;object-fit:contain;padding:2px;border:1px solid rgba(210,226,255,.42);border-radius:4px;background:rgba(255,255,255,.94)}
-.gdpo-logo-empty{display:grid;place-items:center;color:#7586b2;font-size:12px}
-.gdpo-team div{display:flex;flex-direction:column;min-width:0}
-.gdpo-team small{font:700 7px var(--display);letter-spacing:.07em;color:#a8bbea;line-height:1.2}
-.gdpo-team b{font:700 9px var(--display);color:#fff;line-height:1.25;overflow-wrap:anywhere}
-.gdpo-scores{display:flex;justify-content:center;align-items:center;gap:3px;color:#fff;font:700 12px var(--display)}
-.gdpo-scores i{font-style:normal;color:#91a9ef;font-size:9px}
-.gdpo-winner{margin-top:8px;padding-top:6px;border-top:1px solid rgba(185,210,255,.15);font:700 8px var(--display);letter-spacing:.08em;color:#cfe6ff}
-.gdpo-match.is-complete{border-color:rgba(172,215,255,.48);box-shadow:0 0 9px rgba(128,177,255,.10),0 8px 18px rgba(0,0,0,.18)}
-.gdpo-champion{margin:14px 8px;padding:18px 10px;text-align:center;border:1px solid rgba(226,238,255,.5);background:linear-gradient(145deg,rgba(223,235,255,.14),rgba(255,255,255,.045));box-shadow:0 0 10px rgba(225,238,255,.12)}
-.gdpo-champion small{display:block;font:700 9px var(--display);letter-spacing:.16em;color:#dce8ff;margin-bottom:8px}
-.gdpo-champion b{font:700 17px var(--display);color:#fff;overflow-wrap:anywhere}
-.gdpo-note{margin:12px 2px 0;color:#b8c8ef;font-size:12px;line-height:1.65}
-@media(max-width:760px){
- .gdpo-board{min-width:0;grid-template-columns:1fr;gap:12px}
- .gdpo-board-scroll{overflow:visible}
- .gdpo-day,.gdpo-seeds{width:100%}
- .gdpo-match{margin:9px 10px;padding:12px}
- .gdpo-match-body{grid-template-columns:minmax(0,1fr) 48px minmax(0,1fr);gap:8px}
- .gdpo-team img,.gdpo-logo-empty{width:30px;height:30px;flex-basis:30px}
- .gdpo-team b{font-size:11px}
- .gdpo-team small{font-size:8px}
- .gdpo-scores{font-size:14px}
- .gdpo-match header b{font-size:11px}
- .gdpo-match header span{font-size:9px}
-}
+.gdpo-live-bracket{width:100%;margin:26px 0 0}
+.gdpo-seeds{border:1px solid rgba(194,214,255,.34);background:linear-gradient(135deg,rgba(20,42,105,.94),rgba(5,14,47,.98));box-shadow:0 12px 30px rgba(0,0,0,.22);margin-bottom:16px}
+.gdpo-seeds-title{display:flex;align-items:center;gap:12px;padding:12px 16px;background:linear-gradient(90deg,rgba(37,67,145,.9),rgba(9,24,69,.98));border-bottom:1px solid rgba(190,211,255,.22)}
+.gdpo-seeds-title span{font:800 9px var(--display);letter-spacing:.15em;color:#a9c6ff}.gdpo-seeds-title b{font:800 14px var(--display);letter-spacing:.06em;color:#fff}.gdpo-seeds-title small{margin-left:auto;font:700 8px var(--display);letter-spacing:.1em;color:#c4d5ff}
+.gdpo-seed-list{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+.gdpo-seed-row{display:grid;grid-template-columns:26px minmax(0,1fr);gap:4px 8px;align-items:center;padding:10px 12px;min-height:60px;border-right:1px solid rgba(185,205,255,.15)}
+.gdpo-seed-row:last-child{border-right:0}.gdpo-seed-row>b{grid-row:span 2;display:grid;place-items:center;width:25px;height:25px;border:1px solid rgba(220,232,255,.48);background:linear-gradient(145deg,#e5efff,#8ca9d8);color:#10265a;font:900 10px var(--display)}
+.gdpo-seed-row>span{font:800 10px var(--display);color:#fff;line-height:1.25;overflow-wrap:anywhere}.gdpo-seed-row>small{font:700 7px var(--display);letter-spacing:.09em;color:#b8cdf7}
+.gdpo-bracket-legend{display:flex;flex-wrap:wrap;gap:16px;margin:12px 2px 9px;color:#d8e4ff;font:800 9px var(--display);letter-spacing:.1em}.gdpo-bracket-legend span{display:flex;align-items:center;gap:6px}
+.gdpo-dot{display:inline-block;width:8px;height:8px;border-radius:50%;box-shadow:0 0 7px currentColor}.gdpo-upper-dot{background:#8fb8ff;color:#8fb8ff}.gdpo-lower-dot{background:#e9c56f;color:#e9c56f}.gdpo-final-dot{background:#fff;color:#fff}
+.gdpo-bracket-scroll{width:100%;overflow-x:auto;padding:10px 2px 18px;scrollbar-color:rgba(174,202,255,.42) rgba(255,255,255,.05)}
+.gdpo-bracket-canvas{min-width:1060px;display:grid;grid-template-columns:1fr 1fr 1.08fr .92fr;gap:34px;align-items:center;position:relative;padding:16px 10px 22px}
+.gdpo-bracket-stage{position:relative;min-width:0;z-index:1}
+.gdpo-bracket-stage>header,.gdpo-upper-path>header,.gdpo-lower-path>header{display:flex;flex-direction:column;gap:4px;padding:9px 11px;margin-bottom:12px;border-bottom:2px solid rgba(167,198,255,.6);background:linear-gradient(100deg,rgba(32,57,119,.85),rgba(8,22,62,.5))}
+.gdpo-bracket-stage>header small,.gdpo-upper-path>header small,.gdpo-lower-path>header small{font:800 8px var(--display);letter-spacing:.15em;color:#a9c8ff}
+.gdpo-bracket-stage>header b,.gdpo-upper-path>header b,.gdpo-lower-path>header b{font:900 13px var(--display);letter-spacing:.06em;color:#fff}
+.gdpo-bracket-stage>header em{font:800 8px var(--display);font-style:normal;letter-spacing:.1em;color:#e9cb7b}
+.gdpo-bracket-stage .gdpo-match{position:relative;margin:14px 0 28px;padding:11px 10px;border:1px solid rgba(190,213,255,.42);border-left:3px solid #83adff;background:linear-gradient(145deg,rgba(25,47,105,.96),rgba(5,15,49,.98));box-shadow:0 8px 20px rgba(0,0,0,.22),inset 0 0 14px rgba(147,181,255,.045);border-radius:2px}
+.gdpo-bracket-stage .gdpo-match:after{content:"";position:absolute;right:-35px;top:50%;width:34px;border-top:1px solid rgba(198,218,255,.65)}
+.gdpo-playin .gdpo-match:nth-of-type(2){margin-top:28px}.gdpo-upper-semi .gdpo-match:nth-of-type(2){margin-top:82px}.gdpo-upper-semi .gdpo-match:nth-of-type(3){margin-top:100px}
+.gdpo-finals-stage{display:flex;flex-direction:column;gap:34px}.gdpo-upper-path .gdpo-match{border-left-color:#83adff}.gdpo-lower-path .gdpo-match{border-left-color:#e9c56f}.gdpo-finals-stage .gdpo-match{margin:10px 0 24px}.gdpo-finals-stage .gdpo-match:after{right:-35px;width:34px}.gdpo-lower-path .gdpo-match:nth-of-type(2){margin-top:38px}
+.gdpo-grand-stage{align-self:center}.gdpo-grand-stage .gdpo-match{border:1px solid rgba(242,221,160,.72);border-left:3px solid #f0d17e;background:linear-gradient(145deg,rgba(75,62,37,.5),rgba(6,17,52,.98));box-shadow:0 0 14px rgba(235,205,125,.12),0 8px 22px rgba(0,0,0,.25)}.gdpo-grand-stage .gdpo-match:after{display:none}
+.gdpo-match header{display:flex;justify-content:space-between;align-items:flex-start;gap:5px;padding-bottom:8px;margin-bottom:9px;border-bottom:1px solid rgba(190,210,255,.18)}
+.gdpo-match header b{font:800 9px var(--display);color:#fff;letter-spacing:.045em;line-height:1.35}.gdpo-match header span{font:800 7px var(--display);color:#c6d7ff;letter-spacing:.04em;text-align:right}
+.gdpo-date{font:600 8px var(--display);color:#b5c8ef;margin:-2px 0 7px}.gdpo-match-body{display:grid;grid-template-columns:minmax(0,1fr) 30px minmax(0,1fr);align-items:center;gap:4px}
+.gdpo-team{display:flex;align-items:center;gap:5px;min-width:0}.gdpo-team img,.gdpo-logo-empty{width:26px;height:26px;flex:0 0 26px;object-fit:contain;padding:2px;border:1px solid rgba(218,231,255,.56);border-radius:2px;background:#f7f9ff}
+.gdpo-logo-empty{display:grid;place-items:center;color:#7586b2;font-size:11px}.gdpo-team div{display:flex;flex-direction:column;min-width:0}
+.gdpo-team small{font:800 6px var(--display);letter-spacing:.045em;color:#b8cafa;line-height:1.2}.gdpo-team b{font:800 8px var(--display);color:#fff;line-height:1.25;overflow-wrap:anywhere}
+.gdpo-scores{display:flex;justify-content:center;align-items:center;gap:2px;color:#fff;font:900 11px var(--display)}.gdpo-scores i{font-style:normal;color:#a9c4ff;font-size:9px}
+.gdpo-winner{margin-top:7px;padding-top:6px;border-top:1px solid rgba(185,210,255,.18);font:800 7px var(--display);letter-spacing:.07em;color:#e5edff}
+.gdpo-match.is-complete{border-color:rgba(190,220,255,.75);box-shadow:0 0 10px rgba(128,177,255,.15),0 8px 18px rgba(0,0,0,.2)}
+.gdpo-champion{margin:16px 0;padding:18px 10px;text-align:center;border:1px solid rgba(242,221,160,.72);background:linear-gradient(145deg,rgba(222,190,111,.16),rgba(255,255,255,.035));box-shadow:0 0 14px rgba(235,205,125,.14);border-radius:2px}
+.gdpo-champion small{display:block;font:800 8px var(--display);letter-spacing:.16em;color:#f0d88f;margin-bottom:8px}.gdpo-champion b{font:900 16px var(--display);color:#fff;overflow-wrap:anywhere}
+.gdpo-note{margin:12px 2px 0;padding:12px 14px;border-left:2px solid rgba(190,215,255,.65);background:rgba(255,255,255,.035);color:#c4d2f2;font-size:11px;line-height:1.7}
+@media(max-width:760px){.gdpo-seeds-title{flex-wrap:wrap;gap:6px 10px}.gdpo-seeds-title small{width:100%;margin-left:0}.gdpo-seed-list{grid-template-columns:repeat(2,minmax(0,1fr))}.gdpo-seed-row{border-bottom:1px solid rgba(185,205,255,.14);min-height:58px}.gdpo-seed-row:nth-child(even){border-right:0}.gdpo-bracket-scroll{overflow-x:auto}.gdpo-bracket-canvas{min-width:980px;gap:26px}.gdpo-bracket-stage .gdpo-match:after,.gdpo-finals-stage .gdpo-match:after{right:-27px;width:26px}}
 </style>
 
 </head>
@@ -8732,13 +8722,16 @@ footer .legal-co{margin-top:14px}
     }
     var live=document.createElement("section");
     live.className="gdpo-live-bracket";
-    live.innerHTML='<div class="gdpo-board-scroll"><div class="gdpo-board">'+
-      '<section class="gdpo-seeds"><div class="gdpo-day-head"><small>REGULAR SEASON</small><b>DAFTAR SEED</b><span>RANK 1–6</span></div>'+seedRows+'</section>'+
-      dayCol("DAY 1","PLAY-INS","BO3",day1)+
-      dayCol("DAY 2","UPPER SEMIS","BO3",day2)+
-      dayCol("DAY 3","FINALS BRACKET","BO3 / BO5",day3)+
-      dayCol("DAY 4","GRAND FINAL","BO5",day4)+
-      '</div></div><p class="gdpo-note">Rank 3 vs 6 dan Rank 4 vs 5: yang kalah langsung gugur. Pemenang M1/M2 menghadapi Rank 2/Rank 1 di M3/M4. Pemenang M3/M4 maju ke M5; yang kalah bertemu di M6, dan yang kalah M6 gugur. Kalah M5 turun menghadapi pemenang M6 di M7. Pemenang M5 dan M7 bertemu di Grand Final.</p>';
+    live.innerHTML='<section class="gdpo-seeds"><div class="gdpo-seeds-title"><span>REGULAR SEASON</span><b>DAFTAR SEED PLAYOFF</b><small>6 TIM TERATAS · GROUP A</small></div><div class="gdpo-seed-list">'+seedRows+'</div></section>'+
+      '<div class="gdpo-bracket-legend"><span><i class="gdpo-dot gdpo-upper-dot"></i> UPPER BRACKET</span><span><i class="gdpo-dot gdpo-lower-dot"></i> LOWER BRACKET</span><span><i class="gdpo-dot gdpo-final-dot"></i> GRAND FINAL</span></div>'+
+      '<div class="gdpo-bracket-scroll"><div class="gdpo-bracket-canvas">'+
+      '<section class="gdpo-bracket-stage gdpo-playin"><header><small>DAY 1 · BO3</small><b>PLAY-IN</b><em>KALAH GUGUR</em></header>'+day1+'</section>'+
+      '<section class="gdpo-bracket-stage gdpo-upper-semi"><header><small>DAY 2 · BO3</small><b>UPPER SEMI</b><em>RANK 1 & 2 MASUK</em></header>'+day2+'</section>'+
+      '<section class="gdpo-bracket-stage gdpo-finals-stage"><div class="gdpo-upper-path"><header><small>DAY 3 · BO5</small><b>UPPER FINAL</b></header>'+matchCard("M5","M5 · UPPER FINAL","BO5",w3||"",w4||"","WINNER M3","WINNER M4")+'</div>'+
+      '<div class="gdpo-lower-path"><header><small>DAY 3 · BO3 / BO5</small><b>LOWER BRACKET</b></header>'+matchCard("M6","M6 · LOWER SEMI","BO3",l3||"",l4||"","LOSER M3","LOSER M4")+matchCard("M7","M7 · LOWER FINAL","BO5",l5||"",w6||"","LOSER M5","WINNER M6")+'</div></section>'+
+      '<section class="gdpo-bracket-stage gdpo-grand-stage"><header><small>DAY 4 · BO5</small><b>GRAND FINAL</b><em>CHAMPIONSHIP</em></header>'+matchCard("M8","M8 · GRAND FINAL","BO5",w5||"",w7||"","WINNER M5","WINNER M7")+
+      '<div class="gdpo-champion"><small>MPL CHAMPION</small><b>'+(o8?esc(teamName(o8.winner)):"TBD")+'</b></div></section>'+
+      '</div></div><p class="gdpo-note">PLAY-IN: Rank 3 vs 6 dan Rank 4 vs 5; yang kalah gugur. Pemenang maju ke Upper Semi untuk menghadapi Rank 2 dan Rank 1. Pemenang M3/M4 bertemu di Upper Final (M5); yang kalah turun ke Lower Semi (M6). Kalah M6 gugur. Kalah M5 bertemu pemenang M6 di Lower Final (M7). Pemenang M5 dan M7 bertemu di Grand Final.</p>';
     root.appendChild(live);
   }
 
