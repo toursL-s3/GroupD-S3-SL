@@ -5088,6 +5088,18 @@ footer .foot > div:nth-child(2) ul a{
 }
 </style>
 
+
+<style id="groupd-playoff-lower-title-under-upper-semi-2">
+/* Turunkan judul Lower Bracket saja agar tepat di bawah kartu M4 (Upper Semi 2).
+   Posisi kartu M6/M7 dan seluruh Upper Bracket/Grand Final tetap. */
+.view[data-view="playoff"] .gdpo-lower-path>header{
+  transform:translateY(-120px)!important;
+}
+@media(max-width:760px){
+  .view[data-view="playoff"] .gdpo-lower-path>header{transform:translateY(-100px)!important;}
+}
+</style>
+
 </head>
 <body>
 <!-- ============ NAV ============ -->
