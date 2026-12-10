@@ -9786,8 +9786,12 @@ footer .legal-co{margin-top:14px}
 
     var seedRows=ranked.map(function(code,i){
       var label=code?teamName(code):"MENUNGGU KLASEMEN";
+      var logo=code?teamLogo(code):"";
+      var seedMark=logo
+        ? '<img class="gdpo-seed-team-logo" src="'+esc(logo)+'" alt="'+esc(label)+'" loading="lazy">'
+        : '<b class="gdpo-seed-rank">#'+(i+1)+'</b>';
       var status=i<2?"UPPER SEMI":(i===2||i===5?"PLAY-IN 1":"PLAY-IN 2");
-      return '<div class="gdpo-seed-row"><b>#'+(i+1)+'</b><span>'+esc(label)+'</span><small>'+status+'</small></div>';
+      return '<div class="gdpo-seed-row">'+seedMark+'<span>'+esc(label)+'</span><small>'+status+'</small></div>';
     }).join("");
 
     var day1=matchCard("M1","PLAY-IN 1","BO3",r3,r6,"RANK 3","RANK 6")+
@@ -11641,6 +11645,28 @@ footer .legal-co{margin-top:14px}
   background:linear-gradient(145deg,#E5F5E8,#9BCDA9) !important;
   border-color:rgba(220,255,229,.72) !important;
   color:#12452D !important;
+}
+</style>
+
+
+<style id="groupd-playoff-seed-team-logo-sync">
+/* Seed badge uses the exact team logo already used by playoff match cards. */
+.view[data-view="playoff"] .gdpo-seed-row > .gdpo-seed-team-logo{
+  grid-row:span 2 !important;
+  display:block !important;
+  width:25px !important;
+  height:25px !important;
+  min-width:25px !important;
+  object-fit:contain !important;
+  object-position:center !important;
+  padding:2px !important;
+  box-sizing:border-box !important;
+  border:1px solid rgba(220,255,229,.72) !important;
+  border-radius:2px !important;
+  background:linear-gradient(145deg,#E5F5E8,#9BCDA9) !important;
+}
+.view[data-view="playoff"] .gdpo-seed-row > .gdpo-seed-rank{
+  grid-row:span 2 !important;
 }
 </style>
 
