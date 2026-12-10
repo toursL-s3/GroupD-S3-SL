@@ -9639,7 +9639,12 @@ footer .legal-co{margin-top:14px}
           dateTimeRow +
           '<div class="schedule-match-body">' +
           teamSide(m.teamA) + '<strong class="schedule-vs schedule-vs-score"><span>VS</span>' + score + '</strong>' + teamSide(m.teamB) + '</div>' +
-          (m.note ? '<p class="schedule-match-note">' + esc(m.note) + '</p>' : "") + '</article>';
+          (m.note ? '<p class="schedule-match-note">' + esc(m.note) + '</p>' : "") +
+          (status === "COMPLETED" && (String(m.mvpPlayer || "").trim() || String(m.savagePlayer || "").trim()) ?
+            '<div class="schedule-match-awards">' +
+            (String(m.mvpPlayer || "").trim() ? '<span class="schedule-award-mvp"><b>★ MVP</b> ' + esc(m.mvpPlayer.trim()) + '</span>' : '') +
+            (String(m.savagePlayer || "").trim() ? '<span class="schedule-award-savage"><b>⚔ SAVAGE</b> ' + esc(m.savagePlayer.trim()) + '</span>' : '') +
+            '</div>' : '') + '</article>';
       }).join("");
       return '<section class="schedule-day" aria-label="Hari ' + esc(day) + '">' +
         '<div class="schedule-day-head"><h2>HARI ' + esc(day) + '</h2><span>' + matches.length + ' MATCH' +
@@ -11298,6 +11303,63 @@ footer .legal-co{margin-top:14px}
   filter:drop-shadow(0 5px 3px rgba(0,0,0,.34)) drop-shadow(1px 1px 0 rgba(255,255,255,.35)) !important;
 }
 </style>
+
+
+<style id="groupd-live-award-leaderboard-style">
+.view[data-view="topmvp"] .award-list-empty,.view[data-view="topsavage"] .award-list-empty{
+  padding:24px;color:#D0DCCF;text-align:center;font-size:13px;
+}
+</style>
+<style id="groupd-match-awards-style">
+.view[data-view="jadwal"] .schedule-match-awards{
+  display:flex;flex-wrap:wrap;gap:7px 14px;margin-top:10px;padding-top:8px;
+  border-top:1px solid rgba(190,210,255,.18);font:600 10px/1.45 "Chakra Petch",sans-serif;
+  letter-spacing:.035em;color:#f5f7ff;
+}
+.view[data-view="jadwal"] .schedule-match-awards span{display:inline-flex;align-items:center;gap:5px;min-width:0}
+.view[data-view="jadwal"] .schedule-match-awards b{font-weight:800;white-space:nowrap}
+.view[data-view="jadwal"] .schedule-award-mvp b{color:#ffd66b}
+.view[data-view="jadwal"] .schedule-award-savage b{color:#ff91ae}
+@media(max-width:560px){.view[data-view="jadwal"] .schedule-match-awards{gap:5px 10px;font-size:9px}}
+</style>
+
+<script id="groupd-auto-award-sync">
+(function(){
+  "use strict";
+  function escapeHtml(value){return String(value==null?"":value).replace(/[&<>"']/g,function(ch){return ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[ch];});}
+  function collect(schedule,key){
+    var totals=new Map();
+    (Array.isArray(schedule)?schedule:[]).forEach(function(match){
+      if(String(match.status||"UPCOMING").toUpperCase()!=="COMPLETED")return;
+      var name=String(match[key]||"").trim();
+      if(!name)return;
+      var id=name.toLocaleLowerCase();
+      var entry=totals.get(id)||{name:name,count:0};
+      entry.count+=1;totals.set(id,entry);
+    });
+    return Array.from(totals.values()).sort(function(a,b){return b.count-a.count||a.name.localeCompare(b.name);});
+  }
+  function paint(view,rows,label){
+    var root=document.querySelector('.view[data-view="'+view+'"] .award-list');
+    if(!root)return;
+    var head=root.querySelector('.award-list-head');
+    if(!head){root.innerHTML='<div class="award-list-head"><span>PERINGKAT</span><span>NAMA PEMAIN</span><span>TOTAL '+label+'</span></div>';head=root.querySelector('.award-list-head');}
+    var html=rows.length?rows.map(function(item,index){
+      return '<div class="award-list-row'+(index===0?' champion':'')+'"><b>'+(index+1)+'</b><strong>'+escapeHtml(item.name)+'</strong><span>'+item.count+' '+label+'</span></div>';
+    }).join(''):'<div class="award-list-empty">Belum ada data '+label+'. Data akan muncul otomatis setelah MVP/SAVAGE diisi pada pertandingan yang berstatus selesai.</div>';
+    var old=root.querySelectorAll('.award-list-row,.award-list-empty');old.forEach(function(node){node.remove();});
+    head.insertAdjacentHTML('afterend',html);
+  }
+  function render(content){
+    if(!content)return;
+    var schedule=content.schedule||[];
+    paint('topmvp',collect(schedule,'mvpPlayer'),'MVP');
+    paint('topsavage',collect(schedule,'savagePlayer'),'SAVAGE');
+  }
+  document.addEventListener('groupd-supabase-content-loaded',function(event){render(event.detail||window.__GROUPD_LAST_CONTENT);});
+  if(window.__GROUPD_LAST_CONTENT)render(window.__GROUPD_LAST_CONTENT);
+})();
+</script>
 
 </body>
 
