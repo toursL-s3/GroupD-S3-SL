@@ -10681,6 +10681,48 @@ footer .legal-co{margin-top:14px}
 }
 </style>
 
+
+
+<style id="gdpo-playoff-snow-piled-on-match-cards">
+/* Snow piled softly along the TOP edge of each playoff match card.
+   Decorative only: no changes to bracket positions, dimensions, connectors or match content. */
+.view[data-view="playoff"] .gdpo-bracket-stage .gdpo-match,
+.view[data-view="playoff"] .gdpo-finals-stage .gdpo-match{
+  isolation:isolate;
+}
+.view[data-view="playoff"] .gdpo-bracket-stage .gdpo-match::before,
+.view[data-view="playoff"] .gdpo-finals-stage .gdpo-match::before{
+  content:"";
+  position:absolute;
+  z-index:4;
+  pointer-events:none;
+  left:1px;
+  right:1px;
+  top:-3px;
+  height:9px;
+  border-radius:3px 3px 1px 1px;
+  background:
+    radial-gradient(ellipse at 8% 100%,rgba(255,255,255,.98) 0 3px,transparent 4px),
+    radial-gradient(ellipse at 23% 100%,rgba(236,247,255,.98) 0 4px,transparent 5px),
+    radial-gradient(ellipse at 43% 100%,rgba(255,255,255,.96) 0 3px,transparent 4px),
+    radial-gradient(ellipse at 64% 100%,rgba(232,244,255,.98) 0 4px,transparent 5px),
+    radial-gradient(ellipse at 86% 100%,rgba(255,255,255,.98) 0 4px,transparent 5px),
+    linear-gradient(180deg,#FFFFFF 0%,#EAF5FF 55%,rgba(205,226,255,.78) 100%);
+  clip-path:polygon(0 0,100% 0,100% 72%,94% 80%,89% 68%,82% 88%,75% 72%,67% 92%,58% 72%,49% 84%,40% 70%,31% 90%,23% 70%,15% 84%,8% 68%,0 82%);
+  filter:drop-shadow(0 2px 2px rgba(215,235,255,.65)) drop-shadow(0 0 5px rgba(190,220,255,.28));
+  opacity:.98;
+  animation:gdpoSnowGlint 4.8s ease-in-out infinite alternate;
+}
+@keyframes gdpoSnowGlint{
+  from{filter:drop-shadow(0 2px 2px rgba(215,235,255,.52)) drop-shadow(0 0 3px rgba(190,220,255,.18))}
+  to{filter:drop-shadow(0 2px 3px rgba(255,255,255,.9)) drop-shadow(0 0 7px rgba(190,220,255,.42))}
+}
+@media(prefers-reduced-motion:reduce){
+  .view[data-view="playoff"] .gdpo-bracket-stage .gdpo-match::before,
+  .view[data-view="playoff"] .gdpo-finals-stage .gdpo-match::before{animation:none}
+}
+</style>
+
 </html>
 
 <style id="hero-team-logo-full-card-style">
