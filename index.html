@@ -5147,6 +5147,69 @@ footer .foot > div:nth-child(2) ul a{
   transform:translateY(-100px)!important;
 }
 </style>
+
+<style id="groupd-playoff-ice-trophy-panel">
+/* Ganti latar panel cream saja menjadi artwork putih-biru salju.
+   Posisi bracket, kartu pertandingan, connector, dan alur pertandingan tidak diubah. */
+.view[data-view="playoff"] .gdpo-bracket-scroll{
+  position:relative!important;
+  isolation:isolate!important;
+  background:#edf5ff!important;
+  border:1px solid rgba(177,207,255,.9)!important;
+  box-shadow:0 12px 32px rgba(0,20,90,.24),inset 0 0 42px rgba(255,255,255,.9)!important;
+}
+.view[data-view="playoff"] .gdpo-bracket-scroll::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  background:
+    radial-gradient(ellipse at 12% 12%,rgba(255,255,255,.98),transparent 38%),
+    radial-gradient(ellipse at 82% 22%,rgba(106,164,255,.22),transparent 42%),
+    radial-gradient(ellipse at 50% 100%,rgba(255,255,255,.82),transparent 58%),
+    linear-gradient(135deg,rgba(255,255,255,.88),rgba(218,234,255,.66) 48%,rgba(244,249,255,.9)),
+    url("https://imglink.cc/cdn/h8Hozj-ePn.png");
+  background-repeat:no-repeat;
+  background-position:center,center,center,center,right 1% center;
+  background-size:cover,cover,cover,cover,auto 94%;
+  opacity:1;
+}
+.view[data-view="playoff"] .gdpo-bracket-scroll::after{
+  content:"";
+  position:absolute;
+  left:0;right:0;bottom:0;
+  height:34%;
+  z-index:3;
+  pointer-events:none;
+  background:
+    radial-gradient(ellipse 34% 70% at 12% 100%,rgba(255,255,255,.98),transparent 72%),
+    radial-gradient(ellipse 42% 85% at 42% 105%,rgba(255,255,255,.96),transparent 72%),
+    radial-gradient(ellipse 38% 75% at 76% 105%,rgba(255,255,255,.92),transparent 72%),
+    linear-gradient(to bottom,transparent 0%,rgba(245,250,255,.22) 26%,rgba(255,255,255,.94) 100%);
+  filter:blur(5px);
+}
+.view[data-view="playoff"] .gdpo-bracket-canvas{
+  position:relative!important;
+  z-index:4!important;
+}
+.view[data-view="playoff"] .gdpo-bracket-wires{
+  z-index:1!important;
+}
+.view[data-view="playoff"] .gdpo-bracket-stage,
+.view[data-view="playoff"] .gdpo-match,
+.view[data-view="playoff"] .gdpo-grand-stage{
+  z-index:2!important;
+}
+@media(max-width:760px){
+  .view[data-view="playoff"] .gdpo-bracket-scroll::before{
+    background-position:center,center,center,center,right -8% center;
+    background-size:cover,cover,cover,cover,auto 82%;
+  }
+  .view[data-view="playoff"] .gdpo-bracket-scroll::after{height:30%}
+}
+</style>
+
 </head>
 <body>
 <!-- ============ NAV ============ -->
