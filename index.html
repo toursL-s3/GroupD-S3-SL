@@ -9819,7 +9819,7 @@ footer .legal-co{margin-top:14px}
       '<section class="gdpo-bracket-stage gdpo-finals-stage"><div class="gdpo-upper-path"><header><small>DAY 3 · BO5</small><b>UPPER FINAL</b></header>'+matchCard("M5","M5 · UPPER FINAL","BO5",w3||"",w4||"","WINNER M3","WINNER M4")+'</div>'+
       '<div class="gdpo-lower-path"><header><small>DAY 3 · BO3 / BO5</small><b>FINAL LOWER BRACKET</b></header>'+matchCard("M6","M6 · LOWER SEMI","BO3",l3||"",l4||"","LOSER M3","LOSER M4")+matchCard("M7","M7 · LOWER FINAL","BO5",l5||"",w6||"","LOSER M5","WINNER M6")+'</div></section>'+
       '<section class="gdpo-bracket-stage gdpo-grand-stage"><div class="gdpo-champion"><small>MPL CHAMPION</small><b>'+(o8?esc(teamName(o8.winner)):"TBD")+'</b></div><header><small>DAY 4 · BO5</small><b>GRAND FINAL</b><em>CHAMPIONSHIP</em></header>'+matchCard("M8","M8 · GRAND FINAL","BO5",w5||"",w7||"","WINNER M5","WINNER M7")+'</section>'+
-      '</div></div><p class="gdpo-note">PLAY-IN: Rank 3 vs 6 dan Rank 4 vs 5; yang kalah gugur. Pemenang maju ke Upper Semi untuk menghadapi Rank 2 dan Rank 1. Pemenang M3/M4 bertemu di Upper Final (M5); yang kalah turun ke Lower Semi (M6). Kalah M6 gugur. Kalah M5 bertemu pemenang M6 di Lower Final (M7). Pemenang M5 dan M7 bertemu di Grand Final.</p>';
+      '</div></div><div class="kinetic pinkband gdpo-note-running" role="marquee" aria-label="Penjelasan format playoff"><div class="k-band"><div class="k-row"><div class="k-track"><span>PLAY-IN: RANK 3 VS 6 DAN RANK 4 VS 5; YANG KALAH GUGUR. PEMENANG MAJU KE UPPER SEMI UNTUK MENGHADAPI RANK 2 DAN RANK 1. PEMENANG M3/M4 BERTEMU DI UPPER FINAL (M5).</span><span>YANG KALAH TURUN KE LOWER SEMI (M6). KALAH M6 GUGUR. KALAH M5 BERTEMU PEMENANG M6 DI LOWER FINAL (M7). PEMENANG M5 DAN M7 BERTEMU DI GRAND FINAL.</span></div></div><div class="k-row rev"><div class="k-track"><span>FORMAT PLAYOFF GROUP D SL3 · PLAY-IN · UPPER SEMI · UPPER FINAL · LOWER SEMI · LOWER FINAL · GRAND FINAL</span><span>FORMAT PLAYOFF GROUP D SL3 · PLAY-IN · UPPER SEMI · UPPER FINAL · LOWER SEMI · LOWER FINAL · GRAND FINAL</span></div></div></div></div>';
     root.appendChild(live);
 
     // Bracket connector lines are calculated from the actual card positions,
@@ -11694,6 +11694,37 @@ footer .legal-co{margin-top:14px}
 }
 .view[data-view="playoff"] .gdpo-seed-row > .gdpo-seed-rank{
   display:none !important;
+}
+</style>
+
+
+<style id="groupd-playoff-note-pinkband-running-text">
+/* Reuse the running-text treatment from the TIM page for the playoff explainer. */
+.view[data-view="playoff"] .gdpo-note-running{
+  display:block !important;
+  margin:16px 0 0 !important;
+  padding:10px 0 !important;
+  overflow:hidden !important;
+  position:relative !important;
+}
+.view[data-view="playoff"] .gdpo-note-running .k-band{
+  padding:5px 0 !important;
+  margin:0 -2vw !important;
+  transform:rotate(1.8deg) !important;
+}
+.view[data-view="playoff"] .gdpo-note-running .k-track span{
+  font-size:clamp(13px,1.35vw,18px) !important;
+  line-height:1.35 !important;
+  letter-spacing:.09em !important;
+  padding-right:1.2em !important;
+}
+.view[data-view="playoff"] .gdpo-note-running .k-row.rev .k-track span{
+  -webkit-text-stroke:1px rgba(255,255,255,.75) !important;
+}
+@media(max-width:760px){
+  .view[data-view="playoff"] .gdpo-note-running .k-track span{
+    font-size:13px !important;
+  }
 }
 </style>
 
