@@ -11503,6 +11503,55 @@ footer .legal-co{margin-top:14px}
 }
 </style>
 
+
+<style id="groupd-home-door-local-hover-shine">
+/* Each home feature card gets its own clipped shine sweep on hover.
+   The light starts and finishes inside that individual card only. */
+#doors .doors > .door{
+  position:relative !important;
+  isolation:isolate !important;
+  overflow:hidden !important;
+}
+#doors .doors > .door::after{
+  content:"" !important;
+  position:absolute !important;
+  top:0 !important;
+  bottom:0 !important;
+  left:-70% !important;
+  right:auto !important;
+  width:58% !important;
+  height:100% !important;
+  z-index:20 !important;
+  pointer-events:none !important;
+  background:linear-gradient(
+    115deg,
+    transparent 0%,
+    rgba(255,255,255,.08) 28%,
+    rgba(255,255,255,.52) 50%,
+    rgba(255,255,255,.10) 72%,
+    transparent 100%
+  ) !important;
+  transform:translateX(0) !important;
+  transition:none !important;
+  opacity:1 !important;
+}
+@keyframes gdDoorLocalShine{
+  0%{transform:translateX(0)}
+  100%{transform:translateX(285%)}
+}
+@media (hover:hover){
+  #doors .doors > .door:hover::after{
+    animation:gdDoorLocalShine .85s cubic-bezier(.22,.61,.36,1) 1 both !important;
+  }
+}
+@media (hover:none){
+  #doors .doors > .door::after{display:none !important}
+}
+@media (prefers-reduced-motion:reduce){
+  #doors .doors > .door:hover::after{animation:none !important}
+}
+</style>
+
 </body>
 
 <style id="sponsor-eyebrow-visible-fix">
