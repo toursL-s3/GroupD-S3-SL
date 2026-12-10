@@ -4832,6 +4832,70 @@ footer .foot > div:nth-child(2) ul a{
 }
 </style>
 
+
+<style id="groupd-playoff-device-fit">
+/* Fit the complete playoff bracket to desktop/tablet viewport width. */
+.view[data-view="playoff"] .gdpo-bracket-scroll{
+  width:100%!important;max-width:100%!important;
+  box-sizing:border-box!important;overflow-x:hidden!important;
+  padding:14px 12px 20px!important;
+}
+.view[data-view="playoff"] .gdpo-bracket-canvas{
+  width:100%!important;min-width:0!important;max-width:100%!important;
+  box-sizing:border-box!important;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.12fr) minmax(0,.92fr)!important;
+  gap:clamp(9px,1.55vw,20px)!important;
+  padding:18px 8px 24px!important;
+}
+.view[data-view="playoff"] .gdpo-bracket-stage,
+.view[data-view="playoff"] .gdpo-finals-stage,
+.view[data-view="playoff"] .gdpo-upper-path,
+.view[data-view="playoff"] .gdpo-lower-path,
+.view[data-view="playoff"] .gdpo-grand-stage{
+  min-width:0!important;width:100%!important;max-width:100%!important;
+}
+.view[data-view="playoff"] .gdpo-bracket-stage .gdpo-match,
+.view[data-view="playoff"] .gdpo-finals-stage .gdpo-match{
+  box-sizing:border-box!important;width:100%!important;min-width:0!important;
+  padding:clamp(6px,.8vw,10px)!important;
+}
+.view[data-view="playoff"] .gdpo-match,
+.view[data-view="playoff"] .gdpo-match *{
+  overflow-wrap:anywhere;
+}
+.view[data-view="playoff"] .gdpo-bracket-stage>header b,
+.view[data-view="playoff"] .gdpo-upper-path>header b,
+.view[data-view="playoff"] .gdpo-lower-path>header b{
+  font-size:clamp(10px,1.15vw,15px)!important;
+}
+.view[data-view="playoff"] .gdpo-bracket-stage>header small,
+.view[data-view="playoff"] .gdpo-upper-path>header small,
+.view[data-view="playoff"] .gdpo-lower-path>header small{
+  font-size:clamp(6px,.65vw,8px)!important;
+}
+.view[data-view="playoff"] .gdpo-bracket-wires{
+  width:100%!important;height:100%!important;pointer-events:none!important;
+}
+@media (min-width:761px) and (max-width:1100px){
+  .view[data-view="playoff"] .gdpo-bracket-scroll{padding-left:8px!important;padding-right:8px!important}
+  .view[data-view="playoff"] .gdpo-bracket-canvas{gap:8px!important;padding-left:3px!important;padding-right:3px!important}
+  .view[data-view="playoff"] .gdpo-bracket-stage .gdpo-match,
+  .view[data-view="playoff"] .gdpo-finals-stage .gdpo-match{padding:6px 5px!important}
+}
+@media (max-width:760px){
+  /* Keep readable cards and the complete connector geometry; swipe the bracket horizontally on narrow phones. */
+  .view[data-view="playoff"] .gdpo-bracket-scroll{
+    overflow-x:auto!important;overflow-y:hidden!important;
+    -webkit-overflow-scrolling:touch!important;
+  }
+  .view[data-view="playoff"] .gdpo-bracket-canvas{
+    width:100%!important;min-width:900px!important;max-width:none!important;
+    grid-template-columns:180px 180px 205px 175px!important;
+    gap:28px!important;padding:16px 8px 22px!important;
+  }
+}
+</style>
+
 </head>
 <body>
 <!-- ============ NAV ============ -->
