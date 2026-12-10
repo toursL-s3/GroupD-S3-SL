@@ -11613,6 +11613,37 @@ footer .legal-co{margin-top:14px}
 }
 </style>
 
+
+<style id="groupd-playoff-seed-panel-green-red-outline">
+/* Only the REGULAR SEASON / DAFTAR SEED PLAYOFF panel:
+   blue surfaces -> tournament green; outer outline -> red.
+   Bracket, trophy artwork, cards, connectors, and all other pages stay untouched. */
+.view[data-view="playoff"] .gdpo-seeds{
+  border:1px solid #C83B45 !important;
+  outline:2px solid rgba(200,59,69,.92) !important;
+  outline-offset:0 !important;
+  background:linear-gradient(135deg,rgba(18,91,57,.97),rgba(5,43,29,.99)) !important;
+  box-shadow:
+    0 0 0 1px rgba(200,59,69,.22),
+    0 10px 26px rgba(0,0,0,.22) !important;
+}
+.view[data-view="playoff"] .gdpo-seeds-title{
+  background:linear-gradient(90deg,rgba(24,111,69,.98),rgba(7,57,38,.99)) !important;
+  border-bottom:1px solid rgba(200,59,69,.62) !important;
+}
+.view[data-view="playoff"] .gdpo-seeds-title span{
+  color:#D5EBD9 !important;
+}
+.view[data-view="playoff"] .gdpo-seed-row{
+  border-right-color:rgba(188,229,199,.20) !important;
+}
+.view[data-view="playoff"] .gdpo-seed-row>b{
+  background:linear-gradient(145deg,#E5F5E8,#9BCDA9) !important;
+  border-color:rgba(220,255,229,.72) !important;
+  color:#12452D !important;
+}
+</style>
+
 </body>
 
 <style id="sponsor-eyebrow-visible-fix">
