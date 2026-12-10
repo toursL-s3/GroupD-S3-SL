@@ -4896,6 +4896,33 @@ footer .foot > div:nth-child(2) ul a{
 }
 </style>
 
+
+<style id="groupd-lower-bracket-separated-style">
+/* Lower bracket styling is visually distinct, matching the reference's red elimination lane. */
+.view[data-view="playoff"] .gdpo-lower-path{
+  position:relative!important;
+  padding-top:10px!important;
+  border-top:1px dashed rgba(196,62,72,.52)!important;
+  margin-top:auto!important;
+}
+.view[data-view="playoff"] .gdpo-lower-path>header{
+  border-bottom:2px solid rgba(196,62,72,.78)!important;
+  background:linear-gradient(90deg,rgba(90,18,32,.22),rgba(8,18,50,.18))!important;
+}
+.view[data-view="playoff"] .gdpo-lower-path .gdpo-match{
+  border:1px solid rgba(196,62,72,.78)!important;
+  border-left:4px solid #d83d49!important;
+  background:linear-gradient(145deg,#29201f 0%,#111522 72%,#090e22 100%)!important;
+  box-shadow:0 0 0 1px rgba(196,62,72,.14),0 7px 17px rgba(0,0,0,.26)!important;
+}
+.view[data-view="playoff"] .gdpo-lower-path .gdpo-match header{
+  border-bottom-color:rgba(220,91,98,.3)!important;
+}
+.view[data-view="playoff"] .gdpo-lower-path .gdpo-match:after{display:none!important}
+.view[data-view="playoff"] .gdpo-upper-path .gdpo-match:after{display:none!important}
+.view[data-view="playoff"] .gdpo-bracket-wires{z-index:1!important}
+.view[data-view="playoff"] .gdpo-match{z-index:2!important}
+</style>
 </head>
 <body>
 <!-- ============ NAV ============ -->
@@ -9094,7 +9121,7 @@ footer .legal-co{margin-top:14px}
       '<section class="gdpo-bracket-stage gdpo-playin"><header><small>DAY 1 · BO3</small><b>PLAY-IN</b><em>KALAH GUGUR</em></header>'+day1+'</section>'+
       '<section class="gdpo-bracket-stage gdpo-upper-semi"><header><small>DAY 2 · BO3</small><b>UPPER SEMI</b><em>RANK 1 & 2 MASUK</em></header>'+day2+'</section>'+
       '<section class="gdpo-bracket-stage gdpo-finals-stage"><div class="gdpo-upper-path"><header><small>DAY 3 · BO5</small><b>UPPER FINAL</b></header>'+matchCard("M5","M5 · UPPER FINAL","BO5",w3||"",w4||"","WINNER M3","WINNER M4")+'</div>'+
-      '<div class="gdpo-lower-path"><header><small>DAY 3 · BO3 / BO5</small><b>LOWER BRACKET</b></header>'+matchCard("M6","M6 · LOWER SEMI","BO3",l3||"",l4||"","LOSER M3","LOSER M4")+matchCard("M7","M7 · LOWER FINAL","BO5",l5||"",w6||"","LOSER M5","WINNER M6")+'</div></section>'+
+      '<div class="gdpo-lower-path"><header><small>DAY 3 · BO3 / BO5</small><b>FINAL LOWER BRACKET</b></header>'+matchCard("M6","M6 · LOWER SEMI","BO3",l3||"",l4||"","LOSER M3","LOSER M4")+matchCard("M7","M7 · LOWER FINAL","BO5",l5||"",w6||"","LOSER M5","WINNER M6")+'</div></section>'+
       '<section class="gdpo-bracket-stage gdpo-grand-stage"><header><small>DAY 4 · BO5</small><b>GRAND FINAL</b><em>CHAMPIONSHIP</em></header>'+matchCard("M8","M8 · GRAND FINAL","BO5",w5||"",w7||"","WINNER M5","WINNER M7")+
       '<div class="gdpo-champion"><small>MPL CHAMPION</small><b>'+(o8?esc(teamName(o8.winner)):"TBD")+'</b></div></section>'+
       '</div></div><p class="gdpo-note">PLAY-IN: Rank 3 vs 6 dan Rank 4 vs 5; yang kalah gugur. Pemenang maju ke Upper Semi untuk menghadapi Rank 2 dan Rank 1. Pemenang M3/M4 bertemu di Upper Final (M5); yang kalah turun ke Lower Semi (M6). Kalah M6 gugur. Kalah M5 bertemu pemenang M6 di Lower Final (M7). Pemenang M5 dan M7 bertemu di Grand Final.</p>';
@@ -9122,27 +9149,43 @@ footer .legal-co{margin-top:14px}
           var r=el.getBoundingClientRect();
           return {x:(side==="right"?r.right:r.left)-cr.left,y:r.top+r.height/2-cr.top};
         }
-        function path(a,b,color){
-          if(!a||!b) return;
-          var mid=a.x+(b.x-a.x)*.52;
-          var d="M "+a.x+" "+a.y+" H "+mid+" V "+b.y+" H "+b.x;
+        function drawPath(points,color,widthPx){
+          if(!points||points.some(function(p){return !p;})) return;
+          var d="M "+points[0].x+" "+points[0].y;
+          for(var i=1;i<points.length;i++) d+=" L "+points[i].x+" "+points[i].y;
           var node=document.createElementNS("http://www.w3.org/2000/svg","path");
           node.setAttribute("d",d);node.setAttribute("fill","none");
-          node.setAttribute("stroke",color);node.setAttribute("stroke-width","2");
+          node.setAttribute("stroke",color);node.setAttribute("stroke-width",widthPx||2);
           node.setAttribute("stroke-linecap","square");node.setAttribute("stroke-linejoin","round");
-          node.setAttribute("opacity",".88");wire.appendChild(node);
+          node.setAttribute("opacity",".92");wire.appendChild(node);
         }
-        var upper="#b99a5c", lower="#b94a50", finalLine="#a88b52";
-        path(point("M1","right"),point("M3","left"),upper);
-        path(point("M2","right"),point("M4","left"),upper);
-        path(point("M3","right"),point("M5","left"),upper);
-        path(point("M4","right"),point("M5","left"),upper);
-        path(point("M3","right"),point("M6","left"),lower);
-        path(point("M4","right"),point("M6","left"),lower);
-        path(point("M5","right"),point("M8","left"),finalLine);
-        path(point("M5","right"),point("M7","left"),lower);
-        path(point("M6","right"),point("M7","left"),lower);
-        path(point("M7","right"),point("M8","left"),finalLine);
+        function elbow(a,b,color,channelX,channelY){
+          if(!a||!b) return;
+          drawPath([a,{x:channelX,y:a.y},{x:channelX,y:channelY},{x:b.x,y:channelY},b],color,2);
+        }
+        var upper="#b99a5c", lower="#c43e48", finalLine="#a88b52";
+        var m1r=point("M1","right"),m2r=point("M2","right"),
+            m3l=point("M3","left"),m4l=point("M4","left"),
+            m3r=point("M3","right"),m4r=point("M4","right"),
+            m5l=point("M5","left"),m5r=point("M5","right"),
+            m6l=point("M6","left"),m6r=point("M6","right"),
+            m7l=point("M7","left"),m7r=point("M7","right"),m8l=point("M8","left");
+        // UPPER BRACKET: its own gold lanes, never joined to the red lower route.
+        if(m1r&&m3l) elbow(m1r,m3l,upper,m1r.x+(m3l.x-m1r.x)*.5,(m1r.y+m3l.y)/2);
+        if(m2r&&m4l) elbow(m2r,m4l,upper,m2r.x+(m4l.x-m2r.x)*.5,(m2r.y+m4l.y)/2);
+        if(m3r&&m5l) elbow(m3r,m5l,upper,m3r.x+(m5l.x-m3r.x)*.5,(m3r.y+m5l.y)/2);
+        if(m4r&&m5l) elbow(m4r,m5l,upper,m4r.x+(m5l.x-m4r.x)*.5,(m4r.y+m5l.y)/2);
+        // LOWER BRACKET: separate red feeder rails from the losers of M3/M4 into M6.
+        if(m3r&&m6l){var y6a=m6l.y-10;elbow(m3r,{x:m6l.x,y:y6a},lower,m3r.x+(m6l.x-m3r.x)*.62,y6a);}
+        if(m4r&&m6l){var y6b=m6l.y+10;elbow(m4r,{x:m6l.x,y:y6b},lower,m4r.x+(m6l.x-m4r.x)*.72,y6b);}
+        if(m6l) drawPath([{x:m6l.x,y:m6l.y-10},{x:m6l.x,y:m6l.y+10}],lower,2);
+        // Loser M5 joins winner M6 at M7; this lower route stays red throughout.
+        if(m5r&&m7l){var y7a=m7l.y-10;elbow(m5r,{x:m7l.x,y:y7a},lower,m5r.x+(m7l.x-m5r.x)*.7,y7a);}
+        if(m6r&&m7l) elbow(m6r,m7l,lower,m6r.x+(m7l.x-m6r.x)*.55,(m6r.y+m7l.y)/2);
+        // Both bracket champions enter M8 on distinct gold final-entry tracks.
+        if(m5r&&m8l){var y8a=m8l.y-9;elbow(m5r,{x:m8l.x,y:y8a},finalLine,m5r.x+(m8l.x-m5r.x)*.68,y8a);}
+        if(m7r&&m8l){var y8b=m8l.y+9;elbow(m7r,{x:m8l.x,y:y8b},finalLine,m7r.x+(m8l.x-m7r.x)*.58,y8b);}
+        if(m8l) drawPath([{x:m8l.x,y:m8l.y-9},{x:m8l.x,y:m8l.y+9}],finalLine,2);
       }
       drawBracketWires();
       requestAnimationFrame(drawBracketWires);
