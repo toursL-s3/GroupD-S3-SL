@@ -10734,7 +10734,7 @@ footer .legal-co{margin-top:14px}
 
 
 <style id="groupd-playoff-white-blue-falling-snow">
-/* PLAYOFF ONLY: fine white/ice-blue snowfall contained by the white bracket panel. */
+/* PLAYOFF ONLY — realistic layered 3D snowfall, clipped to the white bracket panel. */
 .view[data-view="playoff"] .gdpo-bracket-scroll{
   position:relative!important;
   isolation:isolate!important;
@@ -10743,42 +10743,152 @@ footer .legal-co{margin-top:14px}
   position:absolute!important;
   inset:0!important;
   z-index:6!important;
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
   pointer-events:none!important;
   overflow:hidden!important;
   border-radius:inherit!important;
-  opacity:.78!important;
-  background-image:
-    radial-gradient(circle,rgba(255,255,255,.98) 0 1px,transparent 1.7px),
-    radial-gradient(circle,rgba(190,225,255,.95) 0 .9px,transparent 1.6px),
-    radial-gradient(circle,rgba(255,255,255,.9) 0 .7px,transparent 1.4px),
-    radial-gradient(circle,rgba(151,205,255,.82) 0 .75px,transparent 1.5px);
-  background-size:53px 67px,79px 91px,113px 103px,137px 127px;
-  background-position:0 -70px,23px -110px,51px -35px,87px -145px;
-  animation:gdpo-panel-snowfall 10s linear infinite!important;
+  opacity:.94!important;
+  mix-blend-mode:screen!important;
 }
-@keyframes gdpo-panel-snowfall{
-  from{background-position:0 -70px,23px -110px,51px -35px,87px -145px;}
-  to{background-position:28px 650px,-18px 590px,72px 710px,45px 620px;}
+.view[data-view="playoff"] .gdpo-snowfall-layer canvas{
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
 }
 @media(prefers-reduced-motion:reduce){
-  .view[data-view="playoff"] .gdpo-snowfall-layer{animation:none!important}
+  .view[data-view="playoff"] .gdpo-snowfall-layer{opacity:.45!important}
 }
 </style>
 <script id="groupd-playoff-snowfall-layer">
 (function(){
+  'use strict';
+  var reduceMotion=window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
   function addPlayoffSnow(){
     document.querySelectorAll('.view[data-view="playoff"] .gdpo-bracket-scroll').forEach(function(panel){
-      if(!panel.querySelector(':scope > .gdpo-snowfall-layer')){
-        var layer=document.createElement('div');
-        layer.className='gdpo-snowfall-layer';
-        layer.setAttribute('aria-hidden','true');
-        panel.appendChild(layer);
+      if(panel.querySelector(':scope > .gdpo-snowfall-layer')) return;
+
+      var layer=document.createElement('div');
+      layer.className='gdpo-snowfall-layer';
+      layer.setAttribute('aria-hidden','true');
+      var canvas=document.createElement('canvas');
+      layer.appendChild(canvas);
+      panel.appendChild(layer);
+
+      var ctx=canvas.getContext('2d',{alpha:true});
+      if(!ctx) return;
+      var width=1,height=1,dpr=1,last=0,elapsed=0,flakes=[],glints=[];
+      var raf=0;
+      var TAU=Math.PI*2;
+      var rand=function(a,b){return a+Math.random()*(b-a)};
+
+      function makeFlake(initial){
+        var depth=Math.pow(Math.random(),.72);
+        return {
+          x:rand(0,width), y:initial?rand(-height,height):rand(-90,-12),
+          z:depth, size:rand(.55,1.5)+depth*2.15,
+          speed:rand(28,62)+depth*105,
+          drift:rand(-19,19), phase:rand(0,TAU),
+          spin:rand(-1.8,1.8), angle:rand(0,TAU),
+          alpha:rand(.24,.56)+depth*.34,
+          crystal:Math.random()<(0.12+depth*.13),
+          blur:(1-depth)*1.7
+        };
       }
+      function makeGlint(initial){
+        return {x:rand(0,width),y:initial?rand(0,height):rand(-40,-8),
+          size:rand(2,5),speed:rand(24,55),alpha:rand(.12,.32),phase:rand(0,TAU)};
+      }
+      function resize(){
+        var r=panel.getBoundingClientRect();
+        width=Math.max(1,r.width);height=Math.max(1,r.height);
+        dpr=Math.min(window.devicePixelRatio||1,2);
+        canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);
+        ctx.setTransform(dpr,0,0,dpr,0,0);
+        var count=Math.max(95,Math.min(250,Math.round(width*height/3100)));
+        flakes=Array.from({length:count},function(){return makeFlake(true)});
+        glints=Array.from({length:Math.max(5,Math.round(count*.045))},function(){return makeGlint(true)});
+        if(reduceMotion) draw();
+      }
+      function drawCrystal(f){
+        ctx.save();ctx.translate(f.x,f.y);ctx.rotate(f.angle);
+        ctx.globalAlpha=f.alpha;
+        ctx.strokeStyle='rgba(235,249,255,.98)';
+        ctx.lineWidth=Math.max(.45,f.size*.22);
+        ctx.lineCap='round';
+        ctx.shadowColor='rgba(155,211,255,.95)';ctx.shadowBlur=f.size*2.1;
+        var arm=f.size*1.65;
+        for(var k=0;k<6;k++){
+          ctx.rotate(Math.PI/3);
+          ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(0,-arm);
+          ctx.moveTo(0,-arm*.56);ctx.lineTo(-arm*.27,-arm*.82);
+          ctx.moveTo(0,-arm*.56);ctx.lineTo(arm*.27,-arm*.82);
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+      function draw(){
+        ctx.clearRect(0,0,width,height);
+        /* Soft foreground glimmers create depth without obscuring match text. */
+        glints.forEach(function(g){
+          var pulse=.55+.45*Math.sin(elapsed*1.4+g.phase);
+          var radius=g.size*(.7+pulse*.35);
+          var grad=ctx.createRadialGradient(g.x,g.y,0,g.x,g.y,radius*2.6);
+          grad.addColorStop(0,'rgba(255,255,255,'+(g.alpha*pulse)+')');
+          grad.addColorStop(.35,'rgba(190,225,255,'+(g.alpha*.45*pulse)+')');
+          grad.addColorStop(1,'rgba(190,225,255,0)');
+          ctx.fillStyle=grad;ctx.beginPath();ctx.arc(g.x,g.y,radius*2.6,0,TAU);ctx.fill();
+        });
+        flakes.forEach(function(f){
+          ctx.save();
+          ctx.globalAlpha=f.alpha;
+          ctx.shadowColor=f.z>.68?'rgba(173,220,255,.95)':'rgba(255,255,255,.55)';
+          ctx.shadowBlur=f.z>.72?f.size*2.6:Math.max(0,f.size*.7);
+          if(f.blur>.95){
+            ctx.fillStyle='rgba(231,246,255,.9)';
+            ctx.beginPath();ctx.ellipse(f.x,f.y,f.size*.48,f.size*1.8,f.angle,0,TAU);ctx.fill();
+          }else if(f.crystal){
+            ctx.restore();drawCrystal(f);return;
+          }else{
+            var grad=ctx.createRadialGradient(f.x-f.size*.25,f.y-f.size*.28,0,f.x,f.y,f.size*1.2);
+            grad.addColorStop(0,'rgba(255,255,255,1)');
+            grad.addColorStop(.48,'rgba(232,247,255,.96)');
+            grad.addColorStop(1,'rgba(151,205,255,.25)');
+            ctx.fillStyle=grad;ctx.beginPath();ctx.arc(f.x,f.y,f.size,0,TAU);ctx.fill();
+          }
+          ctx.restore();
+        });
+      }
+      function tick(now){
+        if(!panel.isConnected){cancelAnimationFrame(raf);return;}
+        if(!last) last=now;
+        var dt=Math.min((now-last)/1000,.04);last=now;elapsed+=dt;
+        var wind=Math.sin(elapsed*.42)*13+Math.sin(elapsed*.17)*7;
+        flakes.forEach(function(f){
+          f.y+=(f.speed+wind*f.z)*dt;
+          f.x+=(f.drift+wind*.42+Math.sin(elapsed*.8+f.phase)*7)*dt;
+          f.angle+=f.spin*dt;
+          if(f.y>height+22||f.x<-35||f.x>width+35){
+            f.x=rand(0,width);f.y=rand(-75,-10);f.phase=rand(0,TAU);
+          }
+        });
+        glints.forEach(function(g){
+          g.y+=g.speed*dt;g.x+=Math.sin(elapsed*.55+g.phase)*5*dt;
+          if(g.y>height+12){g.y=rand(-45,-8);g.x=rand(0,width);}
+        });
+        draw();raf=requestAnimationFrame(tick);
+      }
+      resize();
+      if(!reduceMotion) raf=requestAnimationFrame(tick);
+      if(window.ResizeObserver){new ResizeObserver(resize).observe(panel);}
+      else{window.addEventListener('resize',resize,{passive:true});}
     });
   }
-  if(document.readyState==='loading'){
-    document.addEventListener('DOMContentLoaded',addPlayoffSnow,{once:true});
-  }else{addPlayoffSnow();}
+
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',addPlayoffSnow,{once:true});
+  else addPlayoffSnow();
   var observer=new MutationObserver(addPlayoffSnow);
   observer.observe(document.documentElement,{childList:true,subtree:true});
 })();
