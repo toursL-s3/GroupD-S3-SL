@@ -5042,6 +5042,20 @@ footer .foot > div:nth-child(2) ul a{
  .view[data-view="playoff"] .gdpo-bracket-canvas{min-height:790px!important;}
 }
 </style>
+
+<style id="groupd-playoff-raise-playin-uppersemi">
+/* Naikkan dua kolom awal tanpa menggeser Upper Final, Lower Bracket, atau Grand Final. */
+.view[data-view="playoff"] .gdpo-playin,
+.view[data-view="playoff"] .gdpo-upper-semi{
+  transform:translateY(-64px)!important;
+}
+@media(max-width:760px){
+ .view[data-view="playoff"] .gdpo-playin,
+ .view[data-view="playoff"] .gdpo-upper-semi{
+   transform:translateY(-42px)!important;
+ }
+}
+</style>
 </head>
 <body>
 <!-- ============ NAV ============ -->
