@@ -5210,6 +5210,59 @@ footer .foot > div:nth-child(2) ul a{
 }
 </style>
 
+
+
+<style id="groupd-playoff-ice-blue-bracket-accents">
+/* Ubah aksen bracket emas/kuning menjadi putih-biru salju.
+   Jalur lower bracket merah tetap dipertahankan sebagai pembeda bracket. */
+.view[data-view="playoff"] .gdpo-playin .gdpo-match,
+.view[data-view="playoff"] .gdpo-upper-semi .gdpo-match,
+.view[data-view="playoff"] .gdpo-upper-path .gdpo-match,
+.view[data-view="playoff"] .gdpo-grand-stage .gdpo-match{
+  border-color:rgba(190,226,255,.92)!important;
+  border-left-color:#b9e6ff!important;
+  box-shadow:0 0 0 1px rgba(180,224,255,.16),0 7px 18px rgba(0,25,80,.20)!important;
+}
+.view[data-view="playoff"] .gdpo-upper-path .gdpo-match{border-left-color:#d8f2ff!important}
+.view[data-view="playoff"] .gdpo-grand-stage .gdpo-match{
+  border-color:#c9eaff!important;
+  border-left-color:#e5f7ff!important;
+  box-shadow:0 0 0 2px rgba(190,231,255,.18),0 8px 20px rgba(0,25,80,.2)!important;
+}
+.view[data-view="playoff"] .gdpo-match header{border-bottom-color:rgba(203,233,255,.28)!important}
+.view[data-view="playoff"] .gdpo-match header b,
+.view[data-view="playoff"] .gdpo-match header span,
+.view[data-view="playoff"] .gdpo-date,
+.view[data-view="playoff"] .gdpo-team small,
+.view[data-view="playoff"] .gdpo-winner,
+.view[data-view="playoff"] .gdpo-scores i,
+.view[data-view="playoff"] .gdpo-champion small{
+  color:#d9f1ff!important;
+}
+.view[data-view="playoff"] .gdpo-winner{border-top-color:rgba(203,233,255,.28)!important}
+.view[data-view="playoff"] .gdpo-playin .gdpo-match.is-complete,
+.view[data-view="playoff"] .gdpo-upper-semi .gdpo-match.is-complete,
+.view[data-view="playoff"] .gdpo-upper-path .gdpo-match.is-complete,
+.view[data-view="playoff"] .gdpo-grand-stage .gdpo-match.is-complete{
+  border-color:#d7f1ff!important;
+  box-shadow:0 0 12px rgba(173,222,255,.22),0 8px 18px rgba(0,20,70,.2)!important;
+}
+.view[data-view="playoff"] .gdpo-champion{
+  border-color:#c7eaff!important;
+  background:linear-gradient(145deg,rgba(203,235,255,.34),rgba(17,45,88,.94))!important;
+  box-shadow:0 0 18px rgba(165,218,255,.24)!important;
+}
+.view[data-view="playoff"] .gdpo-bracket-stage>header em{color:#b9e6ff!important}
+.view[data-view="playoff"] .gdpo-upper-path>header{border-bottom-color:rgba(185,230,255,.88)!important}
+.view[data-view="playoff"] .gdpo-playin .gdpo-match:after,
+.view[data-view="playoff"] .gdpo-upper-semi .gdpo-match:after,
+.view[data-view="playoff"] .gdpo-upper-path .gdpo-match:after,
+.view[data-view="playoff"] .gdpo-grand-stage .gdpo-match:after{
+  background:rgba(190,226,255,.86)!important;
+  border-top-color:rgba(190,226,255,.86)!important;
+}
+</style>
+
 </head>
 <body>
 <!-- ============ NAV ============ -->
@@ -9449,7 +9502,7 @@ footer .legal-co{margin-top:14px}
           if(!a||!b) return;
           drawPath([a,{x:channelX,y:a.y},{x:channelX,y:channelY},{x:b.x,y:channelY},b],color,2);
         }
-        var upper="#b99a5c", lower="#c43e48", finalLine="#a88b52";
+        var upper="#bfe7ff", lower="#c43e48", finalLine="#d9f3ff";
         var m1r=point("M1","right"),m2r=point("M2","right"),
             m3l=point("M3","left"),m4l=point("M4","left"),
             m3r=point("M3","right"),m4r=point("M4","right"),
