@@ -9690,6 +9690,38 @@ footer .legal-co{margin-top:14px}
     }).join("");
   }
 
+  function standingsForTableFromSchedule(content) {
+    var teams = Array.isArray(content.teams) ? content.teams : [];
+    var schedule = Array.isArray(content.schedule) ? content.schedule : [];
+    var participantCodes = Array.isArray(content.scheduleParticipants) && content.scheduleParticipants.length
+      ? content.scheduleParticipants.map(function (code) { return String(code || "").trim().toUpperCase(); }).filter(Boolean)
+      : teams.map(function (team) { return String(team.code || "").trim().toUpperCase(); }).filter(Boolean).slice(0, 9);
+    var stats = {};
+    participantCodes.forEach(function (code) {
+      var team = teams.find(function (item) { return String(item.code || "").trim().toUpperCase() === code; });
+      if (team && code) stats[code] = {group:"GROUP A", team:code, played:0, won:0, lost:0, mapsWon:0, mapsLost:0, diff:0, points:0};
+    });
+    schedule.forEach(function (match) {
+      if (String(match.status || "").toUpperCase() !== "COMPLETED") return;
+      var codeA = String(match.teamA || "").trim().toUpperCase();
+      var codeB = String(match.teamB || "").trim().toUpperCase();
+      var a = stats[codeA], b = stats[codeB];
+      if (!a || !b || a === b) return;
+      var sa = Number(match.scoreA), sb = Number(match.scoreB);
+      if (!Number.isInteger(sa) || !Number.isInteger(sb) || Math.max(sa, sb) !== 2 || sa === sb || Math.min(sa, sb) < 0) return;
+      a.played++; b.played++;
+      a.mapsWon += sa; a.mapsLost += sb;
+      b.mapsWon += sb; b.mapsLost += sa;
+      a.diff = a.mapsWon - a.mapsLost;
+      b.diff = b.mapsWon - b.mapsLost;
+      if (sa > sb) { a.won++; b.lost++; a.points += 3; }
+      else { b.won++; a.lost++; b.points += 3; }
+    });
+    return Object.keys(stats).map(function (key) { return stats[key]; }).sort(function (a, b) {
+      return b.points - a.points || b.diff - a.diff || b.won - a.won;
+    });
+  }
+
   function renderStandings(items) {
     if (!Array.isArray(items) || !items.length) return;
     var root = document.querySelector('.view[data-view="klasemen"] .standings-groups');
@@ -9709,10 +9741,8 @@ footer .legal-co{margin-top:14px}
       return '<tr><td>' + (i + 1) + '</td><td class="standings-team-cell">' +
         nameCell + '</td><td>' + Number(m.played || 0) + '</td><td>' +
         Number(m.won || 0) + '</td><td>' + Number(m.lost || 0) +
-        '</td><td>' + Number(m.mapWon || 0) + '</td><td>' +
-        Number(m.mapLost || 0) + '</td><td>' +
-        (Number(m.diff || 0) > 0 ? '+' : '') + Number(m.diff || 0) +
-        '</td><td><strong>' + Number(m.points || 0) + '</strong></td></tr>';
+        '</td><td>' + Number(m.mapsWon || 0) + '</td><td>' + Number(m.mapsLost || 0) +
+        '</td><td>' + Number(m.diff || 0) + '</td><td><strong>' + Number(m.points || 0) + '</strong></td></tr>';
     }).join("");
     root.innerHTML = '<div class="standings-group"><div class="standings-group-head"><h2>KLASEMEN GRUP A</h2><span>6 TIM LOLOS · 3 GUGUR</span></div>' +
       '<div class="tournament-panel tournament-table-wrap"><table class="tournament-table">' +
@@ -9986,56 +10016,37 @@ footer .legal-co{margin-top:14px}
     var participantCodes = Array.isArray(content.scheduleParticipants) && content.scheduleParticipants.length
       ? content.scheduleParticipants.map(function (code) { return String(code || "").trim().toUpperCase(); }).filter(Boolean)
       : teams.map(function (team) { return String(team.code || "").trim().toUpperCase(); }).filter(Boolean).slice(0, 9);
-
     participantCodes.forEach(function (code) {
       var team = teams.find(function (item) {
         return String(item.code || "").trim().toUpperCase() === code;
       });
       if (!team || !code) return;
-      stats[code] = {
-        group: "GROUP A", team: code, played: 0,
-        won: 0, draw: 0, lost: 0,
-        mapWon: 0, mapLost: 0, diff: 0, points: 0
-      };
+      stats[code] = {group:"GROUP A", team:code, played:0, won:0, draw:0, lost:0, diff:0, points:0};
     });
 
     schedule.forEach(function (match) {
       if (String(match.status || "").toUpperCase() !== "COMPLETED") return;
-
       var codeA = String(match.teamA || "").trim().toUpperCase();
       var codeB = String(match.teamB || "").trim().toUpperCase();
       var a = stats[codeA], b = stats[codeB];
       if (!a || !b || a === b) return;
+      var sa = Number(match.scoreA), sb = Number(match.scoreB);
+      if (!Number.isInteger(sa) || !Number.isInteger(sb)) return;
+      if (Math.max(sa, sb) !== 2 || sa === sb || Math.min(sa, sb) < 0) return;
 
-      var scoreA = Number(match.scoreA), scoreB = Number(match.scoreB);
-      // Hanya hasil seri BO3 yang valid: 2-0 atau 2-1.
-      if (!Number.isInteger(scoreA) || !Number.isInteger(scoreB)) return;
-      if (Math.max(scoreA, scoreB) !== 2 || Math.min(scoreA, scoreB) < 0 || scoreA === scoreB) return;
-
-      // MAIN menghitung seri/pertandingan, bukan jumlah map.
-      a.played += 1;
-      b.played += 1;
-
-      // MW dan ML menghitung map yang dimenangkan dan kalah.
-      a.mapWon += scoreA;
-      a.mapLost += scoreB;
-      b.mapWon += scoreB;
-      b.mapLost += scoreA;
-
-      // SEL = total map menang - total map kalah.
-      a.diff += scoreA - scoreB;
-      b.diff += scoreB - scoreA;
-
-      // POIN: pemenang seri BO3 mendapat 3; yang kalah mendapat 0.
-      if (scoreA > scoreB) {
-        a.won += 1;
-        b.lost += 1;
-        a.points += 3;
-      } else {
-        b.won += 1;
-        a.lost += 1;
-        b.points += 3;
-      }
+      // MAIN mengambil nilai Total Match dari kartu jadwal: 2-0 = 2, 2-1 = 3 untuk kedua tim.
+      var mapsPlayed = (match.totalMatch !== undefined && match.totalMatch !== null && match.totalMatch !== "" && Number.isInteger(Number(match.totalMatch)) && Number(match.totalMatch) >= 0)
+        ? Number(match.totalMatch) : sa + sb;
+      a.played += mapsPlayed;
+      b.played += mapsPlayed;
+      a.diff += sa - sb;
+      b.diff += sb - sa;
+      // POIN is maps won: loser in a 2-1 series receives 1 point.
+      a.points += sa;
+      b.points += sb;
+      // MENANG/KALAH counts individual maps, not the BO3 series result.
+      a.won += sa; b.lost += sa;
+      b.won += sb; a.lost += sb;
     });
 
     return Object.keys(stats).map(function (key) { return stats[key]; }).sort(function (a, b) {
@@ -10168,11 +10179,9 @@ footer .legal-co{margin-top:14px}
       })();
 
       renderSchedule(content.schedule, content.scheduleDays);
-      // One live calculation feeds both the standings table and playoff seeds.
-      // Schedule results are the single source of truth for both views.
-      var liveStandings = standingsFromSchedule(content);
-      renderStandings(liveStandings);
-      renderPlayoff(content.playoff, liveStandings, content.teams);
+      // Rebuild the standings table from completed BO3 scores. Playoff logic remains unchanged.
+      renderStandings(standingsForTableFromSchedule(content));
+      renderPlayoff(content.playoff, standingsFromSchedule(content), content.teams);
       renderPrizes(content.prizes);
       renderHome(content.home);
       renderSponsorGallery(content.sponsorsGallery);
