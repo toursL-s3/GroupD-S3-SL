@@ -5275,10 +5275,10 @@ footer .foot > div:nth-child(2) ul a{
 
 
 <style id="gdpo-full-width-snow-cap-cards">
-/* Snow buildup across the full width of each playoff card.
-   Visual-only enhancement: card dimensions, positions, data, links and bracket paths stay unchanged. */
+/* Delicate snow trim: thin across the top, slightly heavier only at both card ends. */
 .view[data-view="playoff"] .gdpo-bracket-stage .gdpo-match,
 .view[data-view="playoff"] .gdpo-finals-stage .gdpo-match{
+  position:relative!important;
   overflow:visible!important;
   isolation:isolate!important;
 }
@@ -5288,29 +5288,49 @@ footer .foot > div:nth-child(2) ul a{
   position:absolute!important;
   z-index:5!important;
   pointer-events:none!important;
-  left:-2px!important;right:-2px!important;top:-9px!important;
-  height:15px!important;
-  border-radius:8px 8px 3px 3px!important;
+  left:0!important;right:0!important;top:-3px!important;
+  height:5px!important;
+  border-radius:5px 5px 2px 2px!important;
   background:
-    radial-gradient(ellipse at 7% 72%,#fff 0 22%,transparent 24%),
-    radial-gradient(ellipse at 19% 38%,#fafdff 0 31%,transparent 33%),
-    radial-gradient(ellipse at 34% 68%,#eaf7ff 0 25%,transparent 27%),
-    radial-gradient(ellipse at 50% 42%,#fff 0 34%,transparent 36%),
-    radial-gradient(ellipse at 67% 65%,#edf8ff 0 27%,transparent 29%),
-    radial-gradient(ellipse at 83% 39%,#fff 0 32%,transparent 34%),
-    radial-gradient(ellipse at 96% 68%,#eaf7ff 0 25%,transparent 27%),
-    linear-gradient(180deg,#fff 0%,#eaf6ff 58%,rgba(185,224,255,.92) 100%)!important;
-  box-shadow:0 2px 4px rgba(255,255,255,.72),0 4px 7px rgba(37,111,184,.28),inset 0 1px 2px #fff!important;
-  filter:drop-shadow(0 2px 2px rgba(0,20,60,.24))!important;
+    radial-gradient(ellipse at 0% 50%,#fff 0 48%,rgba(237,249,255,.9) 58%,transparent 76%),
+    radial-gradient(ellipse at 100% 50%,#fff 0 48%,rgba(237,249,255,.9) 58%,transparent 76%),
+    linear-gradient(180deg,#fff 0%,#eaf6ff 65%,rgba(185,224,255,.55) 100%)!important;
+  box-shadow:0 1px 3px rgba(255,255,255,.65),0 2px 4px rgba(37,111,184,.18),inset 0 1px 1px #fff!important;
+}
+/* Very small, sparse flakes drift down inside each match card without obscuring names or scores. */
+.view[data-view="playoff"] .gdpo-bracket-stage .gdpo-match::after,
+.view[data-view="playoff"] .gdpo-finals-stage .gdpo-match::after{
+  content:""!important;
+  position:absolute!important;
+  z-index:3!important;
+  pointer-events:none!important;
+  inset:2px!important;
+  border-radius:inherit!important;
+  opacity:.34!important;
+  background-image:
+    radial-gradient(circle,rgba(255,255,255,.95) 0 1px,transparent 1.5px),
+    radial-gradient(circle,rgba(196,230,255,.9) 0 .8px,transparent 1.4px),
+    radial-gradient(circle,rgba(255,255,255,.8) 0 .7px,transparent 1.3px);
+  background-size:47px 53px,71px 67px,89px 79px;
+  background-position:0 0,19px 13px,37px 29px;
+  animation:gdpo-tiny-snowfall 8s linear infinite;
 }
 .view[data-view="playoff"] .gdpo-match header,
 .view[data-view="playoff"] .gdpo-match .gdpo-match-body,
 .view[data-view="playoff"] .gdpo-match .gdpo-winner{
-  position:relative!important;z-index:2!important;
+  position:relative!important;z-index:4!important;
 }
-/* Lower bracket keeps its red identity beneath the same white-blue snow. */
+@keyframes gdpo-tiny-snowfall{
+  from{background-position:0 -24px,19px -38px,37px -12px;}
+  to{background-position:0 90px,19px 96px,37px 104px;}
+}
+@media(prefers-reduced-motion:reduce){
+  .view[data-view="playoff"] .gdpo-bracket-stage .gdpo-match::after,
+  .view[data-view="playoff"] .gdpo-finals-stage .gdpo-match::after{animation:none!important;}
+}
+/* Lower bracket retains its red card edge; only the snow trim remains white-blue. */
 .view[data-view="playoff"] .gdpo-lower-path .gdpo-match::before{
-  box-shadow:0 2px 4px rgba(255,255,255,.72),0 4px 7px rgba(37,111,184,.28),inset 0 1px 2px #fff!important;
+  box-shadow:0 1px 3px rgba(255,255,255,.65),0 2px 4px rgba(37,111,184,.18),inset 0 1px 1px #fff!important;
 }
 </style>
 
