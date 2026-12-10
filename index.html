@@ -6362,7 +6362,7 @@ footer .foot > div:nth-child(2) ul a{
   </main>
 
 <!-- ============ PLAYOFF RUNNING TEXT: BERANDA STYLE ============ -->
-<div class="kinetic playoff-home-ticker" aria-hidden="true">
+<div class="kinetic playoff-home-ticker playoff-ticker-top" aria-hidden="true">
   <div class="k-band">
     <div class="k-row"><div class="k-track">
       <span>SPONSOR BY</span><span>BAGUS N</span><span>KO M•C</span><span>KO FERNANDOS</span>
@@ -6378,7 +6378,7 @@ footer .foot > div:nth-child(2) ul a{
   </div>
 </div>
 <!-- ============ SECOND PLAYOFF RUNNING TEXT: BERANDA STYLE ============ -->
-<div class="kinetic playoff-home-ticker" aria-hidden="true">
+<div class="kinetic playoff-home-ticker playoff-ticker-bottom" aria-hidden="true">
   <div class="k-band">
     <div class="k-row"><div class="k-track">
       <span>GROUP D SL3</span><span>TOURNAMENT SEASON 3</span><span>TERIMA KASIH KEPADA SEMUA TIM DAN SUPPORTER</span>
@@ -11764,6 +11764,21 @@ footer .legal-co{margin-top:14px}
 .view[data-view="playoff"] .playoff-home-ticker {
   margin-top: 0 !important;
   margin-bottom: 0 !important;
+}
+</style>
+
+
+
+<style id="groupd-playoff-opposite-ticker-angles">
+.view[data-view="playoff"] .playoff-ticker-top .k-band {
+  transform: rotate(2.2deg) !important;
+  margin-left: -4vw !important;
+  margin-right: -4vw !important;
+}
+.view[data-view="playoff"] .playoff-ticker-bottom .k-band {
+  transform: rotate(-2.2deg) !important;
+  margin-left: -4vw !important;
+  margin-right: -4vw !important;
 }
 </style>
 
