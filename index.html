@@ -5115,6 +5115,26 @@ footer .foot > div:nth-child(2) ul a{
 }
 </style>
 
+
+<style id="groupd-playoff-remove-excess-bottom-space">
+/* Remove the oversized empty area beneath the playoff bracket while preserving card coordinates. */
+.view[data-view="playoff"] .gdpo-bracket-canvas{
+  min-height:590px!important;
+  grid-template-rows:minmax(260px,1fr) auto minmax(125px,auto)!important;
+  padding-bottom:18px!important;
+}
+.view[data-view="playoff"] .gdpo-bracket-scroll{
+  padding-bottom:10px!important;
+}
+@media(max-width:760px){
+  .view[data-view="playoff"] .gdpo-bracket-canvas{
+    min-height:620px!important;
+    grid-template-rows:minmax(260px,1fr) auto minmax(125px,auto)!important;
+    padding-bottom:18px!important;
+  }
+}
+</style>
+
 </head>
 <body>
 <!-- ============ NAV ============ -->
