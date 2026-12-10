@@ -11670,6 +11670,33 @@ footer .legal-co{margin-top:14px}
 }
 </style>
 
+
+<style id="groupd-playoff-seed-full-logo-no-badge">
+/* Show each team crest as a standalone full logo, without a badge frame. */
+.view[data-view="playoff"] .gdpo-seed-row{
+  grid-template-columns:42px minmax(0,1fr) !important;
+  column-gap:9px !important;
+}
+.view[data-view="playoff"] .gdpo-seed-row > .gdpo-seed-team-logo{
+  grid-row:span 2 !important;
+  display:block !important;
+  width:40px !important;
+  height:40px !important;
+  min-width:40px !important;
+  object-fit:contain !important;
+  object-position:center !important;
+  padding:0 !important;
+  margin:0 !important;
+  border:0 !important;
+  border-radius:0 !important;
+  background:transparent !important;
+  box-shadow:none !important;
+}
+.view[data-view="playoff"] .gdpo-seed-row > .gdpo-seed-rank{
+  display:none !important;
+}
+</style>
+
 </body>
 
 <style id="sponsor-eyebrow-visible-fix">
