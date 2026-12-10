@@ -12450,3 +12450,64 @@ footer .brand{color:#FFF9EC!important}
   }
 }
 </style>
+
+
+<style id="groupd-playoff-sponsor-gap-fill-red-box">
+/* Enlarge the sponsor strip so it fills the highlighted gap, and center it vertically. */
+.view[data-view="playoff"] .playoff-sponsor-gap-ticker{
+  height:82px!important;
+  min-height:82px!important;
+  top:-36px!important;
+  overflow:hidden!important;
+  display:flex!important;
+  align-items:center!important;
+}
+.view[data-view="playoff"] .playoff-sponsor-gap-band{
+  height:74px!important;
+  min-height:74px!important;
+  width:100%!important;
+  transform:rotate(-1.2deg)!important;
+}
+.view[data-view="playoff"] .playoff-sponsor-gap-track{
+  align-items:center!important;
+  gap:clamp(30px,4vw,54px)!important;
+}
+.view[data-view="playoff"] .playoff-sponsor-gap-heading{
+  font-size:clamp(23px,2.7vw,34px)!important;
+  letter-spacing:.12em!important;
+}
+.view[data-view="playoff"] .playoff-sponsor-gap-entry{
+  font-size:clamp(22px,2.35vw,30px)!important;
+  gap:15px!important;
+  letter-spacing:.055em!important;
+}
+.view[data-view="playoff"] .playoff-sponsor-gap-entry img{
+  width:62px!important;
+  height:62px!important;
+  border-width:3px!important;
+  border-radius:7px!important;
+  padding:3px!important;
+}
+@media(max-width:700px){
+  .view[data-view="playoff"] .playoff-sponsor-gap-ticker{
+    height:72px!important;
+    min-height:72px!important;
+    top:-27px!important;
+  }
+  .view[data-view="playoff"] .playoff-sponsor-gap-band{
+    height:64px!important;
+    min-height:64px!important;
+  }
+  .view[data-view="playoff"] .playoff-sponsor-gap-heading{
+    font-size:21px!important;
+  }
+  .view[data-view="playoff"] .playoff-sponsor-gap-entry{
+    font-size:19px!important;
+    gap:11px!important;
+  }
+  .view[data-view="playoff"] .playoff-sponsor-gap-entry img{
+    width:52px!important;
+    height:52px!important;
+  }
+}
+</style>
