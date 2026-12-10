@@ -4586,71 +4586,6 @@ footer .foot > div:nth-child(2) ul a{
 .view[data-view="playoff"] .gdpo-bracket-scroll{padding-top:2px !important}
 </style>
 </style>
-
-<style id="gdpo-flow-table-style">
-.view[data-view="playoff"] .gdpo-live-bracket{
-  width:min(100%,1120px)!important;margin:24px auto 40px!important;padding:0 14px!important;
-}
-.gdpo-table-wrap{
-  border:1px solid rgba(205,216,255,.28);border-radius:10px;overflow:hidden;
-  background:linear-gradient(145deg,rgba(27,42,112,.92),rgba(7,15,57,.96));
-  box-shadow:0 14px 34px rgba(0,0,0,.22),inset 0 1px rgba(255,255,255,.08);
-}
-.gdpo-table-heading{
-  display:flex;align-items:center;gap:12px;flex-wrap:wrap;
-  padding:17px 18px;background:linear-gradient(90deg,rgba(104,78,184,.88),rgba(42,51,130,.92));
-  border-bottom:1px solid rgba(255,255,255,.18)
-}
-.gdpo-table-heading span{font:800 9px var(--display);letter-spacing:.16em;color:#e0d8ff}
-.gdpo-table-heading b{font:900 15px var(--display);letter-spacing:.06em;color:#fff}
-.gdpo-table-heading small{margin-left:auto;font:800 8px var(--display);letter-spacing:.12em;color:#e0dcff}
-.gdpo-flow-table{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed;color:#fff}
-.gdpo-flow-table th{
-  padding:12px 15px;text-align:left;background:rgba(103,78,180,.55);
-  color:#e8e2ff;font:800 9px var(--display);letter-spacing:.13em;
-  border-bottom:1px solid rgba(255,255,255,.2)
-}
-.gdpo-flow-table th:first-child{width:86px}
-.gdpo-flow-table th:last-child{width:34%}
-.gdpo-flow-table td{
-  padding:12px 15px;vertical-align:middle;background:rgba(112,86,190,.24);
-  border-bottom:1px solid rgba(225,220,255,.17);border-right:1px solid rgba(225,220,255,.12);
-  font:600 12px/1.45 var(--body,Arial,sans-serif);color:#f4f2ff
-}
-.gdpo-flow-table tr:nth-child(even) td{background:rgba(91,72,166,.32)}
-.gdpo-flow-table tr:last-child td{border-bottom:0}
-.gdpo-flow-table td:last-child{border-right:0;color:#e5ddff}
-.gdpo-flow-table td:first-child b{
-  display:inline-grid;place-items:center;min-width:42px;height:30px;padding:0 8px;
-  border:1px solid rgba(226,218,255,.45);border-radius:5px;
-  background:linear-gradient(145deg,#9a83df,#5b4aa8);color:#fff;
-  font:900 11px var(--display);letter-spacing:.06em
-}
-.gdpo-flow-table td:nth-child(2){font-weight:800}
-.gdpo-flow-table td:nth-child(2) small{
-  display:block;margin:2px 0 4px;color:#c8c2ef;font:700 9px var(--display);letter-spacing:.04em
-}
-.gdpo-flow-table td:last-child strong{color:#ffe7a1;letter-spacing:.08em;font-family:var(--display)}
-.gdpo-flow-foot{
-  display:flex;flex-wrap:wrap;gap:8px 18px;padding:12px 16px;
-  background:rgba(5,12,44,.5);border-top:1px solid rgba(255,255,255,.14)
-}
-.gdpo-flow-foot span{font:800 8px var(--display);letter-spacing:.1em;color:#c9c3f2}
-@media(max-width:620px){
- .view[data-view="playoff"] .gdpo-live-bracket{padding:0 10px!important;margin:16px auto 28px!important}
- .gdpo-table-heading{padding:13px 12px;gap:7px}
- .gdpo-table-heading b{font-size:12px}
- .gdpo-table-heading small{width:100%;margin-left:0}
- .gdpo-flow-table th{padding:9px 7px;font-size:8px}
- .gdpo-flow-table th:first-child{width:54px}
- .gdpo-flow-table th:last-child{width:36%}
- .gdpo-flow-table td{padding:10px 7px;font-size:10px;line-height:1.35;overflow-wrap:anywhere}
- .gdpo-flow-table td:first-child b{min-width:34px;height:26px;font-size:9px}
- .gdpo-flow-table td:nth-child(2) small{font-size:8px}
- .gdpo-flow-foot{gap:7px 12px;padding:10px}
- .gdpo-flow-foot span{font-size:7px}
-}
-</style>
 </head>
 <body>
 <!-- ============ NAV ============ -->
@@ -8843,19 +8778,16 @@ footer .legal-co{margin-top:14px}
     if(intro) intro.remove();
     var live=document.createElement("section");
     live.className="gdpo-live-bracket";
-    live.innerHTML='<div class="gdpo-table-wrap">'+
-      '<div class="gdpo-table-heading"><span>FINAL STAGE</span><b>ALUR PERTANDINGAN PLAYOFF</b><small>TOP 6 · DOUBLE ELIMINATION</small></div>'+
-      '<table class="gdpo-flow-table"><thead><tr><th>MATCH</th><th>PERTANDINGAN</th><th>ALUR / HASIL</th></tr></thead><tbody>'+
-      '<tr><td><b>M1</b></td><td>Rank 3 <small>'+esc(r3?teamName(r3):"TBD")+'</small> vs Rank 6 <small>'+esc(r6?teamName(r6):"TBD")+'</small></td><td>Kalah langsung gugur</td></tr>'+
-      '<tr><td><b>M2</b></td><td>Rank 4 <small>'+esc(r4?teamName(r4):"TBD")+'</small> vs Rank 5 <small>'+esc(r5?teamName(r5):"TBD")+'</small></td><td>Kalah langsung gugur</td></tr>'+
-      '<tr><td><b>M3</b></td><td>Rank 2 <small>'+esc(r2?teamName(r2):"TBD")+'</small> vs Pemenang M1</td><td>Kalah turun ke M6</td></tr>'+
-      '<tr><td><b>M4</b></td><td>Rank 1 <small>'+esc(r1?teamName(r1):"TBD")+'</small> vs Pemenang M2</td><td>Kalah turun ke M6</td></tr>'+
-      '<tr><td><b>M5</b></td><td>Pemenang M3 vs Pemenang M4</td><td>Menang ke Grand Final, kalah ke M7</td></tr>'+
-      '<tr><td><b>M6</b></td><td>Kalah M3 vs Kalah M4</td><td>Kalah gugur, menang ke M7</td></tr>'+
-      '<tr><td><b>M7</b></td><td>Kalah M5 vs Pemenang M6</td><td>Menang ke Grand Final</td></tr>'+
-      '<tr><td><b>M8</b></td><td>Pemenang M5 vs Pemenang M7</td><td><strong>GRAND FINAL</strong></td></tr>'+
-      '</tbody></table>'+
-      '<div class="gdpo-flow-foot"><span>RANK 1 &amp; 2 LANGSUNG KE UPPER SEMI</span><span>PLAY-IN: RANK 3–6</span><span>GRAND FINAL: BO5</span></div></div>';
+    live.innerHTML='<section class="gdpo-seeds"><div class="gdpo-seeds-title"><span>REGULAR SEASON</span><b>DAFTAR SEED PLAYOFF</b><small>6 TIM TERATAS · GROUP A</small></div><div class="gdpo-seed-list">'+seedRows+'</div></section>'+
+      '<div class="gdpo-bracket-legend"><span><i class="gdpo-dot gdpo-upper-dot"></i> UPPER BRACKET</span><span><i class="gdpo-dot gdpo-lower-dot"></i> LOWER BRACKET</span><span><i class="gdpo-dot gdpo-final-dot"></i> GRAND FINAL</span></div>'+
+      '<div class="gdpo-bracket-scroll"><div class="gdpo-bracket-canvas">'+
+      '<section class="gdpo-bracket-stage gdpo-playin"><header><small>DAY 1 · BO3</small><b>PLAY-IN</b><em>KALAH GUGUR</em></header>'+day1+'</section>'+
+      '<section class="gdpo-bracket-stage gdpo-upper-semi"><header><small>DAY 2 · BO3</small><b>UPPER SEMI</b><em>RANK 1 & 2 MASUK</em></header>'+day2+'</section>'+
+      '<section class="gdpo-bracket-stage gdpo-finals-stage"><div class="gdpo-upper-path"><header><small>DAY 3 · BO5</small><b>UPPER FINAL</b></header>'+matchCard("M5","M5 · UPPER FINAL","BO5",w3||"",w4||"","WINNER M3","WINNER M4")+'</div>'+
+      '<div class="gdpo-lower-path"><header><small>DAY 3 · BO3 / BO5</small><b>LOWER BRACKET</b></header>'+matchCard("M6","M6 · LOWER SEMI","BO3",l3||"",l4||"","LOSER M3","LOSER M4")+matchCard("M7","M7 · LOWER FINAL","BO5",l5||"",w6||"","LOSER M5","WINNER M6")+'</div></section>'+
+      '<section class="gdpo-bracket-stage gdpo-grand-stage"><header><small>DAY 4 · BO5</small><b>GRAND FINAL</b><em>CHAMPIONSHIP</em></header>'+matchCard("M8","M8 · GRAND FINAL","BO5",w5||"",w7||"","WINNER M5","WINNER M7")+
+      '<div class="gdpo-champion"><small>MPL CHAMPION</small><b>'+(o8?esc(teamName(o8.winner)):"TBD")+'</b></div></section>'+
+      '</div></div><p class="gdpo-note">PLAY-IN: Rank 3 vs 6 dan Rank 4 vs 5; yang kalah gugur. Pemenang maju ke Upper Semi untuk menghadapi Rank 2 dan Rank 1. Pemenang M3/M4 bertemu di Upper Final (M5); yang kalah turun ke Lower Semi (M6). Kalah M6 gugur. Kalah M5 bertemu pemenang M6 di Lower Final (M7). Pemenang M5 dan M7 bertemu di Grand Final.</p>';
     root.appendChild(live);
   }
 
