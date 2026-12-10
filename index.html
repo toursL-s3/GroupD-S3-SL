@@ -11361,6 +11361,46 @@ footer .legal-co{margin-top:14px}
 })();
 </script>
 
+
+
+<style id="groupd-fix-completed-match-logo-position">
+/* Completed matches keep the same team-logo anchors as upcoming matches.
+   The previous row-reverse rule pulled the opponent crest toward the center score. */
+@media screen and (min-width: 561px) {
+  html body .view[data-view="jadwal"] .schedule-match.schedule-completed .schedule-match-body > .schedule-side:last-child {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    gap: 9px !important;
+    min-width: 0 !important;
+    width: 100% !important;
+  }
+  html body .view[data-view="jadwal"] .schedule-match.schedule-completed .schedule-match-body > .schedule-side:last-child > span {
+    order: 1 !important;
+    flex: 0 1 auto !important;
+    min-width: 0 !important;
+    margin-left: auto !important;
+    text-align: left !important;
+  }
+  html body .view[data-view="jadwal"] .schedule-match.schedule-completed .schedule-match-body > .schedule-side:last-child > .schedule-team-link,
+  html body .view[data-view="jadwal"] .schedule-match.schedule-completed .schedule-match-body > .schedule-side:last-child > .schedule-code {
+    order: 2 !important;
+    flex: 0 0 36px !important;
+    width: 36px !important;
+    min-width: 36px !important;
+    height: 36px !important;
+    margin-left: 0 !important;
+  }
+}
+@media screen and (max-width: 560px) {
+  html body .view[data-view="jadwal"] .schedule-match.schedule-completed .schedule-match-body > .schedule-side:last-child {
+    flex-direction: row !important;
+    justify-content: flex-end !important;
+  }
+}
+</style>
+
 </body>
 
 <style id="sponsor-eyebrow-visible-fix">
