@@ -6238,7 +6238,7 @@ footer .foot > div:nth-child(2) ul a{
       <div class="eyebrow">TOURNAMENT STANDINGS</div>
       <h1>KLASEMEN <em>TURNAMEN</em></h1>
       <p class="lead">Posisi dan perolehan poin seluruh tim peserta.</p>
-<div class="standings-groups"><div class="standings-group"><div class="standings-group-head"><h2>GROUP A</h2><span>10 TEAMS</span></div><div class="tournament-panel tournament-table-wrap"><table class="tournament-table"><thead><tr><th>POS</th><th>NAMA TIM</th><th>MAIN</th><th>MENANG</th><th>KALAH</th><th>POIN</th></tr></thead><tbody><tr><td>1</td><td><strong>TEAM A1</strong></td><td>0</td><td>0</td><td>0</td><td><strong>0</strong></td></tr><tr><td>2</td><td><strong>TEAM A2</strong></td><td>0</td><td>0</td><td>0</td><td><strong>0</strong></td></tr><tr><td>3</td><td><strong>TEAM A3</strong></td><td>0</td><td>0</td><td>0</td><td><strong>0</strong></td></tr><tr><td>4</td><td><strong>TEAM A4</strong></td><td>0</td><td>0</td><td>0</td><td><strong>0</strong></td></tr><tr><td>5</td><td><strong>TEAM A5</strong></td><td>0</td><td>0</td><td>0</td><td><strong>0</strong></td></tr><tr><td>6</td><td><strong>TEAM B1</strong></td><td>0</td><td>0</td><td>0</td><td><strong>0</strong></td></tr><tr><td>7</td><td><strong>TEAM B2</strong></td><td>0</td><td>0</td><td>0</td><td><strong>0</strong></td></tr><tr><td>8</td><td><strong>TEAM B3</strong></td><td>0</td><td>0</td><td>0</td><td><strong>0</strong></td></tr><tr><td>9</td><td><strong>TEAM B4</strong></td><td>0</td><td>0</td><td>0</td><td><strong>0</strong></td></tr><tr><td>10</td><td><strong>TEAM B5</strong></td><td>0</td><td>0</td><td>0</td><td><strong>0</strong></td></tr></tbody></table></div></div></div>
+<div class="standings-groups"><div class="standings-group"><div class="standings-group-head"><h2>GROUP A</h2><span>9 TEAMS</span></div><div class="tournament-panel tournament-table-wrap"><table class="tournament-table"><thead><tr><th>POS</th><th>NAMA TIM</th><th>MAIN</th><th>MENANG</th><th>KALAH</th><th>POIN</th></tr></thead><tbody><tr><td>1</td><td><strong>TEAM A1</strong></td><td>0</td><td>0</td><td>0</td><td><strong>0</strong></td></tr><tr><td>2</td><td><strong>TEAM A2</strong></td><td>0</td><td>0</td><td>0</td><td><strong>0</strong></td></tr><tr><td>3</td><td><strong>TEAM A3</strong></td><td>0</td><td>0</td><td>0</td><td><strong>0</strong></td></tr><tr><td>4</td><td><strong>TEAM A4</strong></td><td>0</td><td>0</td><td>0</td><td><strong>0</strong></td></tr><tr><td>5</td><td><strong>TEAM A5</strong></td><td>0</td><td>0</td><td>0</td><td><strong>0</strong></td></tr><tr><td>6</td><td><strong>TEAM B1</strong></td><td>0</td><td>0</td><td>0</td><td><strong>0</strong></td></tr><tr><td>7</td><td><strong>TEAM B2</strong></td><td>0</td><td>0</td><td>0</td><td><strong>0</strong></td></tr><tr><td>8</td><td><strong>TEAM B3</strong></td><td>0</td><td>0</td><td>0</td><td><strong>0</strong></td></tr><tr><td>9</td><td><strong>TEAM B4</strong></td><td>0</td><td>0</td><td>0</td><td><strong>0</strong></td></tr></tbody></table></div></div></div>
     </section>
   </main>
 
@@ -9694,7 +9694,7 @@ footer .legal-co{margin-top:14px}
     if (!Array.isArray(items) || !items.length) return;
     var root = document.querySelector('.view[data-view="klasemen"] .standings-groups');
     if (!root) return;
-    var rows = items.slice().sort(function (a, b) {
+    var rows = items.slice(0, 9).sort(function (a, b) {
       return Number(b.points || 0) - Number(a.points || 0) ||
         Number(b.diff || 0) - Number(a.diff || 0) ||
         Number(b.won || 0) - Number(a.won || 0);
@@ -9712,7 +9712,7 @@ footer .legal-co{margin-top:14px}
         '</td><td><strong>' + Number(m.points || 0) + '</strong></td></tr>';
     }).join("");
     root.innerHTML = '<div class="standings-group"><div class="standings-group-head"><h2>GROUP A</h2><span>' +
-      items.length + ' TEAMS</span></div>' +
+      Math.min(items.length, 9) + ' TEAMS</span></div>' +
       '<div class="tournament-panel tournament-table-wrap"><table class="tournament-table">' +
       '<thead><tr><th>POS</th><th>NAMA TIM</th><th>MAIN</th><th>MENANG</th><th>KALAH</th><th>POIN</th></tr></thead>' +
       '<tbody>' + rows + '</tbody></table></div></div>';
@@ -9842,7 +9842,7 @@ footer .legal-co{margin-top:14px}
     if(intro) intro.remove();
     var live=document.createElement("section");
     live.className="gdpo-live-bracket";
-    live.innerHTML='<section class="gdpo-seeds"><div class="gdpo-seeds-title"><span>REGULAR SEASON</span><b>DAFTAR SEED PLAYOFF</b><small>6 TIM TERATAS · GROUP A</small></div><div class="gdpo-seed-list">'+seedRows+'</div></section>'+
+    live.innerHTML='<section class="gdpo-seeds"><div class="gdpo-seeds-title"><span>REGULAR SEASON</span><b>DAFTAR SEED PLAYOFF</b><small>6 TIM TERATAS LOLOS · 3 TIM TERBAWAH GUGUR · GROUP A</small></div><div class="gdpo-seed-list">'+seedRows+'</div></section>'+
       '<div class="gdpo-bracket-legend"><span><i class="gdpo-dot gdpo-upper-dot"></i> UPPER BRACKET</span><span><i class="gdpo-dot gdpo-lower-dot"></i> LOWER BRACKET</span><span><i class="gdpo-dot gdpo-final-dot"></i> GRAND FINAL</span></div>'+
       '<div class="gdpo-bracket-scroll"><div class="gdpo-bracket-canvas">'+
       '<section class="gdpo-bracket-stage gdpo-playin"><header><small>DAY 1 · BO3</small><b>PLAY-IN</b><em>KALAH GUGUR</em></header>'+day1+'</section>'+
@@ -9981,9 +9981,14 @@ footer .legal-co{margin-top:14px}
     if (!teams.length) return content.standings;
 
     var stats = {};
-    teams.forEach(function (team) {
-      var code = String(team.code || "").trim().toUpperCase();
-      if (!code) return;
+    var participantCodes = Array.isArray(content.scheduleParticipants) && content.scheduleParticipants.length
+      ? content.scheduleParticipants.map(function (code) { return String(code || "").trim().toUpperCase(); }).filter(Boolean)
+      : teams.map(function (team) { return String(team.code || "").trim().toUpperCase(); }).filter(Boolean).slice(0, 9);
+    participantCodes.forEach(function (code) {
+      var team = teams.find(function (item) {
+        return String(item.code || "").trim().toUpperCase() === code;
+      });
+      if (!team || !code) return;
       stats[code] = {group:"GROUP A", team:code, played:0, won:0, draw:0, lost:0, diff:0, points:0};
     });
 
