@@ -9555,6 +9555,12 @@ footer .legal-co{margin-top:14px}
     window.dispatchEvent(new Event("team-data-updated"));
   }
 
+  function getAwardNames(match,arrayKey,legacyKey){
+    var values=Array.isArray(match&&match[arrayKey])?match[arrayKey]:[];
+    if(!values.length && match && match[legacyKey]) values=[match[legacyKey]];
+    return values.map(function(value){return String(value||"").trim();}).filter(Boolean).slice(0,3);
+  }
+
   function renderSchedule(items, daySettings) {
     if (!Array.isArray(items) || !items.length) return;
     var root = document.querySelector('.view[data-view="jadwal"] .schedule-days');
@@ -9640,10 +9646,10 @@ footer .legal-co{margin-top:14px}
           '<div class="schedule-match-body">' +
           teamSide(m.teamA) + '<strong class="schedule-vs schedule-vs-score"><span>VS</span>' + score + '</strong>' + teamSide(m.teamB) + '</div>' +
           (m.note ? '<p class="schedule-match-note">' + esc(m.note) + '</p>' : "") +
-          (status === "COMPLETED" && (String(m.mvpPlayer || "").trim() || String(m.savagePlayer || "").trim()) ?
+          (status === "COMPLETED" && (getAwardNames(m,"mvpPlayers","mvpPlayer").length || getAwardNames(m,"savagePlayers","savagePlayer").length) ?
             '<div class="schedule-match-awards">' +
-            (String(m.mvpPlayer || "").trim() ? '<span class="schedule-award-mvp"><b>★ MVP</b> ' + esc(m.mvpPlayer.trim()) + '</span>' : '') +
-            (String(m.savagePlayer || "").trim() ? '<span class="schedule-award-savage"><b>⚔ SAVAGE</b> ' + esc(m.savagePlayer.trim()) + '</span>' : '') +
+            (getAwardNames(m,"mvpPlayers","mvpPlayer").length ? '<span class="schedule-award-mvp"><b>★ MVP</b> ' + esc(getAwardNames(m,"mvpPlayers","mvpPlayer").join(", ")) + '</span>' : '') +
+            (getAwardNames(m,"savagePlayers","savagePlayer").length ? '<span class="schedule-award-savage"><b>⚔ SAVAGE</b> ' + esc(getAwardNames(m,"savagePlayers","savagePlayer").join(", ")) + '</span>' : '') +
             '</div>' : '') + '</article>';
       }).join("");
       return '<section class="schedule-day" aria-label="Hari ' + esc(day) + '">' +
@@ -11327,15 +11333,19 @@ footer .legal-co{margin-top:14px}
 (function(){
   "use strict";
   function escapeHtml(value){return String(value==null?"":value).replace(/[&<>"']/g,function(ch){return ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[ch];});}
-  function collect(schedule,key){
+  function collect(schedule,key,arrayKey){
     var totals=new Map();
     (Array.isArray(schedule)?schedule:[]).forEach(function(match){
       if(String(match.status||"UPCOMING").toUpperCase()!=="COMPLETED")return;
-      var name=String(match[key]||"").trim();
-      if(!name)return;
-      var id=name.toLocaleLowerCase();
-      var entry=totals.get(id)||{name:name,count:0};
-      entry.count+=1;totals.set(id,entry);
+      var names=Array.isArray(match[arrayKey])?match[arrayKey]:[];
+      if(!names.length && match[key]) names=[match[key]];
+      names.slice(0,3).forEach(function(rawName){
+        var name=String(rawName||"").trim();
+        if(!name)return;
+        var id=name.toLocaleLowerCase();
+        var entry=totals.get(id)||{name:name,count:0};
+        entry.count+=1;totals.set(id,entry);
+      });
     });
     return Array.from(totals.values()).sort(function(a,b){return b.count-a.count||a.name.localeCompare(b.name);});
   }
@@ -11353,8 +11363,8 @@ footer .legal-co{margin-top:14px}
   function render(content){
     if(!content)return;
     var schedule=content.schedule||[];
-    paint('topmvp',collect(schedule,'mvpPlayer'),'MVP');
-    paint('topsavage',collect(schedule,'savagePlayer'),'SAVAGE');
+    paint('topmvp',collect(schedule,'mvpPlayer','mvpPlayers'),'MVP');
+    paint('topsavage',collect(schedule,'savagePlayer','savagePlayers'),'SAVAGE');
   }
   document.addEventListener('groupd-supabase-content-loaded',function(event){render(event.detail||window.__GROUPD_LAST_CONTENT);});
   if(window.__GROUPD_LAST_CONTENT)render(window.__GROUPD_LAST_CONTENT);
