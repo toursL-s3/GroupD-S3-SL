@@ -6360,6 +6360,16 @@ footer .foot > div:nth-child(2) ul a{
 </div>
     </section>
   </main>
+  <!-- SPONSOR LOGO TICKER: PLAYOFF ONLY -->
+  <div class="kinetic gdpo-sponsor-ticker" aria-label="Sponsor GROUP D SL3">
+    <div class="k-band gdpo-sponsor-band">
+      <div class="k-row">
+        <div class="k-track gdpo-sponsor-track" id="playoffSponsorTrack">
+          <span class="gdpo-sponsor-heading">SPONSOR BY</span>
+        </div>
+      </div>
+    </div>
+  </div>
 </div>
 <div class="view" data-view="peraturan" hidden>
   <main class="tournament-page">
@@ -10003,6 +10013,30 @@ footer .legal-co{margin-top:14px}
       return card + '</div></article>';
     }).join("");
   }
+
+  function renderPlayoffSponsorTicker(items) {
+    var track = document.getElementById("playoffSponsorTrack");
+    if (!track) return;
+    var sponsors = Array.isArray(items) ? items.filter(function(item) {
+      return item && item.image;
+    }) : [];
+
+    var heading = '<span class="gdpo-sponsor-heading">SPONSOR BY</span>';
+    if (!sponsors.length) {
+      track.innerHTML = heading;
+      return;
+    }
+
+    var entries = sponsors.map(function(item, index) {
+      var name = item.name || ("SPONSOR " + (index + 1));
+      return '<span class="gdpo-sponsor-entry"><img src="' + esc(item.image) +
+        '" alt="' + esc(name) + '" loading="lazy"><b>' + esc(name) + '</b></span>';
+    }).join("");
+
+    /* Repeat the content for a continuous marquee without changing sponsor data. */
+    track.innerHTML = heading + entries + heading + entries;
+  }
+
   document.addEventListener("click", function(event) {
     var image = event.target.closest(".sponsor-photo");
     if (!image) return;
@@ -10103,6 +10137,7 @@ footer .legal-co{margin-top:14px}
       renderPrizes(content.prizes);
       renderHome(content.home);
       renderSponsorGallery(content.sponsorsGallery);
+      renderPlayoffSponsorTicker(content.sponsorsGallery);
 
       window.__GROUPD_LAST_CONTENT = content;
       document.dispatchEvent(new CustomEvent("groupd-supabase-content-loaded", {detail:content}));
@@ -12180,5 +12215,90 @@ footer .brand{color:#FFF9EC!important}
 #doors .d-cup2 .dc-trophy-crop img{
   display:block!important;width:100%!important;height:100%!important;
   max-width:none!important;object-fit:cover!important;object-position:center center!important;
+}
+</style>
+
+
+<style id="groupd-playoff-sponsor-ticker-only">
+/* PLAYOFF ONLY — sponsor logos and labels fill the dedicated ticker strip. */
+.view[data-view="playoff"] .gdpo-sponsor-ticker{
+  position:relative!important;
+  z-index:4!important;
+  overflow:hidden!important;
+  padding:28px 0!important;
+  margin:0!important;
+  width:100%!important;
+}
+.view[data-view="playoff"] .gdpo-sponsor-band{
+  width:auto!important;
+  margin:0 -4vw!important;
+  padding:16px 0!important;
+  transform:rotate(-1.5deg)!important;
+  background:linear-gradient(110deg,#0B4A31 0%,#17643F 52%,#7A2530 100%)!important;
+  box-shadow:0 14px 30px rgba(0,0,0,.24)!important;
+}
+.view[data-view="playoff"] .gdpo-sponsor-ticker .k-row{
+  overflow:hidden!important;
+  white-space:nowrap!important;
+}
+.view[data-view="playoff"] .gdpo-sponsor-track{
+  display:inline-flex!important;
+  align-items:center!important;
+  gap:clamp(24px,3vw,42px)!important;
+  width:max-content!important;
+  animation:gdpoSponsorMarquee 36s linear infinite!important;
+}
+.view[data-view="playoff"] .gdpo-sponsor-heading{
+  display:inline-flex!important;
+  align-items:center!important;
+  color:#FFF8EA!important;
+  font-family:var(--display)!important;
+  font-size:clamp(24px,3vw,38px)!important;
+  font-weight:900!important;
+  letter-spacing:.12em!important;
+  white-space:nowrap!important;
+}
+.view[data-view="playoff"] .gdpo-sponsor-entry{
+  display:inline-flex!important;
+  align-items:center!important;
+  gap:14px!important;
+  color:#FFF8EA!important;
+  white-space:nowrap!important;
+}
+.view[data-view="playoff"] .gdpo-sponsor-entry img{
+  display:block!important;
+  flex:0 0 62px!important;
+  width:62px!important;
+  height:62px!important;
+  max-width:none!important;
+  object-fit:cover!important;
+  border:3px solid rgba(255,255,255,.95)!important;
+  border-radius:7px!important;
+  background:#FFF8EA!important;
+  padding:3px!important;
+  box-shadow:0 3px 10px rgba(0,0,0,.28)!important;
+}
+.view[data-view="playoff"] .gdpo-sponsor-entry b{
+  color:#FFF8EA!important;
+  font-family:var(--display)!important;
+  font-size:clamp(21px,2.5vw,32px)!important;
+  font-weight:900!important;
+  letter-spacing:.08em!important;
+  text-transform:uppercase!important;
+}
+@keyframes gdpoSponsorMarquee{
+  from{transform:translateX(0)}
+  to{transform:translateX(-50%)}
+}
+@media(max-width:700px){
+  .view[data-view="playoff"] .gdpo-sponsor-ticker{padding:22px 0!important}
+  .view[data-view="playoff"] .gdpo-sponsor-band{padding:13px 0!important}
+  .view[data-view="playoff"] .gdpo-sponsor-track{gap:22px!important}
+  .view[data-view="playoff"] .gdpo-sponsor-entry{gap:9px!important}
+  .view[data-view="playoff"] .gdpo-sponsor-entry img{
+    flex-basis:48px!important;width:48px!important;height:48px!important;
+  }
+  .view[data-view="playoff"] .gdpo-sponsor-entry b{font-size:18px!important}
+  .view[data-view="playoff"] .gdpo-sponsor-heading{font-size:20px!important}
 }
 </style>
