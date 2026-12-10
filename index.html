@@ -5116,21 +5116,21 @@ footer .foot > div:nth-child(2) ul a{
 </style>
 
 
-<style id="groupd-playoff-remove-excess-bottom-space">
-/* Remove the oversized empty area beneath the playoff bracket while preserving card coordinates. */
-.view[data-view="playoff"] .gdpo-bracket-canvas{
-  min-height:590px!important;
-  grid-template-rows:minmax(260px,1fr) auto minmax(125px,auto)!important;
-  padding-bottom:18px!important;
-}
+<style id="groupd-playoff-cream-panel-crop-only">
+/* Potong hanya panel cream di bagian bawah. Canvas, grid, dan posisi semua kartu bracket tetap memakai layout versi sebelumnya. */
 .view[data-view="playoff"] .gdpo-bracket-scroll{
-  padding-bottom:10px!important;
+  height:605px!important;
+  max-height:605px!important;
+  box-sizing:border-box!important;
+  overflow-x:auto!important;
+  overflow-y:hidden!important;
 }
 @media(max-width:760px){
-  .view[data-view="playoff"] .gdpo-bracket-canvas{
-    min-height:620px!important;
-    grid-template-rows:minmax(260px,1fr) auto minmax(125px,auto)!important;
-    padding-bottom:18px!important;
+  .view[data-view="playoff"] .gdpo-bracket-scroll{
+    height:650px!important;
+    max-height:650px!important;
+    overflow-x:auto!important;
+    overflow-y:hidden!important;
   }
 }
 </style>
