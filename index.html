@@ -4522,6 +4522,70 @@ footer .foot > div:nth-child(2) ul a{
 @media(max-width:760px){.gdpo-seeds-title{flex-wrap:wrap;gap:6px 10px}.gdpo-seeds-title small{width:100%;margin-left:0}.gdpo-seed-list{grid-template-columns:repeat(2,minmax(0,1fr))}.gdpo-seed-row{border-bottom:1px solid rgba(185,205,255,.14);min-height:58px}.gdpo-seed-row:nth-child(even){border-right:0}.gdpo-bracket-scroll{overflow-x:auto}.gdpo-bracket-canvas{min-width:980px;gap:26px}.gdpo-bracket-stage .gdpo-match:after,.gdpo-finals-stage .gdpo-match:after{right:-27px;width:26px}}
 </style>
 
+<style id="playoff-layout-cleanup">
+
+/* PLAYOFF LAYOUT CLEANUP: remove unused legacy panels and tighten spacing */
+.view[data-view="playoff"] .diagram-section[hidden],
+.view[data-view="playoff"] .diagram-section[hidden=""],
+.view[data-view="playoff"] .diagram-section[hidden]:not(.gdpo-live-bracket){
+  display:none !important;
+}
+.view[data-view="playoff"] .gdpo-live-bracket{
+  margin:12px 0 0;
+}
+.view[data-view="playoff"] .gdpo-seeds{
+  margin-bottom:10px;
+}
+.view[data-view="playoff"] .gdpo-bracket-legend{
+  margin:8px 2px 5px;
+}
+.view[data-view="playoff"] .gdpo-bracket-scroll{
+  padding-top:4px;
+}
+.view[data-view="playoff"] .gdpo-bracket-canvas{
+  align-items:start;
+  padding-top:8px;
+}
+
+<style id="playoff-seed-panel-tight-fix">
+/* Rapikan hanya area seed playoff yang sebelumnya menyisakan ruang kosong. */
+.view[data-view="playoff"] .playoff-format{gap:12px !important}
+.view[data-view="playoff"] .playoff-format-head{display:none !important}
+.view[data-view="playoff"] .gdpo-live-bracket{display:block !important;margin:0 !important;padding:0 !important}
+.view[data-view="playoff"] .gdpo-seeds{
+  display:block !important;
+  height:auto !important;
+  min-height:0 !important;
+  max-height:none !important;
+  margin:0 0 10px !important;
+  padding:0 !important;
+  overflow:visible !important;
+}
+.view[data-view="playoff"] .gdpo-seeds-title{
+  min-height:0 !important;
+  margin:0 !important;
+  padding:10px 13px !important;
+}
+.view[data-view="playoff"] .gdpo-seed-list{
+  display:grid !important;
+  height:auto !important;
+  min-height:0 !important;
+  max-height:none !important;
+  align-content:start !important;
+  grid-auto-rows:minmax(54px,auto) !important;
+  padding:0 !important;
+  margin:0 !important;
+}
+.view[data-view="playoff"] .gdpo-seed-row{
+  min-height:54px !important;
+  height:auto !important;
+  padding:8px 10px !important;
+  margin:0 !important;
+}
+.view[data-view="playoff"] .gdpo-bracket-legend{margin:7px 2px 4px !important}
+.view[data-view="playoff"] .gdpo-bracket-scroll{padding-top:2px !important}
+</style>
+</style>
 </head>
 <body>
 <!-- ============ NAV ============ -->
@@ -5174,8 +5238,7 @@ footer .foot > div:nth-child(2) ul a{
     <section class="wrap">
       <div class="eyebrow">FINAL STAGE</div>
       <h1>PLAYOFF <em>BRACKET</em></h1>
-      <p class="lead">Bagan pertandingan babak playoff hingga grand final.</p>
-      <div class="playoff-format"><div class="playoff-format-head"><span class="playoff-kicker">DOUBLE ELIMINATION · 8 TEAMS</span><h2>UPPER <em>&amp; LOWER BRACKET</em></h2><p>Empat peringkat teratas dari GROUP A dan GROUP B melaju ke babak playoff.</p></div><section class="diagram-section">
+      <div class="playoff-format"><section class="diagram-section">
   <h3>UPPER BRACKET</h3>
   <div class="upper-diagram">
     <div class="diagram-column upper-opening">
@@ -5276,7 +5339,7 @@ footer .foot > div:nth-child(2) ul a{
     <div class="diagram-note champion-note">WINNER GRAND FINAL · CHAMPION GROUP D SL3</div>
   </div>
 </section>
-<p class="playoff-note">Format double elimination untuk 8 tim yang lolos: peringkat 1–4 dari GROUP A dan GROUP B. Tim tersingkir setelah mengalami dua kekalahan. Nama tim dan hasil pertandingan dapat diperbarui setelah klasemen grup ditetapkan.</p></div>
+</div>
     </section>
   </main>
 </div>
@@ -8712,14 +8775,7 @@ footer .legal-co{margin-top:14px}
     if(old) old.remove();
     root.querySelectorAll(".diagram-section:not(.gdpo-live-bracket)").forEach(function(section){section.hidden=true;});
     var intro=root.querySelector(".playoff-format-head");
-    if(intro){
-      var kicker=intro.querySelector(".playoff-kicker");
-      var title=intro.querySelector("h2");
-      var desc=intro.querySelector("p");
-      if(kicker) kicker.textContent="TOP 6 GROUP A · DOUBLE ELIMINATION";
-      if(title) title.innerHTML='ROAD TO <em>GRAND FINAL</em>';
-      if(desc) desc.textContent="Rank 1–2 langsung ke Upper Semi. Rank 3–6 memulai perjuangan dari Play-In.";
-    }
+    if(intro) intro.remove();
     var live=document.createElement("section");
     live.className="gdpo-live-bracket";
     live.innerHTML='<section class="gdpo-seeds"><div class="gdpo-seeds-title"><span>REGULAR SEASON</span><b>DAFTAR SEED PLAYOFF</b><small>6 TIM TERATAS · GROUP A</small></div><div class="gdpo-seed-list">'+seedRows+'</div></section>'+
