@@ -5056,6 +5056,51 @@ footer .foot > div:nth-child(2) ul a{
  }
 }
 </style>
+
+<style id="groupd-playoff-lower-bracket-target-position">
+/* Lower bracket dipusatkan di area yang ditandai: tepat di bawah Upper Final. */
+.view[data-view="playoff"] .gdpo-bracket-canvas{
+  min-height:660px!important;
+  grid-template-rows:minmax(330px,1fr) 176px!important;
+  row-gap:8px!important;
+  padding-top:18px!important;
+  padding-bottom:20px!important;
+}
+.view[data-view="playoff"] .gdpo-lower-path>header{
+  grid-column:2 / 4!important;grid-row:2!important;
+  position:relative!important;
+  align-self:start!important;
+  margin:0 0 0!important;
+  padding:3px 4px 7px!important;
+  transform:none!important;
+  border-bottom:2px solid rgba(190,45,50,.72)!important;
+  background:transparent!important;
+  text-align:left!important;
+}
+.view[data-view="playoff"] .gdpo-lower-path>[data-match="M6"]{
+  grid-column:2!important;grid-row:2!important;
+  align-self:end!important;
+  margin:0!important;
+  width:100%!important;
+}
+.view[data-view="playoff"] .gdpo-lower-path>[data-match="M7"]{
+  grid-column:3!important;grid-row:2!important;
+  align-self:end!important;
+  margin:0!important;
+  width:100%!important;
+}
+.view[data-view="playoff"] .gdpo-lower-path>[data-match="M6"],
+.view[data-view="playoff"] .gdpo-lower-path>[data-match="M7"]{
+  border:1px solid rgba(194,42,49,.82)!important;
+  border-left:4px solid #d82935!important;
+}
+@media(max-width:760px){
+ .view[data-view="playoff"] .gdpo-bracket-canvas{
+   min-width:900px!important;min-height:660px!important;
+   grid-template-rows:minmax(330px,1fr) 176px!important;
+ }
+}
+</style>
 </head>
 <body>
 <!-- ============ NAV ============ -->
