@@ -11530,6 +11530,37 @@ footer .legal-co{margin-top:14px}
 }
 </style>
 
+
+
+<style id="groupd-standings-team-name-brand-style">
+/* Match team names in standings to the GROUP D SL3 home brand wordmark style. */
+.view[data-view="klasemen"] .standings-team-link strong,
+.view[data-view="klasemen"] .standings-team-cell > strong{
+  display:inline-block !important;
+  font-family:var(--display),sans-serif !important;
+  font-size:clamp(11px,1.05vw,14px) !important;
+  font-weight:700 !important;
+  letter-spacing:.14em !important;
+  line-height:1.35 !important;
+  text-transform:uppercase !important;
+  color:#E9E3C9 !important;
+  text-shadow:0 1px 3px rgba(0,0,0,.32) !important;
+}
+.view[data-view="klasemen"] .standings-team-link{
+  gap:10px !important;
+}
+.view[data-view="klasemen"] .standings-team-link:hover strong{
+  color:#D8B86E !important;
+}
+@media(max-width:560px){
+  .view[data-view="klasemen"] .standings-team-link strong,
+  .view[data-view="klasemen"] .standings-team-cell > strong{
+    font-size:10px !important;
+    letter-spacing:.09em !important;
+  }
+}
+</style>
+
 </body>
 
 <style id="sponsor-eyebrow-visible-fix">
