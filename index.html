@@ -5678,6 +5678,7 @@ footer .foot > div:nth-child(2) ul a{
     </div>
     <div class="doors reveal stagger">
       <a class="door d-teams" href="#teams">
+        <img class="door-santa-hat" src="https://i.postimg.cc/FHYxhJ72/image.png" alt="Topi Santa" referrerpolicy="no-referrer">
         <div class="door-art"><div class="door-posters" id="home-team-logo-wall" aria-label="Logo seluruh tim peserta"></div></div>
         <div class="door-body">
           <h3>TIM</h3>
@@ -5686,6 +5687,7 @@ footer .foot > div:nth-child(2) ul a{
         </div>
       </a>
       <a class="door d-cup2" href="/prize-pool">
+        <img class="door-santa-hat" src="https://i.postimg.cc/FHYxhJ72/image.png" alt="Topi Santa" referrerpolicy="no-referrer">
         <div class="door-art"><div class="dc-trophy-crop" aria-hidden="true"><img src="https://i.postimg.cc/wvLJ7Xp4/image.png" alt="GROUP D SL3 trophy" referrerpolicy="no-referrer"></div><div class="dc-prize" aria-hidden="true"><b><span>LKR</span>300,000</b><span class="dc-dia">1ST PLACE PRIZE</span></div></div>
         <div class="door-body">
           <h3>PRIZE POOL</h3>
@@ -5695,6 +5697,7 @@ footer .foot > div:nth-child(2) ul a{
         </div>
       </a>
       <a class="door d-lens" href="/jadwal">
+        <img class="door-santa-hat" src="https://i.postimg.cc/FHYxhJ72/image.png" alt="Topi Santa" referrerpolicy="no-referrer">
         <div class="door-art">
           <div class="mini-phone mlbb-schedule-preview" aria-hidden="true">
             <div class="mlbb-preview-top">
@@ -11271,6 +11274,31 @@ footer .legal-co{margin-top:14px}
   box-shadow:0 8px 22px rgba(20,35,28,.16), 0 2px 7px rgba(20,35,28,.10) !important;
 }
 </style>
+
+<style id="home-door-santa-hat-decorations">
+/* Topi Santa dekoratif di sudut kiri atas tiap kartu; isi dan geometri kartu tetap. */
+#doors .doors > .door{
+  position:relative !important;
+  overflow:visible !important;
+  isolation:isolate;
+}
+#doors .door-santa-hat{
+  position:absolute !important;
+  z-index:50 !important;
+  top:-31px !important;
+  left:-13px !important;
+  width:88px !important;
+  height:66px !important;
+  object-fit:contain !important;
+  object-position:center !important;
+  display:block !important;
+  pointer-events:none !important;
+  transform:perspective(180px) rotateY(-13deg) rotateZ(-11deg) !important;
+  transform-origin:bottom center !important;
+  filter:drop-shadow(0 5px 3px rgba(0,0,0,.34)) drop-shadow(1px 1px 0 rgba(255,255,255,.35)) !important;
+}
+</style>
+
 </body>
 
 <style id="sponsor-eyebrow-visible-fix">
@@ -11471,6 +11499,8 @@ footer .brand{color:#FFF9EC!important}
 [data-view="sponsors"] .sponsor-head .eyebrow:before{background:#B72D3A!important}
 ::selection{background:rgba(183,45,58,.22)!important;color:#173126!important}
 </style>
+
+
 
 </html>
 
