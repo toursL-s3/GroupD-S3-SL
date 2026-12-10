@@ -4694,6 +4694,144 @@ footer .foot > div:nth-child(2) ul a{
 }
 </style>
 
+
+<style id="groupd-playoff-bracket-flow-layout">
+/* Susunan bracket mengikuti referensi: M1/M2 -> M3/M4 -> M5 & M6/M7 -> M8 */
+.view[data-view="playoff"] .gdpo-bracket-scroll{
+  overflow-x:auto!important;
+  padding:18px 14px 24px!important;
+}
+.view[data-view="playoff"] .gdpo-bracket-canvas{
+  min-width:1160px!important;
+  min-height:640px!important;
+  display:grid!important;
+  grid-template-columns:minmax(190px,1fr) minmax(190px,1fr) minmax(220px,1.12fr) minmax(190px,.9fr)!important;
+  grid-template-rows:minmax(0,1fr)!important;
+  gap:30px!important;
+  align-items:stretch!important;
+  padding:18px 12px 22px!important;
+  position:relative!important;
+}
+.view[data-view="playoff"] .gdpo-playin{
+  grid-column:1!important;grid-row:1!important;
+  align-self:center!important;
+}
+.view[data-view="playoff"] .gdpo-upper-semi{
+  grid-column:2!important;grid-row:1!important;
+  align-self:center!important;
+}
+.view[data-view="playoff"] .gdpo-finals-stage{
+  grid-column:3!important;grid-row:1!important;
+  display:flex!important;flex-direction:column!important;
+  justify-content:stretch!important;align-self:stretch!important;
+  gap:0!important;min-height:600px!important;
+}
+.view[data-view="playoff"] .gdpo-upper-path{
+  flex:0 0 auto!important;
+  margin-top:42px!important;
+}
+.view[data-view="playoff"] .gdpo-lower-path{
+  flex:0 0 auto!important;
+  margin-top:auto!important;
+  margin-bottom:10px!important;
+}
+.view[data-view="playoff"] .gdpo-grand-stage{
+  grid-column:4!important;grid-row:1!important;
+  align-self:center!important;
+}
+.view[data-view="playoff"] .gdpo-playin .gdpo-match,
+.view[data-view="playoff"] .gdpo-upper-semi .gdpo-match{
+  margin:18px 0 30px!important;
+}
+.view[data-view="playoff"] .gdpo-playin .gdpo-match:nth-of-type(2),
+.view[data-view="playoff"] .gdpo-upper-semi .gdpo-match:nth-of-type(2){
+  margin-top:34px!important;
+}
+.view[data-view="playoff"] .gdpo-finals-stage .gdpo-match{
+  margin:12px 0 24px!important;
+}
+.view[data-view="playoff"] .gdpo-lower-path .gdpo-match + .gdpo-match{
+  margin-top:30px!important;
+}
+/* Short horizontal joiners from each round toward the next round. */
+.view[data-view="playoff"] .gdpo-playin .gdpo-match:after,
+.view[data-view="playoff"] .gdpo-upper-semi .gdpo-match:after{
+  right:-31px!important;width:30px!important;
+  border-top:1px solid rgba(100,84,59,.72)!important;
+}
+.view[data-view="playoff"] .gdpo-upper-path .gdpo-match:after,
+.view[data-view="playoff"] .gdpo-lower-path .gdpo-match:after{
+  right:-31px!important;width:30px!important;
+  border-top:1px solid rgba(100,84,59,.72)!important;
+}
+.view[data-view="playoff"] .gdpo-lower-path .gdpo-match:after{
+  border-top-color:rgba(190,45,50,.85)!important;
+}
+/* Round pathway labels and alignment. */
+.view[data-view="playoff"] .gdpo-upper-path>header{
+  border-bottom-color:rgba(190,157,91,.8)!important;
+}
+.view[data-view="playoff"] .gdpo-lower-path>header{
+  border-bottom-color:rgba(190,45,50,.75)!important;
+}
+.view[data-view="playoff"] .gdpo-grand-stage .gdpo-match{
+  margin-top:18px!important;
+}
+@media(max-width:760px){
+ .view[data-view="playoff"] .gdpo-bracket-canvas{
+   min-width:1160px!important;min-height:640px!important;gap:26px!important;
+ }
+}
+</style>
+
+
+<style id="groupd-playoff-final-alignment">
+/* Final bracket geometry: consistent card dimensions and reference-style flow lines. */
+.view[data-view="playoff"] .gdpo-bracket-scroll{overflow-x:auto!important;overflow-y:hidden!important}
+.view[data-view="playoff"] .gdpo-bracket-canvas{
+  box-sizing:border-box!important;min-width:1240px!important;min-height:650px!important;
+  grid-template-columns:220px 220px 250px 220px!important;grid-template-rows:1fr!important;
+  gap:82px!important;align-items:stretch!important;padding:24px 18px 30px!important;position:relative!important
+}
+.view[data-view="playoff"] .gdpo-bracket-stage{z-index:2!important;min-width:0!important}
+.view[data-view="playoff"] .gdpo-playin,
+.view[data-view="playoff"] .gdpo-upper-semi{
+  display:flex!important;flex-direction:column!important;justify-content:center!important;align-self:stretch!important
+}
+.view[data-view="playoff"] .gdpo-playin .gdpo-match,
+.view[data-view="playoff"] .gdpo-upper-semi .gdpo-match{
+  box-sizing:border-box!important;width:100%!important;min-height:94px!important;margin:0 0 86px!important
+}
+.view[data-view="playoff"] .gdpo-playin .gdpo-match:last-child,
+.view[data-view="playoff"] .gdpo-upper-semi .gdpo-match:last-child{margin-bottom:0!important}
+.view[data-view="playoff"] .gdpo-finals-stage{
+  display:flex!important;flex-direction:column!important;justify-content:stretch!important;
+  align-self:stretch!important;min-height:590px!important;gap:0!important
+}
+.view[data-view="playoff"] .gdpo-upper-path{margin:26px 0 0!important;flex:0 0 auto!important}
+.view[data-view="playoff"] .gdpo-lower-path{margin:auto 0 12px!important;flex:0 0 auto!important}
+.view[data-view="playoff"] .gdpo-finals-stage .gdpo-match{
+  box-sizing:border-box!important;width:100%!important;min-height:94px!important;margin:12px 0 0!important
+}
+.view[data-view="playoff"] .gdpo-lower-path .gdpo-match + .gdpo-match{margin-top:48px!important}
+.view[data-view="playoff"] .gdpo-grand-stage{
+  display:flex!important;flex-direction:column!important;justify-content:center!important;align-self:stretch!important
+}
+.view[data-view="playoff"] .gdpo-grand-stage .gdpo-match{width:100%!important;min-height:108px!important;margin:0!important}
+.view[data-view="playoff"] .gdpo-champion{margin-top:22px!important;min-height:90px!important;display:flex!important;flex-direction:column!important;justify-content:center!important}
+.view[data-view="playoff"] .gdpo-bracket-wires{z-index:0!important}
+.view[data-view="playoff"] .gdpo-match{z-index:2!important}
+.view[data-view="playoff"] .gdpo-bracket-stage>header,
+.view[data-view="playoff"] .gdpo-upper-path>header,
+.view[data-view="playoff"] .gdpo-lower-path>header{position:relative!important;z-index:2!important}
+/* SVG now owns the connectors; remove short pseudo-lines that caused double strokes. */
+.view[data-view="playoff"] .gdpo-bracket-stage .gdpo-match:after,
+.view[data-view="playoff"] .gdpo-finals-stage .gdpo-match:after{display:none!important}
+@media(max-width:760px){
+ .view[data-view="playoff"] .gdpo-bracket-canvas{min-width:1240px!important;min-height:650px!important;gap:82px!important}
+}
+</style>
+
 </head>
 <body>
 <!-- ============ NAV ============ -->
@@ -8853,7 +8991,7 @@ footer .legal-co{margin-top:14px}
       var dateText=date&&!isNaN(date.getTime()) ? date.toLocaleDateString("id-ID",{day:"2-digit",month:"short"}) : "";
       var scores=m ? '<div class="gdpo-scores"><b>'+esc(scoreValue(m,"scoreA"))+'</b><i>:</i><b>'+esc(scoreValue(m,"scoreB"))+'</b></div>' : '<div class="gdpo-scores"><b>—</b><i>:</i><b>—</b></div>';
       var winner=outcome(id);
-      return '<article class="gdpo-match '+(winner?'is-complete':'')+'"><header><b>'+esc(id)+' · '+esc(title)+'</b><span>'+esc(bo)+' · '+esc(status)+'</span></header>'+
+      return '<article class="gdpo-match '+(winner?'is-complete':'')+'" data-match="'+esc(id)+'"><header><b>'+esc(id)+' · '+esc(title)+'</b><span>'+esc(bo)+' · '+esc(status)+'</span></header>'+
         (dateText?'<div class="gdpo-date">'+esc(dateText)+'</div>':'')+
         '<div class="gdpo-match-body">'+slot(a,hintA)+scores+slot(b,hintB)+'</div>'+
         (winner?'<div class="gdpo-winner">WINNER · '+esc(teamName(winner.winner))+'</div>':'')+
@@ -8897,6 +9035,61 @@ footer .legal-co{margin-top:14px}
       '<div class="gdpo-champion"><small>MPL CHAMPION</small><b>'+(o8?esc(teamName(o8.winner)):"TBD")+'</b></div></section>'+
       '</div></div><p class="gdpo-note">PLAY-IN: Rank 3 vs 6 dan Rank 4 vs 5; yang kalah gugur. Pemenang maju ke Upper Semi untuk menghadapi Rank 2 dan Rank 1. Pemenang M3/M4 bertemu di Upper Final (M5); yang kalah turun ke Lower Semi (M6). Kalah M6 gugur. Kalah M5 bertemu pemenang M6 di Lower Final (M7). Pemenang M5 dan M7 bertemu di Grand Final.</p>';
     root.appendChild(live);
+
+    // Bracket connector lines are calculated from the actual card positions,
+    // so they stay attached when team names/logos or viewport dimensions change.
+    var canvas=live.querySelector(".gdpo-bracket-canvas");
+    if(canvas){
+      var wire=document.createElementNS("http://www.w3.org/2000/svg","svg");
+      wire.setAttribute("class","gdpo-bracket-wires");
+      wire.setAttribute("aria-hidden","true");
+      wire.style.cssText="position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:0";
+      canvas.insertBefore(wire,canvas.firstChild);
+      function drawBracketWires(){
+        if(!canvas.isConnected) return;
+        var cr=canvas.getBoundingClientRect();
+        var width=Math.max(canvas.scrollWidth,cr.width), height=Math.max(canvas.scrollHeight,cr.height);
+        wire.setAttribute("viewBox","0 0 "+width+" "+height);
+        wire.setAttribute("width",width);wire.setAttribute("height",height);
+        wire.innerHTML="";
+        function point(id,side){
+          var el=canvas.querySelector('[data-match="'+id+'"]');
+          if(!el) return null;
+          var r=el.getBoundingClientRect();
+          return {x:(side==="right"?r.right:r.left)-cr.left,y:r.top+r.height/2-cr.top};
+        }
+        function path(a,b,color){
+          if(!a||!b) return;
+          var mid=a.x+(b.x-a.x)*.52;
+          var d="M "+a.x+" "+a.y+" H "+mid+" V "+b.y+" H "+b.x;
+          var node=document.createElementNS("http://www.w3.org/2000/svg","path");
+          node.setAttribute("d",d);node.setAttribute("fill","none");
+          node.setAttribute("stroke",color);node.setAttribute("stroke-width","2");
+          node.setAttribute("stroke-linecap","square");node.setAttribute("stroke-linejoin","round");
+          node.setAttribute("opacity",".88");wire.appendChild(node);
+        }
+        var upper="#b99a5c", lower="#b94a50", finalLine="#a88b52";
+        path(point("M1","right"),point("M3","left"),upper);
+        path(point("M2","right"),point("M4","left"),upper);
+        path(point("M3","right"),point("M5","left"),upper);
+        path(point("M4","right"),point("M5","left"),upper);
+        path(point("M3","right"),point("M6","left"),lower);
+        path(point("M4","right"),point("M6","left"),lower);
+        path(point("M5","right"),point("M8","left"),finalLine);
+        path(point("M5","right"),point("M7","left"),lower);
+        path(point("M6","right"),point("M7","left"),lower);
+        path(point("M7","right"),point("M8","left"),finalLine);
+      }
+      drawBracketWires();
+      requestAnimationFrame(drawBracketWires);
+      if(window.ResizeObserver){
+        var bracketRO=new ResizeObserver(drawBracketWires);
+        bracketRO.observe(canvas);
+        canvas.querySelectorAll(".gdpo-match").forEach(function(card){bracketRO.observe(card);});
+      }else{
+        window.addEventListener("resize",drawBracketWires,{passive:true});
+      }
+    }
   }
 
   function renderPrizes(prizes) {
