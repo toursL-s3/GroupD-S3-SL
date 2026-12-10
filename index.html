@@ -6377,20 +6377,11 @@ footer .foot > div:nth-child(2) ul a{
     </div></div>
   </div>
 </div>
-<!-- ============ PLAYOFF SPONSOR LOGO MARQUEE: AUTO-SYNC FROM SPONSOR PAGE ============ -->
-<div class="playoff-sponsor-logo-slot" aria-hidden="true">
-  <div class="playoff-sponsor-logo-rail" id="playoffSponsorLogoRail">
-    <div class="playoff-sponsor-logo-track" id="playoffSponsorLogoTrack"></div>
-  </div>
-</div>
 <!-- ============ SECOND PLAYOFF RUNNING TEXT: BERANDA STYLE ============ -->
-<div class="kinetic playoff-home-ticker playoff-ticker-bottom" aria-hidden="true">
+<div class="kinetic pinkband sponsor-pinkband playoff-ticker-bottom" aria-hidden="true">
   <div class="k-band">
-    <div class="k-row"><div class="k-track">
-      <span>GROUP D SL3 · TOURNAMENT SEASON 3 · TERIMA KASIH KEPADA SEMUA TIM DAN SUPPORTER</span>
-      <span>GROUP D SL3 · TOURNAMENT SEASON 3 · TERIMA KASIH KEPADA SEMUA TIM DAN SUPPORTER</span>
-      <span>GROUP D SL3 · TOURNAMENT SEASON 3 · TERIMA KASIH KEPADA SEMUA TIM DAN SUPPORTER</span>
-    </div></div>
+    <div class="k-row"><div class="k-track"><span>TERIMA KASIH KO SUDAH</span><span>✦</span><span>TERIMA KASIH KO SUDAH</span><span>✦</span><span>TERIMA KASIH KO SUDAH</span><span>✦</span></div></div>
+    <div class="k-row rev"><div class="k-track"><span>TERIMA KASIH KO SUDAH</span><span>✦</span><span>TERIMA KASIH KO SUDAH</span><span>✦</span><span>TERIMA KASIH KO SUDAH</span><span>✦</span></div></div>
   </div>
 </div>
 <div class="view" data-view="peraturan" hidden>
@@ -11817,112 +11808,6 @@ footer .legal-co{margin-top:14px}
   transform: rotate(-6deg) !important;
 }
 </style>
-
-
-<style id="groupd-playoff-sponsor-logo-marquee">
-/* Sponsor logos occupy only the existing gap between the two diagonal tickers. */
-.view[data-view="playoff"] .playoff-sponsor-logo-slot{
-  position:relative!important;
-  z-index:8!important;
-  height:0!important;
-  margin:0!important;
-  padding:0!important;
-  pointer-events:none!important;
-}
-.view[data-view="playoff"] .playoff-sponsor-logo-rail{
-  position:absolute!important;
-  top:24px!important;
-  left:0!important;
-  right:0!important;
-  height:58px!important;
-  overflow:hidden!important;
-  display:flex!important;
-  align-items:center!important;
-  background:transparent!important;
-}
-.view[data-view="playoff"] .playoff-sponsor-logo-track{
-  display:flex!important;
-  align-items:center!important;
-  width:max-content!important;
-  gap:0!important;
-  animation:groupdSponsorLogosMove 52s linear infinite!important;
-  will-change:transform;
-}
-.view[data-view="playoff"] .playoff-sponsor-logo-set{
-  display:flex!important;
-  align-items:center!important;
-  flex:none!important;
-  gap:42px!important;
-  padding:0 21px!important;
-}
-.view[data-view="playoff"] .playoff-sponsor-logo-set img{
-  display:block!important;
-  width:auto!important;
-  height:auto!important;
-  max-width:112px!important;
-  max-height:44px!important;
-  object-fit:contain!important;
-  object-position:center!important;
-  filter:drop-shadow(0 2px 3px rgba(0,0,0,.14));
-}
-@keyframes groupdSponsorLogosMove{
-  from{transform:translateX(0)}
-  to{transform:translateX(-50%)}
-}
-@media(prefers-reduced-motion:reduce){
-  .view[data-view="playoff"] .playoff-sponsor-logo-track{animation:none!important}
-}
-@media(max-width:700px){
-  .view[data-view="playoff"] .playoff-sponsor-logo-rail{top:20px!important;height:48px!important}
-  .view[data-view="playoff"] .playoff-sponsor-logo-set{gap:26px!important}
-  .view[data-view="playoff"] .playoff-sponsor-logo-set img{max-width:82px!important;max-height:36px!important}
-}
-</style>
-
-<script id="groupd-playoff-sponsor-gallery-live-sync">
-(function(){
-  "use strict";
-  var track=document.getElementById("playoffSponsorLogoTrack");
-  if(!track) return;
-
-  function renderSponsorLogos(items){
-    items=Array.isArray(items)?items.filter(function(item){return item && typeof item.image==="string" && item.image.trim();}):[];
-    track.replaceChildren();
-    if(!items.length){
-      var rail=document.getElementById("playoffSponsorLogoRail");
-      if(rail) rail.style.display="none";
-      return;
-    }
-    var rail=document.getElementById("playoffSponsorLogoRail");
-    if(rail) rail.style.display="flex";
-    function makeSet(){
-      var set=document.createElement("div");
-      set.className="playoff-sponsor-logo-set";
-      items.forEach(function(item,index){
-        var img=document.createElement("img");
-        img.src=item.image;
-        img.alt=item.name || ("Sponsor " + (index+1));
-        img.loading="lazy";
-        img.decoding="async";
-        set.appendChild(img);
-      });
-      return set;
-    }
-    track.appendChild(makeSet());
-    track.appendChild(makeSet());
-  }
-
-  document.addEventListener("groupd-supabase-content-loaded",function(event){
-    var content=event.detail || {};
-    renderSponsorLogos(content.sponsorsGallery);
-  });
-
-  // Covers cases where Supabase content finished loading before this listener ran.
-  if(window.__GROUPD_LAST_CONTENT){
-    renderSponsorLogos(window.__GROUPD_LAST_CONTENT.sponsorsGallery);
-  }
-})();
-</script>
 
 </body>
 
