@@ -4522,6 +4522,31 @@ footer .foot > div:nth-child(2) ul a{
 @media(max-width:760px){.gdpo-seeds-title{flex-wrap:wrap;gap:6px 10px}.gdpo-seeds-title small{width:100%;margin-left:0}.gdpo-seed-list{grid-template-columns:repeat(2,minmax(0,1fr))}.gdpo-seed-row{border-bottom:1px solid rgba(185,205,255,.14);min-height:58px}.gdpo-seed-row:nth-child(even){border-right:0}.gdpo-bracket-scroll{overflow-x:auto}.gdpo-bracket-canvas{min-width:980px;gap:26px}.gdpo-bracket-stage .gdpo-match:after,.gdpo-finals-stage .gdpo-match:after{right:-27px;width:26px}}
 </style>
 
+<style id="playoff-layout-cleanup">
+
+/* PLAYOFF LAYOUT CLEANUP: remove unused legacy panels and tighten spacing */
+.view[data-view="playoff"] .diagram-section[hidden],
+.view[data-view="playoff"] .diagram-section[hidden=""],
+.view[data-view="playoff"] .diagram-section[hidden]:not(.gdpo-live-bracket){
+  display:none !important;
+}
+.view[data-view="playoff"] .gdpo-live-bracket{
+  margin:12px 0 0;
+}
+.view[data-view="playoff"] .gdpo-seeds{
+  margin-bottom:10px;
+}
+.view[data-view="playoff"] .gdpo-bracket-legend{
+  margin:8px 2px 5px;
+}
+.view[data-view="playoff"] .gdpo-bracket-scroll{
+  padding-top:4px;
+}
+.view[data-view="playoff"] .gdpo-bracket-canvas{
+  align-items:start;
+  padding-top:8px;
+}
+</style>
 </head>
 <body>
 <!-- ============ NAV ============ -->
