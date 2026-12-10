@@ -10732,6 +10732,58 @@ footer .legal-co{margin-top:14px}
 }
 </style>
 
+
+<style id="groupd-playoff-white-blue-falling-snow">
+/* PLAYOFF ONLY: fine white/ice-blue snowfall contained by the white bracket panel. */
+.view[data-view="playoff"] .gdpo-bracket-scroll{
+  position:relative!important;
+  isolation:isolate!important;
+}
+.view[data-view="playoff"] .gdpo-snowfall-layer{
+  position:absolute!important;
+  inset:0!important;
+  z-index:6!important;
+  pointer-events:none!important;
+  overflow:hidden!important;
+  border-radius:inherit!important;
+  opacity:.78!important;
+  background-image:
+    radial-gradient(circle,rgba(255,255,255,.98) 0 1px,transparent 1.7px),
+    radial-gradient(circle,rgba(190,225,255,.95) 0 .9px,transparent 1.6px),
+    radial-gradient(circle,rgba(255,255,255,.9) 0 .7px,transparent 1.4px),
+    radial-gradient(circle,rgba(151,205,255,.82) 0 .75px,transparent 1.5px);
+  background-size:53px 67px,79px 91px,113px 103px,137px 127px;
+  background-position:0 -70px,23px -110px,51px -35px,87px -145px;
+  animation:gdpo-panel-snowfall 10s linear infinite!important;
+}
+@keyframes gdpo-panel-snowfall{
+  from{background-position:0 -70px,23px -110px,51px -35px,87px -145px;}
+  to{background-position:28px 650px,-18px 590px,72px 710px,45px 620px;}
+}
+@media(prefers-reduced-motion:reduce){
+  .view[data-view="playoff"] .gdpo-snowfall-layer{animation:none!important}
+}
+</style>
+<script id="groupd-playoff-snowfall-layer">
+(function(){
+  function addPlayoffSnow(){
+    document.querySelectorAll('.view[data-view="playoff"] .gdpo-bracket-scroll').forEach(function(panel){
+      if(!panel.querySelector(':scope > .gdpo-snowfall-layer')){
+        var layer=document.createElement('div');
+        layer.className='gdpo-snowfall-layer';
+        layer.setAttribute('aria-hidden','true');
+        panel.appendChild(layer);
+      }
+    });
+  }
+  if(document.readyState==='loading'){
+    document.addEventListener('DOMContentLoaded',addPlayoffSnow,{once:true});
+  }else{addPlayoffSnow();}
+  var observer=new MutationObserver(addPlayoffSnow);
+  observer.observe(document.documentElement,{childList:true,subtree:true});
+})();
+</script>
+
 </body>
 
 <style id="sponsor-eyebrow-visible-fix">
