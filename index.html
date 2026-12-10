@@ -5070,6 +5070,24 @@ footer .foot > div:nth-child(2) ul a{
   }
 }
 </style>
+
+<style id="groupd-playoff-lower-target-raised-v2">
+/* Naikkan elemen Lower Bracket secara langsung; parent memakai display:contents.
+   Upper Bracket dan Grand Final tidak disentuh. */
+.view[data-view="playoff"] .gdpo-lower-path>header{
+  transform:translateY(-86px)!important;
+}
+.view[data-view="playoff"] .gdpo-lower-path>[data-match="M6"],
+.view[data-view="playoff"] .gdpo-lower-path>[data-match="M7"]{
+  transform:translateY(-120px)!important;
+}
+@media(max-width:760px){
+  .view[data-view="playoff"] .gdpo-lower-path>header{transform:translateY(-56px)!important;}
+  .view[data-view="playoff"] .gdpo-lower-path>[data-match="M6"],
+  .view[data-view="playoff"] .gdpo-lower-path>[data-match="M7"]{transform:translateY(-85px)!important;}
+}
+</style>
+
 </head>
 <body>
 <!-- ============ NAV ============ -->
