@@ -248,8 +248,14 @@ input,textarea,select{width:100%;border:1px solid #d5def1;padding:11px 12px;back
       <div class="field"><label>Skor tim kanan</label><input id="scoreB" type="number" min="0"></div>
       <div class="field"><label>Status</label><select id="matchStatus"><option>UPCOMING</option><option>LIVE</option><option>COMPLETED</option></select></div>
       <div class="field"><label>Lokasi / catatan</label><input id="matchNote"></div>
-      <div class="field"><label>Nama pemain MVP</label><input id="matchMvpPlayer" maxlength="60" placeholder="Contoh: ANDRI"></div>
-      <div class="field"><label>Nama pemain SAVAGE</label><input id="matchSavagePlayer" maxlength="60" placeholder="Contoh: YANTO"></div>
+      <div class="field full"><label>DAFTAR PEMAIN MVP (MAKSIMAL 3)</label></div>
+      <div class="field"><label>MVP #1</label><input id="matchMvpPlayer1" maxlength="60" placeholder="Nama pemain MVP 1"></div>
+      <div class="field"><label>MVP #2</label><input id="matchMvpPlayer2" maxlength="60" placeholder="Nama pemain MVP 2 (opsional)"></div>
+      <div class="field"><label>MVP #3</label><input id="matchMvpPlayer3" maxlength="60" placeholder="Nama pemain MVP 3 (opsional)"></div>
+      <div class="field full"><label>DAFTAR PEMAIN SAVAGE (MAKSIMAL 3)</label></div>
+      <div class="field"><label>SAVAGE #1</label><input id="matchSavagePlayer1" maxlength="60" placeholder="Nama pemain SAVAGE 1"></div>
+      <div class="field"><label>SAVAGE #2</label><input id="matchSavagePlayer2" maxlength="60" placeholder="Nama pemain SAVAGE 2 (opsional)"></div>
+      <div class="field"><label>SAVAGE #3</label><input id="matchSavagePlayer3" maxlength="60" placeholder="Nama pemain SAVAGE 3 (opsional)"></div>
     </div>
     <div class="notice">Logo tim kiri dan kanan yang dipilih dari daftar Tim akan mengikuti data logo pada menu TIM. Isi MVP dan SAVAGE setelah pertandingan selesai. Nama yang disimpan dari pertandingan berstatus COMPLETED otomatis dihitung ke halaman TOP MVP dan TOP SAVAGE.</div>
     <div class="actions"><button class="btn" id="matchSave">Simpan pertandingan</button><button class="btn secondary" id="matchCancel">Batal</button></div>
@@ -590,8 +596,12 @@ function editMatch(i){
  $("scoreB").value=m.scoreB??"";
  $("matchStatus").value=["UPCOMING","LIVE","COMPLETED"].includes(m.status)?m.status:"UPCOMING";
  $("matchNote").value=m.note||"";
- $("matchMvpPlayer").value=m.mvpPlayer||"";
- $("matchSavagePlayer").value=m.savagePlayer||"";
+ const mvpNames=Array.isArray(m.mvpPlayers)?m.mvpPlayers:(m.mvpPlayer?[m.mvpPlayer]:[]);
+ const savageNames=Array.isArray(m.savagePlayers)?m.savagePlayers:(m.savagePlayer?[m.savagePlayer]:[]);
+ [1,2,3].forEach((n,index)=>{
+  $("matchMvpPlayer"+n).value=mvpNames[index]||"";
+  $("matchSavagePlayer"+n).value=savageNames[index]||"";
+ });
  $("matchEditor").scrollIntoView({behavior:"auto",block:"start"});
 }
 $("addMatch").onclick=()=>editMatch(-1);
@@ -617,8 +627,11 @@ $("matchSave").onclick=()=>{
   scoreB:$("scoreB").value===""?null:Number($("scoreB").value),
   status:$("matchStatus").value,
   note:$("matchNote").value.trim(),
-  mvpPlayer:$("matchMvpPlayer").value.trim(),
-  savagePlayer:$("matchSavagePlayer").value.trim()
+  mvpPlayers:[1,2,3].map(n=>$("matchMvpPlayer"+n).value.trim()).filter(Boolean),
+  savagePlayers:[1,2,3].map(n=>$("matchSavagePlayer"+n).value.trim()).filter(Boolean),
+  // Keep first-name aliases for compatibility with older page versions.
+  mvpPlayer:[1,2,3].map(n=>$("matchMvpPlayer"+n).value.trim()).find(Boolean)||"",
+  savagePlayer:[1,2,3].map(n=>$("matchSavagePlayer"+n).value.trim()).find(Boolean)||""
  };
  if(editingMatch<0)data.schedule.push(m);else data.schedule[editingMatch]=m;
  $("matchEditor").hidden=true;render();
