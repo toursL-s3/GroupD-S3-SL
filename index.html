@@ -9492,11 +9492,17 @@ footer .legal-co{margin-top:14px}
           if(!points||points.some(function(p){return !p;})) return;
           var d="M "+points[0].x+" "+points[0].y;
           for(var i=1;i<points.length;i++) d+=" L "+points[i].x+" "+points[i].y;
+          /* Soft black outline under each connector, while preserving its original lane color. */
+          var outline=document.createElementNS("http://www.w3.org/2000/svg","path");
+          outline.setAttribute("d",d);outline.setAttribute("fill","none");
+          outline.setAttribute("stroke","#050914");outline.setAttribute("stroke-width",(widthPx||2)+2.4);
+          outline.setAttribute("stroke-linecap","square");outline.setAttribute("stroke-linejoin","round");
+          outline.setAttribute("opacity",".78");wire.appendChild(outline);
           var node=document.createElementNS("http://www.w3.org/2000/svg","path");
           node.setAttribute("d",d);node.setAttribute("fill","none");
           node.setAttribute("stroke",color);node.setAttribute("stroke-width",widthPx||2);
           node.setAttribute("stroke-linecap","square");node.setAttribute("stroke-linejoin","round");
-          node.setAttribute("opacity",".92");wire.appendChild(node);
+          node.setAttribute("opacity",".96");wire.appendChild(node);
         }
         function elbow(a,b,color,channelX,channelY){
           if(!a||!b) return;
