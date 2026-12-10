@@ -5000,6 +5000,48 @@ footer .foot > div:nth-child(2) ul a{
 }
 </style>
 
+
+<style id="groupd-playoff-lower-bracket-neat-no-loser-lines">
+/* Rapikan area lower bracket: M6 di bawah M4, M7 di bawah M5. */
+.view[data-view="playoff"] .gdpo-bracket-canvas{
+  min-height:790px!important;
+  grid-template-rows:minmax(300px,1fr) auto minmax(170px,auto)!important;
+  row-gap:12px!important;
+  padding-bottom:30px!important;
+}
+.view[data-view="playoff"] .gdpo-lower-path>header{
+  grid-column:2 / 4!important;
+  grid-row:2!important;
+  align-self:end!important;
+  margin:0 0 4px!important;
+  padding:7px 4px 9px!important;
+  text-align:left!important;
+  border-bottom:2px solid rgba(190,45,50,.72)!important;
+  background:transparent!important;
+  transform:translateY(34px)!important;
+}
+.view[data-view="playoff"] .gdpo-lower-path>[data-match="M6"]{
+  grid-column:2!important;grid-row:3!important;
+  align-self:start!important;margin:52px 0 0!important;
+  width:100%!important;transform:none!important;
+}
+.view[data-view="playoff"] .gdpo-lower-path>[data-match="M7"]{
+  grid-column:3!important;grid-row:3!important;
+  align-self:start!important;margin:52px 0 0!important;
+  width:100%!important;transform:none!important;
+}
+.view[data-view="playoff"] .gdpo-lower-path>[data-match="M6"],
+.view[data-view="playoff"] .gdpo-lower-path>[data-match="M7"]{
+  border:1px solid rgba(194,42,49,.82)!important;
+  border-left:4px solid #d82935!important;
+  box-shadow:0 5px 0 rgba(0,0,0,.16),0 9px 16px rgba(0,0,0,.18),0 0 0 1px rgba(196,62,72,.12)!important;
+}
+.view[data-view="playoff"] .gdpo-lower-path .gdpo-match:after{display:none!important}
+.view[data-view="playoff"] .gdpo-lower-path>header b{color:#171717!important}
+@media(max-width:760px){
+ .view[data-view="playoff"] .gdpo-bracket-canvas{min-height:790px!important;}
+}
+</style>
 </head>
 <body>
 <!-- ============ NAV ============ -->
@@ -9252,12 +9294,8 @@ footer .legal-co{margin-top:14px}
         if(m2r&&m4l) elbow(m2r,m4l,upper,m2r.x+(m4l.x-m2r.x)*.5,(m2r.y+m4l.y)/2);
         if(m3r&&m5l) elbow(m3r,m5l,upper,m3r.x+(m5l.x-m3r.x)*.5,(m3r.y+m5l.y)/2);
         if(m4r&&m5l) elbow(m4r,m5l,upper,m4r.x+(m5l.x-m4r.x)*.5,(m4r.y+m5l.y)/2);
-        // LOWER BRACKET: separate red feeder rails from the losers of M3/M4 into M6.
-        if(m3r&&m6l){var y6a=m6l.y-10;elbow(m3r,{x:m6l.x,y:y6a},lower,m3r.x+(m6l.x-m3r.x)*.62,y6a);}
-        if(m4r&&m6l){var y6b=m6l.y+10;elbow(m4r,{x:m6l.x,y:y6b},lower,m4r.x+(m6l.x-m4r.x)*.72,y6b);}
-        if(m6l) drawPath([{x:m6l.x,y:m6l.y-10},{x:m6l.x,y:m6l.y+10}],lower,2);
-        // Loser M5 joins winner M6 at M7; this lower route stays red throughout.
-        if(m5r&&m7l){var y7a=m7l.y-10;elbow(m5r,{x:m7l.x,y:y7a},lower,m5r.x+(m7l.x-m5r.x)*.7,y7a);}
+        // LOWER BRACKET: do not draw feeder lines for teams dropping down after losses.
+        // Keep only the progression line from the M6 winner to M7.
         if(m6r&&m7l) elbow(m6r,m7l,lower,m6r.x+(m7l.x-m6r.x)*.55,(m6r.y+m7l.y)/2);
         // Both bracket champions enter M8 on distinct gold final-entry tracks.
         if(m5r&&m8l){var y8a=m8l.y-9;elbow(m5r,{x:m8l.x,y:y8a},finalLine,m5r.x+(m8l.x-m5r.x)*.68,y8a);}
