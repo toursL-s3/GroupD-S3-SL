@@ -5340,6 +5340,247 @@ footer .foot > div:nth-child(2) ul a{
 }
 </style>
 
+
+<style id="groupd-home-jadwal-mlbb-preview-only">
+/* HOME JADWAL CARD ART ONLY — preserve card geometry, copy, links and all other sections. */
+#doors .d-lens .door-art{
+  display:grid;
+  place-items:center;
+  overflow:hidden;
+  background:
+    radial-gradient(ellipse at 50% 5%,rgba(174,35,48,.24),transparent 48%),
+    radial-gradient(ellipse at 50% 100%,rgba(23,100,63,.48),transparent 65%),
+    linear-gradient(145deg,#061b13 0%,#0b3828 48%,#06140f 100%);
+}
+#doors .d-lens .door-art::before{
+  content:"";
+  position:absolute;
+  inset:-35%;
+  pointer-events:none;
+  opacity:.7;
+  background:repeating-conic-gradient(from 8deg at 50% 50%,rgba(226,190,104,.12) 0deg 1deg,transparent 1deg 13deg);
+  -webkit-mask:radial-gradient(ellipse at center,#000 0%,transparent 68%);
+  mask:radial-gradient(ellipse at center,#000 0%,transparent 68%);
+  animation:mlbbScheduleRays 42s linear infinite;
+}
+#doors .d-lens .mlbb-schedule-preview{
+  position:relative;
+  z-index:1;
+  width:min(88%,250px);
+  height:184px;
+  box-sizing:border-box;
+  padding:11px 12px 10px;
+  margin:0;
+  overflow:hidden;
+  border:1px solid rgba(211,177,105,.88);
+  border-radius:10px;
+  border-top:3px solid #a92d39;
+  background:
+    linear-gradient(135deg,rgba(255,255,255,.06),transparent 42%),
+    linear-gradient(155deg,#123b2a 0%,#071a14 58%,#251017 100%);
+  color:#f8f0dc;
+  box-shadow:0 13px 30px rgba(0,0,0,.48),0 0 20px rgba(23,100,63,.24),0 0 14px rgba(169,45,57,.16),inset 0 0 0 1px rgba(255,255,255,.07);
+  border-radius:10px;
+  transition:transform .5s cubic-bezier(.2,.8,.2,1);
+}
+#doors .d-lens .mlbb-preview-top{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  padding-bottom:6px;
+  border-bottom:1px solid rgba(169,45,57,.55);
+  color:#dce9d9;
+  font:700 8px/1.1 var(--display);
+  letter-spacing:.15em;
+}
+#doors .d-lens .mlbb-preview-mark{
+  display:grid;
+  place-items:center;
+  flex:0 0 17px;
+  width:17px;height:17px;
+  color:#fff;
+  background:transparent;
+  clip-path:none;
+}
+#doors .d-lens .mlbb-preview-mark svg{display:block;width:17px;height:17px;filter:drop-shadow(0 1px 3px rgba(0,0,0,.35))}
+#doors .d-lens .mlbb-preview-top b{
+  margin-left:auto;
+  color:#f4e5bd;
+  font-size:7px;
+  letter-spacing:.12em;
+}
+#doors .d-lens .mlbb-preview-title{
+  margin-top:8px;
+  color:#fff7e5;
+  font:700 12px/1 var(--display);
+  letter-spacing:.13em;
+  text-align:center;
+  text-shadow:0 0 12px rgba(232,190,91,.28);
+}
+#doors .d-lens .mlbb-preview-meta{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:7px;
+  margin-top:6px;
+  color:#d5bd83;
+  font:600 7px/1 var(--display);
+  letter-spacing:.16em;
+}
+#doors .d-lens .mlbb-preview-meta i{
+  width:3px;height:3px;border-radius:50%;
+  background:#d9b45d;
+  box-shadow:0 0 7px #e9c879;
+}
+#doors .d-lens .mlbb-preview-match{
+  position:relative;
+  display:grid;
+  grid-template-columns:1fr 30px 1fr;
+  align-items:center;
+  gap:4px;
+  margin-top:10px;
+  padding:8px 5px;
+  border:1px solid rgba(215,180,99,.25);
+  background:linear-gradient(90deg,rgba(18,92,58,.82),rgba(255,255,255,.035),rgba(143,29,43,.58));
+}
+#doors .d-lens .mlbb-preview-team{
+  display:flex;
+  min-width:0;
+  flex-direction:column;
+  align-items:center;
+  gap:4px;
+}
+#doors .d-lens .mlbb-team-crest{
+  display:grid;
+  place-items:center;
+  width:31px;height:34px;
+  color:#f4f7ec;
+  font:800 17px/1 var(--display);
+  background:linear-gradient(145deg,#3d9a68,#17643f 70%,#0a3523);
+  border:1px solid #9cc8a7;
+  clip-path:polygon(50% 0,94% 22%,84% 76%,50% 100%,16% 76%,6% 22%);
+  filter:drop-shadow(0 3px 5px rgba(0,0,0,.35));
+}
+#doors .d-lens .mlbb-team-crest.crest-red{
+  color:#fff0e8;
+  background:linear-gradient(145deg,#ef7565,#9e2630 72%,#52141b);
+  border-color:#f1a18b;
+}
+#doors .d-lens .mlbb-preview-team b{
+  color:#f5ebd6;
+  font:700 7px/1 var(--display);
+  letter-spacing:.1em;
+  white-space:nowrap;
+}
+#doors .d-lens .mlbb-preview-vs{
+  color:#f1d7a5;
+  font:800 15px/1 var(--display);
+  text-align:center;
+  text-shadow:0 0 10px rgba(169,45,57,.55),0 0 14px rgba(23,100,63,.5);
+}
+#doors .d-lens .mlbb-preview-bottom{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-top:8px;
+  padding-top:6px;
+  border-top:1px solid rgba(220,184,101,.25);
+  color:#b8c5b8;
+  font:600 7px/1 var(--display);
+  letter-spacing:.1em;
+}
+#doors .d-lens .mlbb-preview-bottom b{
+  color:#e9c878;
+  font-size:7px;
+}
+#doors .d-lens .mlbb-preview-glow{
+  position:absolute;
+  left:-35%;right:-35%;bottom:-65px;
+  height:100px;
+  pointer-events:none;
+  background:radial-gradient(ellipse at 42% 50%,rgba(23,100,63,.30),transparent 60%),radial-gradient(ellipse at 62% 50%,rgba(169,45,57,.22),transparent 68%);
+}
+@keyframes mlbbScheduleRays{to{transform:rotate(360deg)}}
+@media (hover:hover){
+  #doors .d-lens:hover .mlbb-schedule-preview{transform:translateY(-8px) scale(1.025)}
+}
+@media (prefers-reduced-motion:reduce){
+  #doors .d-lens .door-art::before{animation:none}
+}
+</style>
+
+
+<style id="groupd-jadwal-static-full-art-only">
+/* JADWAL card artwork only: fill the complete art panel and keep it static. */
+#doors .d-lens .door-art{
+  position:relative !important;
+  display:block !important;
+  overflow:hidden !important;
+}
+#doors .d-lens .door-art::before{
+  animation:none !important;
+  transform:none !important;
+  opacity:.42 !important;
+}
+#doors .d-lens .mlbb-schedule-preview{
+  position:absolute !important;
+  inset:0 !important;
+  width:100% !important;
+  height:100% !important;
+  max-width:none !important;
+  min-width:0 !important;
+  margin:0 !important;
+  box-sizing:border-box !important;
+  border-radius:0 !important;
+  border:0 !important;
+  border-top:3px solid #a92d39 !important;
+  padding:clamp(10px,3.2%,18px) clamp(10px,4%,20px) !important;
+  box-shadow:inset 0 0 0 1px rgba(211,177,105,.8), inset 0 0 30px rgba(0,0,0,.35) !important;
+  transition:none !important;
+  transform:none !important;
+}
+#doors .d-lens .mlbb-preview-top{font-size:clamp(8px,1.8vw,11px) !important}
+#doors .d-lens .mlbb-preview-mark,
+#doors .d-lens .mlbb-preview-mark svg{width:clamp(17px,5%,25px) !important;height:clamp(17px,5%,25px) !important}
+#doors .d-lens .mlbb-preview-top b{font-size:clamp(7px,1.5vw,9px) !important}
+#doors .d-lens .mlbb-preview-title{font-size:clamp(13px,3.2vw,20px) !important;margin-top:clamp(8px,2.5%,15px) !important}
+#doors .d-lens .mlbb-preview-meta{font-size:clamp(7px,1.6vw,10px) !important;margin-top:clamp(6px,2%,12px) !important}
+#doors .d-lens .mlbb-preview-match{grid-template-columns:1fr clamp(30px,10%,58px) 1fr !important;gap:clamp(5px,2%,12px) !important;margin-top:clamp(10px,3%,18px) !important;padding:clamp(8px,3%,16px) !important}
+#doors .d-lens .mlbb-team-crest{width:clamp(34px,14%,64px) !important;height:clamp(38px,16%,72px) !important;font-size:clamp(17px,4vw,26px) !important}
+#doors .d-lens .mlbb-preview-team{gap:clamp(5px,1.5%,10px) !important}
+#doors .d-lens .mlbb-preview-team b{font-size:clamp(8px,1.8vw,12px) !important}
+#doors .d-lens .mlbb-preview-vs{font-size:clamp(16px,3.5vw,23px) !important}
+#doors .d-lens .mlbb-preview-bottom{font-size:clamp(7px,1.7vw,10px) !important;margin-top:clamp(8px,2.5%,14px) !important;padding-top:clamp(6px,2%,10px) !important}
+#doors .d-lens .mlbb-preview-bottom b{font-size:clamp(7px,1.7vw,10px) !important}
+#doors .d-lens .mlbb-preview-glow{display:none !important}
+@media (hover:hover){
+  #doors .d-lens:hover .mlbb-schedule-preview{transform:none !important}
+}
+</style>
+
+
+<style id="dc-trophy-logo-3q-only">
+/* Trophy logo only: show the upper three-quarters and crop the pedestal/feet. */
+.d-cup2 .door-art{isolation:isolate}
+.d-cup2 .dc-trophy-crop{
+  position:absolute;z-index:1;left:50%;top:2%;transform:translateX(-50%);
+  width:76%;height:78%;overflow:hidden;pointer-events:none;
+  display:flex;justify-content:center;align-items:flex-start;
+  filter:drop-shadow(0 8px 12px rgba(0,0,0,.28));
+}
+.d-cup2 .dc-trophy-crop img{
+  display:block;width:100%;height:133.333%;max-width:none;
+  object-fit:cover;object-position:center top;
+}
+.d-cup2 .dc-prize{z-index:2}
+@media (max-width:520px){
+  .d-cup2 .dc-trophy-crop{width:76%;height:78%}
+}
+</style>
+<style id="dc-prize-amount-lowered-only">
+/* Lower only the prize amount and its caption toward the trophy pedestal. */
+#doors .d-cup2 .dc-prize{transform:translateY(24px) !important;}
+</style>
 </head>
 <body>
 <!-- ============ NAV ============ -->
@@ -5445,7 +5686,7 @@ footer .foot > div:nth-child(2) ul a{
         </div>
       </a>
       <a class="door d-cup2" href="/prize-pool">
-        <div class="door-art"><div class="dc-prize" aria-hidden="true"><b><span>LKR</span>300,000</b><span class="dc-dia">1ST PLACE PRIZE</span></div></div>
+        <div class="door-art"><div class="dc-trophy-crop" aria-hidden="true"><img src="https://i.postimg.cc/wvLJ7Xp4/image.png" alt="GROUP D SL3 trophy" referrerpolicy="no-referrer"></div><div class="dc-prize" aria-hidden="true"><b><span>LKR</span>300,000</b><span class="dc-dia">1ST PLACE PRIZE</span></div></div>
         <div class="door-body">
           <h3>PRIZE POOL</h3>
           <p>Lihat pembagian hadiah Juara 1, Juara 2, Juara 3, TOP SAVAGE, dan TOP MVP.</p>
@@ -5455,10 +5696,30 @@ footer .foot > div:nth-child(2) ul a{
       </a>
       <a class="door d-lens" href="/jadwal">
         <div class="door-art">
-          <div class="mini-phone" aria-hidden="true">
-            <div class="mp-k"><span>Gold lead · Scrim vs Ember</span><b>+4.2k</b></div>
-            <div class="mp-chart"><svg viewBox="0 0 170 74"><path d="M0 64 L20 60 L36 62 L52 51 L68 54 L84 42 L100 45 L116 32 L132 34 L148 22 L170 12 L170 74 L0 74Z" fill="#17643F" fill-opacity=".09"/><path class="ln" d="M0 64 L20 60 L36 62 L52 51 L68 54 L84 42 L100 45 L116 32 L132 34 L148 22 L170 12" fill="none" stroke="#17643F" stroke-width="2.6"/></svg></div>
-            <div class="mp-k" style="margin-top:9px"><span>Every kill and assist</span></div>
+          <div class="mini-phone mlbb-schedule-preview" aria-hidden="true">
+            <div class="mlbb-preview-top">
+              <span class="mlbb-preview-mark"><svg viewBox="0 0 100 100" aria-hidden="true"><path fill="#17643F" d="M50 4 12 24l12 54 26 18 26-18 12-54z"/><path fill="#fff" d="m50 19 9 26 22-10-19 43-12-17-12 17-19-43 22 10z"/></svg></span>
+              <span>GROUP D SL3</span>
+              <b>UPCOMING</b>
+            </div>
+            <div class="mlbb-preview-title">MATCH SCHEDULE</div>
+            <div class="mlbb-preview-meta"><span>DAY 01</span><i></i><span>BEST OF 3</span></div>
+            <div class="mlbb-preview-match">
+              <div class="mlbb-preview-team">
+                <span class="mlbb-team-crest">A</span>
+                <b>TEAM A</b>
+              </div>
+              <strong class="mlbb-preview-vs">VS</strong>
+              <div class="mlbb-preview-team">
+                <span class="mlbb-team-crest crest-red">B</span>
+                <b>TEAM B</b>
+              </div>
+            </div>
+            <div class="mlbb-preview-bottom">
+              <span>◷  MATCH TIME</span>
+              <b>COMING SOON</b>
+            </div>
+            <div class="mlbb-preview-glow"></div>
           </div>
         </div>
         <div class="door-body">
@@ -9825,6 +10086,7 @@ footer .legal-co{margin-top:14px}
       renderHome(content.home);
       renderSponsorGallery(content.sponsorsGallery);
 
+      window.__GROUPD_LAST_CONTENT = content;
       document.dispatchEvent(new CustomEvent("groupd-supabase-content-loaded", {detail:content}));
     } catch (error) {
       console.error("[GROUP D SL3] Supabase content could not be loaded:", error);
@@ -10882,6 +11144,133 @@ footer .legal-co{margin-top:14px}
 })();
 </script>
 
+
+
+<style id="groupd-home-jadwal-live-sync-style">
+/* Live match data only: keep the existing MLBB Christmas preview geometry. */
+#doors .mlbb-preview-match{min-height:70px;}
+#doors .mlbb-preview-team{min-width:0;}
+#doors .mlbb-preview-logo{width:30px;height:32px;object-fit:contain;display:block;filter:drop-shadow(0 2px 4px rgba(0,0,0,.4));}
+#doors .mlbb-preview-team b{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;}
+#doors .mlbb-preview-vs{white-space:nowrap;}
+#doors .mlbb-preview-bottom{gap:5px;}
+#doors .mlbb-preview-bottom span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+#doors .mlbb-preview-bottom b{white-space:nowrap;}
+</style>
+<script id="groupd-home-jadwal-live-sync">
+(function(){
+  "use strict";
+  var root=document.querySelector("#doors .mlbb-schedule-preview");
+  if(!root)return;
+  function esc(v){return String(v==null?"":v).replace(/[&<>\"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+  function code(v){return String(v||"").trim().toUpperCase().replace(/^TEAM\s+/,"");}
+  function teamFor(value,teams){
+    var key=code(value);
+    return (teams||[]).find(function(t){return t && (code(t.code||t.name)===key || code(t.name)===key);})||null;
+  }
+  function logoFor(team){
+    if(!team)return "";
+    if(typeof window.teamLogoSrc==="function"){
+      try{return window.teamLogoSrc(team)||team.logo||"";}catch(e){}
+    }
+    return team.logo||"";
+  }
+  function dateLabel(value){
+    if(!value)return "";
+    var d=new Date(String(value).split("T")[0]+"T00:00:00");
+    return isNaN(d.getTime())?"":d.toLocaleDateString("id-ID",{day:"2-digit",month:"short"}).toUpperCase();
+  }
+  function teamMarkup(value,team,side){
+    var name=team?(team.name||team.code||value):(value||"MENUNGGU");
+    var logo=logoFor(team);
+    var emblem=logo?'<img class="mlbb-preview-logo" src="'+esc(logo)+'" alt="'+esc(name)+' logo">':'<span class="mlbb-team-crest'+(side===2?' crest-red':'')+'">'+esc((name||"?").trim().charAt(0).toUpperCase())+'</span>';
+    return '<div class="mlbb-preview-team">'+emblem+'<b title="'+esc(name)+'">'+esc(name)+'</b></div>';
+  }
+  function chooseMatch(content){
+    var list=Array.isArray(content&&content.schedule)?content.schedule.slice():[];
+    if(!list.length)return null;
+    function day(m){var n=Number(m.day);if(Number.isFinite(n)&&n>0)return n;var x=String(m.group||m.label||"").match(/(?:HARI\s*|G\s*)(\d+)/i);return x?Number(x[1]):99;}
+    list.sort(function(a,b){return day(a)-day(b);});
+    return list.find(function(m){return String(m.status||"UPCOMING").toUpperCase()!=="COMPLETED";})||list[list.length-1];
+  }
+  function render(content){
+    if(!content)return;
+    var teams=Array.isArray(content.teams)?content.teams:(window.TEAMS||[]).filter(function(t){return t&&String(t.id||"").indexOf("participant-")===0;});
+    var m=chooseMatch(content);
+    if(!m){
+      var first=teams[0],second=teams[1];
+      root.innerHTML='<div class="mlbb-preview-top"><span class="mlbb-preview-mark"><svg viewBox="0 0 100 100" aria-hidden="true"><path fill="#17643F" d="M50 4 12 24l12 54 26 18 26-18 12-54z"/><path fill="#fff" d="m50 19 9 26 22-10-19 43-12-17-12 17-19-43 22 10z"/></svg></span><span>GROUP D SL3</span><b>UPCOMING</b></div><div class="mlbb-preview-title">MATCH SCHEDULE</div><div class="mlbb-preview-meta"><span>JADWAL BELUM TERSEDIA</span><i></i><span>BEST OF 3</span></div><div class="mlbb-preview-match">'+teamMarkup(first&& (first.code||first.name),first,1)+'<strong class="mlbb-preview-vs">VS</strong>'+teamMarkup(second&&(second.code||second.name),second,2)+'</div><div class="mlbb-preview-bottom"><span>◷ MENUNGGU JADWAL</span><b>COMING SOON</b></div><div class="mlbb-preview-glow"></div>';
+      return;
+    }
+    var a=teamFor(m.teamA,teams),b=teamFor(m.teamB,teams);
+    var day=Number(m.day)||1;
+    var date=dateLabel(m.date);
+    var time=String(m.time||((String(m.date||"").split("T")[1]||"").slice(0,5))||"").trim();
+    var status=String(m.status||"UPCOMING").toUpperCase();
+    var result=status==="COMPLETED"?String(m.scoreA==null?0:m.scoreA)+" - "+String(m.scoreB==null?0:m.scoreB):((time?time+" SLT":"JAM MENYUSUL"));
+    var matchName=String(m.group||m.label||m.matchLabel||("MATCH DAY "+day));
+    var bo=String(m.bestOf||m.format||"BEST OF 3").toUpperCase();
+    if(!/BEST OF|BO\d/.test(bo))bo="BEST OF 3";
+    root.innerHTML='<div class="mlbb-preview-top"><span class="mlbb-preview-mark"><svg viewBox="0 0 100 100" aria-hidden="true"><path fill="#17643F" d="M50 4 12 24l12 54 26 18 26-18 12-54z"/><path fill="#fff" d="m50 19 9 26 22-10-19 43-12-17-12 17-19-43 22 10z"/></svg></span><span>GROUP D SL3</span><b>'+esc(status)+'</b></div><div class="mlbb-preview-title">MATCH SCHEDULE</div><div class="mlbb-preview-meta"><span>DAY '+String(day).padStart(2,"0")+(date?' · '+esc(date):'')+'</span><i></i><span>'+esc(bo)+'</span></div><div class="mlbb-preview-match">'+teamMarkup(m.teamA,a,1)+'<strong class="mlbb-preview-vs">VS</strong>'+teamMarkup(m.teamB,b,2)+'</div><div class="mlbb-preview-bottom"><span>◷ '+esc(matchName)+'</span><b>'+esc(result)+'</b></div><div class="mlbb-preview-glow"></div>';
+  }
+  document.addEventListener("groupd-supabase-content-loaded",function(e){render(e.detail||window.__GROUPD_LAST_CONTENT);});
+  window.addEventListener("team-data-updated",function(){if(window.__GROUPD_LAST_CONTENT)render(window.__GROUPD_LAST_CONTENT);});
+  if(window.__GROUPD_LAST_CONTENT)render(window.__GROUPD_LAST_CONTENT);
+  else {
+    var fallbackTeams=(window.TEAMS||[]).filter(function(t){return t&&String(t.id||"").indexOf("participant-")===0;});
+    render({teams:fallbackTeams,schedule:[]});
+  }
+})();
+</script>
+
+
+<style id="groupd-prize-number-transparent-only">
+/* Remove only the rectangular fill behind the LKR amount; keep the prize text, trophy, mist, card art and layout unchanged. */
+#doors .d-cup2 .dc-prize > b{
+  background:transparent !important;
+  background-image:none !important;
+  box-shadow:none !important;
+}
+</style>
+
+<style id="dc-prize-trophy-blur-stroke-only">
+/* Blur only the trophy artwork; keep the amount and card layout sharp. */
+#doors .d-cup2 .dc-trophy-crop img{
+  filter:blur(2.5px) !important;
+  transform:scale(1.025);
+}
+/* Add a dark outline to the prize amount for stronger contrast. */
+#doors .d-cup2 .dc-prize > b{
+  -webkit-text-stroke:1.6px #073323 !important;
+  paint-order:stroke fill;
+  text-shadow:0 2px 0 rgba(3,25,17,.9),0 0 5px rgba(0,0,0,.72),0 0 10px rgba(0,0,0,.48) !important;
+}
+</style>
+\n
+<style id="home-prize-jadwal-white-card-bodies">
+/* Samakan warna area isi kartu PRIZE POOL dan JADWAL dengan kartu TIM. */
+#doors .d-cup2 > .door-body,
+#doors .d-lens > .door-body{
+  background:#fff !important;
+  color:#18352a !important;
+}
+#doors .d-cup2 > .door-body h3,
+#doors .d-lens > .door-body h3{color:#17643F !important}
+#doors .d-cup2 > .door-body p,
+#doors .d-lens > .door-body p{color:#68736c !important}
+#doors .d-cup2 > .door-body .door-with{color:#53645a !important}
+#doors .d-cup2 > .door-body .more-link,
+#doors .d-lens > .door-body .more-link{color:#17643F !important}
+</style>
+
+<style id="home-door-cards-red-stroke-shadow">
+/* Hanya menambahkan outline merah dan shadow pada tiga kartu utama beranda. */
+#doors .doors > .door{
+  outline:2px solid #e3262e !important;
+  outline-offset:0 !important;
+  box-shadow:0 8px 22px rgba(20,35,28,.16), 0 2px 7px rgba(20,35,28,.10) !important;
+}
+</style>
 </body>
 
 <style id="sponsor-eyebrow-visible-fix">
@@ -11305,5 +11694,63 @@ footer .brand{color:#FFF9EC!important}
 }
 #top .hero-stage > .eyebrow::after{
   background:linear-gradient(90deg,#E9D9B2 0%,#B72D3A 45%,#17643F 100%) !important;
+}
+</style>
+
+<style id="groupd-prize-trophy-only">
+/* Keep the original prize card artwork and show the trophy from an embedded image asset. */
+#doors .d-cup2 .door-art{
+  background-image:
+    radial-gradient(ellipse 55% 60% at 50% 50%,rgba(245,184,46,.3),transparent 70%),
+    linear-gradient(160deg,#0B4A31,#0B2D21 60%,#071D16) !important;
+  background-repeat:no-repeat,no-repeat !important;
+  background-position:center,center !important;
+  background-size:auto,auto !important;
+}
+#doors .d-cup2 .dc-trophy-crop{
+  position:absolute;z-index:2;left:50%;top:0;
+  transform:translateX(-50%);
+  width:94%;height:82%;overflow:hidden;pointer-events:none;
+  display:flex;justify-content:center;align-items:flex-start;
+  filter:drop-shadow(0 8px 12px rgba(0,0,0,.28));
+}
+#doors .d-cup2 .dc-trophy-crop img{
+  display:block;width:100%;height:auto;max-width:none;
+  object-fit:contain;object-position:center top;
+}
+#doors .d-cup2 .door-art::after{
+  content:"";position:absolute;z-index:2;
+  left:-18%;right:-18%;top:37%;height:48%;pointer-events:none;
+  background:
+    radial-gradient(ellipse 25% 48% at 12% 54%,rgba(246,249,239,.32),transparent 74%),
+    radial-gradient(ellipse 32% 58% at 35% 44%,rgba(249,251,245,.66),transparent 76%),
+    radial-gradient(ellipse 30% 54% at 65% 58%,rgba(226,237,228,.58),transparent 76%),
+    radial-gradient(ellipse 25% 48% at 89% 42%,rgba(246,249,241,.34),transparent 74%);
+  filter:blur(11px);opacity:.78;mix-blend-mode:screen;
+  animation:gdPrizeTrophyMist 10s ease-in-out infinite alternate;
+}
+#doors .d-cup2 .dc-prize{position:relative;z-index:3}
+@keyframes gdPrizeTrophyMist{
+  0%{transform:translate3d(-3%,2%,0) scaleX(.96);opacity:.58}
+  50%{transform:translate3d(1%,-1%,0) scaleX(1.04);opacity:.82}
+  100%{transform:translate3d(4%,2%,0) scaleX(.98);opacity:.64}
+}
+@media(max-width:520px){
+  #doors .d-cup2 .dc-trophy-crop{width:94%;height:82%}
+}
+@media(prefers-reduced-motion:reduce){#doors .d-cup2 .door-art::after{animation:none!important}}
+</style>
+
+<style id="dc-trophy-fill-red-box-only">
+/* Enlarge only the PRIZE POOL trophy image to fill the complete red-marked art box. */
+#doors .d-cup2 .dc-trophy-crop{
+  left:0!important;top:0!important;transform:none!important;
+  width:100%!important;height:100%!important;
+  overflow:hidden!important;display:block!important;
+  filter:none!important;
+}
+#doors .d-cup2 .dc-trophy-crop img{
+  display:block!important;width:100%!important;height:100%!important;
+  max-width:none!important;object-fit:cover!important;object-position:center center!important;
 }
 </style>
