@@ -12402,3 +12402,51 @@ footer .brand{color:#FFF9EC!important}
   .view[data-view="playoff"] .playoff-sponsor-gap-entry img{width:32px!important;height:32px!important}
 }
 </style>
+
+
+<style id="groupd-playoff-sponsor-gap-ticker-raised-enlarged">
+/* Raise and enlarge only the sponsor ticker in the gap between the two PLAYOFF bands. */
+.view[data-view="playoff"] .playoff-sponsor-gap-ticker{
+  height:76px!important;
+  min-height:76px!important;
+  position:relative!important;
+  top:-17px!important;
+}
+.view[data-view="playoff"] .playoff-sponsor-gap-band{
+  height:66px!important;
+  transform:translateY(-2px) rotate(-1.2deg)!important;
+}
+.view[data-view="playoff"] .playoff-sponsor-gap-track{
+  gap:clamp(26px,3.5vw,48px)!important;
+}
+.view[data-view="playoff"] .playoff-sponsor-gap-heading{
+  font-size:clamp(19px,2.15vw,28px)!important;
+}
+.view[data-view="playoff"] .playoff-sponsor-gap-entry{
+  font-size:clamp(18px,1.9vw,25px)!important;
+  gap:13px!important;
+}
+.view[data-view="playoff"] .playoff-sponsor-gap-entry img{
+  width:50px!important;
+  height:50px!important;
+  border-width:2px!important;
+  padding:3px!important;
+}
+@media(max-width:700px){
+  .view[data-view="playoff"] .playoff-sponsor-gap-ticker{
+    height:68px!important;
+    min-height:68px!important;
+    top:-12px!important;
+  }
+  .view[data-view="playoff"] .playoff-sponsor-gap-band{height:58px!important}
+  .view[data-view="playoff"] .playoff-sponsor-gap-heading{font-size:18px!important}
+  .view[data-view="playoff"] .playoff-sponsor-gap-entry{
+    font-size:16px!important;
+    gap:9px!important;
+  }
+  .view[data-view="playoff"] .playoff-sponsor-gap-entry img{
+    width:42px!important;
+    height:42px!important;
+  }
+}
+</style>
