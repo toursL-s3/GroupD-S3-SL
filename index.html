@@ -5100,6 +5100,21 @@ footer .foot > div:nth-child(2) ul a{
 }
 </style>
 
+
+<style id="groupd-playoff-lower-cards-below-heading">
+/* Turunkan kartu M6/M7 agar berada jelas di bawah judul Lower Bracket. */
+.view[data-view="playoff"] .gdpo-lower-path>[data-match="M6"],
+.view[data-view="playoff"] .gdpo-lower-path>[data-match="M7"]{
+  transform:translateY(-130px)!important;
+}
+@media(max-width:760px){
+  .view[data-view="playoff"] .gdpo-lower-path>[data-match="M6"],
+  .view[data-view="playoff"] .gdpo-lower-path>[data-match="M7"]{
+    transform:translateY(-115px)!important;
+  }
+}
+</style>
+
 </head>
 <body>
 <!-- ============ NAV ============ -->
