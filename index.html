@@ -9736,9 +9736,10 @@ footer .legal-co{margin-top:14px}
         a.lost++;
         b.points += 3;
       }
-      // SEL = W - L agar satu seri kalah bernilai -1.
-      a.diff = a.won - a.lost;
-      b.diff = b.won - b.lost;
+      // SEL = total MW dikurangi jumlah seri kalah.
+      // Kemenangan mengikuti jumlah map menang; setiap kekalahan bernilai -1.
+      a.diff = a.mapsWon - a.lost;
+      b.diff = b.mapsWon - b.lost;
     });
 
     var rows = Object.keys(stats).map(function (code) {
@@ -10058,7 +10059,7 @@ footer .legal-co{margin-top:14px}
       b.mapsLost += sa;
 
       // Setiap kemenangan seri mendapat 3 poin; kekalahan mendapat 0.
-      // SEL = W - L agar satu seri kalah bernilai -1.
+      // SEL = total MW dikurangi jumlah seri kalah.
       if (sa > sb) {
         a.won++;
         b.lost++;
@@ -10068,8 +10069,8 @@ footer .legal-co{margin-top:14px}
         a.lost++;
         b.points += 3;
       }
-      a.diff = a.won - a.lost;
-      b.diff = b.won - b.lost;
+      a.diff = a.mapsWon - a.lost;
+      b.diff = b.mapsWon - b.lost;
     });
 
     return Object.keys(stats).map(function (key) { return stats[key]; }).sort(function (a, b) {
