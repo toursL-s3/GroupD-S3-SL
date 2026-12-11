@@ -6359,15 +6359,21 @@ footer .foot > div:nth-child(2) ul a{
 </section>
 </div>
     </section>
-<!-- ============ PLAYOFF RUNNING TEXT: SPONSOR LOGO TICKER ============ -->
-<div class="playoff-three-running-text" aria-label="Running logo sponsor GROUP D SL3">
-  <div class="playoff-sponsor-gap-ticker" aria-hidden="true">
-    <div class="playoff-sponsor-gap-band">
-      <div class="playoff-sponsor-gap-track" id="playoffSponsorGapTrack">
-        <span class="playoff-sponsor-gap-heading">SPONSOR BY</span>
-      </div>
-    </div>
+<!-- ============ PLAYOFF RUNNING TEXT: SAME AS BERANDA ============ -->
+<div class="kinetic playoff-three-running-text" aria-hidden="true">
+  <div class="k-band">
+    <div class="k-row"><div class="k-track">
+      <span>SPONSOR BY</span><span>BAGUS N</span><span>KO M•C</span><span>KO FERNANDOS</span>
+      <span>SPONSOR BY</span><span>BAGUS N</span><span>KO M•C</span><span>KO FERNANDOS</span>
+    </div></div>
+    <div class="k-row rev"><div class="k-track">
+      <span>Terima Kasih sudah Mensupport Tournament ini ko</span>
+      <span>Terima Kasih sudah Mensupport Tournament ini ko</span>
+      <span>Terima Kasih sudah Mensupport Tournament ini ko</span>
+      <span>Terima Kasih sudah Mensupport Tournament ini ko</span>
+    </div></div>
   </div>
+</div>
   <!-- Keep the existing thank-you running text unchanged; only the SPONSOR BY line is the logo ticker. -->
   <div class="kinetic playoff-thanks-preserved" aria-hidden="true">
     <div class="k-band">
@@ -11867,6 +11873,36 @@ footer .legal-co{margin-top:14px}
 @media(max-width:700px){
  .view[data-view="playoff"] .playoff-three-running-text > .playoff-thanks-preserved .k-track span{font-size:clamp(18px,5vw,30px)!important}
 }
+</style>
+
+
+<style id="playoff-running-text-match-beranda-final">
+.view[data-view="playoff"] .playoff-three-running-text{
+  position:relative!important;z-index:9!important;overflow:hidden!important;
+  padding:46px 0!important;margin:-46px 0!important;width:100%!important;
+}
+.view[data-view="playoff"] .playoff-three-running-text .k-band{
+  transform:rotate(-2.2deg)!important;margin:0 -4vw!important;
+  background:var(--blue-grad)!important;
+  box-shadow:0 20px 50px rgba(0,32,174,.35)!important;padding:10px 0!important;
+}
+.view[data-view="playoff"] .playoff-three-running-text .k-row{overflow:hidden!important;white-space:nowrap!important}
+.view[data-view="playoff"] .playoff-three-running-text .k-track{display:inline-flex!important;gap:0!important;animation:tick 40s linear infinite!important}
+.view[data-view="playoff"] .playoff-three-running-text .k-row.rev .k-track{animation-direction:reverse!important;animation-duration:46s!important}
+.view[data-view="playoff"] .playoff-three-running-text .k-track span{
+  display:inline-flex!important;align-items:center!important;font-family:var(--display)!important;
+  font-weight:700!important;text-transform:uppercase!important;font-size:clamp(34px,5.4vw,78px)!important;
+  line-height:1.15!important;letter-spacing:.03em!important;color:#fff!important;padding-right:.5em!important;
+}
+.view[data-view="playoff"] .playoff-three-running-text .k-track span::after{
+  content:""!important;width:.28em!important;height:.42em!important;margin-left:.5em!important;
+  background:currentColor!important;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)!important;opacity:.7!important;
+}
+.view[data-view="playoff"] .playoff-three-running-text .k-row.rev .k-track span{
+  color:transparent!important;-webkit-text-stroke:1.5px rgba(255,255,255,.75)!important;
+}
+.view[data-view="playoff"] .playoff-three-running-text .k-row.rev .k-track span::after{background:rgba(255,255,255,.75)!important}
+@media(max-width:700px){.view[data-view="playoff"] .playoff-three-running-text{padding:46px 0!important;margin:-46px 0!important}}
 </style>
 
 </body>
