@@ -12481,7 +12481,43 @@ footer .brand{color:#FFF9EC!important}
 }
 </style>
 
-</html>
+
+<style id="sponsor-hat-final-transparent-cutout-fix">
+/* SPONSOR ONLY: remove every legacy badge/box style; render only the Santa PNG cutout. */
+[data-view="sponsors"] .sponsor-card::before{
+  all: initial !important;
+  content: "" !important;
+  display: block !important;
+  position: absolute !important;
+  z-index: 9999 !important;
+  pointer-events: none !important;
+  box-sizing: border-box !important;
+  top: clamp(-43px,-3.6vw,-29px) !important;
+  left: clamp(-31px,-2.5vw,-19px) !important;
+  width: clamp(76px,7.8vw,112px) !important;
+  height: clamp(58px,6vw,84px) !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  background: transparent url("https://imglink.cc/cdn/0jud7swnTZ.png") center / contain no-repeat !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  transform: rotate(-8deg) !important;
+  filter: none !important;
+  mix-blend-mode: normal !important;
+}
+@media(max-width:560px){
+  [data-view="sponsors"] .sponsor-card::before{
+    top: -30px !important;
+    left: -20px !important;
+    width: clamp(58px,15vw,76px) !important;
+    height: clamp(45px,11.7vw,59px) !important;
+  }
+}
+</style>
+\n</html>
 
 <style id="hero-team-logo-full-card-style">
 /* Team cards now display the official logo as the main card artwork.
@@ -13893,4 +13929,40 @@ footer .brand{color:#FFF9EC!important}
 }
 
 </style>
-</html>
+
+<style id="sponsor-hat-final-transparent-cutout-fix">
+/* SPONSOR ONLY: remove every legacy badge/box style; render only the Santa PNG cutout. */
+[data-view="sponsors"] .sponsor-card::before{
+  all: initial !important;
+  content: "" !important;
+  display: block !important;
+  position: absolute !important;
+  z-index: 9999 !important;
+  pointer-events: none !important;
+  box-sizing: border-box !important;
+  top: clamp(-43px,-3.6vw,-29px) !important;
+  left: clamp(-31px,-2.5vw,-19px) !important;
+  width: clamp(76px,7.8vw,112px) !important;
+  height: clamp(58px,6vw,84px) !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  background: transparent url("https://imglink.cc/cdn/0jud7swnTZ.png") center / contain no-repeat !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  transform: rotate(-8deg) !important;
+  filter: none !important;
+  mix-blend-mode: normal !important;
+}
+@media(max-width:560px){
+  [data-view="sponsors"] .sponsor-card::before{
+    top: -30px !important;
+    left: -20px !important;
+    width: clamp(58px,15vw,76px) !important;
+    height: clamp(45px,11.7vw,59px) !important;
+  }
+}
+</style>
+\n</html>
