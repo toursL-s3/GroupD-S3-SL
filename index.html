@@ -13783,5 +13783,96 @@ footer .brand{color:#FFF9EC!important}
     0 0 9px rgba(227,38,54,.42) !important;
 }
 
+
+/* ADDITION ONLY: Santa hats and matching snow caps on Sponsor page cards,
+   plus a Christmas evergreen background scoped to the Sponsor page. */
+[data-view="sponsors"] .sponsor-album{
+  background:
+    radial-gradient(ellipse at 12% 8%,rgba(183,45,58,.24),transparent 34%),
+    radial-gradient(ellipse at 88% 16%,rgba(201,154,66,.18),transparent 32%),
+    radial-gradient(ellipse at 52% 92%,rgba(11,74,49,.36),transparent 48%),
+    linear-gradient(155deg,#061f18 0%,#0b3b2b 48%,#071d17 100%) !important;
+}
+[data-view="sponsors"] .sponsor-head h1{
+  color:#fff8e9 !important;
+  text-shadow:0 3px 14px rgba(0,0,0,.38);
+}
+[data-view="sponsors"] .sponsor-head p{
+  color:rgba(255,248,233,.82) !important;
+}
+[data-view="sponsors"] .sponsor-count{
+  color:#f8e7bd !important;
+  background:rgba(7,35,26,.72) !important;
+  border-color:rgba(201,154,66,.48) !important;
+}
+
+/* Keep each sponsor card's original content and dimensions; decorations sit outside. */
+[data-view="sponsors"] .sponsor-card{
+  position:relative !important;
+  overflow:visible !important;
+  isolation:isolate;
+}
+[data-view="sponsors"] .sponsor-card::before{
+  content:"";
+  position:absolute;
+  display:block;
+  z-index:20;
+  pointer-events:none;
+  top:-34px;
+  left:-19px;
+  width:100px;
+  height:76px;
+  background-image:url("https://imglink.cc/cdn/0jud7swnTZ.png");
+  background-repeat:no-repeat;
+  background-position:center;
+  background-size:contain;
+  transform:rotate(-8deg);
+  filter:drop-shadow(0 3px 4px rgba(0,0,0,.42));
+}
+[data-view="sponsors"] .sponsor-card::after{
+  content:"";
+  position:absolute;
+  z-index:19;
+  pointer-events:none;
+  left:-1%;
+  top:-10px;
+  width:102%;
+  height:clamp(43px,4.4vw,56px);
+  background:
+    radial-gradient(ellipse at 8% 15%,rgba(255,255,255,.99) 0 13%,transparent 14%),
+    radial-gradient(ellipse at 30% 10%,rgba(255,255,255,.99) 0 12%,transparent 13%),
+    radial-gradient(ellipse at 52% 12%,rgba(255,255,255,.99) 0 12%,transparent 13%),
+    radial-gradient(ellipse at 74% 10%,rgba(255,255,255,.99) 0 12%,transparent 13%),
+    radial-gradient(ellipse at 94% 15%,rgba(255,255,255,.99) 0 14%,transparent 15%),
+    linear-gradient(180deg,#fff 0%,#f8fcff 48%,#e5eff7 82%,#c6d7e5 100%);
+  clip-path:polygon(
+    0 18%, 6% 8%, 12% 17%, 19% 7%, 26% 15%, 34% 8%,
+    42% 15%, 50% 8%, 58% 15%, 66% 8%, 74% 15%, 82% 7%,
+    90% 15%, 96% 8%, 100% 16%,
+    100% 94%, 97% 100%, 94% 70%, 91% 54%, 88% 72%,
+    85% 42%, 81% 34%, 77% 38%, 73% 34%, 68% 38%,
+    62% 34%, 56% 38%, 50% 34%, 44% 38%, 38% 34%,
+    32% 38%, 26% 34%, 21% 39%, 17% 55%, 14% 76%,
+    11% 100%, 8% 78%, 5% 100%, 2% 73%, 0 88%
+  );
+  box-shadow:
+    0 2px 4px rgba(0,0,0,.16),
+    inset 0 3px 4px rgba(255,255,255,.98),
+    inset 0 -3px 5px rgba(126,151,174,.24);
+  filter:drop-shadow(0 1px 2px rgba(0,0,0,.17));
+}
+@media(max-width:560px){
+  [data-view="sponsors"] .sponsor-card::before{
+    top:-28px;
+    left:-15px;
+    width:78px;
+    height:60px;
+  }
+  [data-view="sponsors"] .sponsor-card::after{
+    top:-8px;
+    height:clamp(35px,8vw,44px);
+  }
+}
+
 </style>
 </html>
