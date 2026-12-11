@@ -6427,12 +6427,12 @@ footer .foot > div:nth-child(2) ul a{
       </div>
       <div class="prize-specials">
         <article class="prize-special">
-          <span class="prize-special-icon">⚔</span>
+          <span class="prize-special-icon" data-prize-team-logo="savage">⚔</span>
           <div><span class="prize-rank">SPECIAL AWARD</span><h3>TOP SAVAGE</h3><strong class="prize-leader-sync" data-prize-leader="savage">Memuat leaderboard...</strong><p>Hadiah khusus untuk pemain dengan performa savage terbaik.</p></div>
           <strong>LKR 20,000</strong>
         </article>
         <article class="prize-special">
-          <span class="prize-special-icon">★</span>
+          <span class="prize-special-icon" data-prize-team-logo="mvp">★</span>
           <div><span class="prize-rank">SPECIAL AWARD</span><h3>TOP MVP</h3><strong class="prize-leader-sync" data-prize-leader="mvp">Memuat leaderboard...</strong><p>Hadiah khusus untuk pemain paling berpengaruh sepanjang turnamen.</p></div>
           <strong>LKR 20,000</strong>
         </article>
@@ -11785,6 +11785,23 @@ footer .legal-co{margin-top:14px}
 </style>
 
 
+
+<style id="prizepool-team-logo-from-tim-style">
+.view[data-view="prizepool"] .prize-special-icon.has-team-logo{
+  display:grid;
+  place-items:center;
+  overflow:hidden;
+  padding:4px;
+}
+.view[data-view="prizepool"] .prize-special-icon.has-team-logo img{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  object-position:center;
+}
+</style>
+
 <style id="prizepool-live-leader-names-style">
 .view[data-view="prizepool"] .prize-special .prize-leader-sync {
   display:block;
@@ -11827,6 +11844,56 @@ footer .legal-co{margin-top:14px}
     });
   }
 
+  function findPlayerTeam(playerName) {
+    var wanted = String(playerName || "").trim().toLocaleLowerCase();
+    if (!wanted) return null;
+    var teams = Array.isArray(window.TEAMS) ? window.TEAMS : [];
+    for (var i = 0; i < teams.length; i++) {
+      var team = teams[i];
+      var players = team && Array.isArray(team.players) ? team.players : [];
+      for (var j = 0; j < players.length; j++) {
+        var player = players[j];
+        var ign = typeof player === "string"
+          ? player
+          : (player && (player.ign || player.name || player.username));
+        if (String(ign || "").trim().toLocaleLowerCase() === wanted) return team;
+      }
+    }
+    return null;
+  }
+
+  function updateTeamLogo(type, playerName) {
+    var target = document.querySelector(
+      '.view[data-view="prizepool"] [data-prize-team-logo="' + type + '"]'
+    );
+    if (!target) return;
+
+    var team = findPlayerTeam(playerName);
+    var logo = team && typeof window.teamLogoSrc === "function"
+      ? window.teamLogoSrc(team)
+      : (team && (team.logo || team.logoUrl || team.crestImage || team.badgeImage)) || "";
+
+    target.textContent = "";
+    target.classList.remove("has-team-logo");
+    target.removeAttribute("title");
+
+    if (!team || !logo) {
+      target.textContent = type === "mvp" ? "★" : "⚔";
+      return;
+    }
+
+    var img = document.createElement("img");
+    img.src = logo;
+    img.alt = (team.name || team.code || "Tim pemain") + " logo";
+    img.onerror = function() {
+      target.classList.remove("has-team-logo");
+      target.textContent = type === "mvp" ? "★" : "⚔";
+    };
+    target.appendChild(img);
+    target.classList.add("has-team-logo");
+    target.title = (team.name || team.code || "Tim pemain") + " — logo dari halaman TIM";
+  }
+
   function updateLeader(type, rows, label) {
     var target = document.querySelector(
       '.view[data-view="prizepool"] [data-prize-leader="' + type + '"]'
@@ -11836,10 +11903,12 @@ footer .legal-co{margin-top:14px}
       target.textContent = rows[0].name + " · " + rows[0].count + " " + label;
       target.classList.remove("is-empty");
       target.setAttribute("aria-label", "Peringkat 1 " + label + ": " + rows[0].name + ", " + rows[0].count);
+      updateTeamLogo(type, rows[0].name);
     } else {
       target.textContent = "Belum ada pemenang";
       target.classList.add("is-empty");
       target.setAttribute("aria-label", "Belum ada data " + label);
+      updateTeamLogo(type, "");
     }
   }
 
