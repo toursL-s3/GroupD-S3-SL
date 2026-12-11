@@ -5710,7 +5710,7 @@ footer .foot > div:nth-child(2) ul a{
 <!-- ============ KINETIC BAND ============ -->
 <div class="kinetic" aria-hidden="true">
   <div class="k-band">
-    <div class="k-row"><div class="k-track"><span>SPONSOR BY</span><span>BAGUS N</span><span>KO M•C</span><span>KO FERNANDOS</span><span>SPONSOR BY</span><span>BAGUS N</span><span>KO M•C</span><span>KO FERNANDOS</span></div></div>
+    <div class="k-row"><div class="k-track playoff-sponsor-gap-track" id="homeSponsorGapTrack"></div></div>
     <div class="k-row rev"><div class="k-track"><span>Terima Kasih sudah Mensupport Tournament ini ko</span><span>Terima Kasih sudah Mensupport Tournament ini ko</span><span>Terima Kasih sudah Mensupport Tournament ini ko</span><span>Terima Kasih sudah Mensupport Tournament ini ko</span></div></div>
   </div>
 </div>
@@ -10121,6 +10121,7 @@ footer .legal-co{margin-top:14px}
     var tracks = [
       document.getElementById("playoffSponsorGapTrack"),
       document.getElementById("klasemenSponsorGapTrack"),
+      document.getElementById("homeSponsorGapTrack"),
       document.getElementById("prizePoolSponsorGapTrack")
     ].filter(Boolean);
     if (!tracks.length) return;
@@ -12235,6 +12236,36 @@ footer .brand{color:#FFF9EC!important}
 
 
 
+
+
+<style id="groupd-beranda-sponsor-photo-ticker-match-klasemen">
+/* BERANDA only: use the same live sponsor-photo running text sizing and motion as KLASEMEN. */
+#homeSponsorGapTrack{
+  display:inline-flex!important;align-items:center!important;gap:clamp(30px,4vw,54px)!important;
+  width:max-content!important;min-width:max-content!important;white-space:nowrap!important;
+  padding-left:24px!important;animation:tick 48s linear infinite!important;
+}
+#homeSponsorGapTrack .playoff-sponsor-gap-heading{
+  display:inline-flex!important;align-items:center!important;color:#fff!important;
+  font-family:var(--display)!important;font-size:clamp(23px,2.7vw,34px)!important;
+  font-weight:900!important;letter-spacing:.12em!important;
+}
+#homeSponsorGapTrack .playoff-sponsor-gap-entry{
+  display:inline-flex!important;align-items:center!important;gap:15px!important;color:#fff!important;
+  font-family:var(--display)!important;font-size:clamp(22px,2.35vw,30px)!important;
+  font-weight:800!important;letter-spacing:.055em!important;text-transform:uppercase!important;
+}
+#homeSponsorGapTrack .playoff-sponsor-gap-entry img{
+  display:block!important;width:62px!important;height:62px!important;object-fit:contain!important;
+  border:3px solid rgba(255,255,255,.9)!important;border-radius:7px!important;background:#fff!important;
+  padding:3px!important;box-shadow:0 2px 8px rgba(0,0,0,.25)!important;
+}
+@media(max-width:700px){
+  #homeSponsorGapTrack .playoff-sponsor-gap-heading{font-size:21px!important}
+  #homeSponsorGapTrack .playoff-sponsor-gap-entry{font-size:19px!important;gap:11px!important}
+  #homeSponsorGapTrack .playoff-sponsor-gap-entry img{width:52px!important;height:52px!important}
+}
+</style>
 
 <style id="groupd-klasemen-sponsor-photo-ticker">
 /* KLASEMEN only: match the PLAYOFF live sponsor-photo ticker without changing its second thank-you row. */
