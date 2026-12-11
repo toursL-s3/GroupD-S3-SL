@@ -6433,7 +6433,7 @@ footer .foot > div:nth-child(2) ul a{
         </article>
         <article class="prize-special">
           <span class="prize-special-icon" data-prize-team-logo="mvp">★</span>
-          <div><span class="prize-rank">SPECIAL AWARD</span><h3>TOP MVP</h3><strong class="prize-leader-sync" data-prize-leader="mvp">Memuat leaderboard...</strong><p>Hadiah khusus untuk pemain paling berpengaruh sepanjang turnamen.</p></div>
+          <div><span class="prize-rank">SPECIAL AWARD</span><h3>TOP MVP</h3><strong class="prize-leader-sync" data-prize-leader="mvp">Memuat leaderboard...</strong></div>
           <strong>LKR 20,000</strong>
         </article>
       </div>
@@ -12345,6 +12345,32 @@ footer .brand{color:#FFF9EC!important}
   background: rgba(201,154,66,.16) !important;
   border: 1px solid rgba(255,255,255,.18) !important;
   color: #E5C987 !important;
+}
+</style>
+
+
+<style id="prizepool-special-team-logos-larger">
+/* Enlarge only the synced team crests in TOP SAVAGE and TOP MVP cards. */
+.view[data-view="prizepool"] .prize-special-icon.has-team-logo{
+  flex:0 0 76px !important;
+  width:76px !important;
+  height:76px !important;
+  min-width:76px !important;
+  padding:3px !important;
+  box-sizing:border-box !important;
+}
+.view[data-view="prizepool"] .prize-special-icon.has-team-logo img{
+  width:100% !important;
+  height:100% !important;
+  object-fit:contain !important;
+}
+@media(max-width:700px){
+  .view[data-view="prizepool"] .prize-special-icon.has-team-logo{
+    flex-basis:62px !important;
+    width:62px !important;
+    height:62px !important;
+    min-width:62px !important;
+  }
 }
 </style>
 
