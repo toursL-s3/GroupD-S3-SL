@@ -13965,4 +13965,31 @@ footer .brand{color:#FFF9EC!important}
   }
 }
 </style>
-\n</html>
+\n
+<style id="carousel-santa-hat-original-size">
+/* ONLY CHANGE: restore larger Santa-hat sizing on every hero carousel card. */
+#hero-fan .fan-card::before{
+  top:clamp(-52px,-4.3vw,-35px) !important;
+  left:clamp(-38px,-3vw,-24px) !important;
+  width:clamp(100px,10vw,140px) !important;
+  height:clamp(76px,7.6vw,105px) !important;
+}
+@media(max-width:620px){
+  #hero-fan .fan-card::before{
+    top:-35px !important;
+    left:-24px !important;
+    width:clamp(80px,18vw,100px) !important;
+    height:clamp(62px,14vw,78px) !important;
+  }
+}
+@media(max-width:380px){
+  #hero-fan .fan-card::before{
+    top:-31px !important;
+    left:-21px !important;
+    width:74px !important;
+    height:58px !important;
+  }
+}
+</style>
+
+</html>
