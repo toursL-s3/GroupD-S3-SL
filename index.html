@@ -5644,6 +5644,7 @@ footer .foot > div:nth-child(2) ul a{
       <li><a href="/prize-pool" data-page="prizepool">PRIZE POOL</a></li>
       <li><a href="/top-mvp" data-page="topmvp">TOP MVP</a></li>
       <li><a href="/top-savage" data-page="topsavage">TOP SAVAGE</a></li>
+      <li><a href="/album-pemain" data-page="albumplayers">ALBUM PEMAIN</a></li>
       <li><a href="/sponsors" data-page="sponsors">SPONSOR</a></li>
     </ul>
     <div class="nav-right">
@@ -7137,6 +7138,58 @@ footer .foot > div:nth-child(2) ul a{
     </div>
   </main>
 </div>
+
+<style id="groupd-album-pemain-style">
+[data-view="albumplayers"] .player-album-page{
+  min-height:100vh;padding:132px 0 90px;position:relative;overflow:hidden;
+  background:radial-gradient(ellipse 60% 40% at 82% 0%,rgba(201,154,66,.16),transparent 70%),
+             linear-gradient(180deg,#0B4A31 0%,#0B2D21 52%,#071D16 100%);
+}
+[data-view="albumplayers"] .album-player-head{display:flex;align-items:end;justify-content:space-between;gap:22px;flex-wrap:wrap;margin-bottom:34px}
+[data-view="albumplayers"] .album-player-head .eyebrow{color:#E5C987}
+[data-view="albumplayers"] .album-player-head h1{font-size:clamp(42px,7vw,78px);color:#FFF8EA;margin:12px 0}
+[data-view="albumplayers"] .album-player-head p{max-width:620px;color:#D0DCCF;font-size:16px}
+[data-view="albumplayers"] .album-player-count{font:700 12px var(--display);letter-spacing:.16em;color:#E5C987;border:1px solid rgba(229,201,135,.38);background:rgba(255,255,255,.06);padding:12px 16px}
+[data-view="albumplayers"] .album-player-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+[data-view="albumplayers"] .album-player-card{padding:0;text-align:left;border:1px solid rgba(229,201,135,.36);background:rgba(255,255,255,.07);color:#FFF8EA;overflow:hidden;cursor:zoom-in;box-shadow:0 14px 34px rgba(0,0,0,.22);transition:transform .22s,border-color .22s,box-shadow .22s}
+[data-view="albumplayers"] .album-player-card:hover{transform:translateY(-4px);border-color:#E5C987;box-shadow:0 20px 42px rgba(0,0,0,.32)}
+[data-view="albumplayers"] .album-player-card img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 14%;background:#102b20}
+[data-view="albumplayers"] .album-player-info{padding:13px 15px 15px;display:grid;gap:3px}
+[data-view="albumplayers"] .album-player-info strong{font:700 17px var(--display);letter-spacing:.05em;overflow-wrap:anywhere}
+[data-view="albumplayers"] .album-player-info span{font-size:12px;color:#E5C987;letter-spacing:.08em;text-transform:uppercase}
+[data-view="albumplayers"] .album-player-empty{grid-column:1/-1;padding:50px 24px;text-align:center;border:1px dashed rgba(229,201,135,.4);background:rgba(255,255,255,.05);color:#D0DCCF}
+.album-player-lightbox{position:fixed;inset:0;z-index:2147483647;background:rgba(2,8,5,.94);display:none;align-items:center;justify-content:center;padding:24px}
+.album-player-lightbox.open{display:flex}
+.album-player-lightbox img{max-width:min(900px,92vw);max-height:82vh;object-fit:contain;box-shadow:0 24px 70px #000}
+.album-player-lightbox button{position:absolute;top:18px;right:20px;width:46px;height:46px;border:1px solid #ffffff66;background:#ffffff18;color:#fff;font-size:30px;cursor:pointer}
+.album-player-lightbox-caption{position:absolute;bottom:22px;left:20px;right:20px;text-align:center;color:#FFF8EA;font:700 14px var(--display);letter-spacing:.12em}
+@media(max-width:900px){[data-view="albumplayers"] .album-player-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){[data-view="albumplayers"] .player-album-page{padding:105px 0 70px}[data-view="albumplayers"] .album-player-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}[data-view="albumplayers"] .album-player-info{padding:10px 11px}[data-view="albumplayers"] .album-player-info strong{font-size:14px}}
+</style>
+
+<div class="view" data-view="albumplayers" hidden>
+  <main class="player-album-page">
+    <div class="wrap">
+      <header class="album-player-head">
+        <div>
+          <div class="eyebrow">GROUP D SL3 · PLAYER COLLECTION</div>
+          <h1>ALBUM <em>PEMAIN</em></h1>
+          <p>Kumpulan foto pemain dari seluruh tim peserta GROUP D SL3. Pilih foto untuk melihat ukuran lebih besar.</p>
+        </div>
+        <div class="album-player-count" id="albumPlayerCount">MEMUAT FOTO...</div>
+      </header>
+      <div class="album-player-grid" id="albumPlayerGrid">
+        <div class="album-player-empty">Foto pemain sedang dimuat.</div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<div class="album-player-lightbox" id="albumPlayerLightbox" role="dialog" aria-modal="true" aria-label="Foto pemain diperbesar">
+  <button type="button" id="albumPlayerLightboxClose" aria-label="Tutup">&times;</button>
+  <img id="albumPlayerLightboxImage" src="" alt="Foto pemain">
+  <div class="album-player-lightbox-caption" id="albumPlayerLightboxCaption"></div>
+</div>
 <div class="sponsor-lightbox" id="sponsorLightbox" role="dialog" aria-modal="true" aria-label="Foto sponsor diperbesar">
   <button type="button" id="sponsorLightboxClose" aria-label="Tutup">&times;</button>
   <img id="sponsorLightboxImage" src="" alt="Foto sponsor">
@@ -7163,6 +7216,7 @@ footer .foot > div:nth-child(2) ul a{
           <li><a href="/prize-pool">PRIZE POOL</a></li>
           <li><a href="/top-mvp">TOP MVP</a></li>
           <li><a href="/top-savage">TOP SAVAGE</a></li>
+          <li><a href="/album-pemain">ALBUM PEMAIN</a></li>
           <li><a href="/sponsors">SPONSOR</a></li>
         </ul>
       </div>
@@ -7915,14 +7969,77 @@ document.querySelectorAll(".reveal").forEach(function(el){ io.observe(el); });
 
 
 <script>
+/* ===== ALBUM PEMAIN: gallery follows the current roster data ===== */
+(function(){
+  function escAlbum(value){
+    return String(value==null?"":value).replace(/[&<>"']/g,function(ch){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch];
+    });
+  }
+  function renderAlbumPlayers(){
+    var grid=document.getElementById("albumPlayerGrid");
+    var count=document.getElementById("albumPlayerCount");
+    if(!grid||!count)return;
+    var teams=Array.isArray(window.TEAMS)?window.TEAMS:[];
+    var players=[];
+    teams.forEach(function(team){
+      if(!team || !/^participant-[ab][1-5]$/.test(String(team.id||"")))return;
+      function add(list,kind){
+        (Array.isArray(list)?list:[]).forEach(function(player){
+          if(!player || !player.photo)return;
+          players.push({photo:player.photo,ign:player.ign||player.name||"PLAYER",
+            role:player.role||kind,team:team.name||team.tab||"GROUP D"});
+        });
+      }
+      add(team.players,"PLAYER");
+      add(team.subs,"SUBSTITUTE");
+    });
+    count.textContent=players.length+" FOTO PEMAIN";
+    if(!players.length){
+      grid.innerHTML='<div class="album-player-empty"><strong>FOTO PEMAIN BELUM TERSEDIA</strong><br>Foto akan tampil otomatis setelah data roster pemain dimuat.</div>';
+      return;
+    }
+    grid.innerHTML=players.map(function(player,index){
+      return '<button type="button" class="album-player-card" data-album-index="'+index+'" data-photo="'+escAlbum(player.photo)+'" data-caption="'+escAlbum(player.ign+' · '+player.team)+'">'+
+        '<img src="'+escAlbum(player.photo)+'" alt="'+escAlbum(player.ign)+'" loading="lazy" decoding="async">'+
+        '<span class="album-player-info"><strong>'+escAlbum(player.ign)+'</strong><span>'+escAlbum(player.team)+' · '+escAlbum(player.role)+'</span></span></button>';
+    }).join("");
+  }
+  var grid=document.getElementById("albumPlayerGrid");
+  var lightbox=document.getElementById("albumPlayerLightbox");
+  var lightboxImage=document.getElementById("albumPlayerLightboxImage");
+  var caption=document.getElementById("albumPlayerLightboxCaption");
+  function closeAlbumLightbox(){
+    if(!lightbox)return;
+    lightbox.classList.remove("open");
+    if(lightboxImage)lightboxImage.src="";
+    document.body.style.overflow="";
+  }
+  if(grid)grid.addEventListener("click",function(event){
+    var card=event.target.closest(".album-player-card");
+    if(!card||!lightbox)return;
+    lightboxImage.src=card.getAttribute("data-photo")||"";
+    lightboxImage.alt=card.getAttribute("data-caption")||"Foto pemain";
+    caption.textContent=card.getAttribute("data-caption")||"";
+    lightbox.classList.add("open");
+    document.body.style.overflow="hidden";
+  });
+  var close=document.getElementById("albumPlayerLightboxClose");
+  if(close)close.addEventListener("click",closeAlbumLightbox);
+  if(lightbox)lightbox.addEventListener("click",function(event){if(event.target===lightbox)closeAlbumLightbox();});
+  document.addEventListener("keydown",function(event){if(event.key==="Escape")closeAlbumLightbox();});
+  renderAlbumPlayers();
+  document.addEventListener("groupd-supabase-content-loaded",renderAlbumPlayers);
+})();
+
 /* ===== LIVE: real pages. / home, /teams, /results, /cup, /lens. The part after # is a spot on a page (/#news, /teams#dolls).
    Each address is its own file with its own title and link preview (build_live.py); moving between them inside the site
    happens without a reload. Old links (/#cup, /#teams, /#journey ...) move to the page's own address. ===== */
 (function(){
   var views=[].slice.call(document.querySelectorAll(".view"));
-  var PATH={home:"/",jadwal:"/jadwal",klasemen:"/klasemen",playoff:"/playoff",peraturan:"/peraturan",prizepool:"/prize-pool",topmvp:"/top-mvp",topsavage:"/top-savage",sponsors:"/sponsors",teams:"/teams",results:"/results",cup:"/cup",lens:"/lens",statement:"/arena-cup-statement"};
-  var TOP={home:"top",jadwal:"jadwal",klasemen:"klasemen",playoff:"playoff",peraturan:"peraturan",prizepool:"prizepool",topmvp:"topmvp",topsavage:"topsavage",sponsors:"sponsors",teams:"teams",results:"journey",cup:"cup",lens:"lens",statement:"statement"};
-  var TITLE={"home": "Arena Esports | Mobile Legends: Bang Bang", "cup": "ARENA Championship Season 1 | LKR 300,000 first place prize | Arena Esports", "lens": "ARENA Stats | Arena Esports", "teams": "Teams | Arena Esports", "results": "Results | Arena Esports", "jadwal":"Jadwal | ARENA", "klasemen":"Klasemen | ARENA", "playoff":"Playoff | ARENA", "peraturan":"Peraturan | ARENA", "prizepool":"Prize Pool | ARENA", "topmvp":"Top MVP | GROUP D SL3", "topsavage":"Top Savage | GROUP D SL3", "sponsors":"Sponsor | GROUP D SL3", "statement": "Statement on ARENA Championship Season 1 | Arena Esports"};
+  var PATH={home:"/",jadwal:"/jadwal",klasemen:"/klasemen",playoff:"/playoff",peraturan:"/peraturan",prizepool:"/prize-pool",topmvp:"/top-mvp",topsavage:"/top-savage",sponsors:"/sponsors",albumplayers:"/album-pemain",teams:"/teams",results:"/results",cup:"/cup",lens:"/lens",statement:"/arena-cup-statement"};
+  var TOP={home:"top",jadwal:"jadwal",klasemen:"klasemen",playoff:"playoff",peraturan:"peraturan",prizepool:"prizepool",topmvp:"topmvp",topsavage:"topsavage",sponsors:"sponsors",albumplayers:"albumplayers",teams:"teams",results:"journey",cup:"cup",lens:"lens",statement:"statement"};
+  var TITLE={"home": "Arena Esports | Mobile Legends: Bang Bang", "cup": "ARENA Championship Season 1 | LKR 300,000 first place prize | Arena Esports", "lens": "ARENA Stats | Arena Esports", "teams": "Teams | Arena Esports", "results": "Results | Arena Esports", "jadwal":"Jadwal | ARENA", "klasemen":"Klasemen | ARENA", "playoff":"Playoff | ARENA", "peraturan":"Peraturan | ARENA", "prizepool":"Prize Pool | ARENA", "topmvp":"Top MVP | GROUP D SL3", "topsavage":"Top Savage | GROUP D SL3", "sponsors":"Sponsor | GROUP D SL3", "albumplayers":"Album Pemain | GROUP D SL3", "statement": "Statement on ARENA Championship Season 1 | Arena Esports"};
   var alias={home:"top",results:"journey",tryouts:"join"};
   var root=document.documentElement;
   function viewOf(id){ var el=id&&document.getElementById(id); var v=el&&el.closest(".view"); return v?v.dataset.view:null; }
