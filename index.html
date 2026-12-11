@@ -7969,38 +7969,60 @@ document.querySelectorAll(".reveal").forEach(function(el){ io.observe(el); });
 
 
 <script>
-/* ===== ALBUM PEMAIN: gallery follows the current roster data ===== */
+/* ===== ALBUM PEMAIN: reads Admin playersGallery, with roster fallback ===== */
 (function(){
   function escAlbum(value){
     return String(value==null?"":value).replace(/[&<>"']/g,function(ch){
       return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch];
     });
   }
-  function renderAlbumPlayers(){
+  function renderAlbumPlayers(event){
     var grid=document.getElementById("albumPlayerGrid");
     var count=document.getElementById("albumPlayerCount");
     if(!grid||!count)return;
-    var teams=Array.isArray(window.TEAMS)?window.TEAMS:[];
-    var players=[];
-    teams.forEach(function(team){
-      if(!team || !/^participant-[ab][1-5]$/.test(String(team.id||"")))return;
-      function add(list,kind){
-        (Array.isArray(list)?list:[]).forEach(function(player){
-          if(!player || !player.photo)return;
-          players.push({photo:player.photo,ign:player.ign||player.name||"PLAYER",
-            role:player.role||kind,team:team.name||team.tab||"GROUP D"});
-        });
-      }
-      add(team.players,"PLAYER");
-      add(team.subs,"SUBSTITUTE");
-    });
+
+    // Read the same Supabase content object that the Admin Panel saves.
+    // Admin stores manually managed gallery entries in content.playersGallery.
+    var content=(event&&event.detail)||window.__GROUPD_LAST_CONTENT||{};
+    var gallery=Array.isArray(content.playersGallery)?content.playersGallery:[];
+    var players=gallery.map(function(item){
+      item=item||{};
+      return {
+        photo:item.image||item.photo||"",
+        ign:item.name||item.ign||"PLAYER",
+        role:item.role||"PLAYER",
+        team:item.teamName||item.team||"GROUP D",
+        caption:item.caption||""
+      };
+    }).filter(function(player){return !!player.photo;});
+
+    // Backward-compatible fallback: if no manual gallery entries exist,
+    // continue showing photos already attached to the public roster.
+    if(!players.length){
+      var teams=Array.isArray(window.TEAMS)?window.TEAMS:[];
+      teams.forEach(function(team){
+        if(!team || !/^participant-[ab][1-5]$/.test(String(team.id||"")))return;
+        function add(list,kind){
+          (Array.isArray(list)?list:[]).forEach(function(player){
+            if(!player || !player.photo)return;
+            players.push({photo:player.photo,ign:player.ign||player.name||"PLAYER",
+              role:player.role||kind,team:team.name||team.tab||"GROUP D",caption:""});
+          });
+        }
+        add(team.players,"PLAYER");
+        add(team.subs,"SUBSTITUTE");
+      });
+    }
+
     count.textContent=players.length+" FOTO PEMAIN";
     if(!players.length){
-      grid.innerHTML='<div class="album-player-empty"><strong>FOTO PEMAIN BELUM TERSEDIA</strong><br>Foto akan tampil otomatis setelah data roster pemain dimuat.</div>';
+      grid.innerHTML='<div class="album-player-empty"><strong>FOTO PEMAIN BELUM TERSEDIA</strong><br>Tambahkan foto melalui Admin → Album Pemain.</div>';
       return;
     }
     grid.innerHTML=players.map(function(player,index){
-      return '<button type="button" class="album-player-card" data-album-index="'+index+'" data-photo="'+escAlbum(player.photo)+'" data-caption="'+escAlbum(player.ign+' · '+player.team)+'">'+
+      var detail=player.ign+' · '+player.team;
+      if(player.caption)detail+=' · '+player.caption;
+      return '<button type="button" class="album-player-card" data-album-index="'+index+'" data-photo="'+escAlbum(player.photo)+'" data-caption="'+escAlbum(detail)+'">'+
         '<img src="'+escAlbum(player.photo)+'" alt="'+escAlbum(player.ign)+'" loading="lazy" decoding="async">'+
         '<span class="album-player-info"><strong>'+escAlbum(player.ign)+'</strong><span>'+escAlbum(player.team)+' · '+escAlbum(player.role)+'</span></span></button>';
     }).join("");
