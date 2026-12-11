@@ -10007,6 +10007,9 @@ footer .legal-co{margin-top:14px}
     }
     setRunningBand(".kinetic:not(.pinkband):not(.goldband)", home.blueTicker1 || home.blueTicker || home.sponsors, home.blueTicker2 || home.blueTicker || home.sponsors, home.sponsors);
     setRunningBand(".kinetic.pinkband", home.pinkTicker1 || home.pinkTicker || home.ticker, home.pinkTicker2 || home.pinkTicker || home.ticker, home.ticker);
+    // PLAYOFF's outlined lower ribbon uses the same shared blue ticker text as the other pages.
+    // Keep this explicit so edits to the shared running-text settings propagate here as well.
+    setRunningBand(".view[data-view=\"playoff\"] .playoff-thanks-preserved", home.blueTicker1 || home.blueTicker || home.sponsors, home.blueTicker2 || home.blueTicker || home.sponsors, home.sponsors);
     var ticker = hero.querySelector(".ticker-track");
     if (ticker && home.ticker) ticker.querySelectorAll("span").forEach(function (span) {
       span.textContent = home.ticker;
