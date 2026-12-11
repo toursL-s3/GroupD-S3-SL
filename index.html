@@ -9726,16 +9726,18 @@ footer .legal-co{margin-top:14px}
       a.mapsLost += scoreB;
       b.mapsWon += scoreB;
       b.mapsLost += scoreA;
-      a.diff = a.mapsWon - a.mapsLost;
-      b.diff = b.mapsWon - b.mapsLost;
 
       if (scoreA > scoreB) {
         a.won++;
         b.lost++;
+        a.diff++;
+        b.diff--;
         a.points += 3;
       } else {
         b.won++;
         a.lost++;
+        b.diff++;
+        a.diff--;
         b.points += 3;
       }
     });
