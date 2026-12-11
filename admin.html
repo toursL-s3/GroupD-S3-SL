@@ -143,6 +143,7 @@ input,textarea,select{width:100%;border:1px solid #d5def1;padding:11px 12px;back
       <button type="button" data-admin-tab="playoff">⌘ Playoff</button>
       <button type="button" data-admin-tab="prizes">★ Prize Pool</button>
       <button type="button" data-admin-tab="sponsors">▧ Album Sponsor</button>
+      <button type="button" data-admin-tab="playersAlbum">▣ Album Pemain</button>
       <button type="button" data-admin-tab="settings">⚙ Pengaturan</button>
     </div>
   </div>
@@ -316,6 +317,27 @@ input,textarea,select{width:100%;border:1px solid #d5def1;padding:11px 12px;back
   </div>
 </section>
 
+<section class="tab" id="tab-playersAlbum">
+  <div class="heading"><div><div class="eyebrow">PLAYER GALLERY</div><h1>Album Pemain</h1><p>Kelola foto pemain yang tampil pada halaman publik ALBUM PEMAIN.</p></div><div class="actions"><button class="btn" id="addAlbumPlayer" type="button">+ Tambah pemain</button></div></div>
+  <div class="panel">
+    <h2>Daftar foto pemain</h2>
+    <p class="sub">Tambahkan foto pemain menggunakan URL gambar publik. Perubahan tersimpan otomatis ke Supabase.</p>
+    <div id="playerAlbumList" class="list"></div>
+    <div class="notice">Gunakan URL gambar JPG, PNG, atau WebP yang dapat diakses publik. Data disimpan pada playersGallery agar dapat dibaca halaman ALBUM PEMAIN.</div>
+  </div>
+  <div class="panel" id="playerAlbumEditor" hidden>
+    <h2 id="playerAlbumEditorTitle">Tambah pemain</h2>
+    <div class="formgrid">
+      <div class="field"><label>Nama pemain</label><input id="albumPlayerName" maxlength="80" placeholder="Nama pemain"></div>
+      <div class="field"><label>Tim</label><select id="albumPlayerTeam"></select></div>
+      <div class="field"><label>Role / posisi</label><input id="albumPlayerRole" maxlength="40" placeholder="EXP Lane / Jungler / Mid / Gold / Roamer"></div>
+      <div class="field full"><label>URL foto pemain</label><input id="albumPlayerImage" type="url" placeholder="https://alamat-foto-pemain.jpg"></div>
+      <div class="field full"><label>Keterangan (opsional)</label><textarea id="albumPlayerCaption" placeholder="Keterangan singkat pemain"></textarea></div>
+    </div>
+    <div class="actions"><button class="btn" id="albumPlayerSave" type="button">Simpan pemain</button><button class="btn secondary" id="albumPlayerCancel" type="button">Batal</button></div>
+  </div>
+</section>
+
 <section class="tab" id="tab-settings">
   <div class="heading"><div><div class="eyebrow">SITE CONFIGURATION</div><h1>Pengaturan website</h1><p>Identitas, tampilan, dan konfigurasi API.</p></div></div>
   <div class="panel"><h2>Identitas website</h2><div class="formgrid">
@@ -344,7 +366,7 @@ const DEFAULT={
   {code:"B4",name:"TEAM B4",badge:"B4",logo:"",color:"#bb6637",description:"MLBB ESPORTS"},
   {code:"B5",name:"TEAM B5",badge:"B5",logo:"",color:"#477fae",description:"MLBB ESPORTS"}
  ],
- sponsorsGallery:[],schedule:[],scheduleParticipants:[],scheduleDays:Object.fromEntries(Array.from({length:9},(_,i)=>[String(i+1),{date:"",time:""}])),standings:[],playoff:[],
+ sponsorsGallery:[],playersGallery:[],schedule:[],scheduleParticipants:[],scheduleDays:Object.fromEntries(Array.from({length:9},(_,i)=>[String(i+1),{date:"",time:""}])),standings:[],playoff:[],
  prizes:{currency:"LKR",first:300000,second:200000,third:100000,savage:20000,mvp:20000,firstLabel:"CHAMPION",secondLabel:"RUNNER UP",thirdLabel:"3RD PLACE"},
  settings:{siteName:"GROUP D SL3",logo:"",primaryColor:"#244ce2",backgroundColor:"#0b1555"}
 };
@@ -352,7 +374,7 @@ const SUPABASE_URL="https://pdsvlarihrjsvvumygjm.supabase.co";
 const SUPABASE_ANON_KEY="sb_publishable_fwuTJA-n2EDqOvthJGpg4w_q793PlbQ";
 const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
 const ADMIN_UID="7c9d907c-b5d5-4cbf-85ca-5814bea313bd";
-let data=structuredClone(DEFAULT),apiUrl="",editingTeam=-1,editingMatch=-1,editingStanding=-1,editingPlayoff=-1,editingSponsor=-1;
+let data=structuredClone(DEFAULT),apiUrl="",editingTeam=-1,editingMatch=-1,editingStanding=-1,editingPlayoff=-1,editingSponsor=-1,editingAlbumPlayer=-1;
 const $=id=>document.getElementById(id),status=(msg,type="")=>{$("status").textContent=msg;$("status").className="status "+type};
 const pathGet=(obj,path)=>path.split(".").reduce((v,k)=>v?.[k],obj);
 const pathSet=(obj,path,val)=>{let parts=path.split("."),last=parts.pop(),cur=obj;for(const k of parts)cur=cur[k]??(cur[k]={});cur[last]=val};
@@ -401,7 +423,7 @@ function render(){
  $("statTeams").textContent=data.teams.length;$("statPrize").textContent=(data.prizes.currency||"LKR")+" "+Number(data.prizes.first||0).toLocaleString("en-US");$("statMatches").textContent=data.schedule.length+"/36";$("statApi").textContent="SUPABASE";
  $("previewTitle").textContent=data.home.title;$("previewDesc").textContent=data.home.description;
  $("miniTeams").innerHTML="";data.teams.forEach(t=>{let el=document.createElement("div");el.className="team";if(t.logo){let im=document.createElement("img");im.src=t.logo;im.alt="";el.append(im)}let tx=document.createElement("span");tx.textContent=t.code;el.append(tx);$("miniTeams").append(el)});
- renderTeams();renderMatches();renderScheduleDays();renderStandings();renderPlayoff();renderSponsors();fillTeamSelects();renderRoundRobinBuilder();hydrate();
+  renderTeams();renderMatches();renderScheduleDays();renderStandings();renderPlayoff();renderSponsors();renderPlayerAlbum();fillTeamSelects();renderRoundRobinBuilder();hydrate();
 }
 function renderTeams(){
  $("teamList").innerHTML="";
@@ -649,6 +671,7 @@ $("playSave").onclick=()=>{let m={round:$("playRound").value,date:$("playDate").
 function renderSponsors(){
  const root=$("sponsorList"); if(!root)return; root.innerHTML="";
  data.sponsorsGallery=Array.isArray(data.sponsorsGallery)?data.sponsorsGallery:[];
+ data.playersGallery=Array.isArray(data.playersGallery)?data.playersGallery:[];
  if(!data.sponsorsGallery.length){const empty=document.createElement("p");empty.className="sub";empty.textContent="Belum ada foto sponsor. Klik Tambah foto sponsor untuk mulai.";root.append(empty);return;}
  data.sponsorsGallery.forEach((item,i)=>{
   const el=document.createElement("div");el.className="item";
@@ -676,6 +699,45 @@ $("sponsorSave").onclick=()=>{
  if(!item.name||!item.image){status("Nama sponsor dan URL foto wajib diisi.","err");return;}
  if(editingSponsor<0)data.sponsorsGallery.push(item);else data.sponsorsGallery[editingSponsor]=item;
  $("sponsorEditor").hidden=true;renderSponsors();scheduleAutoSave();
+};
+
+function renderPlayerAlbum(){
+ const root=$("playerAlbumList");if(!root)return;root.innerHTML="";
+ data.playersGallery=Array.isArray(data.playersGallery)?data.playersGallery:[];
+ if(!data.playersGallery.length){const empty=document.createElement("p");empty.className="sub";empty.textContent="Belum ada foto pemain. Klik Tambah pemain untuk mulai.";root.append(empty);return;}
+ data.playersGallery.forEach((item,i)=>{
+  const el=document.createElement("div");el.className="item";
+  const im=document.createElement("img");im.className="thumb";im.src=item.image||"";im.alt=item.name||"Foto pemain";im.onerror=()=>im.removeAttribute("src");
+  const info=document.createElement("div"),name=document.createElement("strong"),detail=document.createElement("small");
+  name.textContent=item.name||("PEMAIN "+(i+1));
+  detail.textContent=[item.teamName||item.team||"Tim belum dipilih",item.role||"",item.caption||""].filter(Boolean).join(" · ");info.append(name,detail);
+  const actions=document.createElement("div");actions.className="row";
+  const edit=document.createElement("button");edit.type="button";edit.textContent="Edit";edit.onclick=()=>editAlbumPlayer(i);
+  const del=document.createElement("button");del.type="button";del.textContent="Hapus";del.style.color="#a42b42";del.onclick=()=>{if(confirm("Hapus foto pemain ini?")){data.playersGallery.splice(i,1);renderPlayerAlbum();scheduleAutoSave();}};
+  actions.append(edit,del);el.append(im,info,actions);root.append(el);
+ });
+}
+function fillAlbumPlayerTeams(selected=""){
+ const select=$("albumPlayerTeam");if(!select)return;select.innerHTML="";
+ const placeholder=document.createElement("option");placeholder.value="";placeholder.textContent="Pilih tim...";select.append(placeholder);
+ data.teams.forEach(team=>{const option=document.createElement("option");option.value=team.code;option.textContent=team.name+" ("+team.code+")";select.append(option)});
+ if(selected)select.value=selected;
+}
+function editAlbumPlayer(i){
+ editingAlbumPlayer=i;const item=i>=0?(data.playersGallery[i]||{}):{};
+ $("playerAlbumEditorTitle").textContent=i<0?"Tambah pemain":"Edit pemain";
+ $("albumPlayerName").value=item.name||"";fillAlbumPlayerTeams(item.team||"");
+ $("albumPlayerRole").value=item.role||"";$("albumPlayerImage").value=item.image||"";$("albumPlayerCaption").value=item.caption||"";
+ $("playerAlbumEditor").hidden=false;$("playerAlbumEditor").scrollIntoView({behavior:"auto",block:"start"});
+}
+$("addAlbumPlayer").onclick=()=>editAlbumPlayer(-1);
+$("albumPlayerCancel").onclick=()=>{$("playerAlbumEditor").hidden=true;};
+$("albumPlayerSave").onclick=()=>{
+ const teamCode=$("albumPlayerTeam").value;const team=data.teams.find(t=>t.code===teamCode);
+ const item={name:$("albumPlayerName").value.trim(),team:teamCode,teamName:team?.name||"",role:$("albumPlayerRole").value.trim(),image:$("albumPlayerImage").value.trim(),caption:$("albumPlayerCaption").value.trim()};
+ if(!item.name||!item.image){status("Nama pemain dan URL foto wajib diisi.","err");return;}
+ if(editingAlbumPlayer<0)data.playersGallery.push(item);else data.playersGallery[editingAlbumPlayer]=item;
+ $("playerAlbumEditor").hidden=true;renderPlayerAlbum();scheduleAutoSave();
 };
 
 async function loadContent(){
