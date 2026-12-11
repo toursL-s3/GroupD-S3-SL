@@ -9877,8 +9877,8 @@ footer .legal-co{margin-top:14px}
 
     var day1=matchCard("M1","PLAY-IN 1","BO3",r3,r6,"RANK 3","RANK 6")+
              matchCard("M2","PLAY-IN 2","BO3",r4,r5,"RANK 4","RANK 5");
-    var day2=matchCard("M3","UPPER SEMI 1","BO3",r2,w1||"","RANK 2","WINNER M1")+
-             matchCard("M4","UPPER SEMI 2","BO3",r1,w2||"","RANK 1","WINNER M2");
+    var day2=matchCard("M3","UPPER SEMI 1","BO3",r1,w1||"","RANK 1","WINNER M1")+
+             matchCard("M4","UPPER SEMI 2","BO3",r2,w2||"","RANK 2","WINNER M2");
     var day3=matchCard("M5","UPPER FINAL","BO5",w3||"",""+(w4||""),"WINNER M3","WINNER M4")+
              matchCard("M6","LOWER SEMI · LOSER ELIMINATED","BO3",l3||"",l4||"","LOSER M3","LOSER M4")+
              matchCard("M7","LOWER FINAL","BO5",l5||"",w6||"","LOSER M5","WINNER M6");
@@ -10034,7 +10034,10 @@ footer .legal-co{margin-top:14px}
     teams.forEach(function (team) {
       var code = String(team.code || "").trim().toUpperCase();
       if (!code) return;
-      stats[code] = {group:"GROUP A", team:code, played:0, won:0, draw:0, lost:0, diff:0, points:0};
+      stats[code] = {
+        group:"GROUP A", team:code, played:0, won:0, draw:0, lost:0,
+        mapsWon:0, mapsLost:0, diff:0, points:0
+      };
     });
 
     schedule.forEach(function (match) {
@@ -10044,29 +10047,36 @@ footer .legal-co{margin-top:14px}
       var a = stats[codeA], b = stats[codeB];
       if (!a || !b || a === b) return;
       var sa = Number(match.scoreA), sb = Number(match.scoreB);
-      if (!Number.isInteger(sa) || !Number.isInteger(sb)) return;
-      if (Math.max(sa, sb) !== 2 || sa === sb || Math.min(sa, sb) < 0) return;
+      if (!Number.isInteger(sa) || !Number.isInteger(sb) ||
+          Math.max(sa, sb) !== 2 || sa === sb || Math.min(sa, sb) < 0) return;
 
-      // MAIN mengambil nilai Total Match dari kartu jadwal: 2-0 = 2, 2-1 = 3 untuk kedua tim.
-      var mapsPlayed = (match.totalMatch !== undefined && match.totalMatch !== null && match.totalMatch !== "" && Number.isInteger(Number(match.totalMatch)) && Number(match.totalMatch) >= 0)
-        ? Number(match.totalMatch) : sa + sb;
-      a.played += mapsPlayed;
-      b.played += mapsPlayed;
-      a.diff += sa - sb;
-      b.diff += sb - sa;
-      // POIN is maps won: loser in a 2-1 series receives 1 point.
-      a.points += sa;
-      b.points += sb;
-      // MENANG/KALAH counts individual maps, not the BO3 series result.
-      a.won += sa; b.lost += sa;
-      b.won += sb; a.lost += sb;
+      // MAIN menghitung seri BO3, bukan jumlah map.
+      a.played++;
+      b.played++;
+      a.mapsWon += sa;
+      a.mapsLost += sb;
+      b.mapsWon += sb;
+      b.mapsLost += sa;
+
+      // Setiap kemenangan seri mendapat 3 poin; kekalahan mendapat 0.
+      // SEL = W - L, terpisah dari MW/ML.
+      if (sa > sb) {
+        a.won++;
+        b.lost++;
+        a.points += 3;
+      } else {
+        b.won++;
+        a.lost++;
+        b.points += 3;
+      }
+      a.diff = a.won - a.lost;
+      b.diff = b.won - b.lost;
     });
 
     return Object.keys(stats).map(function (key) { return stats[key]; }).sort(function (a, b) {
       return b.points - a.points || b.diff - a.diff || b.won - a.won;
     });
   }
-
 
   function renderSponsorGallery(items) {
     var root = document.getElementById("sponsorGallery");
