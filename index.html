@@ -6428,12 +6428,12 @@ footer .foot > div:nth-child(2) ul a{
       <div class="prize-specials">
         <article class="prize-special">
           <span class="prize-special-icon" data-prize-team-logo="savage">⚔</span>
-          <div><span class="prize-rank">SPECIAL AWARD</span><h3>TOP SAVAGE</h3><strong class="prize-leader-sync" data-prize-leader="savage">Memuat leaderboard...</strong><p>Hadiah khusus untuk pemain dengan performa savage terbaik.</p></div>
+          <div><span class="prize-rank">SPECIAL AWARD</span><h3>TOP SAVAGE</h3><strong class="prize-leader-sync" data-prize-leader="savage">Memuat leaderboard...</strong><span class="prize-team-name" data-prize-team-name="savage"></span><p>Hadiah khusus untuk pemain dengan performa savage terbaik.</p></div>
           <strong>LKR 20,000</strong>
         </article>
         <article class="prize-special">
           <span class="prize-special-icon" data-prize-team-logo="mvp">★</span>
-          <div><span class="prize-rank">SPECIAL AWARD</span><h3>TOP MVP</h3><strong class="prize-leader-sync" data-prize-leader="mvp">Memuat leaderboard...</strong></div>
+          <div><span class="prize-rank">SPECIAL AWARD</span><h3>TOP MVP</h3><strong class="prize-leader-sync" data-prize-leader="mvp">Memuat leaderboard...</strong><span class="prize-team-name" data-prize-team-name="mvp"></span></div>
           <strong>LKR 20,000</strong>
         </article>
       </div>
@@ -11866,12 +11866,13 @@ footer .legal-co{margin-top:14px}
     var target = document.querySelector(
       '.view[data-view="prizepool"] [data-prize-team-logo="' + type + '"]'
     );
-    if (!target) return;
+    if (!target) return null;
 
     var team = findPlayerTeam(playerName);
-    var logo = team && typeof window.teamLogoSrc === "function"
-      ? window.teamLogoSrc(team)
-      : (team && (team.logo || team.logoUrl || team.crestImage || team.badgeImage)) || "";
+    var logo = team
+      ? ((team.logo || team.logoUrl || team.crestImage || team.badgeImage) ||
+         (typeof window.teamLogoSrc === "function" ? window.teamLogoSrc(team) : ""))
+      : "";
 
     target.textContent = "";
     target.classList.remove("has-team-logo");
@@ -11879,7 +11880,7 @@ footer .legal-co{margin-top:14px}
 
     if (!team || !logo) {
       target.textContent = type === "mvp" ? "★" : "⚔";
-      return;
+      return team;
     }
 
     var img = document.createElement("img");
@@ -11892,6 +11893,16 @@ footer .legal-co{margin-top:14px}
     target.appendChild(img);
     target.classList.add("has-team-logo");
     target.title = (team.name || team.code || "Tim pemain") + " — logo dari halaman TIM";
+    return team;
+  }
+
+  function updateTeamName(type, team) {
+    var target = document.querySelector(
+      '.view[data-view="prizepool"] [data-prize-team-name="' + type + '"]'
+    );
+    if (!target) return;
+    target.textContent = team ? (team.name || team.code || "Nama tim belum diatur") : "";
+    target.classList.toggle("is-visible", !!team);
   }
 
   function updateLeader(type, rows, label) {
@@ -11903,12 +11914,14 @@ footer .legal-co{margin-top:14px}
       target.textContent = rows[0].name + " · " + rows[0].count + " " + label;
       target.classList.remove("is-empty");
       target.setAttribute("aria-label", "Peringkat 1 " + label + ": " + rows[0].name + ", " + rows[0].count);
-      updateTeamLogo(type, rows[0].name);
+      var team = updateTeamLogo(type, rows[0].name);
+      updateTeamName(type, team);
     } else {
       target.textContent = "Belum ada pemenang";
       target.classList.add("is-empty");
       target.setAttribute("aria-label", "Belum ada data " + label);
       updateTeamLogo(type, "");
+      updateTeamName(type, null);
     }
   }
 
@@ -11925,6 +11938,53 @@ footer .legal-co{margin-top:14px}
   if (window.__GROUPD_LAST_CONTENT) render(window.__GROUPD_LAST_CONTENT);
 })();
 </script>
+
+
+<style id="prizepool-full-team-logo-and-name-style">
+/* Keep the entire official team crest visible and show its team name below the winner. */
+.view[data-view="prizepool"] .prize-special-icon.has-team-logo{
+  flex:0 0 88px !important;
+  width:88px !important;
+  height:88px !important;
+  min-width:88px !important;
+  padding:2px !important;
+  overflow:visible !important;
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  background:transparent !important;
+  border:0 !important;
+  box-shadow:none !important;
+}
+.view[data-view="prizepool"] .prize-special-icon.has-team-logo img{
+  display:block !important;
+  width:auto !important;
+  height:auto !important;
+  max-width:100% !important;
+  max-height:100% !important;
+  object-fit:contain !important;
+  object-position:center !important;
+  border:0 !important;
+  border-radius:0 !important;
+}
+.view[data-view="prizepool"] .prize-team-name{
+  display:none;
+  margin:2px 0 0;
+  color:#D9E9DC;
+  font:600 11px/1.3 var(--display);
+  letter-spacing:.06em;
+  text-transform:uppercase;
+}
+.view[data-view="prizepool"] .prize-team-name.is-visible{display:block}
+@media(max-width:700px){
+  .view[data-view="prizepool"] .prize-special-icon.has-team-logo{
+    flex-basis:72px !important;
+    width:72px !important;
+    height:72px !important;
+    min-width:72px !important;
+  }
+}
+</style>
 
 </body>
 
