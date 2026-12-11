@@ -6441,11 +6441,24 @@ footer .foot > div:nth-child(2) ul a{
     </section>
   </main>
 
-<!-- RUNNING TEXT / SPONSOR BAND -->
-<div class="kinetic" aria-hidden="true">
-  <div class="k-band">
-    <div class="k-row"><div class="k-track"><span>SPONSOR BY</span><span>BAGUS N</span><span>KO M•C</span><span>KO FERNANDOS</span><span>SPONSOR BY</span><span>BAGUS N</span><span>KO M•C</span><span>KO FERNANDOS</span></div></div>
-    <div class="k-row rev"><div class="k-track"><span>Terima Kasih sudah Mensupport Tournament ini ko</span><span>Terima Kasih sudah Mensupport Tournament ini ko</span><span>Terima Kasih sudah Mensupport Tournament ini ko</span><span>Terima Kasih sudah Mensupport Tournament ini ko</span></div></div>
+<!-- PRIZE POOL: three running-text bands matching PLAYOFF -->
+<div class="prizepool-three-running-text" aria-hidden="true">
+  <div class="prizepool-extra-running-text prizepool-extra-top">
+    <div class="prizepool-extra-track">
+      <span>SPONSOR BY</span><span>BAGUS N</span><span>KO M•C</span><span>KO FERNANDOS</span>
+      <span>SPONSOR BY</span><span>BAGUS N</span><span>KO M•C</span><span>KO FERNANDOS</span>
+    </div>
+  </div>
+  <div class="prizepool-sponsor-gap-ticker">
+    <div class="prizepool-sponsor-gap-band">
+      <div class="prizepool-sponsor-gap-track" id="prizePoolSponsorGapTrack"></div>
+    </div>
+  </div>
+  <div class="prizepool-extra-running-text prizepool-extra-bottom">
+    <div class="prizepool-extra-track">
+      <span>TERIMA KASIH SUDAH MENSUPPORT TOURNAMENT INI KO</span><span>GROUP D SL3</span>
+      <span>TERIMA KASIH SUDAH MENSUPPORT TOURNAMENT INI KO</span><span>GROUP D SL3</span>
+    </div>
   </div>
 </div>
 
@@ -10073,7 +10086,8 @@ footer .legal-co{margin-top:14px}
   function renderPlayoffSponsorGapTicker(items) {
     var tracks = [
       document.getElementById("playoffSponsorGapTrack"),
-      document.getElementById("klasemenSponsorGapTrack")
+      document.getElementById("klasemenSponsorGapTrack"),
+      document.getElementById("prizePoolSponsorGapTrack")
     ].filter(Boolean);
     if (!tracks.length) return;
     var sponsors = Array.isArray(items) ? items.filter(function(item){
@@ -12710,6 +12724,94 @@ footer .brand{color:#FFF9EC!important}
   .view[data-view="playoff"] .playoff-three-running-text > .kinetic.pinkband .k-band{
     transform:rotate(1.8deg)!important;
   }
+}
+</style>
+
+
+<style id="groupd-prizepool-three-running-text">
+/* PRIZE POOL only: three running-text ribbons matching the PLAYOFF layout. */
+.view[data-view="prizepool"] .prizepool-three-running-text{
+  position:relative!important;z-index:9!important;width:100%!important;
+  display:flex!important;flex-direction:column!important;align-items:stretch!important;
+  gap:0!important;overflow:hidden!important;margin:0!important;padding:18px 0 8px!important;
+}
+.view[data-view="prizepool"] .prizepool-extra-running-text{
+  position:relative!important;display:block!important;width:calc(100% + 8vw)!important;
+  margin-left:-4vw!important;padding:10px 0!important;overflow:hidden!important;
+  white-space:nowrap!important;box-shadow:0 12px 28px rgba(0,0,0,.24)!important;
+}
+.view[data-view="prizepool"] .prizepool-extra-top{
+  background:linear-gradient(105deg,#0B4A31 0%,#17643F 58%,#7A2530 100%)!important;
+  transform:rotate(2.2deg)!important;transform-origin:center center!important;
+  margin-top:10px!important;margin-bottom:-8px!important;
+}
+.view[data-view="prizepool"] .prizepool-extra-bottom{
+  background:linear-gradient(105deg,#7A2530 0%,#17643F 45%,#0B4A31 100%)!important;
+  transform:rotate(-2.2deg)!important;transform-origin:center center!important;
+  margin-top:-8px!important;margin-bottom:10px!important;
+}
+.view[data-view="prizepool"] .prizepool-extra-track{
+  display:inline-flex!important;align-items:center!important;gap:clamp(18px,2.5vw,34px)!important;
+  width:max-content!important;min-width:max-content!important;padding-left:20px!important;
+  animation:playoffThreeTickerMove 42s linear infinite!important;
+}
+.view[data-view="prizepool"] .prizepool-extra-bottom .prizepool-extra-track{
+  animation-direction:reverse!important;animation-duration:48s!important;
+}
+.view[data-view="prizepool"] .prizepool-extra-track span{
+  display:inline-flex!important;align-items:center!important;color:#FFF8EA!important;
+  font-family:var(--display)!important;font-size:clamp(24px,3.3vw,46px)!important;
+  font-weight:900!important;line-height:1.12!important;letter-spacing:.07em!important;
+  text-transform:uppercase!important;white-space:nowrap!important;
+}
+.view[data-view="prizepool"] .prizepool-extra-track span:nth-child(even){
+  color:rgba(255,248,234,.75)!important;font-size:clamp(18px,2vw,27px)!important;
+}
+.view[data-view="prizepool"] .prizepool-sponsor-gap-ticker{
+  position:relative!important;z-index:12!important;width:100%!important;flex:0 0 auto!important;
+  height:66px!important;min-height:66px!important;margin:0!important;padding:0!important;
+  overflow:hidden!important;display:flex!important;align-items:center!important;
+}
+.view[data-view="prizepool"] .prizepool-sponsor-gap-band{
+  width:100%!important;height:54px!important;display:flex!important;align-items:center!important;
+  overflow:hidden!important;transform:rotate(2deg)!important;transform-origin:center center!important;
+  background:linear-gradient(90deg,rgba(13,77,51,.97),rgba(21,100,64,.97) 55%,rgba(112,31,43,.97))!important;
+  box-shadow:0 7px 18px rgba(0,0,0,.24)!important;
+  border-top:1px solid rgba(255,255,255,.2)!important;border-bottom:1px solid rgba(255,255,255,.2)!important;
+}
+.view[data-view="prizepool"] .prizepool-sponsor-gap-track{
+  display:inline-flex!important;align-items:center!important;gap:clamp(20px,3vw,42px)!important;
+  width:max-content!important;min-width:max-content!important;white-space:nowrap!important;
+  padding-left:24px!important;animation:tick 48s linear infinite!important;
+}
+.view[data-view="prizepool"] .playoff-sponsor-gap-heading,
+.view[data-view="prizepool"] .playoff-sponsor-gap-entry{
+  display:inline-flex!important;align-items:center!important;color:#fff!important;
+  font-family:var(--display)!important;font-weight:900!important;
+}
+.view[data-view="prizepool"] .playoff-sponsor-gap-heading{
+  font-size:clamp(15px,1.8vw,23px)!important;letter-spacing:.13em!important;
+}
+.view[data-view="prizepool"] .playoff-sponsor-gap-entry{
+  gap:10px!important;font-size:clamp(14px,1.5vw,20px)!important;
+  letter-spacing:.06em!important;text-transform:uppercase!important;
+}
+.view[data-view="prizepool"] .playoff-sponsor-gap-entry img{
+  display:block!important;width:38px!important;height:38px!important;object-fit:contain!important;
+  border:2px solid rgba(255,255,255,.9)!important;border-radius:5px!important;
+  background:#fff!important;padding:2px!important;box-shadow:0 2px 8px rgba(0,0,0,.25)!important;
+}
+@media(max-width:700px){
+  .view[data-view="prizepool"] .prizepool-three-running-text{padding:12px 0 6px!important}
+  .view[data-view="prizepool"] .prizepool-extra-running-text{padding:8px 0!important}
+  .view[data-view="prizepool"] .prizepool-extra-track{gap:16px!important}
+  .view[data-view="prizepool"] .prizepool-extra-track span{font-size:21px!important}
+  .view[data-view="prizepool"] .prizepool-extra-track span:nth-child(even){font-size:16px!important}
+  .view[data-view="prizepool"] .prizepool-extra-top{transform:rotate(1.8deg)!important;margin-top:7px!important;margin-bottom:-6px!important}
+  .view[data-view="prizepool"] .prizepool-sponsor-gap-ticker{height:58px!important;min-height:58px!important}
+  .view[data-view="prizepool"] .prizepool-sponsor-gap-band{height:48px!important;transform:rotate(1.6deg)!important}
+  .view[data-view="prizepool"] .playoff-sponsor-gap-entry img{width:32px!important;height:32px!important}
+  .view[data-view="prizepool"] .prizepool-extra-bottom{transform:rotate(-1.8deg)!important;margin-top:-6px!important;margin-bottom:7px!important}
 }
 </style>
 </html>
