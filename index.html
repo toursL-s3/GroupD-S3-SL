@@ -13816,16 +13816,18 @@ footer .brand{color:#FFF9EC!important}
   content:"";
   position:absolute;
   display:block;
-  z-index:20;
+  z-index:9999;
   pointer-events:none;
-  top:-34px;
-  left:-19px;
-  width:100px;
-  height:76px;
-  background-image:url("https://imglink.cc/cdn/0jud7swnTZ.png");
-  background-repeat:no-repeat;
-  background-position:center;
-  background-size:contain;
+  top:clamp(-43px,-3.6vw,-29px);
+  left:clamp(-31px,-2.5vw,-19px);
+  width:clamp(76px,7.8vw,112px);
+  height:clamp(58px,6vw,84px);
+  /* Reset the old sponsor-label badge background so only the transparent Santa PNG remains. */
+  background:transparent url("https://imglink.cc/cdn/0jud7swnTZ.png") center / contain no-repeat !important;
+  padding:0 !important;
+  border:0 !important;
+  border-radius:0 !important;
+  box-shadow:none !important;
   transform:rotate(-8deg);
   filter:drop-shadow(0 3px 4px rgba(0,0,0,.42));
 }
@@ -13863,10 +13865,10 @@ footer .brand{color:#FFF9EC!important}
 }
 @media(max-width:560px){
   [data-view="sponsors"] .sponsor-card::before{
-    top:-28px;
-    left:-15px;
-    width:78px;
-    height:60px;
+    top:-30px;
+    left:-20px;
+    width:clamp(58px,15vw,76px);
+    height:clamp(45px,11.7vw,59px);
   }
   [data-view="sponsors"] .sponsor-card::after{
     top:-8px;
