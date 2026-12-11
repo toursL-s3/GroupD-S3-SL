@@ -6368,6 +6368,17 @@ footer .foot > div:nth-child(2) ul a{
       </div>
     </div>
   </div>
+  <!-- Keep the existing thank-you running text unchanged; only the SPONSOR BY line is the logo ticker. -->
+  <div class="kinetic playoff-thanks-preserved" aria-hidden="true">
+    <div class="k-band">
+      <div class="k-row rev"><div class="k-track">
+        <span>Terima Kasih sudah Mensupport Tournament ini ko</span>
+        <span>Terima Kasih sudah Mensupport Tournament ini ko</span>
+        <span>Terima Kasih sudah Mensupport Tournament ini ko</span>
+        <span>Terima Kasih sudah Mensupport Tournament ini ko</span>
+      </div></div>
+    </div>
+  </div>
 </div>
   </main>
 </div>
@@ -11830,6 +11841,28 @@ footer .legal-co{margin-top:14px}
  .view[data-view="playoff"] .playoff-three-running-text .playoff-sponsor-gap-entry{font-size:15px!important;gap:8px!important}
  .view[data-view="playoff"] .playoff-three-running-text .playoff-sponsor-gap-entry img{width:44px!important;height:44px!important}
  .view[data-view="playoff"] .playoff-three-running-text .playoff-sponsor-gap-heading{font-size:16px!important}
+}
+</style>
+
+
+<style id="groupd-playoff-preserve-thankyou-running-text">
+/* Only the Sponsor By row is replaced by the live logo ticker. Preserve the thank-you row below it. */
+.view[data-view="playoff"] .playoff-three-running-text > .playoff-thanks-preserved{
+  position:relative!important;display:block!important;width:100%!important;
+  margin:0!important;padding:0!important;overflow:hidden!important;
+}
+.view[data-view="playoff"] .playoff-three-running-text > .playoff-thanks-preserved .k-band{
+  margin:0 -4vw!important;padding:8px 0!important;
+  transform:rotate(2deg)!important;transform-origin:center center!important;
+  background:linear-gradient(90deg,#0B4A31 0%,#17643F 58%,#7A2530 100%)!important;
+  box-shadow:0 12px 28px rgba(0,0,0,.24)!important;
+}
+.view[data-view="playoff"] .playoff-three-running-text > .playoff-thanks-preserved .k-track span{
+  font-size:clamp(22px,3.8vw,54px)!important;line-height:1.12!important;
+  -webkit-text-stroke:1.5px rgba(255,255,255,.78)!important;
+}
+@media(max-width:700px){
+ .view[data-view="playoff"] .playoff-three-running-text > .playoff-thanks-preserved .k-track span{font-size:clamp(18px,5vw,30px)!important}
 }
 </style>
 
