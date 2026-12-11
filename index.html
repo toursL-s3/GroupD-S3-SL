@@ -12744,3 +12744,34 @@ footer .brand{color:#FFF9EC!important}
   }
 }
 </style>
+
+<style id="groupd-playoff-thankyou-ribbon-position-final">
+/* PLAYOFF only: keep the requested thank-you phrase as the sole lower ribbon,
+   directly beneath the sponsor-logo ticker, matching the supplied reference layout. */
+.view[data-view="playoff"] .playoff-three-running-text > .playoff-thanks-preserved{
+  display:block!important;position:relative!important;width:100%!important;
+  margin:-1px 0 0!important;padding:0!important;overflow:hidden!important;
+  min-height:0!important;
+}
+.view[data-view="playoff"] .playoff-three-running-text > .playoff-thanks-preserved .k-band{
+  display:block!important;width:calc(100% + 8vw)!important;
+  margin:0 -4vw!important;padding:8px 0!important;
+  transform:rotate(2deg)!important;transform-origin:center center!important;
+  background:linear-gradient(90deg,#0B4A31 0%,#17643F 58%,#7A2530 100%)!important;
+  border-top:1px solid rgba(255,255,255,.18)!important;
+  border-bottom:1px solid rgba(255,255,255,.18)!important;
+  box-shadow:0 12px 28px rgba(0,0,0,.24)!important;
+}
+.view[data-view="playoff"] .playoff-three-running-text > .playoff-thanks-preserved .k-track{
+  white-space:nowrap!important;
+}
+.view[data-view="playoff"] .playoff-three-running-text > .playoff-thanks-preserved .k-track span{
+  font-size:clamp(22px,3.8vw,54px)!important;line-height:1.12!important;
+  -webkit-text-stroke:1.5px rgba(255,255,255,.78)!important;
+}
+@media(max-width:700px){
+ .view[data-view="playoff"] .playoff-three-running-text > .playoff-thanks-preserved .k-track span{
+   font-size:clamp(18px,5vw,30px)!important;
+ }
+}
+</style>
