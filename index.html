@@ -12649,3 +12649,29 @@ footer .brand{color:#FFF9EC!important}
   margin-top:48px!important;
 }
 </style>
+
+<style id="groupd-playoff-bottom-ticker-left-up">
+/* PLAYOFF only: angle the bottom ticker upward on the left and tuck it directly beneath the sponsor-photo ticker. */
+.view[data-view="playoff"] .playoff-three-running-text > .kinetic.pinkband{
+  position:relative!important;
+  display:block!important;
+  width:calc(100% + 8vw)!important;
+  margin:6px -4vw 12px!important;
+  padding:10px 0!important;
+  overflow:hidden!important;
+  transform:none!important;
+}
+.view[data-view="playoff"] .playoff-three-running-text > .kinetic.pinkband .k-band{
+  transform:rotate(2deg)!important;
+  transform-origin:center center!important;
+}
+@media(max-width:700px){
+  .view[data-view="playoff"] .playoff-three-running-text > .kinetic.pinkband{
+    margin:5px -4vw 10px!important;
+    padding:8px 0!important;
+  }
+  .view[data-view="playoff"] .playoff-three-running-text > .kinetic.pinkband .k-band{
+    transform:rotate(1.8deg)!important;
+  }
+}
+</style>
