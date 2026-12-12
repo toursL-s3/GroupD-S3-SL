@@ -202,7 +202,7 @@ input,textarea,select{width:100%;border:1px solid #d5def1;padding:11px 12px;back
   </div><div class="actions"><button class="btn" id="teamSave">Simpan tim</button><button class="btn secondary" id="teamCancel">Batal</button></div></div>
 </section>
 <section class="tab" id="tab-schedule">
-  <div class="heading"><div><div class="eyebrow">MATCH CENTER</div><h1>Jadwal pertandingan</h1><p>Atur waktu, grup, lawan, dan hasil pertandingan.</p></div><button class="btn" id="addMatch">+ Tambah pertandingan</button></div>
+  <div class="heading"><div><div class="eyebrow">MATCH CENTER</div><h1>Jadwal pertandingan</h1><p>Atur waktu, grup, lawan, dan hasil pertandingan.</p></div><div class="actions"><button class="btn secondary" id="swapDays78" type="button">Tukar Hari 7 ↔ 8</button><button class="btn" id="addMatch">+ Tambah pertandingan</button></div></div>
   <div class="panel" id="roundRobinBuilderPanel">
     <h2>Atur 9 peserta · 9 hari · 36 pertandingan</h2>
     <p class="sub">Pilih 9 tim berbeda dari menu TIM. Sistem membuat tepat 36 pertandingan: 9 hari × 4 pertandingan. Setiap hari 8 tim bermain dan 1 tim libur; setiap pasangan bertemu satu kali. Daftar pertandingan di bawah dipisahkan per hari dan setiap kartu tetap bisa diedit satu per satu.</p>
@@ -419,6 +419,29 @@ function normalizeScheduleDay(match,index){
  if(oldDay)return Math.min(9,Math.max(1,Number(oldDay[1])));
  return Math.min(9,Math.max(1,Math.floor(index/4)+1));
 }
+async function swapScheduleDays78(){
+ const button=$("swapDays78");
+ if(!Array.isArray(data.schedule)||!data.schedule.length){status("Belum ada data jadwal untuk ditukar.","err");return;}
+ const count=data.schedule.reduce((n,match,index)=>{const day=normalizeScheduleDay(match,index);return n+(day===7||day===8?1:0)},0);
+ if(!count){status("Tidak ditemukan pertandingan pada Hari 7 atau Hari 8.","err");return;}
+ if(!confirm("Tukar seluruh pertandingan Hari 7 dengan Hari 8? Hari lain dan pengaturan tanggal/jam harian tidak diubah."))return;
+ if(button)button.disabled=true;
+ try{
+  // Drain any pending autosave before applying the day reassignment.
+  clearTimeout(autoSaveTimer);
+  await autoSaveQueue;
+  data.schedule=data.schedule.map((match,index)=>{
+   const day=normalizeScheduleDay(match,index);
+   return {...match,day:day===7?8:day===8?7:day};
+  });
+  render();
+  await saveContent();
+  status("Berhasil: seluruh match Hari 7 dan Hari 8 sudah ditukar dan tersimpan ke Supabase. Hari lainnya tetap.","ok");
+ }catch(error){
+  status("Gagal menyimpan pertukaran Hari 7 dan Hari 8: "+error.message,"err");
+ }finally{if(button)button.disabled=false;}
+}
+$("swapDays78").addEventListener("click",swapScheduleDays78);
 function render(){
  $("statTeams").textContent=data.teams.length;$("statPrize").textContent=(data.prizes.currency||"LKR")+" "+Number(data.prizes.first||0).toLocaleString("en-US");$("statMatches").textContent=data.schedule.length+"/36";$("statApi").textContent="SUPABASE";
  $("previewTitle").textContent=data.home.title;$("previewDesc").textContent=data.home.description;
