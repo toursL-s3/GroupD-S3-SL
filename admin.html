@@ -202,7 +202,7 @@ input,textarea,select{width:100%;border:1px solid #d5def1;padding:11px 12px;back
   </div><div class="actions"><button class="btn" id="teamSave">Simpan tim</button><button class="btn secondary" id="teamCancel">Batal</button></div></div>
 </section>
 <section class="tab" id="tab-schedule">
-  <div class="heading"><div><div class="eyebrow">MATCH CENTER</div><h1>Jadwal pertandingan</h1><p>Atur waktu, grup, lawan, dan hasil pertandingan.</p></div><div class="actions"><button class="btn secondary" id="swapDays78" type="button">Tukar Hari 7 ↔ 8</button><button class="btn" id="addMatch">+ Tambah pertandingan</button></div></div>
+  <div class="heading"><div><div class="eyebrow">MATCH CENTER</div><h1>Jadwal pertandingan</h1><p>Atur waktu, grup, lawan, dan hasil pertandingan.</p></div><div class="actions"><button class="btn secondary" id="swapDays78" type="button">Atur Offday: KING EMYU H7 · KIBO H8</button><button class="btn" id="addMatch">+ Tambah pertandingan</button></div></div>
   <div class="panel" id="roundRobinBuilderPanel">
     <h2>Atur 9 peserta · 9 hari · 36 pertandingan</h2>
     <p class="sub">Pilih 9 tim berbeda dari menu TIM. Sistem membuat tepat 36 pertandingan: 9 hari × 4 pertandingan. Setiap hari 8 tim bermain dan 1 tim libur; setiap pasangan bertemu satu kali. Daftar pertandingan di bawah dipisahkan per hari dan setiap kartu tetap bisa diedit satu per satu.</p>
@@ -421,24 +421,53 @@ function normalizeScheduleDay(match,index){
 }
 async function swapScheduleDays78(){
  const button=$("swapDays78");
- if(!Array.isArray(data.schedule)||!data.schedule.length){status("Belum ada data jadwal untuk ditukar.","err");return;}
- const count=data.schedule.reduce((n,match,index)=>{const day=normalizeScheduleDay(match,index);return n+(day===7||day===8?1:0)},0);
- if(!count){status("Tidak ditemukan pertandingan pada Hari 7 atau Hari 8.","err");return;}
- if(!confirm("Tukar seluruh pertandingan Hari 7 dengan Hari 8? Hari lain dan pengaturan tanggal/jam harian tidak diubah."))return;
+ if(!Array.isArray(data.schedule)||data.schedule.length!==36||!Array.isArray(data.teams)){
+  status("Data jadwal 36 pertandingan atau daftar tim belum lengkap.","err");return;
+ }
+ const normalizeName=value=>String(value||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toUpperCase().replace(/[^A-Z0-9]+/g," ").trim();
+ const findTeam=name=>data.teams.find(team=>normalizeName(team.name)===normalizeName(name));
+ const king=findTeam("KING EMYU"),kibo=findTeam("TIM KIBO");
+ if(!king||!kibo){status("Tim KING EMYU atau TIM KIBO tidak ditemukan di data TIM.","err");return;}
+ if(!confirm("Atur hari libur: KING EMYU libur Hari 7 dan TIM KIBO libur Hari 8? Seluruh 4 pertandingan tiap ronde ikut berpindah; Hari 1–6 dan 9 tetap."))return;
  if(button)button.disabled=true;
  try{
-  // Drain any pending autosave before applying the day reassignment.
   clearTimeout(autoSaveTimer);
   await autoSaveQueue;
-  data.schedule=data.schedule.map((match,index)=>{
-   const day=normalizeScheduleDay(match,index);
-   return {...match,day:day===7?8:day===8?7:day};
-  });
+  const getDay=(match,index)=>normalizeScheduleDay(match,index);
+  const byeForDay=day=>{
+   const playing=new Set();
+   data.schedule.forEach((match,index)=>{if(getDay(match,index)===day){playing.add(String(match.teamA||""));playing.add(String(match.teamB||""));}});
+   return (data.scheduleParticipants||data.teams.map(team=>team.code)).find(code=>!playing.has(String(code)))||"";
+  };
+  const moveByeToDay=(teamCode,targetDay)=>{
+   let sourceDay=0;
+   for(let day=1;day<=9;day++)if(String(byeForDay(day))===String(teamCode)){sourceDay=day;break;}
+   if(!sourceDay)return false;
+   if(sourceDay===targetDay)return true;
+   const source=data.schedule.filter((match,index)=>getDay(match,index)===sourceDay);
+   const target=data.schedule.filter((match,index)=>getDay(match,index)===targetDay);
+   if(source.length!==4||target.length!==4)return false;
+   source.forEach(match=>match.day=targetDay);
+   target.forEach(match=>match.day=sourceDay);
+   return true;
+  };
+  if(!moveByeToDay(king.code,7))throw new Error("Tidak bisa memindahkan ronde KING EMYU ke Hari 7.");
+  if(!moveByeToDay(kibo.code,8))throw new Error("Tidak bisa memindahkan ronde TIM KIBO ke Hari 8.");
+  data.schedule.sort((a,b)=>Number(a.day)-Number(b.day));
+  for(let day=1;day<=9;day++){
+   const matches=data.schedule.filter(match=>Number(match.day)===day);
+   matches.forEach((match,index)=>{
+    const number=(day-1)*4+index+1;
+    const current=String(match.group||"");
+    match.group=/^G\s*\d+/i.test(current)?current.replace(/^G\s*\d+/i,"G"+number):"G"+number+" · GROUP A · BO3";
+   });
+  }
   render();
   await saveContent();
-  status("Berhasil: seluruh match Hari 7 dan Hari 8 sudah ditukar dan tersimpan ke Supabase. Hari lainnya tetap.","ok");
+  const day7Bye=byeForDay(7),day8Bye=byeForDay(8);
+  status("Tersimpan: KING EMYU libur Hari 7 · TIM KIBO libur Hari 8. Empat pertandingan per hari ikut disesuaikan.","ok");
  }catch(error){
-  status("Gagal menyimpan pertukaran Hari 7 dan Hari 8: "+error.message,"err");
+  status("Gagal menyimpan pengaturan hari libur: "+error.message,"err");
  }finally{if(button)button.disabled=false;}
 }
 $("swapDays78").addEventListener("click",swapScheduleDays78);
