@@ -12255,6 +12255,26 @@ footer .legal-co{margin-top:14px}
 }
 </style>
 
+
+<style id="sponsor-responsive-two-mobile-three-large">
+/* Sponsor layout only: phones use 2 columns; tablet, laptop and desktop stay at 3. */
+[data-view="sponsors"] .sponsor-grid{
+  grid-template-columns:repeat(3,minmax(0,1fr)) !important;
+  justify-content:stretch !important;
+  align-items:stretch !important;
+}
+@media (max-width:700px){
+  [data-view="sponsors"] .sponsor-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+    gap:12px !important;
+  }
+  [data-view="sponsors"] .sponsor-card{width:100% !important;min-width:0 !important}
+  [data-view="sponsors"] .sponsor-card-body{padding:12px 10px 14px !important}
+  [data-view="sponsors"] .sponsor-card h2{font-size:clamp(11px,2.8vw,16px) !important}
+  [data-view="sponsors"] .sponsor-card p{font-size:clamp(9px,2.2vw,12px) !important;line-height:1.45 !important}
+}
+</style>
+
 </body>
 
 <style id="sponsor-eyebrow-visible-fix">
