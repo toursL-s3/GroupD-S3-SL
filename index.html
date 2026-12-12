@@ -5676,7 +5676,7 @@ footer .foot > div:nth-child(2) ul a{
 }
 @media(prefers-reduced-motion:reduce){.view[data-view="home"] .home-player-runner-track{animation:none}}
 </style>
-</head>
+\n</head>
 <body>
 <!-- ============ NAV ============ -->
 <nav class="nav" id="nav">
@@ -11087,12 +11087,27 @@ footer .legal-co{margin-top:14px}
     if(currencyNode) currencyNode.textContent=currency;
     prizeLink.setAttribute("aria-label","GROUP D Tournament: "+display+" first place prize");
     if(labelNode) labelNode.textContent=prizes.firstLabel || "1ST PLACE PRIZE";
+
+    /* CUP hero follows the exact same Juara 1 value and currency as Prize Pool. */
+    var cupCash=document.querySelector("#cup .ha-cash");
+    if(cupCash){
+      var cupCurrency=cupCash.querySelector(".cur");
+      var cupAmount=cupCash.querySelector("[data-count]");
+      if(cupCurrency) cupCurrency.textContent=currency;
+      if(cupAmount){
+        cupAmount.textContent=numberText;
+        cupAmount.setAttribute("data-count",String(prizes.first));
+      }
+      var cupHero=document.querySelector("#cup .ha-prize");
+      if(cupHero) cupHero.setAttribute("aria-label","First place prize: "+numberText+" "+currency);
+    }
+
     var doorPrize=document.querySelector(".door.d-cup2 .dc-prize b");
     if(doorPrize) doorPrize.textContent=display;
     var meta=document.querySelector('meta[name="description"]');
     if(meta){
       var desc=meta.getAttribute("content")||"";
-      desc=desc.replace(/LKR\\s*[\\d,]+\\s+first place prize/i,display+" first place prize");
+      desc=desc.replace(/LKR\s*[\d,]+\s+first place prize/i,display+" first place prize");
       meta.setAttribute("content",desc);
     }
   }
@@ -11103,6 +11118,9 @@ footer .legal-co{margin-top:14px}
   window.addEventListener("groupd-prizes-updated",function(event){
     if(event && event.detail) syncFirstPrize(event.detail);
   });
+  if(window.__GROUPD_LAST_CONTENT && window.__GROUPD_LAST_CONTENT.prizes){
+    syncFirstPrize(window.__GROUPD_LAST_CONTENT.prizes);
+  }
 })();
 </script>
 
@@ -12333,6 +12351,170 @@ footer .legal-co{margin-top:14px}
   [data-view="sponsors"] .sponsor-card p{font-size:clamp(9px,2.2vw,12px) !important;line-height:1.45 !important}
 }
 </style>
+
+
+<style id="groupd-cup-all-pages-sync-style">
+/* CUP page: live overview uses the same shared GROUP D data as the other pages. */
+.view[data-view="cup"] .cup-live-overview{position:relative;z-index:1;padding:68px 0 76px;background:linear-gradient(160deg,#0b4a31 0%,#0b2d21 55%,#071d16 100%);color:#f4ebd9}
+.view[data-view="cup"] .cup-live-overview .cup-h{margin:0 0 12px}
+.view[data-view="cup"] .cup-live-lead{color:rgba(244,235,217,.72);margin:0 0 28px;max-width:720px}
+.view[data-view="cup"] .cup-live-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.view[data-view="cup"] .cup-live-card{min-width:0;padding:20px;border:1px solid rgba(244,235,217,.22);background:linear-gradient(145deg,rgba(255,255,255,.09),rgba(255,255,255,.025));box-shadow:0 14px 34px rgba(0,0,0,.16)}
+.view[data-view="cup"] .cup-live-card h3{font:700 17px var(--display);letter-spacing:.08em;text-transform:uppercase;margin:0 0 14px;color:#f4ebd9}
+.view[data-view="cup"] .cup-live-card p{color:rgba(244,235,217,.72);font-size:13px;margin:0 0 10px}
+.view[data-view="cup"] .cup-live-list{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.view[data-view="cup"] .cup-live-list li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid rgba(244,235,217,.12);font-size:13px}
+.view[data-view="cup"] .cup-live-list li:last-child{border-bottom:0}
+.view[data-view="cup"] .cup-live-list b{color:#f5bd38;text-align:right}
+.view[data-view="cup"] .cup-live-team{display:flex;align-items:center;gap:9px;min-width:0}
+.view[data-view="cup"] .cup-live-team img{width:26px;height:26px;object-fit:contain;flex:0 0 26px}
+.view[data-view="cup"] .cup-live-photos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.view[data-view="cup"] .cup-live-photos figure{margin:0;min-width:0}
+.view[data-view="cup"] .cup-live-photos img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border:1px solid rgba(244,235,217,.22);background:#10291f}
+.view[data-view="cup"] .cup-live-photos figcaption{font-size:10px;line-height:1.3;color:rgba(244,235,217,.78);padding-top:5px;overflow-wrap:anywhere}
+.view[data-view="cup"] .cup-live-empty{font-size:13px;color:rgba(244,235,217,.62);padding:10px 0}
+.view[data-view="cup"] .cup-live-links{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.view[data-view="cup"] .cup-live-links a{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#f5bd38;border:1px solid rgba(245,189,56,.4);padding:8px 10px;text-decoration:none}
+.view[data-view="cup"] .cup-live-prizes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.view[data-view="cup"] .cup-live-prizes article{padding:13px 8px;text-align:center;background:rgba(255,255,255,.06);border:1px solid rgba(245,189,56,.24)}
+.view[data-view="cup"] .cup-live-prizes small{display:block;color:rgba(244,235,217,.7);font-size:10px;letter-spacing:.12em}
+.view[data-view="cup"] .cup-live-prizes b{display:block;color:#f5bd38;font:700 clamp(15px,2vw,22px) var(--display);margin-top:6px;overflow-wrap:anywhere}
+.view[data-view="cup"] .cup-live-rules{display:grid;gap:8px}
+.view[data-view="cup"] .cup-live-rules article{padding:10px 12px;border-left:2px solid #f5bd38;background:rgba(255,255,255,.05)}
+.view[data-view="cup"] .cup-live-rules b{font-size:11px;letter-spacing:.08em;color:#f5bd38}
+.view[data-view="cup"] .cup-live-rules p{margin:5px 0 0;font-size:13px;color:rgba(244,235,217,.78)}
+.view[data-view="cup"] .cup-live-schedule{display:grid;gap:8px}
+.view[data-view="cup"] .cup-live-match{display:grid;grid-template-columns:70px minmax(0,1fr) auto;align-items:center;gap:10px;padding:10px;border:1px solid rgba(244,235,217,.13);background:rgba(255,255,255,.045);font-size:12px}
+.view[data-view="cup"] .cup-live-match small{color:#f5bd38;letter-spacing:.08em}
+.view[data-view="cup"] .cup-live-match strong{font-size:12px;text-align:center;overflow-wrap:anywhere}
+.view[data-view="cup"] .cup-live-status{font-size:10px;color:rgba(244,235,217,.7);text-align:right}
+@media(max-width:700px){.view[data-view="cup"] .cup-live-grid{grid-template-columns:1fr}.view[data-view="cup"] .cup-live-photos{grid-template-columns:repeat(3,minmax(0,1fr))}.view[data-view="cup"] .cup-live-match{grid-template-columns:54px minmax(0,1fr) auto;gap:6px;padding:8px}.view[data-view="cup"] .cup-live-prizes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<script id="groupd-cup-all-pages-live-sync">
+(function(){
+  "use strict";
+  var root=document.querySelector('.view[data-view="cup"]');
+  if(!root)return;
+  function esc(v){return String(v==null?"":v).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+  function money(currency,value){
+    var n=Number(value); if(!Number.isFinite(n))return "TBA";
+    return esc(currency||"LKR")+" "+n.toLocaleString("en-US");
+  }
+  function teamFor(code,teams){
+    var key=String(code||"").trim().toUpperCase();
+    return teams.find(function(t){return t&&(String(t.code||"").toUpperCase()===key||String(t.name||"").toUpperCase()===key);})||null;
+  }
+  function teamName(code,teams){var t=teamFor(code,teams);return t?(t.name||t.code):String(code||"TBD");}
+  function teamLogo(t){
+    if(!t)return "";
+    try{if(typeof window.teamLogoSrc==="function")return window.teamLogoSrc(t)||"";}catch(e){}
+    return t.logo||t.logoUrl||t.image||"";
+  }
+  function dayOf(m,index){
+    var n=Number(m&&m.day); if(Number.isFinite(n)&&n>=1&&n<=9)return Math.floor(n);
+    var raw=String(m&&(m.day||m.group||m.label)||"");
+    var d=raw.match(/HARI\s*0*(\d+)/i); if(d)return Number(d[1]);
+    var g=raw.match(/\bG\s*0*(\d+)\b/i); if(g)return Math.ceil(Number(g[1])/4);
+    return Math.floor(index/4)+1;
+  }
+  function standings(content){
+    var teams=Array.isArray(content.teams)?content.teams:[];
+    var matches=Array.isArray(content.schedule)?content.schedule:[];
+    var rows={};
+    teams.forEach(function(t){if(!t||!t.code)return;rows[String(t.code).toUpperCase()]={code:String(t.code),name:t.name||t.code,played:0,won:0,lost:0,mw:0,ml:0,sel:0,points:0};});
+    matches.forEach(function(m){
+      if(String(m.status||"").toUpperCase()!=="COMPLETED")return;
+      var a=rows[String(m.teamA||"").toUpperCase()],b=rows[String(m.teamB||"").toUpperCase()];
+      var sa=Number(m.scoreA),sb=Number(m.scoreB);
+      if(!a||!b||!Number.isInteger(sa)||!Number.isInteger(sb)||sa===sb||Math.max(sa,sb)!==2||Math.min(sa,sb)<0)return;
+      a.played++;b.played++;a.mw+=sa;a.ml+=sb;b.mw+=sb;b.ml+=sa;
+      if(sa>sb){a.won++;b.lost++;a.points+=3;}else{b.won++;a.lost++;b.points+=3;}
+      a.sel=a.mw-a.ml;b.sel=b.mw-b.ml;
+    });
+    return Object.keys(rows).map(function(k){return rows[k];}).sort(function(a,b){return b.points-a.points||b.sel-a.sel||b.won-a.won;});
+  }
+  function addOverview(){
+    var el=document.getElementById("cupLiveOverview");
+    if(el)return el;
+    el=document.createElement("section");el.id="cupLiveOverview";el.className="cup-live-overview";
+    el.innerHTML='<div class="wrap"><h2 class="cup-h">GROUP D SL3 · <em>LIVE TOURNAMENT</em></h2><p class="cup-live-lead">Data di halaman CUP mengikuti data yang sama dengan halaman TIM, JADWAL, KLASEMEN, PLAYOFF, PRIZE POOL, PERATURAN, SPONSOR, dan ALBUM PEMAIN.</p><div class="cup-live-grid">'+
+      '<article class="cup-live-card"><h3>Prize Pool</h3><div id="cupLivePrizes" class="cup-live-prizes"></div><div class="cup-live-links"><a href="/prize-pool">Buka Prize Pool</a><a href="/top-mvp">Top MVP</a><a href="/top-savage">Top Savage</a></div></article>'+
+      '<article class="cup-live-card"><h3>Tim Peserta</h3><p id="cupLiveTeamCount">Memuat data tim...</p><ul id="cupLiveTeams" class="cup-live-list"></ul><div class="cup-live-links"><a href="/teams">Buka Halaman Tim</a></div></article>'+
+      '<article class="cup-live-card"><h3>Jadwal Pertandingan</h3><p id="cupLiveScheduleSummary">Memuat jadwal...</p><div id="cupLiveSchedule" class="cup-live-schedule"></div><div class="cup-live-links"><a href="/jadwal">Buka Jadwal Lengkap</a></div></article>'+
+      '<article class="cup-live-card"><h3>Klasemen · Top 6</h3><p>Urutan dihitung dari hasil BO3 yang berstatus COMPLETED, memakai aturan poin dan SEL yang sama dengan halaman Klasemen.</p><ul id="cupLiveStandings" class="cup-live-list"></ul><div class="cup-live-links"><a href="/klasemen">Buka Klasemen</a><a href="/playoff">Buka Playoff</a></div></article>'+
+      '<article class="cup-live-card"><h3>Album Pemain</h3><p id="cupLiveAlbumCount">Memuat album pemain...</p><div id="cupLiveAlbum" class="cup-live-photos"></div><div class="cup-live-links"><a href="/album-pemain">Buka Album Pemain</a></div></article>'+
+      '<article class="cup-live-card"><h3>Sponsor</h3><p id="cupLiveSponsorCount">Memuat data sponsor...</p><div id="cupLiveSponsors" class="cup-live-photos"></div><div class="cup-live-links"><a href="/sponsors">Buka Halaman Sponsor</a></div></article>'+
+      '<article class="cup-live-card"><h3>Playoff</h3><p id="cupLivePlayoffSummary">Memuat data playoff...</p><ul id="cupLivePlayoff" class="cup-live-list"></ul><div class="cup-live-links"><a href="/playoff">Lihat Bracket Playoff</a></div></article>'+
+      '<article class="cup-live-card"><h3>Peraturan</h3><div id="cupLiveRules" class="cup-live-rules"><div class="cup-live-empty">Mengambil peraturan dari halaman Peraturan...</div></div><div class="cup-live-links"><a href="/peraturan">Buka Peraturan</a></div></article>'+
+      '</div></div>';
+    var last=root.querySelector(".cup-last");
+    if(last&&last.parentNode)last.parentNode.insertBefore(el,last);else root.appendChild(el);
+    return el;
+  }
+  function syncPrizes(content){
+    var p=content.prizes||{},currency=p.currency||"LKR";
+    var vals=[p.first,p.second,p.third];
+    var display=vals.map(function(v){return money(currency,v);});
+    var hero=root.querySelector("#cup .ha-cash");
+    if(hero){var cur=hero.querySelector(".cur"),amount=hero.querySelector("[data-count]");if(cur)cur.textContent=currency;if(amount){amount.textContent=Number(p.first||0).toLocaleString("en-US");amount.setAttribute("data-count",String(Number(p.first)||0));}}
+    var aria=root.querySelector("#cup .ha-prize");if(aria)aria.setAttribute("aria-label","Hadiah Juara 1: "+display[0]);
+    var band=root.querySelectorAll(".goldband .k-track span");band.forEach(function(node){node.textContent=display[0]+" HADIAH JUARA 1 · GROUP D SL3";});
+    var podium=root.querySelectorAll("#cup-prizes .podium li");
+    vals.forEach(function(v,i){if(!podium[i])return;var b=podium[i].querySelector("b");if(b)b.textContent=money(currency,v);});
+    var note=root.querySelector("#cup-prizes .prz-note");if(note)note.textContent="Pembagian hadiah mengikuti pengaturan Prize Pool GROUP D SL3.";
+    var finalTitle=root.querySelector(".cup-last .cup-h");if(finalTitle)finalTitle.textContent="BERTANDING UNTUK "+display[0];
+    var reg=root.querySelector("#reg-bar .rb-prize b");if(reg)reg.textContent=display[0];
+    var live=document.getElementById("cupLivePrizes");if(live){
+      var labels=["JUARA 1","JUARA 2","JUARA 3","TOP SAVAGE","TOP MVP"],values=[p.first,p.second,p.third,p.savage,p.mvp];
+      live.innerHTML=labels.map(function(label,i){return '<article><small>'+label+'</small><b>'+money(currency,values[i])+'</b></article>';}).join("");
+    }
+  }
+  function syncRules(){
+    var dest=document.getElementById("cupLiveRules"),source=document.querySelector('.view[data-view="peraturan"] .tournament-rules');
+    if(!dest)return;
+    if(!source){dest.innerHTML='<div class="cup-live-empty">Peraturan belum tersedia.</div>';return;}
+    var articles=[].slice.call(source.querySelectorAll("article"));
+    dest.innerHTML=articles.length?articles.map(function(a){var b=a.querySelector("b"),p=a.querySelector("p");return '<article><b>'+esc(b?b.textContent:"PERATURAN")+'</b><p>'+esc(p?p.textContent:a.textContent)+'</p></article>';}).join(""):'<div class="cup-live-empty">Peraturan belum tersedia.</div>';
+  }
+  function sync(content){
+    if(!content)return;
+    addOverview();syncPrizes(content);syncRules();
+    var teams=Array.isArray(content.teams)?content.teams.filter(Boolean):[];
+    var teamList=document.getElementById("cupLiveTeams"),teamCount=document.getElementById("cupLiveTeamCount");
+    if(teamCount)teamCount.textContent=teams.length+" tim terdaftar · mengikuti data halaman TIM.";
+    if(teamList)teamList.innerHTML=teams.length?teams.map(function(t){var logo=teamLogo(t);return '<li><span class="cup-live-team">'+(logo?'<img src="'+esc(logo)+'" alt="">':'')+'<span>'+esc(t.name||t.code||"TIM")+'</span></span><b>'+esc(t.code||"")+'</b></li>';}).join(""):'<li class="cup-live-empty">Belum ada data tim.</li>';
+
+    var schedule=Array.isArray(content.schedule)?content.schedule:[],scheduleEl=document.getElementById("cupLiveSchedule"),scheduleSummary=document.getElementById("cupLiveScheduleSummary");
+    var days={};schedule.forEach(function(m,i){var d=dayOf(m,i);(days[d]=days[d]||[]).push(m);});
+    var dayCount=Object.keys(days).length,completed=schedule.filter(function(m){return String(m.status||"").toUpperCase()==="COMPLETED";}).length;
+    if(scheduleSummary)scheduleSummary.textContent=schedule.length+" pertandingan · "+dayCount+" hari pertandingan · "+completed+" selesai.";
+    var upcoming=schedule.map(function(m,i){return {m:m,i:i};}).filter(function(x){return String(x.m.status||"").toUpperCase()!=="COMPLETED";}).slice(0,5);
+    if(scheduleEl)scheduleEl.innerHTML=upcoming.length?upcoming.map(function(x){var m=x.m;var date=m.date?String(m.date).split("T")[0]:"";return '<div class="cup-live-match"><small>HARI '+dayOf(m,x.i)+'</small><strong>'+esc(teamName(m.teamA,teams))+' VS '+esc(teamName(m.teamB,teams))+'</strong><span class="cup-live-status">'+esc(m.time||date||m.status||"MENUNGGU")+'</span></div>';}).join(""):'<div class="cup-live-empty">Tidak ada pertandingan mendatang. Semua hasil mengikuti halaman Jadwal.</div>';
+
+    var rows=standings(content),standEl=document.getElementById("cupLiveStandings");
+    if(standEl)standEl.innerHTML=rows.length?rows.slice(0,6).map(function(r,i){return '<li><span>'+String(i+1)+'. '+esc(teamName(r.code,teams))+'</span><b>'+r.points+' PTS · SEL '+(r.sel>0?"+":"")+r.sel+'</b></li>';}).join(""):'<li class="cup-live-empty">Klasemen akan tampil setelah hasil pertandingan dimasukkan.</li>';
+
+    var album=Array.isArray(content.playersGallery)?content.playersGallery.filter(function(x){return x&&(x.image||x.photo);}):[];
+    var albumCount=document.getElementById("cupLiveAlbumCount"),albumGrid=document.getElementById("cupLiveAlbum");
+    if(albumCount)albumCount.textContent=album.length+" foto pemain tersimpan · sumber yang sama dengan Album Pemain.";
+    if(albumGrid)albumGrid.innerHTML=album.slice(0,8).map(function(x){var src=x.image||x.photo;return '<figure><img src="'+esc(src)+'" alt="'+esc(x.name||x.ign||"Pemain")+'" loading="lazy"><figcaption>'+esc(x.name||x.ign||"PEMAIN")+'</figcaption></figure>';}).join("")||'<div class="cup-live-empty">Belum ada foto di Album Pemain.</div>';
+
+    var sponsors=Array.isArray(content.sponsorsGallery)?content.sponsorsGallery.filter(function(x){return x&&x.image;}):[];
+    var sponsorCount=document.getElementById("cupLiveSponsorCount"),sponsorGrid=document.getElementById("cupLiveSponsors");
+    if(sponsorCount)sponsorCount.textContent=sponsors.length+" sponsor terdaftar · sumber yang sama dengan halaman Sponsor.";
+    if(sponsorGrid)sponsorGrid.innerHTML=sponsors.slice(0,8).map(function(x){return '<figure><img src="'+esc(x.image)+'" alt="'+esc(x.name||"Sponsor")+'" loading="lazy"><figcaption>'+esc(x.name||"SPONSOR")+'</figcaption></figure>';}).join("")||'<div class="cup-live-empty">Belum ada sponsor yang ditambahkan.</div>';
+
+    var playoff=Array.isArray(content.playoff)?content.playoff:[],playEl=document.getElementById("cupLivePlayoff"),playSummary=document.getElementById("cupLivePlayoffSummary");
+    var playoffDone=playoff.filter(function(m){return String(m.status||"").toUpperCase()==="COMPLETED";}).length;
+    if(playSummary)playSummary.textContent=rows.length?"6 tim teratas dari Klasemen menjadi peserta playoff. "+playoffDone+" dari "+playoff.length+" pertandingan playoff selesai.":"Data playoff mengikuti hasil Klasemen dan pengaturan Playoff.";
+    if(playEl)playEl.innerHTML=playoff.length?playoff.slice(0,7).map(function(m,i){return '<li><span>'+esc(m.round||m.label||("MATCH "+(i+1)))+'</span><b>'+esc(teamName(m.teamA,teams))+' '+esc(m.scoreA==null?"—":m.scoreA)+' : '+esc(m.scoreB==null?"—":m.scoreB)+' '+esc(teamName(m.teamB,teams))+'</b></li>';}).join(""):'<li class="cup-live-empty">Pertandingan playoff belum dimasukkan.</li>';
+  }
+  document.addEventListener("groupd-supabase-content-loaded",function(e){sync(e&&e.detail);});
+  window.addEventListener("groupd-prizes-updated",function(){if(window.__GROUPD_LAST_CONTENT)sync(window.__GROUPD_LAST_CONTENT);});
+  if(window.__GROUPD_LAST_CONTENT)sync(window.__GROUPD_LAST_CONTENT);
+  else if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){if(window.__GROUPD_LAST_CONTENT)sync(window.__GROUPD_LAST_CONTENT);},{once:true});
+})();
+</script>
 
 </body>
 
