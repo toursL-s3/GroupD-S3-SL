@@ -10450,11 +10450,9 @@ footer .legal-co{margin-top:14px}
 
       refreshTeamData(content);
 
-      // Enforce the approved 9-team round-robin change on the website render:
-      // KING EMYU must be the bye team on Day 8. Swap complete rounds so no
-      // pairing is lost or duplicated. This also protects the website if an
-      // older schedule is still stored in Supabase.
-      (function enforceKingEmyuDay8Bye(){
+      // Enforce requested bye teams: KING EMYU off on Day 7 and TIM KIBO off on Day 8.
+      // Move complete rounds so all four matches and the bye team travel together.
+      (function enforceRequestedByeDays(){
         if (!Array.isArray(content.schedule) || content.schedule.length !== 36 ||
             !Array.isArray(content.teams) || content.teams.length < 9) return;
 
@@ -10462,11 +10460,6 @@ footer .legal-co{margin-top:14px}
           return String(value || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "")
             .toUpperCase().replace(/[^A-Z0-9]+/g, " ").trim();
         }
-        var king = content.teams.find(function(team){
-          return normName(team.name) === "KING EMYU";
-        });
-        if (!king || !king.code) return;
-
         function getDay(match){
           var day = Number(match.day);
           if (Number.isFinite(day) && day >= 1 && day <= 9) return Math.floor(day);
@@ -10474,6 +10467,10 @@ footer .legal-co{margin-top:14px}
           return matchNo ? Math.ceil(Number(matchNo[1]) / 4) : 0;
         }
         var codes = content.teams.slice(0, 9).map(function(team){ return String(team.code); });
+        function findTeam(name){
+          var team = content.teams.find(function(item){ return normName(item.name) === normName(name); });
+          return team && team.code ? String(team.code) : "";
+        }
         function byeForDay(day){
           var playing = new Set();
           content.schedule.forEach(function(match){
@@ -10484,21 +10481,28 @@ footer .legal-co{margin-top:14px}
           });
           return codes.find(function(code){ return !playing.has(code); }) || "";
         }
-
-        var kingByeDay = 0;
-        for (var day = 1; day <= 9; day++) {
-          if (byeForDay(day) === String(king.code)) { kingByeDay = day; break; }
+        function moveByeToDay(teamCode, targetDay){
+          if (!teamCode) return false;
+          var sourceDay = 0;
+          for (var day = 1; day <= 9; day++) {
+            if (byeForDay(day) === teamCode) { sourceDay = day; break; }
+          }
+          if (!sourceDay || sourceDay === targetDay) return true;
+          var sourceRound = content.schedule.filter(function(match){ return getDay(match) === sourceDay; });
+          var targetRound = content.schedule.filter(function(match){ return getDay(match) === targetDay; });
+          if (sourceRound.length !== 4 || targetRound.length !== 4) return false;
+          sourceRound.forEach(function(match){ match.day = targetDay; });
+          targetRound.forEach(function(match){ match.day = sourceDay; });
+          return true;
         }
-        if (!kingByeDay || kingByeDay === 8) return;
 
-        var round8 = content.schedule.filter(function(match){ return getDay(match) === 8; });
-        var kingRound = content.schedule.filter(function(match){ return getDay(match) === kingByeDay; });
-        if (round8.length !== 4 || kingRound.length !== 4) return;
+        var kingCode = findTeam("KING EMYU");
+        var kiboCode = findTeam("TIM KIBO");
+        if (!kingCode || !kiboCode) return;
+        if (!moveByeToDay(kingCode, 7)) return;
+        if (!moveByeToDay(kiboCode, 8)) return;
 
-        round8.forEach(function(match){ match.day = kingByeDay; });
-        kingRound.forEach(function(match){ match.day = 8; });
         content.schedule.sort(function(a,b){ return getDay(a) - getDay(b); });
-
         for (var d = 1; d <= 9; d++) {
           var matches = content.schedule.filter(function(match){ return getDay(match) === d; });
           matches.forEach(function(match,index){
