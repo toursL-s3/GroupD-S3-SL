@@ -5628,7 +5628,55 @@ footer .foot > div:nth-child(2) ul a{
 }
 </style>
 
-</head>
+
+<style id="home-player-photo-running-strip">
+/* BERANDA only: moving player photos use the same live Album Pemain records. */
+.view[data-view="home"] .home-player-runner{
+  position:relative;z-index:4;overflow:hidden;padding:22px 0 26px;
+  background:linear-gradient(180deg,#F8F5ED 0%,#E9EFE8 100%);
+  border-bottom:1px solid rgba(23,100,63,.18);
+}
+.view[data-view="home"] .home-player-runner-head{
+  max-width:1180px;margin:0 auto 12px;padding:0 24px;
+  display:flex;align-items:center;justify-content:space-between;gap:14px;
+  font:700 12px "Chakra Petch",system-ui,sans-serif;letter-spacing:.18em;color:#17643F;
+}
+.view[data-view="home"] .home-player-runner-head a{font-size:11px;letter-spacing:.12em;color:#8F2632;white-space:nowrap}
+.view[data-view="home"] .home-player-runner-viewport{overflow:hidden;width:100%;}
+.view[data-view="home"] .home-player-runner-track{
+  display:flex;align-items:center;gap:14px;width:max-content;padding:5px 14px;
+  animation:homePlayerPhotoMove 48s linear infinite;will-change:transform;
+}
+.view[data-view="home"] .home-player-runner:hover .home-player-runner-track{animation-play-state:paused}
+.view[data-view="home"] .home-player-runner-item{
+  width:94px;flex:0 0 94px;display:flex;flex-direction:column;gap:6px;
+  color:#0B2D21;text-align:center;
+}
+.view[data-view="home"] .home-player-runner-item img{
+  width:94px;height:112px;object-fit:cover;object-position:50% 14%;
+  border:2px solid #fff;border-radius:5px;
+  box-shadow:0 0 0 1px rgba(23,100,63,.28),0 0 14px rgba(255,255,255,.95),0 5px 14px rgba(4,35,24,.18);
+  background:#0B2D21;
+}
+.view[data-view="home"] .home-player-runner-item strong{
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  font:700 11px "Chakra Petch",system-ui,sans-serif;letter-spacing:.04em;
+}
+.view[data-view="home"] .home-player-runner-item small{
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  font:600 9px "Manrope",system-ui,sans-serif;color:#68786D;
+}
+@keyframes homePlayerPhotoMove{to{transform:translateX(-50%)}}
+@media(max-width:600px){
+  .view[data-view="home"] .home-player-runner{padding:16px 0 20px}
+  .view[data-view="home"] .home-player-runner-head{padding:0 16px;font-size:10px;letter-spacing:.12em}
+  .view[data-view="home"] .home-player-runner-track{gap:10px;animation-duration:38s}
+  .view[data-view="home"] .home-player-runner-item{width:78px;flex-basis:78px}
+  .view[data-view="home"] .home-player-runner-item img{width:78px;height:94px}
+}
+@media(prefers-reduced-motion:reduce){.view[data-view="home"] .home-player-runner-track{animation:none}}
+</style>
+\n</head>
 <body>
 <!-- ============ NAV ============ -->
 <nav class="nav" id="nav">
@@ -5715,6 +5763,17 @@ footer .foot > div:nth-child(2) ul a{
     <div class="k-row rev"><div class="k-track"><span>Terima Kasih sudah Mensupport Tournament ini ko</span><span>Terima Kasih sudah Mensupport Tournament ini ko</span><span>Terima Kasih sudah Mensupport Tournament ini ko</span><span>Terima Kasih sudah Mensupport Tournament ini ko</span></div></div>
   </div>
 </div>
+
+<!-- ============ BERANDA: LIVE PLAYER PHOTO RUNNING STRIP ============ -->
+<section class="home-player-runner" id="homePlayerRunner" aria-label="Foto pemain GROUP D SL3">
+  <div class="home-player-runner-head">
+    <span>GROUP D SL3 · PLAYER SPOTLIGHT</span>
+    <a href="/album-pemain" data-page="albumplayers">LIHAT ALBUM PEMAIN →</a>
+  </div>
+  <div class="home-player-runner-viewport">
+    <div class="home-player-runner-track" id="homePlayerRunnerTrack"></div>
+  </div>
+</section>
 
 
 <!-- ============ MOCKUP: THREE DOORS ============ -->
@@ -14385,4 +14444,48 @@ footer .brand{color:#FFF9EC!important}
 }
 </style>
 
-</html>
+
+<script id="home-player-photo-running-sync">
+(function(){
+  var track=document.getElementById("homePlayerRunnerTrack");
+  if(!track)return;
+  function esc(value){return String(value==null?"":value).replace(/[&<>"']/g,function(ch){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch];});}
+  function collectPlayers(content){
+    content=content||window.__GROUPD_LAST_CONTENT||{};
+    var gallery=Array.isArray(content.playersGallery)?content.playersGallery:[];
+    var players=gallery.map(function(item){
+      item=item||{};
+      return {photo:item.image||item.photo||"",name:item.name||item.ign||"PLAYER",team:item.teamName||item.team||"GROUP D",role:item.role||"PLAYER"};
+    }).filter(function(player){return !!player.photo;});
+    if(!players.length){
+      var teams=Array.isArray(window.TEAMS)?window.TEAMS:[];
+      teams.forEach(function(team){
+        if(!team||!/^participant-[ab][1-5]$/.test(String(team.id||"")))return;
+        [team.players,team.subs].forEach(function(list){
+          (Array.isArray(list)?list:[]).forEach(function(player){
+            if(!player||!player.photo)return;
+            players.push({photo:player.photo,name:player.ign||player.name||"PLAYER",team:team.name||team.tab||"GROUP D",role:player.role||"PLAYER"});
+          });
+        });
+      });
+    }
+    return players;
+  }
+  function render(event){
+    var players=collectPlayers(event&&event.detail);
+    if(!players.length){track.innerHTML="";return;}
+    var cards=players.map(function(player){
+      return '<a class="home-player-runner-item" href="/album-pemain" data-page="albumplayers" aria-label="'+esc(player.name)+' - buka Album Pemain">'+
+        '<img src="'+esc(player.photo)+'" alt="'+esc(player.name)+'" loading="lazy" decoding="async">'+
+        '<strong>'+esc(player.name)+'</strong><small>'+esc(player.team)+'</small></a>';
+    }).join("");
+    /* Duplicate once for a seamless continuous marquee. */
+    track.innerHTML=cards+cards;
+    track.style.animationDuration=Math.max(30,players.length*5)+"s";
+  }
+  render();
+  document.addEventListener("groupd-supabase-content-loaded",render);
+  window.addEventListener("team-data-updated",function(){render();});
+})();
+</script>
+\n</html>
