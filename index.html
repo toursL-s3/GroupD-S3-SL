@@ -12450,14 +12450,20 @@ footer .legal-co{margin-top:14px}
 
 
 <style id="prizepool-team-logo-larger-only">
-/* Hanya memperbesar gambar logo pada kotak TOP SAVAGE dan TOP MVP. */
+/* Hanya memperbesar tampilan logo TOP SAVAGE dan TOP MVP; elemen lain tetap. */
+.view[data-view="prizepool"] .prize-special-icon.has-team-logo{
+  overflow:hidden !important;
+}
 .view[data-view="prizepool"] .prize-special-icon.has-team-logo img{
-  width:140% !important;
-  height:140% !important;
+  display:block !important;
+  width:100% !important;
+  height:100% !important;
   max-width:none !important;
   max-height:none !important;
   object-fit:contain !important;
   object-position:center !important;
+  transform:scale(1.75) !important;
+  transform-origin:center !important;
 }
 </style>
 </body>
