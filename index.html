@@ -12480,6 +12480,53 @@ footer .legal-co{margin-top:14px}
   transform-origin:center !important;
 }
 </style>
+
+<style id="groupd-playoff-mobile-full-width-background-final">
+/* MOBILE ONLY: extend the trophy artwork across the entire horizontally scrolling bracket,
+   from the first bracket column through the Grand Final column. */
+@media(max-width:760px){
+  .view[data-view="playoff"] .gdpo-bracket-scroll{
+    background:#FFF8EA!important;
+    overflow-x:auto!important;
+    overflow-y:hidden!important;
+  }
+  .view[data-view="playoff"] .gdpo-bracket-scroll::before{
+    display:none!important;
+    content:none!important;
+  }
+  .view[data-view="playoff"] .gdpo-bracket-canvas{
+    position:relative!important;
+    isolation:isolate!important;
+    min-height:650px!important;
+  }
+  .view[data-view="playoff"] .gdpo-bracket-canvas::before{
+    content:""!important;
+    position:absolute!important;
+    inset:0!important;
+    z-index:0!important;
+    display:block!important;
+    pointer-events:none!important;
+    background:
+      radial-gradient(ellipse at 12% 12%,rgba(255,255,255,.98),transparent 38%),
+      radial-gradient(ellipse at 82% 22%,rgba(106,164,255,.22),transparent 42%),
+      radial-gradient(ellipse at 50% 100%,rgba(255,255,255,.82),transparent 58%),
+      linear-gradient(135deg,rgba(255,255,255,.88),rgba(218,234,255,.66) 48%,rgba(244,249,255,.9)),
+      url("https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhyJRcxnTp23yhw_uKJ94JUkVyUs6sbmtZjMX0ctoTTMH_0R6fhiKtPgOWBeJEU-UiooeMlNCkILpCk8AJfFu8KaD0dbiAosgWOukj2y6QvzJz98I1ndAbi4khLzzfAZiSSJuzWMitKXlUY01NlQVWaCn3sB3iJ5zFJE5cA5bMqItaz77M7UHoKbJYDNAs/s1600/image.png")!important;
+    background-repeat:no-repeat!important;
+    background-position:center,center,center,center,center center!important;
+    background-size:cover,cover,cover,cover,100% 100%!important;
+    opacity:1!important;
+  }
+  .view[data-view="playoff"] .gdpo-bracket-canvas > *{
+    position:relative;
+    z-index:2;
+  }
+  .view[data-view="playoff"] .gdpo-bracket-wires{
+    z-index:1!important;
+  }
+}
+</style>
+
 </body>
 
 <style id="sponsor-eyebrow-visible-fix">
