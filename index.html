@@ -5210,7 +5210,7 @@ footer .foot > div:nth-child(2) ul a{
 }
 
 /* FIX MOBILE PLAYOFF BACKGROUND ONLY:
-   Fit the full ice artwork inside the bracket panel instead of cropping its sides/top. */
+   Show the complete original trophy artwork from top to bottom of the bracket panel. */
 @media(max-width:760px){
   .view[data-view="playoff"] .gdpo-bracket-scroll{
     background-color:#FFF8EA!important;
@@ -5218,7 +5218,7 @@ footer .foot > div:nth-child(2) ul a{
   }
   .view[data-view="playoff"] .gdpo-bracket-scroll::before{
     background-position:center,center,center,center,center center!important;
-    background-size:cover,cover,cover,cover,100% 100%!important;
+    background-size:cover,cover,cover,cover,auto 100%!important;
     background-repeat:no-repeat!important;
   }
 }
