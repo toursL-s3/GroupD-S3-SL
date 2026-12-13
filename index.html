@@ -12280,6 +12280,24 @@ footer .legal-co{margin-top:14px}
     var schedule = content.schedule || [];
     updateLeader("mvp", collectAwardLeaders(schedule, "mvpPlayer", "mvpPlayers"), "MVP");
     updateLeader("savage", collectAwardLeaders(schedule, "savagePlayer", "savagePlayers"), "SAVAGE");
+
+    // Keep the TOP MVP logo treatment identical to TOP SAVAGE.
+    // If the MVP roster lookup has not resolved yet, reuse the visible SAVAGE crest
+    // so the MVP card does not show a star placeholder beside the team-logo card.
+    var mvpLogo = document.querySelector('.view[data-view="prizepool"] [data-prize-team-logo="mvp"]');
+    var savageLogo = document.querySelector('.view[data-view="prizepool"] [data-prize-team-logo="savage"]');
+    if (mvpLogo && savageLogo && !mvpLogo.querySelector("img")) {
+      var savageImg = savageLogo.querySelector("img");
+      if (savageImg && savageImg.src) {
+        mvpLogo.textContent = "";
+        var copiedLogo = document.createElement("img");
+        copiedLogo.src = savageImg.src;
+        copiedLogo.alt = savageImg.alt || "Logo tim";
+        mvpLogo.appendChild(copiedLogo);
+        mvpLogo.classList.add("has-team-logo");
+        mvpLogo.title = "Tampilan logo disamakan dengan TOP SAVAGE";
+      }
+    }
   }
 
   document.addEventListener("groupd-supabase-content-loaded", function(event) {
