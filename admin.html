@@ -927,6 +927,26 @@ function renderPlayoff(){
   const referee=field("WASIT","text",m.referee||"","referee");
   const bo=field("FORMAT","select",m.bo||def.bo,"bo",["BO3","BO5"]);
   const dayInput=field("HARI BRACKET","select",String(m.day||def.day),"day",["1","2","3","4"]);
+  // Pilihan tim dapat dikunci manual per kartu atau dikembalikan ke alur seed/winner/loser otomatis.
+  function addTeamOptions(select,current){
+   const auto=document.createElement("option");auto.value="";auto.textContent="AUTO · IKUTI BRACKET";select.append(auto);
+   data.teams.forEach(team=>{
+    const value=String(team.code||team.name||"");if(!value)return;
+    const option=document.createElement("option");option.value=value;
+    option.textContent=(team.name||value)+(team.code&&team.code!==team.name?" · "+team.code:"");
+    select.append(option);
+   });
+   if(current){
+    const found=Array.from(select.options).find(option=>option.value.toUpperCase()===String(current).toUpperCase());
+    if(found)select.value=found.value;
+   }else select.value="";
+  }
+  const teamASelect=field("TIM KIRI / PESERTA A","select",m.teamA||"","teamA",[]);
+  const teamBSelect=field("TIM KANAN / PESERTA B","select",m.teamB||"","teamB",[]);
+  addTeamOptions(teamASelect,m.teamA);addTeamOptions(teamBSelect,m.teamB);
+  const teamSettingHint=document.createElement("div");teamSettingHint.className="notice";
+  teamSettingHint.textContent="Pilih AUTO agar peserta mengikuti seed dan hasil bracket. Pilih nama tim untuk mengunci peserta kartu ini secara manual. Logo akan mengikuti menu TIM.";
+  fields.append(teamSettingHint);
   const scoreA=field("SKOR TIM KIRI","number",m.scoreA??"","scoreA");
   const scoreB=field("SKOR TIM KANAN","number",m.scoreB??"","scoreB");
   const statusSelect=field("STATUS","select",m.status||"UPCOMING","status",["UPCOMING","LIVE","COMPLETED"]);
@@ -944,8 +964,8 @@ function renderPlayoff(){
 
   function updatePreview(){
    const p=participants(def.id);
-   const codeA=(m.teamA&&m.teamA!=="TBD")?m.teamA:p[0];
-   const codeB=(m.teamB&&m.teamB!=="TBD")?m.teamB:p[1];
+   const codeA=teamASelect.value||p[0];
+   const codeB=teamBSelect.value||p[1];
    function paintSide(side,code,hint){
     const logo=teamLogo(code),name=code?teamName(code):"TBD";
     side.name.textContent=name;side.hint.textContent=hint;
@@ -964,7 +984,7 @@ function renderPlayoff(){
    scoreText.textContent=(scoreA.value||"—")+" - "+(scoreB.value||"—");
   }
   [labelInput,date,referee,bo,dayInput,scoreA,scoreB,statusSelect].forEach(el=>el.addEventListener("input",updatePreview));
-  [bo,dayInput,statusSelect].forEach(el=>el.addEventListener("change",updatePreview));
+  [bo,dayInput,statusSelect,teamASelect,teamBSelect].forEach(el=>el.addEventListener("change",updatePreview));
   updatePreview();
 
   const editLabel=document.createElement("div");editLabel.className="playoff-admin-edit-label";editLabel.textContent="EDIT DATA PERTANDINGAN";
@@ -973,6 +993,7 @@ function renderPlayoff(){
   save.addEventListener("click",()=>{
    const current=playoffRecord(def.id)||{};
    const updated={...current,round:def.id+" · "+def.name,label:labelInput.value.trim()||def.name,day:Number(dayInput.value)||def.day,
+    teamA:teamASelect.value||"",teamB:teamBSelect.value||"",
     date:date.value,time:date.value?date.value.slice(11,16):"",referee:referee.value.trim(),
     bo:bo.value,scoreA:scoreA.value===""?null:Number(scoreA.value),
     scoreB:scoreB.value===""?null:Number(scoreB.value),status:statusSelect.value,
