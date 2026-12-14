@@ -10191,13 +10191,22 @@ footer .legal-co{margin-top:14px}
       if(refereeText)metaParts.push("WASIT: "+refereeText);
       var metaText=metaParts.join(" · ");
       var matchBO=m&&m.bo ? String(m.bo).toUpperCase() : (m&&m.bestOf ? String(m.bestOf).toUpperCase() : bo);
+      var cardStyle=m&&m.cardStyle&&typeof m.cardStyle==="object"?m.cardStyle:{};
+      function safeCardColor(value,fallback){
+        var color=String(value||"").trim();
+        return /^#[0-9a-f]{6}$/i.test(color)?color:fallback;
+      }
+      var cardStyleAttr=' style="--gdpo-card-bg:'+safeCardColor(cardStyle.background,"#0B2D21")+
+        ';--gdpo-card-border:'+safeCardColor(cardStyle.border,"#C7A45E")+
+        ';--gdpo-card-text:'+safeCardColor(cardStyle.text,"#FFF8EA")+
+        ';--gdpo-card-radius:'+(Math.max(0,Math.min(24,Number(cardStyle.radius)||3)))+'px"';
       var scoreA=m?scoreValue(m,"scoreA"):"—";
       var scoreB=m?scoreValue(m,"scoreB"):"—";
       var scores=m ? '<div class="gdpo-scores"><b>'+esc(scoreA)+'</b><i>:</i><b>'+esc(scoreB)+'</b></div>' : '<div class="gdpo-scores"><b>—</b><i>:</i><b>—</b></div>';
       var winner=outcome(id);
       var baseTitle=String((m&&m.label)||title||"");
       var cleanTitle=baseTitle.indexOf(id+" · ")===0 ? baseTitle : id+" · "+baseTitle;
-      return '<article class="gdpo-match '+(winner?'is-complete':'')+'" data-match="'+esc(id)+'"><header><b>'+esc(cleanTitle)+' · '+esc(matchBO)+'</b><span>'+esc(status)+'</span></header>'+
+      return '<article class="gdpo-match '+(winner?'is-complete':'')+'" data-match="'+esc(id)+'"'+cardStyleAttr+'><header><b>'+esc(cleanTitle)+' · '+esc(matchBO)+'</b><span>'+esc(status)+'</span></header>'+
         (metaText?'<div class="gdpo-date">'+esc(metaText)+'</div>':'')+
         '<div class="gdpo-match-body">'+slot(a,hintA)+scores+slot(b,hintB)+'</div>'+
         (winner?'<div class="gdpo-winner">WINNER · '+esc(teamName(winner.winner))+'</div>':'')+
@@ -12509,6 +12518,28 @@ footer .legal-co{margin-top:14px}
 \n
 
 
+
+
+<style id="groupd-playoff-admin-card-style-sync">
+/* Warna dan sudut kartu playoff dikontrol per match dari panel admin. */
+.view[data-view="playoff"] .gdpo-match{
+  background:var(--gdpo-card-bg,#0B2D21)!important;
+  border-color:var(--gdpo-card-border,#C7A45E)!important;
+  border-radius:var(--gdpo-card-radius,3px)!important;
+  color:var(--gdpo-card-text,#FFF8EA)!important;
+}
+.view[data-view="playoff"] .gdpo-match header b,
+.view[data-view="playoff"] .gdpo-match .gdpo-team b,
+.view[data-view="playoff"] .gdpo-match .gdpo-scores,
+.view[data-view="playoff"] .gdpo-match .gdpo-winner{
+  color:var(--gdpo-card-text,#FFF8EA)!important;
+}
+.view[data-view="playoff"] .gdpo-match header,
+.view[data-view="playoff"] .gdpo-match .gdpo-date,
+.view[data-view="playoff"] .gdpo-match .gdpo-team small{
+  border-color:var(--gdpo-card-border,rgba(199,164,94,.3))!important;
+}
+</style>
 </body>
 
 <style id="sponsor-eyebrow-visible-fix">
