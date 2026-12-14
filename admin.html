@@ -123,7 +123,12 @@ input,textarea,select{width:100%;border:1px solid #d5def1;padding:11px 12px;back
  .admin-menu-dropdown{position:absolute;top:100%;right:0;width:100%;max-height:calc(100vh - 90px);overflow:auto}
 }
 </style>
-</head>
+<style id="playoff-award-inputs-style">
+#tab-playoff #playoffEditor .field.full > label{margin-top:8px;color:var(--blue)}
+#tab-playoff #playoffEditor input[id^="playoffMvpPlayer"],
+#tab-playoff #playoffEditor input[id^="playoffSavagePlayer"]{min-height:42px}
+</style>
+\n</head>
 <body>
 
 <div id="loginGate" style="position:fixed;inset:0;z-index:99999;background:linear-gradient(145deg,#0D1E8C,#050B36);display:grid;place-items:center;padding:20px">
@@ -294,12 +299,20 @@ input,textarea,select{width:100%;border:1px solid #d5def1;padding:11px 12px;back
       <div class="field"><label>Skor tim kiri</label><input id="playoffScoreA" type="number" min="0" max="99" placeholder="—"></div>
       <div class="field"><label>Skor tim kanan</label><input id="playoffScoreB" type="number" min="0" max="99" placeholder="—"></div>
       <div class="field"><label>Status</label><select id="playoffStatus"><option value="UPCOMING">UPCOMING</option><option value="LIVE">LIVE</option><option value="COMPLETED">COMPLETED</option></select></div>
+      <div class="field full"><label>DAFTAR PEMAIN MVP (MAKSIMAL 3)</label></div>
+      <div class="field"><label>MVP #1</label><input id="playoffMvpPlayer1" maxlength="60" placeholder="IGN pemain MVP 1"></div>
+      <div class="field"><label>MVP #2</label><input id="playoffMvpPlayer2" maxlength="60" placeholder="IGN pemain MVP 2 (opsional)"></div>
+      <div class="field"><label>MVP #3</label><input id="playoffMvpPlayer3" maxlength="60" placeholder="IGN pemain MVP 3 (opsional)"></div>
+      <div class="field full"><label>DAFTAR PEMAIN SAVAGE (MAKSIMAL 3)</label></div>
+      <div class="field"><label>SAVAGE #1</label><input id="playoffSavagePlayer1" maxlength="60" placeholder="IGN pemain SAVAGE 1"></div>
+      <div class="field"><label>SAVAGE #2</label><input id="playoffSavagePlayer2" maxlength="60" placeholder="IGN pemain SAVAGE 2 (opsional)"></div>
+      <div class="field"><label>SAVAGE #3</label><input id="playoffSavagePlayer3" maxlength="60" placeholder="IGN pemain SAVAGE 3 (opsional)"></div>
       <div class="field"><label>Warna latar kartu</label><input id="playoffCardBg" type="color" value="#0B2D21"></div>
       <div class="field"><label>Warna border kartu</label><input id="playoffCardBorder" type="color" value="#C7A45E"></div>
       <div class="field"><label>Warna teks kartu</label><input id="playoffCardText" type="color" value="#FFF8EA"></div>
       <div class="field"><label>Radius sudut (px)</label><input id="playoffCardRadius" type="number" min="0" max="24" value="3"></div>
     </div>
-    <div class="notice">Catatan: skor hanya menentukan pemenang dan jalur bracket jika status pertandingan diatur menjadi COMPLETED. Pastikan skor tidak seri.</div>
+    <div class="notice">Catatan: skor menentukan pemenang dan jalur bracket jika status COMPLETED. Isi IGN MVP dan SAVAGE (maksimal 3 nama masing-masing). Nama playoff hanya dihitung di TOP MVP dan TOP SAVAGE setelah status COMPLETED. IGN harus cocok dengan roster di menu TIM.</div>
     <div class="actions"><button class="btn" id="playoffSave" type="button">Simpan kartu playoff</button><button class="btn secondary" id="playoffCancel" type="button">Batal</button></div>
   </div>
 </section>
@@ -797,6 +810,12 @@ function editPlayoff(i){
  $("playoffScoreA").value=m.scoreA??"";
  $("playoffScoreB").value=m.scoreB??"";
  $("playoffStatus").value=["UPCOMING","LIVE","COMPLETED"].includes(String(m.status||"").toUpperCase())?String(m.status).toUpperCase():"UPCOMING";
+ const mvpNames=Array.isArray(m.mvpPlayers)?m.mvpPlayers:(m.mvpPlayer?[m.mvpPlayer]:[]);
+ const savageNames=Array.isArray(m.savagePlayers)?m.savagePlayers:(m.savagePlayer?[m.savagePlayer]:[]);
+ [1,2,3].forEach((n,index)=>{
+  $("playoffMvpPlayer"+n).value=mvpNames[index]||"";
+  $("playoffSavagePlayer"+n).value=savageNames[index]||"";
+ });
  const style=m.cardStyle||{};
  $("playoffCardBg").value=/^#[0-9a-f]{6}$/i.test(style.background||"")?style.background:"#0B2D21";
  $("playoffCardBorder").value=/^#[0-9a-f]{6}$/i.test(style.border||"")?style.border:"#C7A45E";
@@ -819,6 +838,11 @@ $("playoffSave").onclick=()=>{
   scoreA:$("playoffScoreA").value===""?null:Number($("playoffScoreA").value),
   scoreB:$("playoffScoreB").value===""?null:Number($("playoffScoreB").value),
   status:$("playoffStatus").value,
+  mvpPlayers:[1,2,3].map(n=>$("playoffMvpPlayer"+n).value.trim()).filter(Boolean),
+  savagePlayers:[1,2,3].map(n=>$("playoffSavagePlayer"+n).value.trim()).filter(Boolean),
+  // Legacy aliases keep compatibility with older public page scripts.
+  mvpPlayer:[1,2,3].map(n=>$("playoffMvpPlayer"+n).value.trim()).find(Boolean)||"",
+  savagePlayer:[1,2,3].map(n=>$("playoffSavagePlayer"+n).value.trim()).find(Boolean)||"",
   cardStyle:{background:$("playoffCardBg").value,border:$("playoffCardBorder").value,text:$("playoffCardText").value,radius:Math.max(0,Math.min(24,Number($("playoffCardRadius").value)||0))}
  });
  $("playoffEditor").hidden=true;renderPlayoffAdmin();scheduleAutoSave();
