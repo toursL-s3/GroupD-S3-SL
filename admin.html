@@ -58,6 +58,18 @@ input,textarea,select{width:100%;border:1px solid #d5def1;padding:11px 12px;back
 @media(max-width:900px){.layout{grid-template-columns:minmax(0,1fr)}aside{display:flex;overflow:auto;padding:8px;gap:4px;position:sticky;top:74px;z-index:8}.aside-title,.aside-note{display:none}.navbtn{white-space:nowrap;width:auto;margin:0;padding:10px 12px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}main{padding:20px}}
 @media(max-width:560px){.top{padding:0 14px}.brand{font-size:13px;letter-spacing:.1em}.topright .pill{display:none}main{padding:14px}.heading{display:block}.heading .actions{margin-top:13px}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.cards{gap:8px}.stat{padding:12px}.stat strong{font-size:21px}.panel{padding:15px}.preview .teamgrid{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}.preview .team{padding:5px;font-size:9px}.item{grid-template-columns:42px minmax(0,1fr) auto;gap:8px}.thumb{width:42px;height:42px}.btn{padding:10px 13px}}
 
+
+.playoff-match-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.playoff-admin-card{background:#fff;border:1px solid var(--line);padding:17px;box-shadow:0 10px 28px rgba(10,16,51,.05);min-width:0}
+.playoff-admin-card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.playoff-admin-card-head strong{font:700 17px var(--display);letter-spacing:.08em;color:var(--blue)}
+.playoff-admin-card-head small{font-size:10px;color:var(--muted);font-weight:700}
+.playoff-admin-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.playoff-admin-fields .field label{font-size:10px}
+.playoff-admin-fields input,.playoff-admin-fields select{min-height:40px;padding:9px;font-size:12px}
+.playoff-admin-card .actions{margin-top:13px}
+.playoff-admin-card .save-playoff-match{width:100%}
+@media(max-width:700px){.playoff-match-grid{grid-template-columns:1fr}.playoff-admin-card{padding:14px}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
@@ -273,14 +285,9 @@ input,textarea,select{width:100%;border:1px solid #d5def1;padding:11px 12px;back
   </div><div class="actions"><button class="btn" id="standingSave">Simpan</button><button class="btn secondary" id="standingCancel">Batal</button></div></div>
 </section>
 <section class="tab" id="tab-playoff">
-  <div class="heading"><div><div class="eyebrow">BRACKET MANAGER</div><h1>Playoff</h1><p>Atur pasangan pertandingan dan babak playoff.</p></div><button class="btn" id="addPlayoff">+ Tambah match playoff</button></div>
-  <div class="panel"><div id="playoffList" class="list"></div></div>
-  <div class="panel" id="playoffEditor" hidden><h2>Edit playoff</h2><div class="formgrid">
-    <div class="field"><label>Babak</label><input id="playRound" placeholder="UPPER BRACKET FINAL"></div><div class="field"><label>Waktu</label><input id="playDate" type="datetime-local"></div>
-    <div class="field"><label>Tim 1</label><select id="playA"></select></div><div class="field"><label>Tim 2</label><select id="playB"></select></div>
-    <div class="field"><label>Skor tim 1</label><input id="playScoreA" type="number" min="0"></div><div class="field"><label>Skor tim 2</label><input id="playScoreB" type="number" min="0"></div>
-    <div class="field"><label>Status</label><select id="playStatus"><option>UPCOMING</option><option>LIVE</option><option>COMPLETED</option></select></div>
-  </div><div class="actions"><button class="btn" id="playSave">Simpan playoff</button><button class="btn secondary" id="playCancel">Batal</button></div></div>
+  <div class="heading"><div><div class="eyebrow">BRACKET MANAGER</div><h1>Playoff</h1><p>Edit jadwal dan hasil pada setiap kartu M1 sampai M8. Susunan bracket website tetap.</p></div></div>
+  <div class="notice">Isi tanggal, jam SLT, BO, wasit, skor, dan status untuk setiap match. Tim pada kartu tetap mengikuti alur seed dan winner/loser bracket secara otomatis.</div>
+  <div id="playoffMatchEditors" class="playoff-match-grid"></div>
 </section>
 <section class="tab" id="tab-prizes">
   <div class="heading"><div><div class="eyebrow">REWARDS MANAGER</div><h1>Prize Pool</h1><p>Ubah hadiah juara dan penghargaan khusus.</p></div></div>
@@ -715,10 +722,62 @@ function renderStandings(){$("standingList").innerHTML="";data.standings.forEach
 function editStanding(i){editingStanding=i;let m=data.standings[i]||{};$("standingEditor").hidden=false;["Group","Played","Won","Draw","Lost","Diff","Points"].forEach(k=>{let id="standing"+k;$(id).value=m[k.toLowerCase()]??(k==="Group"?"GROUP A":"")});$("standingTeam").value=m.team||data.teams[0]?.code;$("standingEditor").scrollIntoView({behavior:"auto"})}
 $("addStanding").onclick=()=>editStanding(-1);$("standingCancel").onclick=()=>$("standingEditor").hidden=true;
 $("standingSave").onclick=()=>{let m={group:$("standingGroup").value,team:$("standingTeam").value,played:+$("standingPlayed").value,won:+$("standingWon").value,draw:+$("standingDraw").value,lost:+$("standingLost").value,diff:+$("standingDiff").value,points:+$("standingPoints").value};if(editingStanding<0)data.standings.push(m);else data.standings[editingStanding]=m;$("standingEditor").hidden=true;render();scheduleAutoSave()};
-function renderPlayoff(){$("playoffList").innerHTML="";data.playoff.forEach((m,i)=>$("playoffList").append(listItem(m.round+" · "+m.teamA+" vs "+m.teamB,(m.date||"Belum dijadwalkan")+" · "+m.status,()=>editPlayoff(i),()=>{data.playoff.splice(i,1);render()})))}
-function editPlayoff(i){editingPlayoff=i;let m=data.playoff[i]||{};$("playoffEditor").hidden=false;$("playRound").value=m.round||"";$("playDate").value=m.date||"";$("playA").value=m.teamA||data.teams[0]?.code;$("playB").value=m.teamB||data.teams[1]?.code;$("playScoreA").value=m.scoreA??"";$("playScoreB").value=m.scoreB??"";$("playStatus").value=m.status||"UPCOMING";$("playoffEditor").scrollIntoView({behavior:"auto"})}
-$("addPlayoff").onclick=()=>editPlayoff(-1);$("playCancel").onclick=()=>$("playoffEditor").hidden=true;
-$("playSave").onclick=()=>{let m={round:$("playRound").value,date:$("playDate").value,teamA:$("playA").value,teamB:$("playB").value,scoreA:$("playScoreA").value===""?null:+$("playScoreA").value,scoreB:$("playScoreB").value===""?null:+$("playScoreB").value,status:$("playStatus").value};if(editingPlayoff<0)data.playoff.push(m);else data.playoff[editingPlayoff]=m;$("playoffEditor").hidden=true;render();scheduleAutoSave()};
+const PLAYOFF_MATCHES=[
+ {id:"M1",name:"PLAY-IN 1",day:1,bo:"BO3"},
+ {id:"M2",name:"PLAY-IN 2",day:1,bo:"BO3"},
+ {id:"M3",name:"UPPER SEMI 1",day:2,bo:"BO3"},
+ {id:"M4",name:"UPPER SEMI 2",day:2,bo:"BO3"},
+ {id:"M5",name:"UPPER FINAL",day:3,bo:"BO5"},
+ {id:"M6",name:"LOWER SEMI",day:3,bo:"BO3"},
+ {id:"M7",name:"LOWER FINAL",day:3,bo:"BO5"},
+ {id:"M8",name:"GRAND FINAL",day:4,bo:"BO5"}
+];
+function playoffRecord(id){
+ const re=new RegExp("(^| )"+id+"( |$)");
+ return data.playoff.find(m=>re.test(String(m.round||"").toUpperCase().replace(/[^A-Z0-9]+/g," ")))||null;
+}
+function renderPlayoff(){
+ const root=$("playoffMatchEditors");if(!root)return;root.innerHTML="";
+ data.playoff=Array.isArray(data.playoff)?data.playoff:[];
+ PLAYOFF_MATCHES.forEach(def=>{
+  const m=playoffRecord(def.id)||{};
+  const card=document.createElement("article");card.className="playoff-admin-card";
+  const head=document.createElement("div");head.className="playoff-admin-card-head";
+  const title=document.createElement("strong");title.textContent=def.id+" · "+def.name;
+  const day=document.createElement("small");day.textContent="DAY "+def.day+" · "+(m.bo||def.bo);
+  head.append(title,day);
+  const fields=document.createElement("div");fields.className="playoff-admin-fields";
+  function field(label,type,value,key,options){
+   const wrap=document.createElement("div");wrap.className="field";
+   const lab=document.createElement("label");lab.textContent=label;wrap.append(lab);
+   let el=document.createElement(type==="select"?"select":"input");
+   if(type!=="select")el.type=type;
+   el.value=value??"";
+   if(type==="select")options.forEach(v=>{const op=document.createElement("option");op.value=v;op.textContent=v;el.append(op)});
+   el.dataset.playoffField=key;wrap.append(el);fields.append(wrap);return el;
+  }
+  const date=field("TANGGAL & JAM (SLT)","datetime-local",String(m.date||"").slice(0,16),"date");
+  const referee=field("WASIT","text",m.referee||"","referee");
+  const bo=field("FORMAT","select",m.bo||def.bo,"bo",["BO3","BO5"]);
+  const dayInput=field("HARI BRACKET","select",String(m.day||def.day),"day",["1","2","3","4"]);
+  const scoreA=field("SKOR TIM KIRI","number",m.scoreA??"","scoreA");
+  const scoreB=field("SKOR TIM KANAN","number",m.scoreB??"","scoreB");
+  const statusSelect=field("STATUS","select",m.status||"UPCOMING","status",["UPCOMING","LIVE","COMPLETED"]);
+  const actions=document.createElement("div");actions.className="actions";
+  const save=document.createElement("button");save.type="button";save.className="btn save-playoff-match";save.textContent="SIMPAN "+def.id;
+  save.addEventListener("click",()=>{
+   const current=playoffRecord(def.id)||{};
+   const updated={...current,round:def.id+" · "+def.name,day:Number(dayInput.value)||def.day,
+    date:date.value,time:date.value?date.value.slice(11,16):"",referee:referee.value.trim(),
+    bo:bo.value,scoreA:scoreA.value===""?null:Number(scoreA.value),
+    scoreB:scoreB.value===""?null:Number(scoreB.value),status:statusSelect.value};
+   const index=data.playoff.indexOf(current);
+   if(index<0)data.playoff.push(updated);else data.playoff[index]=updated;
+   renderPlayoff();scheduleAutoSave();
+  });
+  actions.append(save);card.append(head,fields,actions);root.append(card);
+ });
+}
 
 function renderSponsors(){
  const root=$("sponsorList"); if(!root)return; root.innerHTML="";
