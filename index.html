@@ -10157,10 +10157,17 @@ footer .legal-co{margin-top:14px}
       var status=m ? String(m.status||"UPCOMING").toUpperCase() : "UPCOMING";
       var date=m&&m.date ? new Date(m.date) : null;
       var dateText=date&&!isNaN(date.getTime()) ? date.toLocaleDateString("id-ID",{day:"2-digit",month:"short"}) : "";
+      var timeText=m&&(m.time||String(m.date||"").split("T")[1]||"") ? String(m.time||String(m.date||"").split("T")[1]).slice(0,5)+" SLT" : "";
+      var metaParts=[];
+      if(m&&m.day)metaParts.push("DAY "+String(m.day));
+      if(dateText)metaParts.push(dateText);
+      if(timeText)metaParts.push(timeText);
+      if(m&&m.referee)metaParts.push("WASIT "+m.referee);
+      var metaText=metaParts.join(" · ");
       var scores=m ? '<div class="gdpo-scores"><b>'+esc(scoreValue(m,"scoreA"))+'</b><i>:</i><b>'+esc(scoreValue(m,"scoreB"))+'</b></div>' : '<div class="gdpo-scores"><b>—</b><i>:</i><b>—</b></div>';
       var winner=outcome(id);
-      return '<article class="gdpo-match '+(winner?'is-complete':'')+'" data-match="'+esc(id)+'"><header><b>'+esc(id)+' · '+esc(title)+'</b><span>'+esc(bo)+' · '+esc(status)+'</span></header>'+
-        (dateText?'<div class="gdpo-date">'+esc(dateText)+'</div>':'')+
+      return '<article class="gdpo-match '+(winner?'is-complete':'')+'" data-match="'+esc(id)+'"><header><b>'+esc(id)+' · '+esc(title)+'</b><span>'+esc((m&&m.bo)||bo)+' · '+esc(status)+'</span></header>'+
+        (metaText?'<div class="gdpo-date">'+esc(metaText)+'</div>':'')+
         '<div class="gdpo-match-body">'+slot(a,hintA)+scores+slot(b,hintB)+'</div>'+
         (winner?'<div class="gdpo-winner">WINNER · '+esc(teamName(winner.winner))+'</div>':'')+
         '</article>';
