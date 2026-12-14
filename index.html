@@ -10120,12 +10120,34 @@ footer .legal-co{margin-top:14px}
       if(!m || m[key]===null || m[key]===undefined || m[key]==="") return "—";
       return String(m[key]);
     }
+    // Resolve each match's participants from the bracket flow when older admin
+    // records do not contain teamA/teamB. This is important for M1/M2, which
+    // are seeded from the regular-season standings, then feeds M3/M4 onward.
+    function bracketParticipants(id){
+      function winner(matchId){var result=outcome(matchId);return result?result.winner:"";}
+      function loser(matchId){var result=outcome(matchId);return result?result.loser:"";}
+      switch(id){
+        case "M1": return [r3,r6];
+        case "M2": return [r4,r5];
+        case "M3": return [r1,winner("M1")];
+        case "M4": return [r2,winner("M2")];
+        case "M5": return [winner("M3"),winner("M4")];
+        case "M6": return [loser("M3"),loser("M4")];
+        case "M7": return [loser("M5"),winner("M6")];
+        case "M8": return [winner("M5"),winner("M7")];
+        default: return ["",""];
+      }
+    }
     function outcome(id){
       var m=findMatch(id);
       if(!m || String(m.status||"").toUpperCase()!=="COMPLETED") return null;
       var a=Number(m.scoreA), b=Number(m.scoreB);
       if(!Number.isFinite(a)||!Number.isFinite(b)||a===b) return null;
-      return a>b ? {winner:m.teamA,loser:m.teamB} : {winner:m.teamB,loser:m.teamA};
+      var fallback=bracketParticipants(id);
+      var teamA=(m.teamA && m.teamA!=="TBD")?m.teamA:fallback[0];
+      var teamB=(m.teamB && m.teamB!=="TBD")?m.teamB:fallback[1];
+      if(!teamA || !teamB) return null;
+      return a>b ? {winner:teamA,loser:teamB} : {winner:teamB,loser:teamA};
     }
     function validExpected(code, fallback){
       if(!code || code==="TBD") return fallback||"TBD";
