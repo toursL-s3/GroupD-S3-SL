@@ -128,7 +128,35 @@ input,textarea,select{width:100%;border:1px solid #d5def1;padding:11px 12px;back
 #tab-playoff #playoffEditor input[id^="playoffMvpPlayer"],
 #tab-playoff #playoffEditor input[id^="playoffSavagePlayer"]{min-height:42px}
 </style>
-\n</head>
+\n
+<style id="playoff-award-groups-visible-style">
+#tab-playoff #playoffEditor .playoff-award-group{
+  grid-column:1/-1!important;
+  border:1px solid var(--line);
+  background:#f8faff;
+  padding:14px;
+  margin-top:4px;
+}
+#tab-playoff #playoffEditor .playoff-award-group h3{
+  margin:0 0 4px;
+  font:700 13px var(--display);
+  letter-spacing:.1em;
+  color:var(--blue);
+}
+#tab-playoff #playoffEditor .playoff-award-group.savage h3{color:#a42b42}
+#tab-playoff #playoffEditor .playoff-award-group p{
+  margin:0 0 12px;color:var(--muted);font-size:11px
+}
+#tab-playoff #playoffEditor .playoff-award-grid{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px
+}
+#tab-playoff #playoffEditor .playoff-award-grid .field{min-width:0}
+@media(max-width:700px){
+  #tab-playoff #playoffEditor .playoff-award-grid{grid-template-columns:1fr}
+}
+</style>
+
+</head>
 <body>
 
 <div id="loginGate" style="position:fixed;inset:0;z-index:99999;background:linear-gradient(145deg,#0D1E8C,#050B36);display:grid;place-items:center;padding:20px">
@@ -299,14 +327,24 @@ input,textarea,select{width:100%;border:1px solid #d5def1;padding:11px 12px;back
       <div class="field"><label>Skor tim kiri</label><input id="playoffScoreA" type="number" min="0" max="99" placeholder="—"></div>
       <div class="field"><label>Skor tim kanan</label><input id="playoffScoreB" type="number" min="0" max="99" placeholder="—"></div>
       <div class="field"><label>Status</label><select id="playoffStatus"><option value="UPCOMING">UPCOMING</option><option value="LIVE">LIVE</option><option value="COMPLETED">COMPLETED</option></select></div>
-      <div class="field full"><label>DAFTAR PEMAIN MVP (MAKSIMAL 3)</label></div>
-      <div class="field"><label>MVP #1</label><input id="playoffMvpPlayer1" maxlength="60" placeholder="IGN pemain MVP 1"></div>
-      <div class="field"><label>MVP #2</label><input id="playoffMvpPlayer2" maxlength="60" placeholder="IGN pemain MVP 2 (opsional)"></div>
-      <div class="field"><label>MVP #3</label><input id="playoffMvpPlayer3" maxlength="60" placeholder="IGN pemain MVP 3 (opsional)"></div>
-      <div class="field full"><label>DAFTAR PEMAIN SAVAGE (MAKSIMAL 3)</label></div>
-      <div class="field"><label>SAVAGE #1</label><input id="playoffSavagePlayer1" maxlength="60" placeholder="IGN pemain SAVAGE 1"></div>
-      <div class="field"><label>SAVAGE #2</label><input id="playoffSavagePlayer2" maxlength="60" placeholder="IGN pemain SAVAGE 2 (opsional)"></div>
-      <div class="field"><label>SAVAGE #3</label><input id="playoffSavagePlayer3" maxlength="60" placeholder="IGN pemain SAVAGE 3 (opsional)"></div>
+      <div class="field full playoff-award-group">
+        <h3>★ DAFTAR PEMAIN MVP</h3>
+        <p>Isi nama IGN maksimal 3 pemain. Data dihitung setelah pertandingan berstatus COMPLETED.</p>
+        <div class="playoff-award-grid">
+          <div class="field"><label>MVP #1</label><input id="playoffMvpPlayer1" maxlength="60" placeholder="Nama pemain MVP 1"></div>
+          <div class="field"><label>MVP #2</label><input id="playoffMvpPlayer2" maxlength="60" placeholder="Nama pemain MVP 2 (opsional)"></div>
+          <div class="field"><label>MVP #3</label><input id="playoffMvpPlayer3" maxlength="60" placeholder="Nama pemain MVP 3 (opsional)"></div>
+        </div>
+      </div>
+      <div class="field full playoff-award-group savage">
+        <h3>⚔ DAFTAR PEMAIN SAVAGE</h3>
+        <p>Isi nama IGN maksimal 3 pemain. Data dihitung setelah pertandingan berstatus COMPLETED.</p>
+        <div class="playoff-award-grid">
+          <div class="field"><label>SAVAGE #1</label><input id="playoffSavagePlayer1" maxlength="60" placeholder="Nama pemain SAVAGE 1"></div>
+          <div class="field"><label>SAVAGE #2</label><input id="playoffSavagePlayer2" maxlength="60" placeholder="Nama pemain SAVAGE 2 (opsional)"></div>
+          <div class="field"><label>SAVAGE #3</label><input id="playoffSavagePlayer3" maxlength="60" placeholder="Nama pemain SAVAGE 3 (opsional)"></div>
+        </div>
+      </div>
       <div class="field"><label>Warna latar kartu</label><input id="playoffCardBg" type="color" value="#0B2D21"></div>
       <div class="field"><label>Warna border kartu</label><input id="playoffCardBorder" type="color" value="#C7A45E"></div>
       <div class="field"><label>Warna teks kartu</label><input id="playoffCardText" type="color" value="#FFF8EA"></div>
