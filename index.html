@@ -15904,4 +15904,62 @@ html body .view[data-view="playoff"] .gdpo-match .gdpo-scores i{
 }
 </style>
 
+
+<style id="groupd-playoff-referee-width-compact">
+/* Compact referee badge to a short fixed width like the user's reference.
+   Long referee names wrap inside the badge rather than extending sideways. */
+.view[data-view="playoff"] .gdpo-match .gdpo-referee{
+  box-sizing:border-box!important;
+  flex:0 0 78px!important;
+  width:78px!important;
+  min-width:78px!important;
+  max-width:78px!important;
+  min-height:16px!important;
+  height:auto!important;
+  padding:2px 3px 2px 31px!important;
+  gap:2px!important;
+  overflow:visible!important;
+}
+.view[data-view="playoff"] .gdpo-match .gdpo-referee::before{
+  left:2px!important;
+  width:24px!important;
+}
+.view[data-view="playoff"] .gdpo-match .gdpo-referee::after{
+  left:28px!important;
+}
+.view[data-view="playoff"] .gdpo-match .gdpo-referee strong{
+  display:block!important;
+  min-width:0!important;
+  max-width:none!important;
+  white-space:normal!important;
+  overflow:visible!important;
+  text-overflow:clip!important;
+  overflow-wrap:anywhere!important;
+  word-break:normal!important;
+  text-align:center!important;
+  font-size:6px!important;
+  line-height:1.1!important;
+}
+@media(max-width:560px){
+  .view[data-view="playoff"] .gdpo-match .gdpo-referee{
+    flex:0 0 72px!important;
+    width:72px!important;
+    min-width:72px!important;
+    max-width:72px!important;
+    min-height:15px!important;
+    padding:2px 2px 2px 28px!important;
+  }
+  .view[data-view="playoff"] .gdpo-match .gdpo-referee::before{
+    left:2px!important;
+    width:22px!important;
+  }
+  .view[data-view="playoff"] .gdpo-match .gdpo-referee::after{
+    left:25px!important;
+  }
+  .view[data-view="playoff"] .gdpo-match .gdpo-referee strong{
+    font-size:5.5px!important;
+  }
+}
+</style>
+
 </html>
