@@ -15985,4 +15985,88 @@ html body .view[data-view="playoff"] .gdpo-match .gdpo-scores i{
 }
 </style>
 
+
+<style id="groupd-playoff-all-device-fit">
+/* Keep the same four-column bracket composition and scale it as one canvas
+   so the complete reference layout fits desktop, tablet, and phone widths. */
+.view[data-view="playoff"] .gdpo-bracket-scroll{
+  width:100%!important;
+  max-width:100%!important;
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  overflow:hidden!important;
+  box-sizing:border-box!important;
+  -webkit-overflow-scrolling:auto!important;
+}
+.view[data-view="playoff"] .gdpo-bracket-canvas{
+  width:1240px!important;
+  min-width:1240px!important;
+  max-width:none!important;
+  box-sizing:border-box!important;
+  transform:none!important;
+  transform-origin:top left!important;
+  zoom:var(--gdpo-fit-scale,1)!important;
+}
+.view[data-view="playoff"] .gdpo-bracket-wires{
+  overflow:visible!important;
+}
+@media(max-width:760px){
+  .view[data-view="playoff"] .gdpo-bracket-scroll{
+    height:auto!important;
+    max-height:none!important;
+    overflow:hidden!important;
+    padding:12px 8px 16px!important;
+  }
+  .view[data-view="playoff"] .gdpo-bracket-canvas{
+    width:1240px!important;
+    min-width:1240px!important;
+    max-width:none!important;
+  }
+}
+</style>
+
+
+<script id="groupd-playoff-responsive-fit">
+(function(){
+  'use strict';
+  function fitPlayoffCanvas(){
+    document.querySelectorAll('.view[data-view="playoff"] .gdpo-bracket-scroll').forEach(function(scroll){
+      var canvas=scroll.querySelector('.gdpo-bracket-canvas');
+      if(!canvas) return;
+      var available=Math.max(260,scroll.clientWidth-16);
+      var base=1240;
+      var scale=Math.min(1,available/base);
+      canvas.style.setProperty('--gdpo-fit-scale',String(scale));
+      canvas.style.zoom=String(scale);
+      scroll.style.height='auto';
+      scroll.style.maxHeight='none';
+      scroll.style.overflowX='hidden';
+      scroll.style.overflowY='hidden';
+    });
+  }
+  var raf=0;
+  function scheduleFit(){
+    if(raf) cancelAnimationFrame(raf);
+    raf=requestAnimationFrame(function(){raf=0;fitPlayoffCanvas();});
+  }
+  if(document.readyState==='loading'){
+    document.addEventListener('DOMContentLoaded',scheduleFit,{once:true});
+  }else{
+    scheduleFit();
+  }
+  window.addEventListener('resize',scheduleFit,{passive:true});
+  window.addEventListener('orientationchange',scheduleFit,{passive:true});
+  if(window.ResizeObserver){
+    var observer=new ResizeObserver(scheduleFit);
+    function observePanels(){
+      document.querySelectorAll('.view[data-view="playoff"] .gdpo-bracket-scroll').forEach(function(el){observer.observe(el);});
+    }
+    observePanels();
+    var bodyObserver=new MutationObserver(function(){observePanels();scheduleFit();});
+    bodyObserver.observe(document.documentElement,{childList:true,subtree:true});
+  }
+})();
+</script>
+
 </html>
