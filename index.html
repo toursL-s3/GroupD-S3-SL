@@ -10195,7 +10195,8 @@ footer .legal-co{margin-top:14px}
       var scores='<strong class="gdpo-scores schedule-vs schedule-vs-score"><span>VS</span><b class="schedule-score">'+
         esc(scoreA)+' - '+esc(scoreB)+'</b></strong>';
       var winner=outcome(id);
-      var cleanTitle=String(title||"").indexOf(id+" · ")===0 ? String(title) : id+" · "+String(title||"");
+      var baseTitle=String((m&&m.label)||title||"");
+      var cleanTitle=baseTitle.indexOf(id+" · ")===0 ? baseTitle : id+" · "+baseTitle;
       return '<article class="gdpo-match '+(winner?'is-complete':'')+'" data-match="'+esc(id)+'">'+
         '<header class="gdpo-match-head schedule-match-head"><div class="gdpo-match-heading">'+
         '<b>'+esc(cleanTitle)+' · '+esc((m&&m.bo)||bo)+'</b><span class="gdpo-match-status">'+esc(status)+'</span></div>'+
