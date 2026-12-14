@@ -9898,13 +9898,27 @@ footer .legal-co{margin-top:14px}
   }
 
   function renderSchedule(items, daySettings) {
-    if (!Array.isArray(items) || !items.length) return;
     var root = document.querySelector('.view[data-view="jadwal"] .schedule-days');
     if (!root) return;
+    if (!Array.isArray(items)) {
+      root.innerHTML = "";
+      return;
+    }
     daySettings = daySettings || {};
+
+    // Simpan semua pertandingan untuk referensi hari/libur, tetapi tampilkan
+    // hanya pertandingan yang belum COMPLETED. Data sumber tidak dihapus,
+    // sehingga Klasemen, Playoff, TOP MVP dan TOP SAVAGE tetap bisa menghitungnya.
+    var allItems = items.slice();
+    var visibleItems = allItems.filter(function (match) {
+      return String(match && match.status || "UPCOMING").toUpperCase() !== "COMPLETED";
+    });
+    if (!visibleItems.length) {
+      root.innerHTML = "";
+      return;
+    }
+
     function dayNumber(match) {
-      // Admin menyimpan hari sebagai angka (1..7), sedangkan data lama
-      // mungkin memakai teks "HARI 1" atau kode pertandingan "G1".
       var rawDay = match.day;
       if (rawDay !== undefined && rawDay !== null && String(rawDay).trim() !== "") {
         var numericDay = Number(rawDay);
@@ -9929,30 +9943,28 @@ footer .legal-co{margin-top:14px}
       source = source.replace(/HARI\s*\d+\s*[·|:-]?\s*/i, "").trim();
       return source || ("MATCH " + (index + 1));
     }
-    var groups = {};
-    var allTeams = [];
-    items.forEach(function (m) {
+
+    var groups = {}, allGroups = {}, allTeams = [];
+    allItems.forEach(function (m) {
       [m.teamA, m.teamB].forEach(function (code) {
         if (code && allTeams.indexOf(code) < 0) allTeams.push(code);
       });
+      var day = dayNumber(m);
+      (allGroups[day] = allGroups[day] || []).push(m);
     });
-    items.forEach(function (m, index) {
+    visibleItems.forEach(function (m, index) {
       var day = dayNumber(m);
       (groups[day] = groups[day] || []).push({match:m,index:index});
     });
-    // Always render all nine configured days in order; matches are grouped by
-    // their explicit Admin Panel day value, not collapsed into Hari 1.
-    for (var dayIndex = 1; dayIndex <= 9; dayIndex++) {
-      if (!groups[dayIndex]) groups[dayIndex] = [];
-    }
+
     root.innerHTML = Object.keys(groups).filter(function(day) {
       return Number(day) >= 1 && Number(day) <= 9;
     }).sort(function(a,b){return Number(a)-Number(b);}).map(function (day) {
       var matches = groups[day], setting = daySettings[String(day)] || {};
       var playing = [];
-      matches.forEach(function (entry) {
-        if (entry.match.teamA) playing.push(entry.match.teamA);
-        if (entry.match.teamB) playing.push(entry.match.teamB);
+      (allGroups[day] || []).forEach(function (match) {
+        if (match.teamA && playing.indexOf(match.teamA) < 0) playing.push(match.teamA);
+        if (match.teamB && playing.indexOf(match.teamB) < 0) playing.push(match.teamB);
       });
       var byeTeam = allTeams.find(function (code) { return playing.indexOf(code) < 0; });
       function formatDate(value) {
@@ -9966,27 +9978,23 @@ footer .legal-co{margin-top:14px}
       var dayDateText = formatDate(setting.date) || "TANGGAL MENYUSUL";
       var dayTimeText = setting.time || "JAM MENYUSUL";
       var cards = matches.map(function (entry) {
-        var m = entry.match, status = String(m.status || "UPCOMING").toUpperCase();
+        var m = entry.match;
         var matchDateText = formatDate(m.date) || dayDateText;
         var matchTimeText = m.time || (String(m.date || "").split("T")[1] || "").slice(0,5) || dayTimeText;
         var scoreA = m.scoreA == null || m.scoreA === "" ? 0 : m.scoreA;
         var scoreB = m.scoreB == null || m.scoreB === "" ? 0 : m.scoreB;
         var score = '<b class="schedule-score">' + esc(scoreA) + ' - ' + esc(scoreB) + '</b>';
-        var dateTimeRow = status === "COMPLETED" ? "" :
+        var dateTimeRow =
           '<div class="schedule-inline-datetime"><span class="schedule-inline-date">▣ ' + esc(matchDateText) +
           '</span><span class="schedule-inline-time">◷ ' + esc(matchTimeText) + ' SLT</span></div>';
-        return '<article class="schedule-match' + (status === "COMPLETED" ? " schedule-completed" : "") + '"><div class="schedule-match-head"><span>' +
+        return '<article class="schedule-match"><div class="schedule-match-head"><span>' +
           esc(matchHeading(m, entry.index)) + '</span><b class="schedule-referee-label">' +
           esc(String(m.referee || "WASIT BELUM DIATUR").trim()) + '</b></div>' +
           dateTimeRow +
           '<div class="schedule-match-body">' +
           teamSide(m.teamA) + '<strong class="schedule-vs schedule-vs-score"><span>VS</span>' + score + '</strong>' + teamSide(m.teamB) + '</div>' +
-          (m.note ? '<p class="schedule-match-note">' + esc(m.note) + '</p>' : "") +
-          (status === "COMPLETED" && (getAwardNames(m,"mvpPlayers","mvpPlayer").length || getAwardNames(m,"savagePlayers","savagePlayer").length) ?
-            '<div class="schedule-match-awards">' +
-            (getAwardNames(m,"mvpPlayers","mvpPlayer").length ? '<span class="schedule-award-mvp"><b>★ MVP</b> ' + esc(getAwardNames(m,"mvpPlayers","mvpPlayer").join(", ")) + '</span>' : '') +
-            (getAwardNames(m,"savagePlayers","savagePlayer").length ? '<span class="schedule-award-savage"><b>⚔ SAVAGE</b> ' + esc(getAwardNames(m,"savagePlayers","savagePlayer").join(", ")) + '</span>' : '') +
-            '</div>' : '') + '</article>';
+          (m.note ? '<p class="schedule-match-note">' + esc(m.note) + '</p>' : '') +
+          '</article>';
       }).join("");
       return '<section class="schedule-day" aria-label="Hari ' + esc(day) + '">' +
         '<div class="schedule-day-head"><h2>HARI ' + esc(day) + '</h2><span>' + matches.length + ' MATCH' +
