@@ -13438,145 +13438,6 @@ footer .brand{color:#FFF9EC!important}
 </style>
 
 
-
-<style id="groupd-playoff-date-row-final-fix">
-/* Fix date/time strip: compact box, readable text, no clipping.
-   Bracket geometry and match-card dimensions remain untouched. */
-.view[data-view="playoff"] .gdpo-match .gdpo-date-row{
-  display:flex!important;
-  flex-direction:row!important;
-  align-items:center!important;
-  justify-content:space-between!important;
-  box-sizing:border-box!important;
-  width:100%!important;
-  min-width:0!important;
-  min-height:23px!important;
-  height:auto!important;
-  max-height:none!important;
-  margin:3px 0!important;
-  padding:3px 6px!important;
-  gap:8px!important;
-  line-height:1.2!important;
-  overflow:visible!important;
-  border-radius:2px!important;
-}
-.view[data-view="playoff"] .gdpo-match .gdpo-date{
-  display:block!important;
-  flex:1 1 auto!important;
-  min-width:0!important;
-  margin:0!important;
-  padding:0!important;
-  font-size:8px!important;
-  line-height:1.25!important;
-  white-space:nowrap!important;
-  overflow:visible!important;
-  text-overflow:clip!important;
-  letter-spacing:0!important;
-}
-.view[data-view="playoff"] .gdpo-match .gdpo-time{
-  display:block!important;
-  flex:0 0 auto!important;
-  min-width:max-content!important;
-  margin:0!important;
-  padding:0!important;
-  font-size:8px!important;
-  line-height:1.25!important;
-  white-space:nowrap!important;
-  overflow:visible!important;
-  text-overflow:clip!important;
-  letter-spacing:0!important;
-}
-@media(max-width:760px){
-  .view[data-view="playoff"] .gdpo-match .gdpo-date-row{
-    min-height:22px!important;
-    height:auto!important;
-    max-height:none!important;
-    margin:3px 0!important;
-    padding:3px 5px!important;
-    gap:5px!important;
-  }
-  .view[data-view="playoff"] .gdpo-match .gdpo-date,
-  .view[data-view="playoff"] .gdpo-match .gdpo-time{
-    font-size:8px!important;
-    line-height:1.25!important;
-  }
-}
-</style>
-
-
-
-<style id="groupd-playoff-date-time-alignment-final">
-/* Align date chip and clock on one exact horizontal center line. */
-.view[data-view="playoff"] .gdpo-match .gdpo-date-row{
-  display:flex!important;
-  flex-direction:row!important;
-  align-items:center!important;
-  justify-content:flex-start!important;
-  box-sizing:border-box!important;
-  min-height:23px!important;
-  height:23px!important;
-  max-height:23px!important;
-  padding:2px 6px!important;
-  gap:0!important;
-  overflow:hidden!important;
-}
-.view[data-view="playoff"] .gdpo-match .gdpo-date{
-  position:static!important;
-  inset:auto!important;
-  align-self:center!important;
-  display:inline-flex!important;
-  flex:0 1 auto!important;
-  align-items:center!important;
-  justify-content:flex-start!important;
-  height:auto!important;
-  min-height:0!important;
-  margin:0!important;
-  padding:2px 5px!important;
-  transform:none!important;
-  font-size:8px!important;
-  line-height:1.2!important;
-  white-space:nowrap!important;
-  overflow:visible!important;
-  text-overflow:clip!important;
-  box-sizing:border-box!important;
-}
-.view[data-view="playoff"] .gdpo-match .gdpo-time{
-  position:static!important;
-  inset:auto!important;
-  align-self:center!important;
-  display:inline-flex!important;
-  flex:0 0 auto!important;
-  align-items:center!important;
-  justify-content:flex-end!important;
-  height:auto!important;
-  min-height:0!important;
-  margin:0 0 0 auto!important;
-  padding:0!important;
-  transform:none!important;
-  font-size:8px!important;
-  line-height:1.2!important;
-  white-space:nowrap!important;
-  overflow:visible!important;
-  text-overflow:clip!important;
-  box-sizing:border-box!important;
-}
-@media(max-width:760px){
-  .view[data-view="playoff"] .gdpo-match .gdpo-date-row{
-    min-height:23px!important;
-    height:23px!important;
-    max-height:23px!important;
-    padding:2px 5px!important;
-  }
-  .view[data-view="playoff"] .gdpo-match .gdpo-date,
-  .view[data-view="playoff"] .gdpo-match .gdpo-time{
-    font-size:8px!important;
-    line-height:1.2!important;
-  }
-}
-</style>
-
-</html>
-
 <style id="hero-team-logo-full-card-style">
 /* Team cards now display the official logo as the main card artwork.
    The outer fan-card keeps its existing width, 4:5 ratio, rotation and carousel positions. */
@@ -15677,11 +15538,10 @@ footer .brand{color:#FFF9EC!important}
 </style>
 
 
-
-<style id="groupd-playoff-date-row-final-fix">
-/* Fix date/time strip: compact box, readable text, no clipping.
-   Bracket geometry and match-card dimensions remain untouched. */
-.view[data-view="playoff"] .gdpo-match .gdpo-date-row{
+<style id="groupd-playoff-date-time-centered-final">
+/* One shared vertical center line for date and clock.
+   Only the contents of the schedule strip are adjusted. */
+html body .view[data-view="playoff"] article.gdpo-match .gdpo-date-row{
   display:flex!important;
   flex-direction:row!important;
   align-items:center!important;
@@ -15690,54 +15550,64 @@ footer .brand{color:#FFF9EC!important}
   width:100%!important;
   min-width:0!important;
   min-height:23px!important;
-  height:auto!important;
-  max-height:none!important;
+  height:23px!important;
+  max-height:23px!important;
   margin:3px 0!important;
-  padding:3px 6px!important;
-  gap:8px!important;
-  line-height:1.2!important;
-  overflow:visible!important;
-  border-radius:2px!important;
+  padding:2px 6px!important;
+  gap:6px!important;
+  overflow:hidden!important;
 }
-.view[data-view="playoff"] .gdpo-match .gdpo-date{
-  display:block!important;
-  flex:1 1 auto!important;
-  min-width:0!important;
+html body .view[data-view="playoff"] article.gdpo-match .gdpo-date-row > .gdpo-date,
+html body .view[data-view="playoff"] article.gdpo-match .gdpo-date-row > .gdpo-time{
+  position:static!important;
+  inset:auto!important;
+  top:auto!important;
+  bottom:auto!important;
+  align-self:center!important;
+  display:inline-flex!important;
+  flex-direction:row!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  box-sizing:border-box!important;
+  height:18px!important;
+  min-height:18px!important;
+  max-height:18px!important;
   margin:0!important;
   padding:0!important;
+  transform:none!important;
   font-size:8px!important;
-  line-height:1.25!important;
+  font-weight:700!important;
+  line-height:18px!important;
+  letter-spacing:0!important;
   white-space:nowrap!important;
   overflow:visible!important;
   text-overflow:clip!important;
-  letter-spacing:0!important;
+  vertical-align:middle!important;
 }
-.view[data-view="playoff"] .gdpo-match .gdpo-time{
-  display:block!important;
+html body .view[data-view="playoff"] article.gdpo-match .gdpo-date-row > .gdpo-date{
+  flex:0 1 auto!important;
+  min-width:0!important;
+}
+html body .view[data-view="playoff"] article.gdpo-match .gdpo-date-row > .gdpo-time{
   flex:0 0 auto!important;
   min-width:max-content!important;
-  margin:0!important;
-  padding:0!important;
-  font-size:8px!important;
-  line-height:1.25!important;
-  white-space:nowrap!important;
-  overflow:visible!important;
-  text-overflow:clip!important;
-  letter-spacing:0!important;
+  margin-left:auto!important;
+  justify-content:flex-end!important;
 }
 @media(max-width:760px){
-  .view[data-view="playoff"] .gdpo-match .gdpo-date-row{
-    min-height:22px!important;
-    height:auto!important;
-    max-height:none!important;
-    margin:3px 0!important;
-    padding:3px 5px!important;
-    gap:5px!important;
+  html body .view[data-view="playoff"] article.gdpo-match .gdpo-date-row{
+    min-height:23px!important;
+    height:23px!important;
+    max-height:23px!important;
+    padding:2px 5px!important;
   }
-  .view[data-view="playoff"] .gdpo-match .gdpo-date,
-  .view[data-view="playoff"] .gdpo-match .gdpo-time{
+  html body .view[data-view="playoff"] article.gdpo-match .gdpo-date-row > .gdpo-date,
+  html body .view[data-view="playoff"] article.gdpo-match .gdpo-date-row > .gdpo-time{
+    height:18px!important;
+    min-height:18px!important;
+    max-height:18px!important;
     font-size:8px!important;
-    line-height:1.25!important;
+    line-height:18px!important;
   }
 }
 </style>
