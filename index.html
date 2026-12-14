@@ -10191,9 +10191,9 @@ footer .legal-co{margin-top:14px}
       ).trim() : "";
       var datePart=dateRaw.split("T")[0].split(" ")[0];
       var dateObj=null, dateMatch;
-      if((dateMatch=datePart.match(/^(\\d{4})-(\\d{1,2})-(\\d{1,2})$/))){
+      if((dateMatch=datePart.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/))){
         dateObj=new Date(Number(dateMatch[1]),Number(dateMatch[2])-1,Number(dateMatch[3]));
-      }else if((dateMatch=datePart.match(/^(\\d{1,2})[\\/.-](\\d{1,2})[\\/.-](\\d{4})$/))){
+      }else if((dateMatch=datePart.match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})$/))){
         // Indonesian input convention: DD/MM/YYYY.
         dateObj=new Date(Number(dateMatch[3]),Number(dateMatch[2])-1,Number(dateMatch[1]));
       }else if(dateRaw){
@@ -10205,10 +10205,10 @@ footer .legal-co{margin-top:14px}
         : "";
       var timeRaw=m&&(
         m.time||m.matchTime||m.scheduledTime||m.jam||m.waktu||
-        String(dateRaw).match(/T(\\d{1,2}:\\d{2})/)?.[1]||""
+        String(dateRaw).match(/T(\d{1,2}:\d{2})/)?.[1]||""
       ) ? String(
         m.time||m.matchTime||m.scheduledTime||m.jam||m.waktu||
-        (String(dateRaw).match(/T(\\d{1,2}:\\d{2})/)||[])[1]||""
+        (String(dateRaw).match(/T(\d{1,2}:\d{2})/)||[])[1]||""
       ).trim() : "";
       var timeText=timeRaw ? timeRaw.slice(0,5)+" SLT" : "";
       var refereeText=m&&m.referee ? String(m.referee).trim() : "WASIT BELUM DIATUR";
@@ -15496,36 +15496,40 @@ footer .brand{color:#FFF9EC!important}
 
 
 
-<style id="groupd-playoff-date-row-extra-compact">
-/* Reduce only the date/time strip highlighted by the user. No bracket geometry changes. */
+<style id="groupd-playoff-date-row-readable-fix">
+/* Keep the date/time strip compact but readable; do not clip its text. */
 .view[data-view="playoff"] .gdpo-match .gdpo-date-row{
-  min-height:0!important;
-  height:14px!important;
-  max-height:14px!important;
-  margin:2px 0 2px!important;
-  padding:1px 4px!important;
-  gap:3px!important;
-  line-height:1!important;
-  border-radius:1px!important;
-  overflow:hidden!important;
+  min-height:20px!important;
+  height:auto!important;
+  max-height:none!important;
+  margin:4px 0 3px!important;
+  padding:3px 5px!important;
+  gap:5px!important;
+  line-height:1.2!important;
+  border-radius:2px!important;
+  overflow:visible!important;
 }
 .view[data-view="playoff"] .gdpo-match .gdpo-date,
 .view[data-view="playoff"] .gdpo-match .gdpo-time{
-  font-size:5px!important;
-  line-height:1!important;
+  display:block!important;
+  font-size:7px!important;
+  line-height:1.25!important;
   letter-spacing:0!important;
+  white-space:normal!important;
+  overflow:visible!important;
+  text-overflow:clip!important;
 }
 @media(max-width:760px){
   .view[data-view="playoff"] .gdpo-match .gdpo-date-row{
-    height:12px!important;
-    max-height:12px!important;
-    min-height:0!important;
-    margin:2px 0!important;
-    padding:1px 3px!important;
+    min-height:18px!important;
+    height:auto!important;
+    max-height:none!important;
+    margin:3px 0!important;
+    padding:3px 4px!important;
   }
   .view[data-view="playoff"] .gdpo-match .gdpo-date,
   .view[data-view="playoff"] .gdpo-match .gdpo-time{
-    font-size:4.5px!important;
+    font-size:6px!important;
   }
 }
 </style>
