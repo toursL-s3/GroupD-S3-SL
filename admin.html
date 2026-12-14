@@ -763,6 +763,18 @@ function renderPlayoff(){
   const scoreA=field("SKOR TIM KIRI","number",m.scoreA??"","scoreA");
   const scoreB=field("SKOR TIM KANAN","number",m.scoreB??"","scoreB");
   const statusSelect=field("STATUS","select",m.status||"UPCOMING","status",["UPCOMING","LIVE","COMPLETED"]);
+  const mvpNames=Array.isArray(m.mvpPlayers)?m.mvpPlayers:(m.mvpPlayer?[m.mvpPlayer]:[]);
+  const savageNames=Array.isArray(m.savagePlayers)?m.savagePlayers:(m.savagePlayer?[m.savagePlayer]:[]);
+  const mvp1=field("MVP #1","text",mvpNames[0]||"","mvp1");
+  const mvp2=field("MVP #2","text",mvpNames[1]||"","mvp2");
+  const mvp3=field("MVP #3","text",mvpNames[2]||"","mvp3");
+  const savage1=field("SAVAGE #1","text",savageNames[0]||"","savage1");
+  const savage2=field("SAVAGE #2","text",savageNames[1]||"","savage2");
+  const savage3=field("SAVAGE #3","text",savageNames[2]||"","savage3");
+  const awardHint=document.createElement("div");awardHint.className="notice";
+  awardHint.style.gridColumn="1/-1";
+  awardHint.textContent="Isi nama sesuai IGN pada roster halaman TIM. Pemain yang dimasukkan hanya dihitung di TOP MVP / TOP SAVAGE setelah status pertandingan COMPLETED.";
+  fields.append(awardHint);
   const actions=document.createElement("div");actions.className="actions";
   const save=document.createElement("button");save.type="button";save.className="btn save-playoff-match";save.textContent="SIMPAN "+def.id;
   save.addEventListener("click",()=>{
@@ -770,7 +782,11 @@ function renderPlayoff(){
    const updated={...current,round:def.id+" · "+def.name,day:Number(dayInput.value)||def.day,
     date:date.value,time:date.value?date.value.slice(11,16):"",referee:referee.value.trim(),
     bo:bo.value,scoreA:scoreA.value===""?null:Number(scoreA.value),
-    scoreB:scoreB.value===""?null:Number(scoreB.value),status:statusSelect.value};
+    scoreB:scoreB.value===""?null:Number(scoreB.value),status:statusSelect.value,
+    mvpPlayers:[mvp1,mvp2,mvp3].map(el=>el.value.trim()).filter(Boolean),
+    savagePlayers:[savage1,savage2,savage3].map(el=>el.value.trim()).filter(Boolean),
+    mvpPlayer:[mvp1,mvp2,mvp3].map(el=>el.value.trim()).find(Boolean)||"",
+    savagePlayer:[savage1,savage2,savage3].map(el=>el.value.trim()).find(Boolean)||""};
    const index=data.playoff.indexOf(current);
    if(index<0)data.playoff.push(updated);else data.playoff[index]=updated;
    renderPlayoff();scheduleAutoSave();
