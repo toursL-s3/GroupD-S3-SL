@@ -15816,4 +15816,92 @@ html body .view[data-view="playoff"] .gdpo-match .gdpo-scores i{
 }
 </style>
 
+
+<style id="groupd-playoff-referee-smaller-fullname">
+/* Smaller referee badge; show the complete referee name (wrap if needed). */
+.view[data-view="playoff"] .gdpo-match header{
+  gap:3px!important;
+  align-items:center!important;
+}
+.view[data-view="playoff"] .gdpo-match header > b{
+  flex:1 1 42%!important;
+  min-width:0!important;
+  font-size:8px!important;
+  line-height:1.2!important;
+}
+.view[data-view="playoff"] .gdpo-match .gdpo-referee{
+  flex:0 1 56%!important;
+  width:auto!important;
+  min-width:0!important;
+  max-width:56%!important;
+  min-height:15px!important;
+  height:auto!important;
+  padding:2px 3px 2px 34px!important;
+  gap:2px!important;
+  overflow:visible!important;
+  white-space:normal!important;
+  font-size:6px!important;
+  line-height:1.1!important;
+  letter-spacing:0!important;
+}
+.view[data-view="playoff"] .gdpo-match .gdpo-referee::before{
+  left:2px!important;
+  top:2px!important;
+  bottom:2px!important;
+  width:27px!important;
+  padding:0!important;
+  font-size:5.5px!important;
+  letter-spacing:0!important;
+}
+.view[data-view="playoff"] .gdpo-match .gdpo-referee::after{
+  left:31px!important;
+  top:2px!important;
+  bottom:2px!important;
+}
+.view[data-view="playoff"] .gdpo-match .gdpo-referee strong{
+  display:block!important;
+  flex:1 1 auto!important;
+  min-width:0!important;
+  max-width:none!important;
+  height:auto!important;
+  overflow:visible!important;
+  white-space:normal!important;
+  text-overflow:clip!important;
+  overflow-wrap:anywhere!important;
+  word-break:normal!important;
+  font-size:6px!important;
+  line-height:1.15!important;
+  letter-spacing:0!important;
+  text-align:center!important;
+}
+@media(max-width:560px){
+  .view[data-view="playoff"] .gdpo-match header{
+    gap:2px!important;
+  }
+  .view[data-view="playoff"] .gdpo-match header > b{
+    flex-basis:40%!important;
+    font-size:7px!important;
+  }
+  .view[data-view="playoff"] .gdpo-match .gdpo-referee{
+    flex-basis:58%!important;
+    max-width:58%!important;
+    min-height:14px!important;
+    padding:2px 2px 2px 30px!important;
+    font-size:5.5px!important;
+  }
+  .view[data-view="playoff"] .gdpo-match .gdpo-referee::before{
+    left:2px!important;
+    width:24px!important;
+    font-size:5px!important;
+  }
+  .view[data-view="playoff"] .gdpo-match .gdpo-referee::after{
+    left:27px!important;
+  }
+  .view[data-view="playoff"] .gdpo-match .gdpo-referee strong{
+    font-size:5.5px!important;
+    line-height:1.1!important;
+  }
+}
+</style>
+
 </html>
