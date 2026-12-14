@@ -13503,6 +13503,78 @@ footer .brand{color:#FFF9EC!important}
 }
 </style>
 
+
+
+<style id="groupd-playoff-date-time-alignment-final">
+/* Align date chip and clock on one exact horizontal center line. */
+.view[data-view="playoff"] .gdpo-match .gdpo-date-row{
+  display:flex!important;
+  flex-direction:row!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  box-sizing:border-box!important;
+  min-height:23px!important;
+  height:23px!important;
+  max-height:23px!important;
+  padding:2px 6px!important;
+  gap:0!important;
+  overflow:hidden!important;
+}
+.view[data-view="playoff"] .gdpo-match .gdpo-date{
+  position:static!important;
+  inset:auto!important;
+  align-self:center!important;
+  display:inline-flex!important;
+  flex:0 1 auto!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  height:auto!important;
+  min-height:0!important;
+  margin:0!important;
+  padding:2px 5px!important;
+  transform:none!important;
+  font-size:8px!important;
+  line-height:1.2!important;
+  white-space:nowrap!important;
+  overflow:visible!important;
+  text-overflow:clip!important;
+  box-sizing:border-box!important;
+}
+.view[data-view="playoff"] .gdpo-match .gdpo-time{
+  position:static!important;
+  inset:auto!important;
+  align-self:center!important;
+  display:inline-flex!important;
+  flex:0 0 auto!important;
+  align-items:center!important;
+  justify-content:flex-end!important;
+  height:auto!important;
+  min-height:0!important;
+  margin:0 0 0 auto!important;
+  padding:0!important;
+  transform:none!important;
+  font-size:8px!important;
+  line-height:1.2!important;
+  white-space:nowrap!important;
+  overflow:visible!important;
+  text-overflow:clip!important;
+  box-sizing:border-box!important;
+}
+@media(max-width:760px){
+  .view[data-view="playoff"] .gdpo-match .gdpo-date-row{
+    min-height:23px!important;
+    height:23px!important;
+    max-height:23px!important;
+    padding:2px 5px!important;
+  }
+  .view[data-view="playoff"] .gdpo-match .gdpo-date,
+  .view[data-view="playoff"] .gdpo-match .gdpo-time{
+    font-size:8px!important;
+    line-height:1.2!important;
+  }
+}
+</style>
+
 </html>
 
 <style id="hero-team-logo-full-card-style">
