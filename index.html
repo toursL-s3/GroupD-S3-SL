@@ -10180,12 +10180,36 @@ footer .legal-co{margin-top:14px}
     function matchCard(id,title,bo,a,b,hintA,hintB){
       var m=findMatch(id);
       var status=m ? String(m.status||"UPCOMING").toUpperCase() : "UPCOMING";
-      var dateRaw=m&&m.date ? String(m.date) : "";
-      var dateObj=dateRaw ? new Date(dateRaw) : null;
+      // Read date/time from the common field names used by older and newer
+      // Admin versions. Parse date-only values locally to avoid timezone shifts.
+      var dateRaw=m&&(
+        m.date||m.matchDate||m.scheduledDate||m.tanggal||m.tanggalTanding||
+        m.dateTime||m.datetime||m.startAt||m.startsAt
+      ) ? String(
+        m.date||m.matchDate||m.scheduledDate||m.tanggal||m.tanggalTanding||
+        m.dateTime||m.datetime||m.startAt||m.startsAt
+      ).trim() : "";
+      var datePart=dateRaw.split("T")[0].split(" ")[0];
+      var dateObj=null, dateMatch;
+      if((dateMatch=datePart.match(/^(\\d{4})-(\\d{1,2})-(\\d{1,2})$/))){
+        dateObj=new Date(Number(dateMatch[1]),Number(dateMatch[2])-1,Number(dateMatch[3]));
+      }else if((dateMatch=datePart.match(/^(\\d{1,2})[\\/.-](\\d{1,2})[\\/.-](\\d{4})$/))){
+        // Indonesian input convention: DD/MM/YYYY.
+        dateObj=new Date(Number(dateMatch[3]),Number(dateMatch[2])-1,Number(dateMatch[1]));
+      }else if(dateRaw){
+        var parsedDate=new Date(dateRaw);
+        if(!isNaN(parsedDate.getTime())) dateObj=parsedDate;
+      }
       var dateText=dateObj&&!isNaN(dateObj.getTime())
         ? dateObj.toLocaleDateString("id-ID",{day:"2-digit",month:"short",year:"numeric"}).toUpperCase()
         : "";
-      var timeRaw=m&&(m.time||String(m.date||"").split("T")[1]||"") ? String(m.time||String(m.date||"").split("T")[1]) : "";
+      var timeRaw=m&&(
+        m.time||m.matchTime||m.scheduledTime||m.jam||m.waktu||
+        String(dateRaw).match(/T(\\d{1,2}:\\d{2})/)?.[1]||""
+      ) ? String(
+        m.time||m.matchTime||m.scheduledTime||m.jam||m.waktu||
+        (String(dateRaw).match(/T(\\d{1,2}:\\d{2})/)||[])[1]||""
+      ).trim() : "";
       var timeText=timeRaw ? timeRaw.slice(0,5)+" SLT" : "";
       var refereeText=m&&m.referee ? String(m.referee).trim() : "WASIT BELUM DIATUR";
       var matchBO=m&&m.bo ? String(m.bo).toUpperCase() : (m&&m.bestOf ? String(m.bestOf).toUpperCase() : bo);
@@ -10204,12 +10228,13 @@ footer .legal-co{margin-top:14px}
       var winner=outcome(id);
       var baseTitle=String((m&&m.label)||title||"");
       var cleanTitle=baseTitle.indexOf(id+" · ")===0 ? baseTitle : id+" · "+baseTitle;
-      var dateTime=(dateText||timeText)
-        ? '<div class="gdpo-date-row">'+
-            (dateText?'<span class="gdpo-date">▣ '+esc(dateText)+'</span>':'<span class="gdpo-date">▣ TANGGAL MENYUSUL</span>')+
-            (timeText?'<span class="gdpo-time">◷ '+esc(timeText)+'</span>':'')+
-          '</div>'
-        : '<div class="gdpo-date-row"><span class="gdpo-date">▣ JADWAL MENYUSUL</span></div>';
+      // Always render a visible schedule strip so the date area never appears blank.
+      var dateTime='<div class="gdpo-date-row">'+
+        (dateText
+          ? '<span class="gdpo-date">▣ '+esc(dateText)+'</span>'
+          : '<span class="gdpo-date">▣ TANGGAL BELUM DIATUR</span>')+
+        (timeText?'<span class="gdpo-time">◷ '+esc(timeText)+'</span>':'')+
+      '</div>';
       return '<article class="gdpo-match '+(winner?'is-complete':'')+'" data-match="'+esc(id)+'"'+cardStyleAttr+'>'+
         '<header><b>'+esc(cleanTitle)+' · '+esc(matchBO)+'</b>'+
         '<span class="gdpo-referee"><small>WASIT</small><strong>'+esc(refereeText)+'</strong></span></header>'+
