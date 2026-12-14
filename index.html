@@ -15469,4 +15469,40 @@ footer .brand{color:#FFF9EC!important}
 }
 </style>
 
+
+
+<style id="groupd-playoff-date-row-extra-compact">
+/* Reduce only the date/time strip highlighted by the user. No bracket geometry changes. */
+.view[data-view="playoff"] .gdpo-match .gdpo-date-row{
+  min-height:0!important;
+  height:14px!important;
+  max-height:14px!important;
+  margin:2px 0 2px!important;
+  padding:1px 4px!important;
+  gap:3px!important;
+  line-height:1!important;
+  border-radius:1px!important;
+  overflow:hidden!important;
+}
+.view[data-view="playoff"] .gdpo-match .gdpo-date,
+.view[data-view="playoff"] .gdpo-match .gdpo-time{
+  font-size:5px!important;
+  line-height:1!important;
+  letter-spacing:0!important;
+}
+@media(max-width:760px){
+  .view[data-view="playoff"] .gdpo-match .gdpo-date-row{
+    height:12px!important;
+    max-height:12px!important;
+    min-height:0!important;
+    margin:2px 0!important;
+    padding:1px 3px!important;
+  }
+  .view[data-view="playoff"] .gdpo-match .gdpo-date,
+  .view[data-view="playoff"] .gdpo-match .gdpo-time{
+    font-size:4.5px!important;
+  }
+}
+</style>
+
 </html>
