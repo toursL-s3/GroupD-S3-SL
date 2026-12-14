@@ -15560,4 +15560,47 @@ html body .view[data-view="playoff"] article.gdpo-match .gdpo-date-row > .gdpo-t
 }
 </style>
 
+
+<style id="gdpo-playoff-score-one-row-fix">
+/* Keep both team scores and separator on one horizontal line. */
+html body .view[data-view="playoff"] .gdpo-match .gdpo-match-body{
+  grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr)!important;
+}
+html body .view[data-view="playoff"] .gdpo-match .gdpo-scores{
+  display:flex!important;
+  flex-direction:row!important;
+  flex-wrap:nowrap!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:3px!important;
+  width:34px!important;
+  min-width:34px!important;
+  white-space:nowrap!important;
+  line-height:1!important;
+}
+html body .view[data-view="playoff"] .gdpo-match .gdpo-scores:before{
+  content:none!important;
+  display:none!important;
+}
+html body .view[data-view="playoff"] .gdpo-match .gdpo-scores b,
+html body .view[data-view="playoff"] .gdpo-match .gdpo-scores i{
+  display:inline-block!important;
+  flex:0 0 auto!important;
+  margin:0!important;
+  padding:0!important;
+  line-height:1!important;
+  white-space:nowrap!important;
+}
+@media(max-width:760px){
+  html body .view[data-view="playoff"] .gdpo-match .gdpo-match-body{
+    grid-template-columns:minmax(0,1fr) 30px minmax(0,1fr)!important;
+  }
+  html body .view[data-view="playoff"] .gdpo-match .gdpo-scores{
+    width:30px!important;
+    min-width:30px!important;
+    gap:2px!important;
+  }
+}
+</style>
+
 </html>
