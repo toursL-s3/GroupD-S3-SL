@@ -14864,4 +14864,140 @@ footer .brand{color:#FFF9EC!important}
 }
 </style>
 
+
+<style id="groupd-playoff-card-match-schedule-style">
+/*
+ * Card Playoff mengikuti bahasa visual card Jadwal:
+ * header terpisah, metadata pertandingan, lalu dua sisi tim dan skor.
+ * Hanya isi/skin card yang diubah. Grid bracket, kolom, margin antar-card,
+ * connector, ukuran canvas, dan posisi setiap stage tetap memakai CSS lama.
+ */
+.view[data-view="playoff"] .gdpo-bracket-stage .gdpo-match{
+  box-sizing:border-box!important;
+  padding:0 10px 9px!important;
+  border:1px solid var(--gdpo-card-border,#C7A45E)!important;
+  border-left:3px solid var(--gdpo-card-border,#C7A45E)!important;
+  border-radius:var(--gdpo-card-radius,3px)!important;
+  background:var(--gdpo-card-bg,#0B2D21)!important;
+  color:var(--gdpo-card-text,#FFF8EA)!important;
+  box-shadow:0 7px 22px rgba(0,0,0,.20),inset 0 1px 0 rgba(255,255,255,.045)!important;
+}
+.view[data-view="playoff"] .gdpo-match header{
+  display:flex!important;
+  justify-content:space-between!important;
+  align-items:center!important;
+  gap:8px!important;
+  min-height:31px!important;
+  padding:0!important;
+  margin:0!important;
+  border:0!important;
+  border-bottom:1px solid color-mix(in srgb,var(--gdpo-card-border,#C7A45E) 42%,transparent)!important;
+}
+.view[data-view="playoff"] .gdpo-match header b{
+  min-width:0!important;
+  font:700 9px var(--display)!important;
+  line-height:1.25!important;
+  letter-spacing:.08em!important;
+  color:var(--gdpo-card-text,#FFF8EA)!important;
+}
+.view[data-view="playoff"] .gdpo-match header span{
+  flex:0 0 auto!important;
+  font:600 7px var(--display)!important;
+  letter-spacing:.07em!important;
+  color:var(--gdpo-card-text,#FFF8EA)!important;
+  opacity:.78!important;
+}
+.view[data-view="playoff"] .gdpo-match .gdpo-date{
+  display:flex!important;
+  flex-wrap:wrap!important;
+  align-items:center!important;
+  gap:3px 8px!important;
+  min-height:22px!important;
+  padding:5px 0 3px!important;
+  border:0!important;
+  color:var(--gdpo-card-text,#FFF8EA)!important;
+  font:600 7px var(--display)!important;
+  line-height:1.35!important;
+  letter-spacing:.025em!important;
+  opacity:.86!important;
+}
+.view[data-view="playoff"] .gdpo-match-body{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) 30px minmax(0,1fr)!important;
+  align-items:center!important;
+  gap:5px!important;
+  padding-top:5px!important;
+}
+.view[data-view="playoff"] .gdpo-match .gdpo-team{
+  display:flex!important;
+  align-items:center!important;
+  gap:6px!important;
+  min-width:0!important;
+}
+.view[data-view="playoff"] .gdpo-match .gdpo-team img,
+.view[data-view="playoff"] .gdpo-match .gdpo-logo-empty{
+  display:grid!important;
+  place-items:center!important;
+  flex:0 0 30px!important;
+  width:30px!important;
+  height:32px!important;
+  padding:2px!important;
+  object-fit:contain!important;
+  border:1px solid color-mix(in srgb,var(--gdpo-card-border,#C7A45E) 55%,transparent)!important;
+  border-radius:1px!important;
+  background:#F8F5ED!important;
+}
+.view[data-view="playoff"] .gdpo-match .gdpo-team div{
+  display:flex!important;
+  flex-direction:column!important;
+  min-width:0!important;
+  gap:2px!important;
+}
+.view[data-view="playoff"] .gdpo-match .gdpo-team small{
+  font:700 6px var(--display)!important;
+  line-height:1.2!important;
+  letter-spacing:.045em!important;
+  color:var(--gdpo-card-text,#FFF8EA)!important;
+  opacity:.72!important;
+}
+.view[data-view="playoff"] .gdpo-match .gdpo-team b{
+  display:block!important;
+  font:700 8px var(--display)!important;
+  line-height:1.25!important;
+  letter-spacing:.025em!important;
+  color:var(--gdpo-card-text,#FFF8EA)!important;
+  overflow-wrap:anywhere!important;
+}
+.view[data-view="playoff"] .gdpo-match .gdpo-scores{
+  display:flex!important;
+  justify-content:center!important;
+  align-items:center!important;
+  gap:2px!important;
+  color:var(--gdpo-card-text,#FFF8EA)!important;
+  font:800 11px var(--display)!important;
+}
+.view[data-view="playoff"] .gdpo-match .gdpo-scores i{
+  color:var(--gdpo-card-border,#C7A45E)!important;
+  font-style:normal!important;
+}
+.view[data-view="playoff"] .gdpo-match .gdpo-winner{
+  margin-top:7px!important;
+  padding-top:6px!important;
+  border-top:1px solid color-mix(in srgb,var(--gdpo-card-border,#C7A45E) 38%,transparent)!important;
+  color:var(--gdpo-card-text,#FFF8EA)!important;
+  font:700 7px var(--display)!important;
+  letter-spacing:.07em!important;
+}
+.view[data-view="playoff"] .gdpo-match.is-complete{
+  border-color:var(--gdpo-card-border,#C7A45E)!important;
+  box-shadow:0 0 10px color-mix(in srgb,var(--gdpo-card-border,#C7A45E) 20%,transparent),0 7px 22px rgba(0,0,0,.20)!important;
+}
+/* Grand Final keeps its existing red/gold distinction and exact bracket position. */
+.view[data-view="playoff"] .gdpo-grand-stage .gdpo-match{
+  background:linear-gradient(145deg,rgba(75,62,37,.50),var(--gdpo-card-bg,#0B2D21))!important;
+  border-color:var(--gdpo-card-border,#C7A45E)!important;
+  border-left-color:var(--gdpo-card-border,#C7A45E)!important;
+}
+</style>
+
 </html>
