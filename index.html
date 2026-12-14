@@ -13437,6 +13437,72 @@ footer .brand{color:#FFF9EC!important}
 }
 </style>
 
+
+
+<style id="groupd-playoff-date-row-final-fix">
+/* Fix date/time strip: compact box, readable text, no clipping.
+   Bracket geometry and match-card dimensions remain untouched. */
+.view[data-view="playoff"] .gdpo-match .gdpo-date-row{
+  display:flex!important;
+  flex-direction:row!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  box-sizing:border-box!important;
+  width:100%!important;
+  min-width:0!important;
+  min-height:23px!important;
+  height:auto!important;
+  max-height:none!important;
+  margin:3px 0!important;
+  padding:3px 6px!important;
+  gap:8px!important;
+  line-height:1.2!important;
+  overflow:visible!important;
+  border-radius:2px!important;
+}
+.view[data-view="playoff"] .gdpo-match .gdpo-date{
+  display:block!important;
+  flex:1 1 auto!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:0!important;
+  font-size:8px!important;
+  line-height:1.25!important;
+  white-space:nowrap!important;
+  overflow:visible!important;
+  text-overflow:clip!important;
+  letter-spacing:0!important;
+}
+.view[data-view="playoff"] .gdpo-match .gdpo-time{
+  display:block!important;
+  flex:0 0 auto!important;
+  min-width:max-content!important;
+  margin:0!important;
+  padding:0!important;
+  font-size:8px!important;
+  line-height:1.25!important;
+  white-space:nowrap!important;
+  overflow:visible!important;
+  text-overflow:clip!important;
+  letter-spacing:0!important;
+}
+@media(max-width:760px){
+  .view[data-view="playoff"] .gdpo-match .gdpo-date-row{
+    min-height:22px!important;
+    height:auto!important;
+    max-height:none!important;
+    margin:3px 0!important;
+    padding:3px 5px!important;
+    gap:5px!important;
+  }
+  .view[data-view="playoff"] .gdpo-match .gdpo-date,
+  .view[data-view="playoff"] .gdpo-match .gdpo-time{
+    font-size:8px!important;
+    line-height:1.25!important;
+  }
+}
+</style>
+
 </html>
 
 <style id="hero-team-logo-full-card-style">
@@ -15534,6 +15600,72 @@ footer .brand{color:#FFF9EC!important}
   .view[data-view="playoff"] .gdpo-match .gdpo-time{
     font-size:7px!important;
     line-height:1.1!important;
+  }
+}
+</style>
+
+
+
+<style id="groupd-playoff-date-row-final-fix">
+/* Fix date/time strip: compact box, readable text, no clipping.
+   Bracket geometry and match-card dimensions remain untouched. */
+.view[data-view="playoff"] .gdpo-match .gdpo-date-row{
+  display:flex!important;
+  flex-direction:row!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  box-sizing:border-box!important;
+  width:100%!important;
+  min-width:0!important;
+  min-height:23px!important;
+  height:auto!important;
+  max-height:none!important;
+  margin:3px 0!important;
+  padding:3px 6px!important;
+  gap:8px!important;
+  line-height:1.2!important;
+  overflow:visible!important;
+  border-radius:2px!important;
+}
+.view[data-view="playoff"] .gdpo-match .gdpo-date{
+  display:block!important;
+  flex:1 1 auto!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:0!important;
+  font-size:8px!important;
+  line-height:1.25!important;
+  white-space:nowrap!important;
+  overflow:visible!important;
+  text-overflow:clip!important;
+  letter-spacing:0!important;
+}
+.view[data-view="playoff"] .gdpo-match .gdpo-time{
+  display:block!important;
+  flex:0 0 auto!important;
+  min-width:max-content!important;
+  margin:0!important;
+  padding:0!important;
+  font-size:8px!important;
+  line-height:1.25!important;
+  white-space:nowrap!important;
+  overflow:visible!important;
+  text-overflow:clip!important;
+  letter-spacing:0!important;
+}
+@media(max-width:760px){
+  .view[data-view="playoff"] .gdpo-match .gdpo-date-row{
+    min-height:22px!important;
+    height:auto!important;
+    max-height:none!important;
+    margin:3px 0!important;
+    padding:3px 5px!important;
+    gap:5px!important;
+  }
+  .view[data-view="playoff"] .gdpo-match .gdpo-date,
+  .view[data-view="playoff"] .gdpo-match .gdpo-time{
+    font-size:8px!important;
+    line-height:1.25!important;
   }
 }
 </style>
