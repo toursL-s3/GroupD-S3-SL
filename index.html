@@ -15538,76 +15538,24 @@ footer .brand{color:#FFF9EC!important}
 </style>
 
 
-<style id="groupd-playoff-date-time-centered-final">
-/* One shared vertical center line for date and clock.
-   Only the contents of the schedule strip are adjusted. */
-html body .view[data-view="playoff"] article.gdpo-match .gdpo-date-row{
-  display:flex!important;
-  flex-direction:row!important;
-  align-items:center!important;
-  justify-content:space-between!important;
-  box-sizing:border-box!important;
-  width:100%!important;
-  min-width:0!important;
-  min-height:23px!important;
-  height:23px!important;
-  max-height:23px!important;
-  margin:3px 0!important;
-  padding:2px 6px!important;
-  gap:6px!important;
-  overflow:hidden!important;
-}
+<style id="groupd-playoff-date-time-font-final">
+/* Slightly smaller date and clock text; retain their aligned positions. */
 html body .view[data-view="playoff"] article.gdpo-match .gdpo-date-row > .gdpo-date,
 html body .view[data-view="playoff"] article.gdpo-match .gdpo-date-row > .gdpo-time{
-  position:static!important;
-  inset:auto!important;
-  top:auto!important;
-  bottom:auto!important;
-  align-self:center!important;
-  display:inline-flex!important;
-  flex-direction:row!important;
-  align-items:center!important;
-  justify-content:flex-start!important;
-  box-sizing:border-box!important;
+  font-size:7px!important;
+  line-height:18px!important;
   height:18px!important;
   min-height:18px!important;
   max-height:18px!important;
-  margin:0!important;
-  padding:0!important;
-  transform:none!important;
-  font-size:8px!important;
-  font-weight:700!important;
-  line-height:18px!important;
-  letter-spacing:0!important;
-  white-space:nowrap!important;
-  overflow:visible!important;
-  text-overflow:clip!important;
-  vertical-align:middle!important;
-}
-html body .view[data-view="playoff"] article.gdpo-match .gdpo-date-row > .gdpo-date{
-  flex:0 1 auto!important;
-  min-width:0!important;
-}
-html body .view[data-view="playoff"] article.gdpo-match .gdpo-date-row > .gdpo-time{
-  flex:0 0 auto!important;
-  min-width:max-content!important;
-  margin-left:auto!important;
-  justify-content:flex-end!important;
 }
 @media(max-width:760px){
-  html body .view[data-view="playoff"] article.gdpo-match .gdpo-date-row{
-    min-height:23px!important;
-    height:23px!important;
-    max-height:23px!important;
-    padding:2px 5px!important;
-  }
   html body .view[data-view="playoff"] article.gdpo-match .gdpo-date-row > .gdpo-date,
   html body .view[data-view="playoff"] article.gdpo-match .gdpo-date-row > .gdpo-time{
+    font-size:7px!important;
+    line-height:18px!important;
     height:18px!important;
     min-height:18px!important;
     max-height:18px!important;
-    font-size:8px!important;
-    line-height:18px!important;
   }
 }
 </style>
