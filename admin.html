@@ -213,6 +213,64 @@ input,textarea,select{width:100%;border:1px solid #d5def1;padding:11px 12px;back
 }
 </style>
 
+
+<style id="playoff-admin-date-row-compact-fix">
+/* Compact date/time preview, matching the smaller public Playoff strip. */
+#playoffMatchEditors .playoff-admin-preview-date{
+  display:flex!important;
+  flex-direction:row!important;
+  flex-wrap:nowrap!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  gap:5px!important;
+  min-width:0!important;
+  min-height:16px!important;
+  height:16px!important;
+  max-height:16px!important;
+  margin:4px 0 2px!important;
+  padding:2px 5px!important;
+  overflow:hidden!important;
+  white-space:nowrap!important;
+  line-height:1!important;
+  background:#f4f7fd!important;
+}
+#playoffMatchEditors .playoff-admin-preview-date span{
+  display:block!important;
+  flex:0 1 auto!important;
+  min-width:0!important;
+  overflow:hidden!important;
+  text-overflow:ellipsis!important;
+  white-space:nowrap!important;
+  font:600 7px/1 var(--display)!important;
+  letter-spacing:0!important;
+}
+@media(max-width:560px){
+  #playoffMatchEditors .playoff-admin-preview-date{
+    min-height:14px!important;height:14px!important;max-height:14px!important;
+    margin:3px 0 2px!important;padding:1px 4px!important;gap:3px!important;
+  }
+  #playoffMatchEditors .playoff-admin-preview-date span{
+    font-size:6px!important;
+  }
+}
+/* Keep preview names and referee badge from forcing narrow cards into tall columns. */
+#playoffMatchEditors .playoff-admin-preview-head{
+  min-width:0!important;
+}
+#playoffMatchEditors .playoff-admin-preview-head .playoff-admin-referee{
+  flex:0 1 38%!important;
+  min-width:0!important;
+}
+#playoffMatchEditors .playoff-admin-preview-team strong{
+  overflow-wrap:break-word!important;
+  word-break:normal!important;
+  display:-webkit-box!important;
+  -webkit-box-orient:vertical!important;
+  -webkit-line-clamp:2!important;
+  overflow:hidden!important;
+}
+</style>
+
 </head>
 <body>
 
@@ -990,11 +1048,11 @@ function renderPlayoff(){
   const editLabel=document.createElement("div");editLabel.className="playoff-admin-edit-label";editLabel.textContent="EDIT DATA PERTANDINGAN";
   const actions=document.createElement("div");actions.className="actions";
   const save=document.createElement("button");save.type="button";save.className="btn save-playoff-match";save.textContent="SIMPAN "+def.id;
-  save.addEventListener("click",()=>{
+  save.addEventListener("click",async()=>{
    const current=playoffRecord(def.id)||{};
    const updated={...current,round:def.id+" · "+def.name,label:labelInput.value.trim()||def.name,day:Number(dayInput.value)||def.day,
     teamA:teamASelect.value||"",teamB:teamBSelect.value||"",
-    date:date.value,time:date.value?date.value.slice(11,16):"",referee:referee.value.trim(),
+    date:date.value||"",time:date.value?date.value.slice(11,16):"",referee:referee.value.trim(),
     bo:bo.value,scoreA:scoreA.value===""?null:Number(scoreA.value),
     scoreB:scoreB.value===""?null:Number(scoreB.value),status:statusSelect.value,
     mvpPlayers:[mvp1,mvp2,mvp3].map(el=>el.value.trim()).filter(Boolean),
@@ -1003,7 +1061,20 @@ function renderPlayoff(){
     savagePlayer:[savage1,savage2,savage3].map(el=>el.value.trim()).find(Boolean)||""};
    const index=data.playoff.indexOf(current);
    if(index<0)data.playoff.push(updated);else data.playoff[index]=updated;
-   renderPlayoff();scheduleAutoSave();
+
+   const originalText=save.textContent;
+   save.disabled=true;save.textContent="MENYIMPAN...";
+   try{
+    clearTimeout(autoSaveTimer);
+    await autoSaveQueue;
+    autoSaveQueue=autoSaveQueue.then(()=>saveContent());
+    await autoSaveQueue;
+    renderPlayoff();
+    status("PLAYOFF "+def.id+" BERHASIL DISIMPAN KE SUPABASE.","ok");
+   }catch(error){
+    status("GAGAL MENYIMPAN "+def.id+": "+(error?.message||"Periksa koneksi Supabase."),"err");
+    save.disabled=false;save.textContent=originalText;
+   }
   });
   actions.append(save);card.append(head,preview,editLabel,fields,actions);root.append(card);
  });
