@@ -9938,10 +9938,15 @@ footer .legal-co{margin-top:14px}
       var source = String(rawDay || match.group || match.label || match.matchLabel || "");
       var explicit = source.match(/HARI\s*0*(\d+)/i);
       if (explicit) return Math.min(9, Math.max(1, Number(explicit[1])));
+      var fallback = Number(match.dayNumber);
+      if (Number.isFinite(fallback) && fallback >= 1 && fallback <= 9) {
+        return Math.min(9, Math.max(1, Math.floor(fallback)));
+      }
+      // Only legacy records without an explicit day use their stable G-number.
+      // Do not infer the day from the current array position or match count.
       var game = source.match(/\bG\s*0*(\d+)\b/i);
       if (game) return Math.min(9, Math.max(1, Math.ceil(Number(game[1]) / 4)));
-      var fallback = Number(match.dayNumber || 1);
-      return Number.isFinite(fallback) ? Math.min(9, Math.max(1, Math.floor(fallback))) : 1;
+      return 1;
     }
     function matchHeading(match, index) {
       var source = String(match.label || match.matchLabel || match.group || ("MATCH " + (index + 1)));
