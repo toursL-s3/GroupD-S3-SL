@@ -9921,12 +9921,9 @@ footer .legal-co{margin-top:14px}
     var root = document.querySelector('.view[data-view="jadwal"] .schedule-days');
     if (!root) return;
     daySettings = daySettings || {};
-    // Completed matches stay in Supabase for standings and awards, but disappear
-    // from the public Jadwal list, including their date and time.
+    // Keep all matches visible in the public Jadwal list, including COMPLETED.
     var allItems = items.slice();
-    items = allItems.filter(function(match){
-      return String(match && match.status || "UPCOMING").trim().toUpperCase() !== "COMPLETED";
-    });
+    items = allItems;
     if (!items.length) { root.innerHTML = ""; return; }
     function dayNumber(match) {
       // Admin menyimpan hari sebagai angka (1..7), sedangkan data lama
