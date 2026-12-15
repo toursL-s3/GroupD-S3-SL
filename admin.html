@@ -490,15 +490,20 @@ function normalizeScheduleDay(match,index){
  if(raw!==undefined&&raw!==null&&String(raw).trim()!==""){
   const numeric=Number(raw);
   if(Number.isFinite(numeric)&&numeric>=1&&numeric<=9)return Math.floor(numeric);
-  const explicit=String(raw).match(/HARI\\s*0*(\\d+)/i);
+  const explicit=String(raw).match(/HARI\s*0*(\d+)/i);
   if(explicit)return Math.min(9,Math.max(1,Number(explicit[1])));
  }
  const fallback=Number(match&&match.dayNumber);
  if(Number.isFinite(fallback)&&fallback>=1&&fallback<=9)return Math.floor(fallback);
  const label=String((match&&(match.group||match.label||match.matchLabel))||"");
- const oldDay=label.match(/HARI\\s*0*(\\d+)/i);
+ const oldDay=label.match(/HARI\s*0*(\d+)/i);
  if(oldDay)return Math.min(9,Math.max(1,Number(oldDay[1])));
- return Math.min(9,Math.max(1,Math.floor(index/4)+1));
+ // Legacy records without a stored day keep their original G-number grouping.
+ // Never derive the day from the array index: adding/deleting a match must not
+ // shift the day assignment of every later match.
+ const game=label.match(/\bG\s*0*(\d+)\b/i);
+ if(game)return Math.min(9,Math.max(1,Math.ceil(Number(game[1])/4)));
+ return 1;
 }
 async function swapScheduleDays78(){
  const button=$("swapDays78");
