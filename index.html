@@ -5676,6 +5676,25 @@ footer .foot > div:nth-child(2) ul a{
 }
 @media(prefers-reduced-motion:reduce){.view[data-view="home"] .home-player-runner-track{animation:none}}
 </style>
+
+<style id="groupd-playoff-award-rows-style">
+.view[data-view="playoff"] .gdpo-match-awards{
+  display:flex;flex-direction:column;gap:4px;
+  margin:7px 0 2px;padding-top:6px;
+  border-top:1px solid rgba(255,236,206,.22);
+  font:600 9px/1.4 var(--display);
+  overflow-wrap:anywhere;
+}
+.view[data-view="playoff"] .gdpo-award-mvp{color:#FFE3A8}
+.view[data-view="playoff"] .gdpo-award-savage{color:#FFC0CC}
+.view[data-view="playoff"] .gdpo-match-awards b{
+  display:inline-block;margin-right:4px;letter-spacing:.06em
+}
+.view[data-view="playoff"] .gdpo-match.is-complete .gdpo-match-status{
+  color:#FFE3A8
+}
+</style>
+
 </head>
 <body>
 <!-- ============ NAV ============ -->
@@ -9902,6 +9921,13 @@ footer .legal-co{margin-top:14px}
     var root = document.querySelector('.view[data-view="jadwal"] .schedule-days');
     if (!root) return;
     daySettings = daySettings || {};
+    // Completed matches stay in Supabase for standings and awards, but disappear
+    // from the public Jadwal list, including their date and time.
+    var allItems = items.slice();
+    items = allItems.filter(function(match){
+      return String(match && match.status || "UPCOMING").trim().toUpperCase() !== "COMPLETED";
+    });
+    if (!items.length) { root.innerHTML = ""; return; }
     function dayNumber(match) {
       // Admin menyimpan hari sebagai angka (1..7), sedangkan data lama
       // mungkin memakai teks "HARI 1" atau kode pertandingan "G1".
@@ -9931,7 +9957,7 @@ footer .legal-co{margin-top:14px}
     }
     var groups = {};
     var allTeams = [];
-    items.forEach(function (m) {
+    allItems.forEach(function (m) {
       [m.teamA, m.teamB].forEach(function (code) {
         if (code && allTeams.indexOf(code) < 0) allTeams.push(code);
       });
@@ -9940,19 +9966,14 @@ footer .legal-co{margin-top:14px}
       var day = dayNumber(m);
       (groups[day] = groups[day] || []).push({match:m,index:index});
     });
-    // Always render all nine configured days in order; matches are grouped by
-    // their explicit Admin Panel day value, not collapsed into Hari 1.
-    for (var dayIndex = 1; dayIndex <= 9; dayIndex++) {
-      if (!groups[dayIndex]) groups[dayIndex] = [];
-    }
     root.innerHTML = Object.keys(groups).filter(function(day) {
       return Number(day) >= 1 && Number(day) <= 9;
     }).sort(function(a,b){return Number(a)-Number(b);}).map(function (day) {
       var matches = groups[day], setting = daySettings[String(day)] || {};
       var playing = [];
-      matches.forEach(function (entry) {
-        if (entry.match.teamA) playing.push(entry.match.teamA);
-        if (entry.match.teamB) playing.push(entry.match.teamB);
+      allItems.filter(function(match){ return dayNumber(match) === Number(day); }).forEach(function(match){
+        if (match.teamA && playing.indexOf(match.teamA) < 0) playing.push(match.teamA);
+        if (match.teamB && playing.indexOf(match.teamB) < 0) playing.push(match.teamB);
       });
       var byeTeam = allTeams.find(function (code) { return playing.indexOf(code) < 0; });
       function formatDate(value) {
@@ -9966,14 +9987,13 @@ footer .legal-co{margin-top:14px}
       var dayDateText = formatDate(setting.date) || "TANGGAL MENYUSUL";
       var dayTimeText = setting.time || "JAM MENYUSUL";
       var cards = matches.map(function (entry) {
-        var m = entry.match, status = String(m.status || "UPCOMING").toUpperCase();
+        var m = entry.match, status = String(m.status || "UPCOMING").trim().toUpperCase();
         var matchDateText = formatDate(m.date) || dayDateText;
         var matchTimeText = m.time || (String(m.date || "").split("T")[1] || "").slice(0,5) || dayTimeText;
         var scoreA = m.scoreA == null || m.scoreA === "" ? 0 : m.scoreA;
         var scoreB = m.scoreB == null || m.scoreB === "" ? 0 : m.scoreB;
         var score = '<b class="schedule-score">' + esc(scoreA) + ' - ' + esc(scoreB) + '</b>';
-        // Tanggal dan jam tetap tampil meskipun pertandingan sudah COMPLETED.
-        var dateTimeRow =
+        var dateTimeRow = status === "COMPLETED" ? "" :
           '<div class="schedule-inline-datetime"><span class="schedule-inline-date">▣ ' + esc(matchDateText) +
           '</span><span class="schedule-inline-time">◷ ' + esc(matchTimeText) + ' SLT</span></div>';
         return '<article class="schedule-match' + (status === "COMPLETED" ? " schedule-completed" : "") + '"><div class="schedule-match-head"><span>' +
@@ -10172,39 +10192,87 @@ footer .legal-co{margin-top:14px}
     function slot(code, hint, side){
       var name=code?teamName(code):"TBD";
       var logo=code?teamLogo(code):"";
-      return '<div class="gdpo-team schedule-side '+(side==="right"?"gdpo-team-right":"")+'">'+
-        (logo?'<img src="'+esc(logo)+'" alt="" loading="lazy">':'<span class="gdpo-logo-empty">—</span>')+
+      var image=logo
+        ? '<img src="'+esc(logo)+'" alt="" loading="lazy">'
+        : '<span class="gdpo-logo-empty">—</span>';
+      return '<div class="gdpo-team gdpo-team-'+(side==="right"?"right":"left")+'">'+image+
         '<div><small>'+esc(hint||"PESERTA")+'</small><b>'+esc(name)+'</b></div></div>';
     }
     function matchCard(id,title,bo,a,b,hintA,hintB){
       var m=findMatch(id);
       var status=m ? String(m.status||"UPCOMING").toUpperCase() : "UPCOMING";
-      var fallbackDay=({M1:1,M2:1,M3:2,M4:2,M5:3,M6:3,M7:3,M8:4})[id]||1;
-      var dayText="DAY "+String((m&&m.day)||fallbackDay);
-      var dateRaw=m&&m.date ? String(m.date).split("T")[0] : "";
-      var dateObj=dateRaw ? new Date(dateRaw+"T00:00:00") : null;
+      // Read date/time from the common field names used by older and newer
+      // Admin versions. Parse date-only values locally to avoid timezone shifts.
+      var dateRaw=m&&(
+        m.date||m.matchDate||m.scheduledDate||m.tanggal||m.tanggalTanding||
+        m.dateTime||m.datetime||m.startAt||m.startsAt
+      ) ? String(
+        m.date||m.matchDate||m.scheduledDate||m.tanggal||m.tanggalTanding||
+        m.dateTime||m.datetime||m.startAt||m.startsAt
+      ).trim() : "";
+      var datePart=dateRaw.split("T")[0].split(" ")[0];
+      var dateObj=null, dateMatch;
+      if((dateMatch=datePart.match(/^(\\d{4})-(\\d{1,2})-(\\d{1,2})$/))){
+        dateObj=new Date(Number(dateMatch[1]),Number(dateMatch[2])-1,Number(dateMatch[3]));
+      }else if((dateMatch=datePart.match(/^(\\d{1,2})[\\/.-](\\d{1,2})[\\/.-](\\d{4})$/))){
+        // Indonesian input convention: DD/MM/YYYY.
+        dateObj=new Date(Number(dateMatch[3]),Number(dateMatch[2])-1,Number(dateMatch[1]));
+      }else if(dateRaw){
+        var parsedDate=new Date(dateRaw);
+        if(!isNaN(parsedDate.getTime())) dateObj=parsedDate;
+      }
       var dateText=dateObj&&!isNaN(dateObj.getTime())
         ? dateObj.toLocaleDateString("id-ID",{day:"2-digit",month:"short",year:"numeric"}).toUpperCase()
-        : "TANGGAL MENYUSUL";
-      var timeText=m&&(m.time||String(m.date||"").split("T")[1]||"")
-        ? String(m.time||String(m.date||"").split("T")[1]).slice(0,5)+" SLT"
-        : "JAM MENYUSUL SLT";
-      var refereeName=String((m&&m.referee)||"WASIT BELUM DIATUR").trim();
-      var refereeBadge='<b class="schedule-referee-label">'+esc(refereeName)+'</b>';
+        : "";
+      var timeRaw=m&&(
+        m.time||m.matchTime||m.scheduledTime||m.jam||m.waktu||
+        String(dateRaw).match(/T(\\d{1,2}:\\d{2})/)?.[1]||""
+      ) ? String(
+        m.time||m.matchTime||m.scheduledTime||m.jam||m.waktu||
+        (String(dateRaw).match(/T(\\d{1,2}:\\d{2})/)||[])[1]||""
+      ).trim() : "";
+      var timeText=timeRaw ? timeRaw.slice(0,5)+" SLT" : "";
+      var refereeText=m&&m.referee ? String(m.referee).trim() : "WASIT BELUM DIATUR";
+      var matchBO=m&&m.bo ? String(m.bo).toUpperCase() : (m&&m.bestOf ? String(m.bestOf).toUpperCase() : bo);
+      var cardStyle=m&&m.cardStyle&&typeof m.cardStyle==="object"?m.cardStyle:{};
+      function safeCardColor(value,fallback){
+        var color=String(value||"").trim();
+        return /^#[0-9a-f]{6}$/i.test(color)?color:fallback;
+      }
+      var cardStyleAttr=' style="--gdpo-card-bg:'+safeCardColor(cardStyle.background,"#0B2D21")+
+        ';--gdpo-card-border:'+safeCardColor(cardStyle.border,"#C7A45E")+
+        ';--gdpo-card-text:'+safeCardColor(cardStyle.text,"#FFF8EA")+
+        ';--gdpo-card-radius:'+(Math.max(0,Math.min(24,Number(cardStyle.radius)||3)))+'px"';
       var scoreA=m?scoreValue(m,"scoreA"):"—";
       var scoreB=m?scoreValue(m,"scoreB"):"—";
-      var scores='<strong class="gdpo-scores schedule-vs schedule-vs-score"><span>VS</span><b class="schedule-score">'+
-        esc(scoreA)+' - '+esc(scoreB)+'</b></strong>';
+      var scores='<div class="gdpo-scores"><b>'+esc(scoreA)+'</b><i>:</i><b>'+esc(scoreB)+'</b></div>';
       var winner=outcome(id);
-      var cleanTitle=String(title||"").indexOf(id+" · ")===0 ? String(title) : id+" · "+String(title||"");
-      return '<article class="gdpo-match '+(winner?'is-complete':'')+'" data-match="'+esc(id)+'">'+
-        '<header class="gdpo-match-head schedule-match-head"><div class="gdpo-match-heading">'+
-        '<b>'+esc(cleanTitle)+' · '+esc((m&&m.bo)||bo)+'</b><span class="gdpo-match-status">'+esc(status)+'</span></div>'+
-        refereeBadge+'</header>'+
-        '<div class="gdpo-date gdpo-inline-datetime"><span class="schedule-inline-date">▣ '+esc(dayText)+' · '+esc(dateText)+'</span>'+
-        '<span class="schedule-inline-time">◷ '+esc(timeText)+'</span></div>'+
-        '<div class="gdpo-match-body schedule-match-body">'+slot(a,hintA,"left")+scores+slot(b,hintB,"right")+'</div>'+
+      var baseTitle=String((m&&m.label)||title||"");
+      var cleanTitle=baseTitle.indexOf(id+" · ")===0 ? baseTitle : id+" · "+baseTitle;
+      // Date and time are removed from a completed playoff match.
+      var dateTime=status==="COMPLETED" ? "" :
+        '<div class="gdpo-date-row">'+
+        (dateText
+          ? '<span class="gdpo-date">▣ '+esc(dateText)+'</span>'
+          : '<span class="gdpo-date">▣ TANGGAL BELUM DIATUR</span>')+
+        (timeText?'<span class="gdpo-time">◷ '+esc(timeText)+'</span>':'')+
+      '</div>';
+      var mvpNames=getAwardNames(m,"mvpPlayers","mvpPlayer");
+      var savageNames=getAwardNames(m,"savagePlayers","savagePlayer");
+      var awardRows=status==="COMPLETED" && (mvpNames.length||savageNames.length)
+        ? '<div class="gdpo-match-awards">'+
+          (mvpNames.length?'<span class="gdpo-award-mvp"><b>★ MVP</b> '+esc(mvpNames.join(", "))+'</span>':'')+
+          (savageNames.length?'<span class="gdpo-award-savage"><b>⚔ SAVAGE</b> '+esc(savageNames.join(", "))+'</span>':'')+
+          '</div>'
+        : '';
+      return '<article class="gdpo-match '+(status==="COMPLETED"?'is-complete':'')+'" data-match="'+esc(id)+'"'+cardStyleAttr+'>'+
+        '<header><b>'+esc(cleanTitle)+' · '+esc(matchBO)+'</b>'+
+        '<span class="gdpo-referee"><small>WASIT</small><strong>'+esc(refereeText)+'</strong></span></header>'+
+        dateTime+
+        '<div class="gdpo-match-body">'+slot(a,hintA,"left")+scores+slot(b,hintB,"right")+'</div>'+
         (winner?'<div class="gdpo-winner">WINNER · '+esc(teamName(winner.winner))+'</div>':'')+
+        awardRows+
+        '<span class="gdpo-match-status">'+esc(status)+'</span>'+
         '</article>';
     }
     function dayCol(day,title,sub,content){
@@ -12509,206 +12577,234 @@ footer .legal-co{margin-top:14px}
 }
 </style>
 
-<style id="groupd-playoff-referee-label-match-schedule">
-/* Playoff: gunakan label wasit yang sama dengan kartu pada halaman Jadwal. */
-.view[data-view="playoff"] .gdpo-match header .gdpo-match-head-meta{
-  display:flex!important;
-  flex-direction:column!important;
-  align-items:flex-end!important;
-  justify-content:flex-start!important;
-  gap:4px!important;
-  min-width:0!important;
-  max-width:58%!important;
+
+\n
+
+
+
+
+<style id="groupd-playoff-admin-card-style-sync">
+/* Warna dan sudut kartu playoff dikontrol per match dari panel admin. */
+.view[data-view="playoff"] .gdpo-match{
+  background:var(--gdpo-card-bg,#0B2D21)!important;
+  border-color:var(--gdpo-card-border,#C7A45E)!important;
+  border-radius:var(--gdpo-card-radius,3px)!important;
+  color:var(--gdpo-card-text,#FFF8EA)!important;
 }
-.view[data-view="playoff"] .gdpo-match header .gdpo-match-head-meta>span{
-  display:block!important;
-  white-space:nowrap!important;
-  text-align:right!important;
+.view[data-view="playoff"] .gdpo-match header b,
+.view[data-view="playoff"] .gdpo-match .gdpo-team b,
+.view[data-view="playoff"] .gdpo-match .gdpo-scores,
+.view[data-view="playoff"] .gdpo-match .gdpo-winner{
+  color:var(--gdpo-card-text,#FFF8EA)!important;
 }
-.view[data-view="playoff"] .gdpo-match header b.schedule-referee-label{
-  position:relative!important;
-  display:inline-flex!important;
-  align-items:center!important;
-  justify-content:flex-start!important;
-  min-height:22px!important;
-  max-width:100%!important;
-  box-sizing:border-box!important;
-  padding:3px 7px 3px 57px!important;
-  overflow:visible!important;
-  white-space:nowrap!important;
-  text-overflow:ellipsis!important;
-  color:#F4FFF8!important;
-  font-family:var(--display,inherit)!important;
-  font-size:7px!important;
-  font-weight:900!important;
-  line-height:1.1!important;
-  letter-spacing:.045em!important;
-  text-transform:uppercase!important;
-  text-shadow:0 1px 2px rgba(0,0,0,.48),0 0 3px rgba(235,243,255,.18)!important;
-  border:1px solid rgba(153,239,190,.9)!important;
-  border-left:3px solid #A8F0C5!important;
-  border-radius:2px!important;
-  background:linear-gradient(100deg,#176B43 0%,#0D5435 52%,#237A4D 100%)!important;
-  box-shadow:inset 0 0 0 1px rgba(255,255,255,.10),0 1px 4px rgba(0,0,0,.24),0 0 5px rgba(73,211,133,.22)!important;
-  clip-path:polygon(0 0,100% 0,100% 82%,96% 100%,0 100%)!important;
-}
-.view[data-view="playoff"] .gdpo-match header b.schedule-referee-label::before{
-  content:"WASIT"!important;
-  position:absolute!important;
-  left:3px!important;
-  top:2px!important;
-  bottom:2px!important;
-  width:41px!important;
-  display:flex!important;
-  align-items:center!important;
-  justify-content:center!important;
-  box-sizing:border-box!important;
-  padding-bottom:3px!important;
-  color:#145235!important;
-  font-size:7px!important;
-  font-weight:1000!important;
-  letter-spacing:.045em!important;
-  text-shadow:0 1px 0 rgba(255,255,255,.38)!important;
-  background:linear-gradient(180deg,#F5FFF8 0%,#DDF7E7 55%,#BDE8CC 100%)!important;
-  border:1px solid rgba(225,255,235,.98)!important;
-  clip-path:polygon(0 0,100% 0,100% 78%,50% 100%,0 78%)!important;
-  box-shadow:0 1px 3px rgba(0,0,0,.22),0 0 3px rgba(255,255,255,.18)!important;
-}
-.view[data-view="playoff"] .gdpo-match header b.schedule-referee-label::after{
-  content:""!important;
-  position:absolute!important;
-  left:49px!important;
-  top:5px!important;
-  bottom:5px!important;
-  width:1px!important;
-  background:linear-gradient(180deg,transparent,rgba(221,255,233,.96) 20%,rgba(221,255,233,.96) 80%,transparent)!important;
-  opacity:.78!important;
-}
-@media(max-width:560px){
-  .view[data-view="playoff"] .gdpo-match header .gdpo-match-head-meta{
-    max-width:60%!important;
-    gap:3px!important;
-  }
+.view[data-view="playoff"] .gdpo-match header,
+.view[data-view="playoff"] .gdpo-match .gdpo-date,
+.view[data-view="playoff"] .gdpo-match .gdpo-team small{
+  border-color:var(--gdpo-card-border,rgba(199,164,94,.3))!important;
 }
 </style>
-\n
-<style id="groupd-playoff-match-cards-schedule-layout">
-/* Samakan susunan informasi kartu Playoff dengan kartu Jadwal.
-   Semua background, border, glow, dan warna bracket asli tetap dipertahankan. */
-.view[data-view="playoff"] .gdpo-match header.gdpo-match-head{
-  display:flex!important;
-  align-items:center!important;
-  justify-content:space-between!important;
-  gap:8px!important;
-  padding-bottom:8px!important;
-  margin-bottom:8px!important;
-}
-.view[data-view="playoff"] .gdpo-match .gdpo-match-heading{
-  display:flex!important;
-  flex-direction:column!important;
-  align-items:flex-start!important;
-  justify-content:center!important;
-  gap:3px!important;
+
+<style id="groupd-playoff-schedule-card-exact-structure">
+/* Playoff match cards use the same internal information hierarchy as Jadwal.
+   Only card internals are styled: bracket canvas/grid/stages/margins/wires untouched. */
+.view[data-view="playoff"] .gdpo-bracket-stage .gdpo-match{
+  position:relative!important;
   min-width:0!important;
+  overflow:hidden!important;
+  box-sizing:border-box!important;
+  padding:0 10px 9px!important;
+  border:1px solid color-mix(in srgb,var(--gdpo-card-border,#C7A45E) 48%,transparent)!important;
+  border-left:3px solid var(--gdpo-card-border,#C7A45E)!important;
+  border-radius:var(--gdpo-card-radius,2px)!important;
+  background:var(--gdpo-card-bg,#0B2D21)!important;
+  color:var(--gdpo-card-text,#FFF8EA)!important;
+  box-shadow:0 8px 24px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.08)!important;
 }
-.view[data-view="playoff"] .gdpo-match .gdpo-match-heading>b{
-  display:block!important;
-  text-align:left!important;
-  white-space:normal!important;
-  line-height:1.3!important;
+.view[data-view="playoff"] .gdpo-match>header{
+  min-height:31px!important;
+  display:flex!important;
+  justify-content:space-between!important;
+  align-items:center!important;
+  gap:8px!important;
+  padding:0!important;
+  margin:0!important;
+  border:0!important;
+  border-bottom:1px solid color-mix(in srgb,var(--gdpo-card-border,#C7A45E) 30%,transparent)!important;
 }
-.view[data-view="playoff"] .gdpo-match .gdpo-match-status{
-  display:block!important;
-  text-align:left!important;
+.view[data-view="playoff"] .gdpo-match>header>b{
+  min-width:0!important;
+  color:var(--gdpo-card-text,#FFF8EA)!important;
+  font:700 9px var(--display)!important;
+  line-height:1.25!important;
+  letter-spacing:.08em!important;
+  overflow-wrap:anywhere!important;
+}
+.view[data-view="playoff"] .gdpo-match .gdpo-referee{
+  display:flex!important;
+  align-items:center!important;
+  gap:5px!important;
+  flex:0 0 auto!important;
+  max-width:58%!important;
+  padding:4px 6px!important;
+  border:1px solid color-mix(in srgb,var(--gdpo-card-border,#C7A45E) 65%,#17643F)!important;
+  border-radius:1px!important;
+  background:linear-gradient(135deg,#17643F,#0B4A31)!important;
+  color:#FFF8EA!important;
+  text-align:center!important;
+}
+.view[data-view="playoff"] .gdpo-match .gdpo-referee small{
+  display:inline-block!important;
+  padding:2px 4px!important;
+  background:#E9EFE8!important;
+  color:#17643F!important;
   font:800 7px var(--display)!important;
-  letter-spacing:.06em!important;
+  letter-spacing:.04em!important;
 }
-.view[data-view="playoff"] .gdpo-match .gdpo-inline-datetime{
+.view[data-view="playoff"] .gdpo-match .gdpo-referee strong{
+  min-width:0!important;
+  color:#FFF8EA!important;
+  font:700 7px var(--display)!important;
+  line-height:1.2!important;
+  overflow-wrap:anywhere!important;
+}
+.view[data-view="playoff"] .gdpo-match .gdpo-date-row{
   display:flex!important;
   align-items:center!important;
   justify-content:space-between!important;
   gap:8px!important;
-  margin:-1px 0 8px!important;
-  padding:4px 6px!important;
-  border-top:1px solid rgba(190,210,255,.14)!important;
-  border-bottom:1px solid rgba(190,210,255,.14)!important;
-  font:600 8px var(--display)!important;
-  letter-spacing:.035em!important;
+  min-height:24px!important;
+  margin:7px 0 2px!important;
+  padding:4px 7px!important;
+  border:1px solid color-mix(in srgb,var(--gdpo-card-border,#C7A45E) 32%,transparent)!important;
+  background:color-mix(in srgb,var(--gdpo-card-bg,#0B2D21) 78%,#24122A)!important;
 }
-.view[data-view="playoff"] .gdpo-match .gdpo-inline-datetime span{
-  display:inline-block!important;
-  white-space:nowrap!important;
+.view[data-view="playoff"] .gdpo-match .gdpo-date,
+.view[data-view="playoff"] .gdpo-match .gdpo-time{
+  display:block!important;
+  min-width:0!important;
+  margin:0!important;
+  color:var(--gdpo-card-text,#FFF8EA)!important;
+  font:700 8px var(--display)!important;
+  line-height:1.25!important;
+  letter-spacing:.025em!important;
+  overflow-wrap:anywhere!important;
 }
 .view[data-view="playoff"] .gdpo-match .gdpo-match-body{
   display:grid!important;
-  grid-template-columns:minmax(0,1fr) 66px minmax(0,1fr)!important;
+  grid-template-columns:minmax(0,1fr) 56px minmax(0,1fr)!important;
   align-items:center!important;
-  gap:8px!important;
+  gap:7px!important;
   min-height:48px!important;
-  padding-top:2px!important;
+  padding-top:8px!important;
 }
 .view[data-view="playoff"] .gdpo-match .gdpo-team{
   display:flex!important;
   align-items:center!important;
-  justify-content:flex-start!important;
-  gap:7px!important;
+  gap:8px!important;
   min-width:0!important;
+  color:var(--gdpo-card-text,#FFF8EA)!important;
 }
 .view[data-view="playoff"] .gdpo-match .gdpo-team-right{
   flex-direction:row-reverse!important;
+  justify-content:flex-start!important;
   text-align:right!important;
+}
+.view[data-view="playoff"] .gdpo-match .gdpo-team img,
+.view[data-view="playoff"] .gdpo-match .gdpo-logo-empty{
+  display:grid!important;
+  place-items:center!important;
+  flex:0 0 36px!important;
+  width:36px!important;
+  height:36px!important;
+  min-width:36px!important;
+  padding:3px!important;
+  object-fit:contain!important;
+  border:1px solid color-mix(in srgb,var(--gdpo-card-border,#C7A45E) 48%,#FFF8EA)!important;
+  border-radius:5px!important;
+  background:linear-gradient(145deg,#fff,#F4EBD9)!important;
+  box-shadow:0 2px 7px rgba(0,0,0,.18)!important;
+}
+.view[data-view="playoff"] .gdpo-match .gdpo-logo-empty{
+  color:#75806F!important;
+  font:800 11px var(--display)!important;
 }
 .view[data-view="playoff"] .gdpo-match .gdpo-team>div{
   display:flex!important;
   flex-direction:column!important;
-  align-items:flex-start!important;
   min-width:0!important;
+  gap:2px!important;
 }
-.view[data-view="playoff"] .gdpo-match .gdpo-team-right>div{
-  align-items:flex-end!important;
-  text-align:right!important;
+.view[data-view="playoff"] .gdpo-match .gdpo-team small{
+  color:var(--gdpo-card-border,#C7A45E)!important;
+  font:800 6px var(--display)!important;
+  line-height:1.2!important;
+  letter-spacing:.045em!important;
 }
 .view[data-view="playoff"] .gdpo-match .gdpo-team b{
+  display:block!important;
+  color:var(--gdpo-card-text,#FFF8EA)!important;
+  font:800 8px var(--display)!important;
+  line-height:1.25!important;
   overflow-wrap:anywhere!important;
-  word-break:normal!important;
 }
-.view[data-view="playoff"] .gdpo-match .gdpo-scores.schedule-vs-score{
+.view[data-view="playoff"] .gdpo-match .gdpo-scores{
   display:flex!important;
   flex-direction:column!important;
   align-items:center!important;
   justify-content:center!important;
   gap:3px!important;
-  min-width:0!important;
+  color:var(--gdpo-card-text,#FFF8EA)!important;
+  font:800 15px var(--display)!important;
   line-height:1!important;
-  text-align:center!important;
-}
-.view[data-view="playoff"] .gdpo-match .gdpo-scores.schedule-vs-score>span{
-  font:800 7px var(--display)!important;
-  letter-spacing:.08em!important;
-}
-.view[data-view="playoff"] .gdpo-match .gdpo-scores.schedule-vs-score .schedule-score{
-  display:block!important;
-  font:900 14px var(--display)!important;
   white-space:nowrap!important;
 }
-@media(max-width:560px){
-  .view[data-view="playoff"] .gdpo-match header.gdpo-match-head{gap:5px!important}
-  .view[data-view="playoff"] .gdpo-match .gdpo-match-heading>b{font-size:8px!important}
-  .view[data-view="playoff"] .gdpo-match .gdpo-inline-datetime{
-    gap:4px!important;padding:4px 4px!important;font-size:7px!important
-  }
+.view[data-view="playoff"] .gdpo-match .gdpo-scores:before{
+  content:"VS"!important;
+  color:var(--gdpo-card-border,#C7A45E)!important;
+  font:700 8px var(--display)!important;
+  letter-spacing:.08em!important;
+}
+.view[data-view="playoff"] .gdpo-match .gdpo-scores i{
+  color:var(--gdpo-card-text,#FFF8EA)!important;
+  font-style:normal!important;
+}
+.view[data-view="playoff"] .gdpo-match .gdpo-winner{
+  margin-top:6px!important;
+  padding-top:5px!important;
+  border-top:1px solid color-mix(in srgb,var(--gdpo-card-border,#C7A45E) 35%,transparent)!important;
+  color:var(--gdpo-card-text,#FFF8EA)!important;
+  font:800 7px var(--display)!important;
+  letter-spacing:.07em!important;
+}
+.view[data-view="playoff"] .gdpo-match .gdpo-match-status{
+  position:absolute!important;
+  top:34px!important;
+  right:8px!important;
+  color:var(--gdpo-card-text,#FFF8EA)!important;
+  font:700 6px var(--display)!important;
+  letter-spacing:.04em!important;
+  opacity:.58!important;
+  pointer-events:none!important;
+}
+@media(max-width:760px){
+  .view[data-view="playoff"] .gdpo-match>header{gap:4px!important}
+  .view[data-view="playoff"] .gdpo-match>header>b{font-size:8px!important}
+  .view[data-view="playoff"] .gdpo-match .gdpo-referee{max-width:60%!important;padding:3px 4px!important;gap:3px!important}
+  .view[data-view="playoff"] .gdpo-match .gdpo-referee strong{font-size:6px!important}
+  .view[data-view="playoff"] .gdpo-match .gdpo-date-row{gap:4px!important;padding:4px 5px!important}
+  .view[data-view="playoff"] .gdpo-match .gdpo-date,
+  .view[data-view="playoff"] .gdpo-match .gdpo-time{font-size:7px!important}
   .view[data-view="playoff"] .gdpo-match .gdpo-match-body{
     grid-template-columns:minmax(0,1fr) 42px minmax(0,1fr)!important;
-    gap:4px!important;min-height:44px!important
+    gap:4px!important;
   }
-  .view[data-view="playoff"] .gdpo-match .gdpo-team{gap:4px!important}
+  .view[data-view="playoff"] .gdpo-match .gdpo-team{gap:5px!important}
   .view[data-view="playoff"] .gdpo-match .gdpo-team img,
   .view[data-view="playoff"] .gdpo-match .gdpo-logo-empty{
-    width:24px!important;height:24px!important;flex-basis:24px!important
+    flex-basis:30px!important;width:30px!important;height:30px!important;min-width:30px!important;
   }
   .view[data-view="playoff"] .gdpo-match .gdpo-team b{font-size:7px!important}
-  .view[data-view="playoff"] .gdpo-match .gdpo-team small{font-size:5px!important}
-  .view[data-view="playoff"] .gdpo-match .gdpo-scores.schedule-vs-score .schedule-score{font-size:12px!important}
+  .view[data-view="playoff"] .gdpo-match .gdpo-scores{font-size:13px!important}
 }
 </style>
 
@@ -13372,7 +13468,6 @@ footer .brand{color:#FFF9EC!important}
 }
 </style>
 
-</html>
 
 <style id="hero-team-logo-full-card-style">
 /* Team cards now display the official logo as the main card artwork.
@@ -15033,6 +15128,860 @@ footer .brand{color:#FFF9EC!important}
   .view[data-view="prizepool"] .prize-special > strong {
     font-size: 11px !important;
   }
+}
+</style>
+
+
+<style id="groupd-playoff-card-match-schedule-style">
+/*
+ * Card Playoff mengikuti bahasa visual card Jadwal:
+ * header terpisah, metadata pertandingan, lalu dua sisi tim dan skor.
+ * Hanya isi/skin card yang diubah. Grid bracket, kolom, margin antar-card,
+ * connector, ukuran canvas, dan posisi setiap stage tetap memakai CSS lama.
+ */
+.view[data-view="playoff"] .gdpo-bracket-stage .gdpo-match{
+  box-sizing:border-box!important;
+  padding:0 10px 9px!important;
+  border:1px solid var(--gdpo-card-border,#C7A45E)!important;
+  border-left:3px solid var(--gdpo-card-border,#C7A45E)!important;
+  border-radius:var(--gdpo-card-radius,3px)!important;
+  background:var(--gdpo-card-bg,#0B2D21)!important;
+  color:var(--gdpo-card-text,#FFF8EA)!important;
+  box-shadow:0 7px 22px rgba(0,0,0,.20),inset 0 1px 0 rgba(255,255,255,.045)!important;
+}
+.view[data-view="playoff"] .gdpo-match header{
+  display:flex!important;
+  justify-content:space-between!important;
+  align-items:center!important;
+  gap:8px!important;
+  min-height:31px!important;
+  padding:0!important;
+  margin:0!important;
+  border:0!important;
+  border-bottom:1px solid color-mix(in srgb,var(--gdpo-card-border,#C7A45E) 42%,transparent)!important;
+}
+.view[data-view="playoff"] .gdpo-match header b{
+  min-width:0!important;
+  font:700 9px var(--display)!important;
+  line-height:1.25!important;
+  letter-spacing:.08em!important;
+  color:var(--gdpo-card-text,#FFF8EA)!important;
+}
+.view[data-view="playoff"] .gdpo-match header span{
+  flex:0 0 auto!important;
+  font:600 7px var(--display)!important;
+  letter-spacing:.07em!important;
+  color:var(--gdpo-card-text,#FFF8EA)!important;
+  opacity:.78!important;
+}
+.view[data-view="playoff"] .gdpo-match .gdpo-date{
+  display:flex!important;
+  flex-wrap:wrap!important;
+  align-items:center!important;
+  gap:3px 8px!important;
+  min-height:22px!important;
+  padding:5px 0 3px!important;
+  border:0!important;
+  color:var(--gdpo-card-text,#FFF8EA)!important;
+  font:600 7px var(--display)!important;
+  line-height:1.35!important;
+  letter-spacing:.025em!important;
+  opacity:.86!important;
+}
+.view[data-view="playoff"] .gdpo-match-body{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) 30px minmax(0,1fr)!important;
+  align-items:center!important;
+  gap:5px!important;
+  padding-top:5px!important;
+}
+.view[data-view="playoff"] .gdpo-match .gdpo-team{
+  display:flex!important;
+  align-items:center!important;
+  gap:6px!important;
+  min-width:0!important;
+}
+.view[data-view="playoff"] .gdpo-match .gdpo-team img,
+.view[data-view="playoff"] .gdpo-match .gdpo-logo-empty{
+  display:grid!important;
+  place-items:center!important;
+  flex:0 0 30px!important;
+  width:30px!important;
+  height:32px!important;
+  padding:2px!important;
+  object-fit:contain!important;
+  border:1px solid color-mix(in srgb,var(--gdpo-card-border,#C7A45E) 55%,transparent)!important;
+  border-radius:1px!important;
+  background:#F8F5ED!important;
+}
+.view[data-view="playoff"] .gdpo-match .gdpo-team div{
+  display:flex!important;
+  flex-direction:column!important;
+  min-width:0!important;
+  gap:2px!important;
+}
+.view[data-view="playoff"] .gdpo-match .gdpo-team small{
+  font:700 6px var(--display)!important;
+  line-height:1.2!important;
+  letter-spacing:.045em!important;
+  color:var(--gdpo-card-text,#FFF8EA)!important;
+  opacity:.72!important;
+}
+.view[data-view="playoff"] .gdpo-match .gdpo-team b{
+  display:block!important;
+  font:700 8px var(--display)!important;
+  line-height:1.25!important;
+  letter-spacing:.025em!important;
+  color:var(--gdpo-card-text,#FFF8EA)!important;
+  overflow-wrap:anywhere!important;
+}
+.view[data-view="playoff"] .gdpo-match .gdpo-scores{
+  display:flex!important;
+  justify-content:center!important;
+  align-items:center!important;
+  gap:2px!important;
+  color:var(--gdpo-card-text,#FFF8EA)!important;
+  font:800 11px var(--display)!important;
+}
+.view[data-view="playoff"] .gdpo-match .gdpo-scores i{
+  color:var(--gdpo-card-border,#C7A45E)!important;
+  font-style:normal!important;
+}
+.view[data-view="playoff"] .gdpo-match .gdpo-winner{
+  margin-top:7px!important;
+  padding-top:6px!important;
+  border-top:1px solid color-mix(in srgb,var(--gdpo-card-border,#C7A45E) 38%,transparent)!important;
+  color:var(--gdpo-card-text,#FFF8EA)!important;
+  font:700 7px var(--display)!important;
+  letter-spacing:.07em!important;
+}
+.view[data-view="playoff"] .gdpo-match.is-complete{
+  border-color:var(--gdpo-card-border,#C7A45E)!important;
+  box-shadow:0 0 10px color-mix(in srgb,var(--gdpo-card-border,#C7A45E) 20%,transparent),0 7px 22px rgba(0,0,0,.20)!important;
+}
+/* Grand Final keeps its existing red/gold distinction and exact bracket position. */
+.view[data-view="playoff"] .gdpo-grand-stage .gdpo-match{
+  background:linear-gradient(145deg,rgba(75,62,37,.50),var(--gdpo-card-bg,#0B2D21))!important;
+  border-color:var(--gdpo-card-border,#C7A45E)!important;
+  border-left-color:var(--gdpo-card-border,#C7A45E)!important;
+}
+</style>
+
+
+
+<style id="groupd-playoff-card-compact-fix">
+/* FINAL FIX: Jadwal-style hierarchy, compact enough for the existing Playoff columns.
+   Do not modify .gdpo-bracket-canvas, stage grid, stage margins, wires or champion placement. */
+.view[data-view="playoff"] .gdpo-bracket-stage .gdpo-match{
+  position:relative!important;
+  box-sizing:border-box!important;
+  min-width:0!important;
+  width:100%!important;
+  height:auto!important;
+  min-height:0!important;
+  padding:6px 7px 7px!important;
+  overflow:hidden!important;
+  border:1px solid color-mix(in srgb,var(--gdpo-card-border,#C7A45E) 52%,transparent)!important;
+  border-left:3px solid var(--gdpo-card-border,#C7A45E)!important;
+  border-radius:var(--gdpo-card-radius,2px)!important;
+  background:var(--gdpo-card-bg,#0B2D21)!important;
+  color:var(--gdpo-card-text,#FFF8EA)!important;
+  box-shadow:0 6px 16px rgba(0,0,0,.18)!important;
+}
+.view[data-view="playoff"] .gdpo-match>header{
+  display:flex!important;
+  flex-direction:row!important;
+  justify-content:space-between!important;
+  align-items:center!important;
+  gap:5px!important;
+  min-height:21px!important;
+  height:auto!important;
+  margin:0!important;
+  padding:0 0 4px!important;
+  border:0!important;
+  border-bottom:1px solid color-mix(in srgb,var(--gdpo-card-border,#C7A45E) 35%,transparent)!important;
+}
+.view[data-view="playoff"] .gdpo-match>header>b{
+  display:block!important;
+  flex:1 1 auto!important;
+  min-width:0!important;
+  margin:0!important;
+  color:var(--gdpo-card-text,#FFF8EA)!important;
+  font:700 7px/1.2 var(--display)!important;
+  letter-spacing:.035em!important;
+  white-space:normal!important;
+  overflow-wrap:normal!important;
+  word-break:normal!important;
+}
+.view[data-view="playoff"] .gdpo-match .gdpo-referee{
+  display:flex!important;
+  flex:0 1 auto!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:3px!important;
+  width:auto!important;
+  max-width:47%!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:2px 4px!important;
+  border:1px solid color-mix(in srgb,var(--gdpo-card-border,#C7A45E) 55%,#17643F)!important;
+  border-radius:1px!important;
+  background:#17643F!important;
+  color:#FFF8EA!important;
+  line-height:1.1!important;
+}
+.view[data-view="playoff"] .gdpo-match .gdpo-referee small{
+  flex:0 0 auto!important;
+  padding:2px 3px!important;
+  background:#E9EFE8!important;
+  color:#17643F!important;
+  font:800 5px/1 var(--display)!important;
+  letter-spacing:0!important;
+}
+.view[data-view="playoff"] .gdpo-match .gdpo-referee strong{
+  display:block!important;
+  flex:0 1 auto!important;
+  min-width:0!important;
+  max-width:76px!important;
+  overflow:hidden!important;
+  text-overflow:ellipsis!important;
+  white-space:nowrap!important;
+  color:#FFF8EA!important;
+  font:700 6px/1.1 var(--display)!important;
+  overflow-wrap:normal!important;
+  word-break:normal!important;
+}
+.view[data-view="playoff"] .gdpo-match .gdpo-date-row{
+  display:flex!important;
+  flex-direction:row!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  gap:4px!important;
+  min-width:0!important;
+  min-height:18px!important;
+  height:auto!important;
+  margin:4px 0 3px!important;
+  padding:3px 5px!important;
+  border:1px solid color-mix(in srgb,var(--gdpo-card-border,#C7A45E) 27%,transparent)!important;
+  background:rgba(0,0,0,.16)!important;
+}
+.view[data-view="playoff"] .gdpo-match .gdpo-date,
+.view[data-view="playoff"] .gdpo-match .gdpo-time{
+  display:block!important;
+  flex:0 1 auto!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:0!important;
+  color:var(--gdpo-card-text,#FFF8EA)!important;
+  font:700 6px/1.2 var(--display)!important;
+  letter-spacing:0!important;
+  white-space:nowrap!important;
+  overflow:hidden!important;
+  text-overflow:ellipsis!important;
+}
+.view[data-view="playoff"] .gdpo-match .gdpo-match-body{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) 25px minmax(0,1fr)!important;
+  align-items:center!important;
+  gap:3px!important;
+  min-width:0!important;
+  min-height:31px!important;
+  height:auto!important;
+  margin:0!important;
+  padding:2px 0 0!important;
+}
+.view[data-view="playoff"] .gdpo-match .gdpo-team{
+  display:flex!important;
+  flex-direction:row!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  gap:4px!important;
+  min-width:0!important;
+  width:100%!important;
+  margin:0!important;
+  padding:0!important;
+  text-align:left!important;
+}
+.view[data-view="playoff"] .gdpo-match .gdpo-team-right{
+  flex-direction:row-reverse!important;
+  justify-content:flex-start!important;
+  text-align:right!important;
+}
+.view[data-view="playoff"] .gdpo-match .gdpo-team img,
+.view[data-view="playoff"] .gdpo-match .gdpo-logo-empty{
+  display:grid!important;
+  place-items:center!important;
+  flex:0 0 25px!important;
+  width:25px!important;
+  min-width:25px!important;
+  max-width:25px!important;
+  height:25px!important;
+  min-height:25px!important;
+  padding:2px!important;
+  object-fit:contain!important;
+  border:1px solid color-mix(in srgb,var(--gdpo-card-border,#C7A45E) 50%,#FFF8EA)!important;
+  border-radius:2px!important;
+  background:#F8F5ED!important;
+}
+.view[data-view="playoff"] .gdpo-match .gdpo-team>div{
+  display:flex!important;
+  flex:1 1 0!important;
+  flex-direction:column!important;
+  align-items:inherit!important;
+  justify-content:center!important;
+  gap:2px!important;
+  width:0!important;
+  min-width:0!important;
+  max-width:100%!important;
+  overflow:hidden!important;
+}
+.view[data-view="playoff"] .gdpo-match .gdpo-team small{
+  display:block!important;
+  max-width:100%!important;
+  color:var(--gdpo-card-border,#C7A45E)!important;
+  font:800 5px/1.1 var(--display)!important;
+  letter-spacing:0!important;
+  white-space:normal!important;
+  overflow-wrap:break-word!important;
+  word-break:normal!important;
+}
+.view[data-view="playoff"] .gdpo-match .gdpo-team b{
+  display:-webkit-box!important;
+  max-width:100%!important;
+  color:var(--gdpo-card-text,#FFF8EA)!important;
+  font:800 6.5px/1.15 var(--display)!important;
+  letter-spacing:0!important;
+  white-space:normal!important;
+  overflow:hidden!important;
+  overflow-wrap:break-word!important;
+  word-break:normal!important;
+  -webkit-line-clamp:2!important;
+  -webkit-box-orient:vertical!important;
+}
+.view[data-view="playoff"] .gdpo-match .gdpo-scores{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:2px!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:0!important;
+  color:var(--gdpo-card-text,#FFF8EA)!important;
+  font:800 10px/1 var(--display)!important;
+  white-space:nowrap!important;
+}
+.view[data-view="playoff"] .gdpo-match .gdpo-scores:before{
+  content:"VS"!important;
+  color:var(--gdpo-card-border,#C7A45E)!important;
+  font:700 5px/1 var(--display)!important;
+  letter-spacing:.05em!important;
+}
+.view[data-view="playoff"] .gdpo-match .gdpo-scores i{
+  color:var(--gdpo-card-text,#FFF8EA)!important;
+  font-style:normal!important;
+}
+.view[data-view="playoff"] .gdpo-match .gdpo-winner{
+  margin:4px 0 0!important;
+  padding:3px 0 0!important;
+  border-top:1px solid color-mix(in srgb,var(--gdpo-card-border,#C7A45E) 32%,transparent)!important;
+  color:var(--gdpo-card-text,#FFF8EA)!important;
+  font:700 6px/1.2 var(--display)!important;
+  letter-spacing:.025em!important;
+}
+.view[data-view="playoff"] .gdpo-match .gdpo-match-status{
+  position:absolute!important;
+  right:5px!important;
+  bottom:2px!important;
+  top:auto!important;
+  color:var(--gdpo-card-text,#FFF8EA)!important;
+  font:700 5px/1 var(--display)!important;
+  letter-spacing:0!important;
+  opacity:.52!important;
+  pointer-events:none!important;
+}
+@media(max-width:760px){
+  .view[data-view="playoff"] .gdpo-match{padding:5px 5px 6px!important}
+  .view[data-view="playoff"] .gdpo-match>header{gap:3px!important}
+  .view[data-view="playoff"] .gdpo-match>header>b{font-size:6px!important}
+  .view[data-view="playoff"] .gdpo-match .gdpo-referee{max-width:46%!important;padding:2px 3px!important;gap:2px!important}
+  .view[data-view="playoff"] .gdpo-match .gdpo-referee small{font-size:4px!important}
+  .view[data-view="playoff"] .gdpo-match .gdpo-referee strong{font-size:5px!important;max-width:58px!important}
+  .view[data-view="playoff"] .gdpo-match .gdpo-date-row{gap:3px!important;padding:3px 4px!important}
+  .view[data-view="playoff"] .gdpo-match .gdpo-date,
+  .view[data-view="playoff"] .gdpo-match .gdpo-time{font-size:5px!important}
+  .view[data-view="playoff"] .gdpo-match .gdpo-match-body{
+    grid-template-columns:minmax(0,1fr) 22px minmax(0,1fr)!important;
+    gap:2px!important;
+  }
+  .view[data-view="playoff"] .gdpo-match .gdpo-team{gap:3px!important}
+  .view[data-view="playoff"] .gdpo-match .gdpo-team img,
+  .view[data-view="playoff"] .gdpo-match .gdpo-logo-empty{
+    flex-basis:22px!important;width:22px!important;min-width:22px!important;max-width:22px!important;height:22px!important;min-height:22px!important;
+  }
+  .view[data-view="playoff"] .gdpo-match .gdpo-team b{font-size:5.5px!important}
+  .view[data-view="playoff"] .gdpo-match .gdpo-scores{font-size:8px!important}
+}
+</style>
+
+
+
+<style id="groupd-playoff-date-row-extra-compact">
+/* Shrink only the date/time box; keep date and time typography readable. */
+.view[data-view="playoff"] .gdpo-match .gdpo-date-row{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  min-height:0!important;
+  height:14px!important;
+  max-height:14px!important;
+  margin:2px 0!important;
+  padding:1px 4px!important;
+  gap:3px!important;
+  line-height:1!important;
+  border-radius:1px!important;
+  overflow:hidden!important;
+}
+.view[data-view="playoff"] .gdpo-match .gdpo-date,
+.view[data-view="playoff"] .gdpo-match .gdpo-time{
+  min-width:0!important;
+  font-size:8px!important;
+  line-height:1.1!important;
+  letter-spacing:0!important;
+  white-space:nowrap!important;
+  overflow:hidden!important;
+  text-overflow:ellipsis!important;
+}
+@media(max-width:760px){
+  .view[data-view="playoff"] .gdpo-match .gdpo-date-row{
+    height:13px!important;
+    max-height:13px!important;
+    min-height:0!important;
+    margin:2px 0!important;
+    padding:1px 3px!important;
+  }
+  .view[data-view="playoff"] .gdpo-match .gdpo-date,
+  .view[data-view="playoff"] .gdpo-match .gdpo-time{
+    font-size:7px!important;
+    line-height:1.1!important;
+  }
+}
+</style>
+
+
+<style id="groupd-playoff-date-time-font-final">
+/* Slightly smaller date and clock text; retain their aligned positions. */
+html body .view[data-view="playoff"] article.gdpo-match .gdpo-date-row > .gdpo-date,
+html body .view[data-view="playoff"] article.gdpo-match .gdpo-date-row > .gdpo-time{
+  font-size:7px!important;
+  line-height:18px!important;
+  height:18px!important;
+  min-height:18px!important;
+  max-height:18px!important;
+}
+@media(max-width:760px){
+  html body .view[data-view="playoff"] article.gdpo-match .gdpo-date-row > .gdpo-date,
+  html body .view[data-view="playoff"] article.gdpo-match .gdpo-date-row > .gdpo-time{
+    font-size:7px!important;
+    line-height:18px!important;
+    height:18px!important;
+    min-height:18px!important;
+    max-height:18px!important;
+  }
+}
+</style>
+
+
+<style id="gdpo-playoff-score-one-row-fix">
+/* Keep both team scores and separator on one horizontal line. */
+html body .view[data-view="playoff"] .gdpo-match .gdpo-match-body{
+  grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr)!important;
+}
+html body .view[data-view="playoff"] .gdpo-match .gdpo-scores{
+  display:flex!important;
+  flex-direction:row!important;
+  flex-wrap:nowrap!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:3px!important;
+  width:34px!important;
+  min-width:34px!important;
+  white-space:nowrap!important;
+  line-height:1!important;
+}
+html body .view[data-view="playoff"] .gdpo-match .gdpo-scores:before{
+  content:none!important;
+  display:none!important;
+}
+html body .view[data-view="playoff"] .gdpo-match .gdpo-scores b,
+html body .view[data-view="playoff"] .gdpo-match .gdpo-scores i{
+  display:inline-block!important;
+  flex:0 0 auto!important;
+  margin:0!important;
+  padding:0!important;
+  line-height:1!important;
+  white-space:nowrap!important;
+}
+@media(max-width:760px){
+  html body .view[data-view="playoff"] .gdpo-match .gdpo-match-body{
+    grid-template-columns:minmax(0,1fr) 30px minmax(0,1fr)!important;
+  }
+  html body .view[data-view="playoff"] .gdpo-match .gdpo-scores{
+    width:30px!important;
+    min-width:30px!important;
+    gap:2px!important;
+  }
+}
+</style>
+
+
+<style id="groupd-playoff-awards-compact">
+/* Compact MVP/SAVAGE labels only; preserve bracket/card geometry. */
+.view[data-view="playoff"] .gdpo-match .gdpo-match-awards{
+  gap:2px!important;
+  margin:4px 0 1px!important;
+  padding-top:3px!important;
+  font-size:7px!important;
+  line-height:1.2!important;
+}
+.view[data-view="playoff"] .gdpo-match .gdpo-match-awards b{
+  margin-right:3px!important;
+  font-size:7px!important;
+}
+.view[data-view="playoff"] .gdpo-match .gdpo-match-awards .gdpo-award-mvp,
+.view[data-view="playoff"] .gdpo-match .gdpo-match-awards .gdpo-award-savage{
+  font-size:7px!important;
+  line-height:1.2!important;
+}
+</style>
+
+
+<style id="groupd-playoff-referee-match-jadwal">
+/* Match the referee banner used by the public Jadwal cards. */
+.view[data-view="playoff"] .gdpo-match .gdpo-referee{
+  position:relative!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  box-sizing:border-box!important;
+  min-height:25px!important;
+  max-width:min(58%,250px)!important;
+  padding:4px 9px 4px 68px!important;
+  overflow:hidden!important;
+  white-space:nowrap!important;
+  text-overflow:ellipsis!important;
+  color:rgba(247,250,255,.96)!important;
+  font-family:var(--display,inherit)!important;
+  font-size:clamp(8px,.72vw,10px)!important;
+  font-weight:900!important;
+  line-height:1.1!important;
+  letter-spacing:.09em!important;
+  text-transform:uppercase!important;
+  text-shadow:0 1px 2px rgba(0,0,0,.48),0 0 3px rgba(235,243,255,.18)!important;
+  border:1px solid rgba(224,236,255,.78)!important;
+  border-left:3px solid rgba(246,250,255,.92)!important;
+  border-radius:2px!important;
+  background:linear-gradient(100deg,rgba(20,39,82,.96) 0%,rgba(8,22,53,.98) 52%,rgba(27,48,91,.96) 100%)!important;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.07),0 1px 4px rgba(0,0,0,.24),0 0 4px rgba(226,238,255,.16)!important;
+  clip-path:polygon(0 0,100% 0,100% 82%,96% 100%,0 100%)!important;
+}
+.view[data-view="playoff"] .gdpo-match .gdpo-referee small{
+  display:none!important;
+}
+.view[data-view="playoff"] .gdpo-match .gdpo-referee::before{
+  content:"WASIT";
+  position:absolute!important;
+  left:5px!important;
+  top:2px!important;
+  bottom:2px!important;
+  width:48px!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  box-sizing:border-box!important;
+  padding-bottom:4px!important;
+  color:rgba(20,37,72,.96)!important;
+  font-size:8px!important;
+  font-weight:1000!important;
+  letter-spacing:.08em!important;
+  text-shadow:0 1px 0 rgba(255,255,255,.38)!important;
+  background:linear-gradient(180deg,#fff 0%,#E8EFE5 55%,#D8C9A9 100%)!important;
+  border:1px solid rgba(255,255,255,.9)!important;
+  clip-path:polygon(0 0,100% 0,100% 78%,50% 100%,0 78%)!important;
+  box-shadow:0 1px 3px rgba(0,0,0,.22),0 0 3px rgba(255,255,255,.18)!important;
+}
+.view[data-view="playoff"] .gdpo-match .gdpo-referee::after{
+  content:"";
+  position:absolute!important;
+  left:59px!important;
+  top:5px!important;
+  bottom:5px!important;
+  width:1px!important;
+  background:linear-gradient(180deg,transparent,rgba(245,249,255,.92) 20%,rgba(245,249,255,.92) 80%,transparent)!important;
+  opacity:.78!important;
+}
+.view[data-view="playoff"] .gdpo-match .gdpo-referee strong{
+  display:block!important;
+  min-width:0!important;
+  overflow:hidden!important;
+  text-overflow:ellipsis!important;
+  white-space:nowrap!important;
+  color:rgba(247,250,255,.96)!important;
+  font-family:var(--display,inherit)!important;
+  font-size:clamp(8px,.72vw,10px)!important;
+  font-weight:900!important;
+  line-height:1.1!important;
+  letter-spacing:.09em!important;
+  text-shadow:0 1px 2px rgba(0,0,0,.48)!important;
+}
+@media(max-width:560px){
+  .view[data-view="playoff"] .gdpo-match .gdpo-referee{
+    max-width:58%!important;
+    min-height:22px!important;
+    padding:3px 6px 3px 57px!important;
+    font-size:7px!important;
+    letter-spacing:.045em!important;
+  }
+  .view[data-view="playoff"] .gdpo-match .gdpo-referee::before{
+    left:3px!important;
+    width:41px!important;
+    font-size:7px!important;
+  }
+  .view[data-view="playoff"] .gdpo-match .gdpo-referee::after{
+    left:49px!important;
+  }
+  .view[data-view="playoff"] .gdpo-match .gdpo-referee strong{
+    font-size:7px!important;
+    letter-spacing:.045em!important;
+  }
+}
+</style>
+
+
+<style id="groupd-playoff-referee-compact-only">
+/* Reduce only the referee badge dimensions; preserve card/bracket layout. */
+.view[data-view="playoff"] .gdpo-match .gdpo-referee{
+  min-height:17px!important;
+  height:17px!important;
+  max-width:44%!important;
+  padding:2px 5px 2px 42px!important;
+  border-width:1px!important;
+  border-left-width:2px!important;
+  border-radius:2px!important;
+  font-size:7px!important;
+  line-height:1!important;
+  letter-spacing:.035em!important;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.05),0 1px 2px rgba(0,0,0,.2)!important;
+}
+.view[data-view="playoff"] .gdpo-match .gdpo-referee::before{
+  left:3px!important;
+  top:2px!important;
+  bottom:2px!important;
+  width:33px!important;
+  padding-bottom:2px!important;
+  font-size:6px!important;
+  letter-spacing:.04em!important;
+}
+.view[data-view="playoff"] .gdpo-match .gdpo-referee::after{
+  left:39px!important;
+  top:3px!important;
+  bottom:3px!important;
+}
+.view[data-view="playoff"] .gdpo-match .gdpo-referee strong{
+  font-size:7px!important;
+  line-height:1!important;
+  letter-spacing:.035em!important;
+}
+@media(max-width:560px){
+  .view[data-view="playoff"] .gdpo-match .gdpo-referee{
+    min-height:16px!important;
+    height:16px!important;
+    max-width:44%!important;
+    padding:2px 4px 2px 37px!important;
+    font-size:6px!important;
+    letter-spacing:.02em!important;
+  }
+  .view[data-view="playoff"] .gdpo-match .gdpo-referee::before{
+    left:2px!important;
+    width:29px!important;
+    font-size:6px!important;
+  }
+  .view[data-view="playoff"] .gdpo-match .gdpo-referee::after{
+    left:34px!important;
+  }
+  .view[data-view="playoff"] .gdpo-match .gdpo-referee strong{
+    font-size:6px!important;
+    letter-spacing:.02em!important;
+  }
+}
+</style>
+
+
+<style id="groupd-playoff-referee-smaller-fullname">
+/* Smaller referee badge; show the complete referee name (wrap if needed). */
+.view[data-view="playoff"] .gdpo-match header{
+  gap:3px!important;
+  align-items:center!important;
+}
+.view[data-view="playoff"] .gdpo-match header > b{
+  flex:1 1 42%!important;
+  min-width:0!important;
+  font-size:8px!important;
+  line-height:1.2!important;
+}
+.view[data-view="playoff"] .gdpo-match .gdpo-referee{
+  flex:0 1 56%!important;
+  width:auto!important;
+  min-width:0!important;
+  max-width:56%!important;
+  min-height:15px!important;
+  height:auto!important;
+  padding:2px 3px 2px 34px!important;
+  gap:2px!important;
+  overflow:visible!important;
+  white-space:normal!important;
+  font-size:6px!important;
+  line-height:1.1!important;
+  letter-spacing:0!important;
+}
+.view[data-view="playoff"] .gdpo-match .gdpo-referee::before{
+  left:2px!important;
+  top:2px!important;
+  bottom:2px!important;
+  width:27px!important;
+  padding:0!important;
+  font-size:5.5px!important;
+  letter-spacing:0!important;
+}
+.view[data-view="playoff"] .gdpo-match .gdpo-referee::after{
+  left:31px!important;
+  top:2px!important;
+  bottom:2px!important;
+}
+.view[data-view="playoff"] .gdpo-match .gdpo-referee strong{
+  display:block!important;
+  flex:1 1 auto!important;
+  min-width:0!important;
+  max-width:none!important;
+  height:auto!important;
+  overflow:visible!important;
+  white-space:normal!important;
+  text-overflow:clip!important;
+  overflow-wrap:anywhere!important;
+  word-break:normal!important;
+  font-size:6px!important;
+  line-height:1.15!important;
+  letter-spacing:0!important;
+  text-align:center!important;
+}
+@media(max-width:560px){
+  .view[data-view="playoff"] .gdpo-match header{
+    gap:2px!important;
+  }
+  .view[data-view="playoff"] .gdpo-match header > b{
+    flex-basis:40%!important;
+    font-size:7px!important;
+  }
+  .view[data-view="playoff"] .gdpo-match .gdpo-referee{
+    flex-basis:58%!important;
+    max-width:58%!important;
+    min-height:14px!important;
+    padding:2px 2px 2px 30px!important;
+    font-size:5.5px!important;
+  }
+  .view[data-view="playoff"] .gdpo-match .gdpo-referee::before{
+    left:2px!important;
+    width:24px!important;
+    font-size:5px!important;
+  }
+  .view[data-view="playoff"] .gdpo-match .gdpo-referee::after{
+    left:27px!important;
+  }
+  .view[data-view="playoff"] .gdpo-match .gdpo-referee strong{
+    font-size:5.5px!important;
+    line-height:1.1!important;
+  }
+}
+</style>
+
+
+<style id="groupd-playoff-referee-width-compact">
+/* Compact referee badge to a short fixed width like the user's reference.
+   Long referee names wrap inside the badge rather than extending sideways. */
+.view[data-view="playoff"] .gdpo-match .gdpo-referee{
+  box-sizing:border-box!important;
+  flex:0 0 78px!important;
+  width:78px!important;
+  min-width:78px!important;
+  max-width:78px!important;
+  min-height:16px!important;
+  height:auto!important;
+  padding:2px 3px 2px 31px!important;
+  gap:2px!important;
+  overflow:visible!important;
+}
+.view[data-view="playoff"] .gdpo-match .gdpo-referee::before{
+  left:2px!important;
+  width:24px!important;
+}
+.view[data-view="playoff"] .gdpo-match .gdpo-referee::after{
+  left:28px!important;
+}
+.view[data-view="playoff"] .gdpo-match .gdpo-referee strong{
+  display:block!important;
+  min-width:0!important;
+  max-width:none!important;
+  white-space:normal!important;
+  overflow:visible!important;
+  text-overflow:clip!important;
+  overflow-wrap:anywhere!important;
+  word-break:normal!important;
+  text-align:center!important;
+  font-size:6px!important;
+  line-height:1.1!important;
+}
+@media(max-width:560px){
+  .view[data-view="playoff"] .gdpo-match .gdpo-referee{
+    flex:0 0 72px!important;
+    width:72px!important;
+    min-width:72px!important;
+    max-width:72px!important;
+    min-height:15px!important;
+    padding:2px 2px 2px 28px!important;
+  }
+  .view[data-view="playoff"] .gdpo-match .gdpo-referee::before{
+    left:2px!important;
+    width:22px!important;
+  }
+  .view[data-view="playoff"] .gdpo-match .gdpo-referee::after{
+    left:25px!important;
+  }
+  .view[data-view="playoff"] .gdpo-match .gdpo-referee strong{
+    font-size:5.5px!important;
+  }
+}
+</style>
+
+
+<style id="groupd-playoff-referee-dark-red">
+/* Change only the blue referee badge surfaces to deep burgundy red. */
+.view[data-view="playoff"] .gdpo-match .gdpo-referee{
+  background:linear-gradient(100deg,#651323 0%,#430B18 55%,#72182B 100%)!important;
+  border-color:rgba(226,170,181,.82)!important;
+  border-left-color:rgba(245,211,218,.95)!important;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.06),0 1px 3px rgba(0,0,0,.24),0 0 3px rgba(118,20,43,.22)!important;
+}
+.view[data-view="playoff"] .gdpo-match .gdpo-referee::before{
+  color:#4B101D!important;
+  background:linear-gradient(180deg,#FFF8F5 0%,#F0DDE0 58%,#D9B8BF 100%)!important;
+  border-color:rgba(255,245,245,.95)!important;
+}
+.view[data-view="playoff"] .gdpo-match .gdpo-referee::after{
+  background:linear-gradient(180deg,transparent,rgba(255,224,230,.95) 20%,rgba(255,224,230,.95) 80%,transparent)!important;
+}
+.view[data-view="playoff"] .gdpo-match .gdpo-referee strong{
+  color:#FFF5F6!important;
+  text-shadow:0 1px 2px rgba(0,0,0,.55)!important;
 }
 </style>
 
