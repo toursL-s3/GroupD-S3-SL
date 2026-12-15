@@ -16042,13 +16042,16 @@ html body .view[data-view="playoff"] .gdpo-match .gdpo-scores i{
 
 
 <style id="groupd-playoff-mobile-m6-m7-exact-match">
-/* HP ONLY: M6 dan M7 memakai garis atas, offset vertikal, dan tinggi kartu yang sama. */
+/* HP ONLY: koreksi posisi M6 turun 34px agar garis atasnya tepat sejajar dengan M7. */
 @media (max-width:760px){
-  .view[data-view="playoff"] .gdpo-lower-path>[data-match="M6"],
+  .view[data-view="playoff"] .gdpo-lower-path>[data-match="M6"]{
+    transform:translateY(-111px)!important;
+    box-sizing:border-box!important;
+    align-self:start!important;
+    margin-top:0!important;
+  }
   .view[data-view="playoff"] .gdpo-lower-path>[data-match="M7"]{
     transform:translateY(-145px)!important;
-    height:82px!important;
-    min-height:82px!important;
     box-sizing:border-box!important;
     align-self:start!important;
     margin-top:0!important;
