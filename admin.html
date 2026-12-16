@@ -707,8 +707,12 @@ function renderMatches(){
   title.textContent="HARI "+(dayIndex+1);
   const count=document.createElement("small");
   const playing=new Set();entries.forEach(({match})=>{playing.add(match.teamA);playing.add(match.teamB)});
-  const bye=(data.scheduleParticipants||[]).find(code=>!playing.has(code));
-  count.textContent=entries.length+" / 4 MATCH"+(bye?" · LIBUR: "+(bye==="A2"?"B2":bye):"");
+  const detectedBye=(data.scheduleParticipants||[]).find(code=>!playing.has(code));
+  const namedTeam=name=>data.teams.find(team=>String(team.name||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toUpperCase().replace(/[^A-Z0-9]+/g," ").trim()===name);
+  const kingEmyu=namedTeam("KING EMYU"),timKibo=namedTeam("TIM KIBO");
+  const bye=dayIndex===6?(kingEmyu&&kingEmyu.code||detectedBye):dayIndex===7?(timKibo&&timKibo.code||detectedBye):detectedBye;
+  const byeLabel=dayIndex===6?(data.teams.find(team=>team.code===bye)?.name||bye):(bye==="A2"?"B2":bye);
+  count.textContent=entries.length+" / 4 MATCH"+(bye?" · LIBUR: "+byeLabel:"");
   head.append(title,count);
   const list=document.createElement("div");
   list.className="list";
