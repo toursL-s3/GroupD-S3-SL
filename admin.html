@@ -708,7 +708,7 @@ function renderMatches(){
   const count=document.createElement("small");
   const playing=new Set();entries.forEach(({match})=>{playing.add(match.teamA);playing.add(match.teamB)});
   const bye=(data.scheduleParticipants||[]).find(code=>!playing.has(code));
-  count.textContent=entries.length+" / 4 MATCH"+(bye?" · LIBUR: "+bye:"");
+  count.textContent=entries.length+" / 4 MATCH"+(bye?" · LIBUR: "+(bye==="A2"?"B2":bye):"");
   head.append(title,count);
   const list=document.createElement("div");
   list.className="list";
