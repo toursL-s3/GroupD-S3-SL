@@ -9973,6 +9973,17 @@ footer .legal-co{margin-top:14px}
         if (match.teamB && playing.indexOf(match.teamB) < 0) playing.push(match.teamB);
       });
       var byeTeam = allTeams.find(function (code) { return playing.indexOf(code) < 0; });
+      // Label libur khusus sesuai pengaturan ronde: KING EMYU pada Hari 7,
+      // TIM KIBO pada Hari 8. Ini hanya mengatur label tampilan, bukan jadwal.
+      function findTeamCodeByName(name) {
+        var target = String(name).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toUpperCase().replace(/[^A-Z0-9]+/g," ").trim();
+        var team = (window.TEAMS || []).find(function (item) {
+          return String(item && (item.name || item.code) || "").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toUpperCase().replace(/[^A-Z0-9]+/g," ").trim() === target;
+        });
+        return team ? (team.code || team.name) : "";
+      }
+      if (Number(day) === 7) byeTeam = findTeamCodeByName("KING EMYU") || byeTeam;
+      if (Number(day) === 8) byeTeam = findTeamCodeByName("TIM KIBO") || byeTeam;
       function formatDate(value) {
         if (!value) return "";
         var raw = String(value).split("T")[0];
@@ -10008,7 +10019,7 @@ footer .legal-co{margin-top:14px}
       }).join("");
       return '<section class="schedule-day" aria-label="Hari ' + esc(day) + '">' +
         '<div class="schedule-day-head"><h2>HARI ' + esc(day) + '</h2><span>' + matches.length + ' MATCH' +
-        (byeTeam ? ' · LIBUR: ' + esc(teamLabel(byeTeam === "A2" ? "B2" : byeTeam)) : '') + '</span></div>' +
+        (byeTeam ? ' · LIBUR: ' + esc(teamLabel(byeTeam)) : '') + '</span></div>' +
         '<div class="schedule-grid">' + cards + '</div></section>';
     }).join("");
   }
