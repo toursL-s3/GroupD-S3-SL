@@ -58,18 +58,18 @@ input,textarea,select{width:100%;border:1px solid #d5def1;padding:11px 12px;back
 @media(max-width:900px){.layout{grid-template-columns:minmax(0,1fr)}aside{display:flex;overflow:auto;padding:8px;gap:4px;position:sticky;top:74px;z-index:8}.aside-title,.aside-note{display:none}.navbtn{white-space:nowrap;width:auto;margin:0;padding:10px 12px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}main{padding:20px}}
 @media(max-width:560px){.top{padding:0 14px}.brand{font-size:13px;letter-spacing:.1em}.topright .pill{display:none}main{padding:14px}.heading{display:block}.heading .actions{margin-top:13px}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.cards{gap:8px}.stat{padding:12px}.stat strong{font-size:21px}.panel{padding:15px}.preview .teamgrid{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}.preview .team{padding:5px;font-size:9px}.item{grid-template-columns:42px minmax(0,1fr) auto;gap:8px}.thumb{width:42px;height:42px}.btn{padding:10px 13px}}
 
-
-.playoff-match-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.playoff-admin-card{background:#fff;border:1px solid var(--line);padding:17px;box-shadow:0 10px 28px rgba(10,16,51,.05);min-width:0}
-.playoff-admin-card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--line)}
-.playoff-admin-card-head strong{font:700 17px var(--display);letter-spacing:.08em;color:var(--blue)}
-.playoff-admin-card-head small{font-size:10px;color:var(--muted);font-weight:700}
-.playoff-admin-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.playoff-admin-fields .field label{font-size:10px}
-.playoff-admin-fields input,.playoff-admin-fields select{min-height:40px;padding:9px;font-size:12px}
-.playoff-admin-card .actions{margin-top:13px}
-.playoff-admin-card .save-playoff-match{width:100%}
-@media(max-width:700px){.playoff-match-grid{grid-template-columns:1fr}.playoff-admin-card{padding:14px}}
+/* PLAYOFF ADMIN: keep the same compact panel language as the existing Jadwal editor. */
+#tab-playoff .playoff-admin-item{grid-template-columns:58px minmax(0,1fr) auto}
+#tab-playoff .playoff-admin-code{width:54px;height:44px;display:grid;place-items:center;background:#eaf0ff;color:var(--blue);font:700 15px var(--display);border:1px solid var(--line)}
+#tab-playoff .playoff-admin-item small{display:block}
+#tab-playoff .playoff-admin-item .row{flex:0 0 auto}
+#tab-playoff #playoffEditor input,#tab-playoff #playoffEditor select{min-height:42px}
+@media(max-width:560px){
+ #tab-playoff .playoff-admin-item{grid-template-columns:42px minmax(0,1fr)}
+ #tab-playoff .playoff-admin-code{width:40px;height:40px}
+ #tab-playoff .playoff-admin-item .row{grid-column:1/-1}
+ #tab-playoff .playoff-admin-item .row button{width:100%}
+}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
@@ -123,6 +123,37 @@ input,textarea,select{width:100%;border:1px solid #d5def1;padding:11px 12px;back
  .admin-menu-dropdown{position:absolute;top:100%;right:0;width:100%;max-height:calc(100vh - 90px);overflow:auto}
 }
 </style>
+<style id="playoff-award-inputs-style">
+#tab-playoff #playoffEditor .field.full > label{margin-top:8px;color:var(--blue)}
+#tab-playoff #playoffEditor input[id^="playoffMvpPlayer"],
+#tab-playoff #playoffEditor input[id^="playoffSavagePlayer"]{min-height:42px}
+</style>
+<style id="playoff-award-groups-visible-style">
+#tab-playoff #playoffEditor .playoff-award-group{
+  grid-column:1/-1!important;
+  border:1px solid var(--line);
+  background:#f8faff;
+  padding:14px;
+  margin-top:4px;
+}
+#tab-playoff #playoffEditor .playoff-award-group h3{
+  margin:0 0 4px;
+  font:700 13px var(--display);
+  letter-spacing:.1em;
+  color:var(--blue);
+}
+#tab-playoff #playoffEditor .playoff-award-group.savage h3{color:#a42b42}
+#tab-playoff #playoffEditor .playoff-award-group p{
+  margin:0 0 12px;color:var(--muted);font-size:11px
+}
+#tab-playoff #playoffEditor .playoff-award-grid{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px
+}
+#tab-playoff #playoffEditor .playoff-award-grid .field{min-width:0}
+@media(max-width:700px){
+  #tab-playoff #playoffEditor .playoff-award-grid{grid-template-columns:1fr}
+}
+</style>
 
 </head>
 <body>
@@ -152,7 +183,7 @@ input,textarea,select{width:100%;border:1px solid #d5def1;padding:11px 12px;back
       <button type="button" data-admin-tab="teams">♙ Tim</button>
       <button type="button" data-admin-tab="schedule">▤ Jadwal</button>
       <button type="button" data-admin-tab="standings">▥ Klasemen</button>
-      <button type="button" data-admin-tab="playoff">⌘ Playoff</button>
+      <button type="button" data-admin-tab="playoff">🏆 Playoff</button>
       <button type="button" data-admin-tab="prizes">★ Prize Pool</button>
       <button type="button" data-admin-tab="sponsors">▧ Album Sponsor</button>
       <button type="button" data-admin-tab="playersAlbum">▣ Album Pemain</button>
@@ -274,6 +305,54 @@ input,textarea,select{width:100%;border:1px solid #d5def1;padding:11px 12px;back
     <div class="actions"><button class="btn" id="matchSave">Simpan pertandingan</button><button class="btn secondary" id="matchCancel">Batal</button></div>
   </div>
 </section>
+<section class="tab" id="tab-playoff">
+  <div class="heading"><div><div class="eyebrow">BRACKET MANAGEMENT</div><h1>Playoff</h1><p>Edit 8 kartu pertandingan yang tampil pada bracket playoff. Posisi bracket dan garis penghubung website tidak diubah.</p></div></div>
+  <div class="panel">
+    <h2>Daftar pertandingan playoff</h2>
+    <p class="sub">Tim yang dikosongkan akan mengikuti alur otomatis bracket: seed klasemen, pemenang, atau pihak yang kalah dari pertandingan sebelumnya. Logo tim mengikuti menu TIM.</p>
+    <div id="playoffAdminList" class="list"></div>
+  </div>
+  <div class="panel" id="playoffEditor" hidden>
+    <h2 id="playoffEditorTitle">Edit kartu playoff</h2>
+    <div class="formgrid">
+      <div class="field"><label>Kode pertandingan</label><input id="playoffRound" readonly></div>
+      <div class="field"><label>Judul kartu</label><input id="playoffLabel" maxlength="80" placeholder="PLAY-IN / UPPER SEMI / GRAND FINAL"></div>
+      <div class="field"><label>Format pertandingan</label><select id="playoffBO"><option value="BO1">BO1</option><option value="BO3">BO3</option><option value="BO5">BO5</option><option value="BO7">BO7</option></select></div>
+      <div class="field"><label>Wasit</label><input id="playoffReferee" maxlength="60" placeholder="Nama wasit"></div>
+      <div class="field"><label>Tanggal</label><input id="playoffDate" type="date"></div>
+      <div class="field"><label>Jam pertandingan (SLT)</label><input id="playoffTime" type="time"></div>
+      <div class="field"><label>Tim kiri</label><select id="playoffTeamA"></select></div>
+      <div class="field"><label>Tim kanan</label><select id="playoffTeamB"></select></div>
+      <div class="field"><label>Skor tim kiri</label><input id="playoffScoreA" type="number" min="0" max="99" placeholder="—"></div>
+      <div class="field"><label>Skor tim kanan</label><input id="playoffScoreB" type="number" min="0" max="99" placeholder="—"></div>
+      <div class="field"><label>Status</label><select id="playoffStatus"><option value="UPCOMING">UPCOMING</option><option value="LIVE">LIVE</option><option value="COMPLETED">COMPLETED</option></select></div>
+      <div class="field full playoff-award-group">
+        <h3>★ DAFTAR PEMAIN MVP</h3>
+        <p>Isi nama IGN maksimal 3 pemain. Data dihitung setelah pertandingan berstatus COMPLETED.</p>
+        <div class="playoff-award-grid">
+          <div class="field"><label>MVP #1</label><input id="playoffMvpPlayer1" maxlength="60" placeholder="Nama pemain MVP 1"></div>
+          <div class="field"><label>MVP #2</label><input id="playoffMvpPlayer2" maxlength="60" placeholder="Nama pemain MVP 2 (opsional)"></div>
+          <div class="field"><label>MVP #3</label><input id="playoffMvpPlayer3" maxlength="60" placeholder="Nama pemain MVP 3 (opsional)"></div>
+        </div>
+      </div>
+      <div class="field full playoff-award-group savage">
+        <h3>⚔ DAFTAR PEMAIN SAVAGE</h3>
+        <p>Isi nama IGN maksimal 3 pemain. Data dihitung setelah pertandingan berstatus COMPLETED.</p>
+        <div class="playoff-award-grid">
+          <div class="field"><label>SAVAGE #1</label><input id="playoffSavagePlayer1" maxlength="60" placeholder="Nama pemain SAVAGE 1"></div>
+          <div class="field"><label>SAVAGE #2</label><input id="playoffSavagePlayer2" maxlength="60" placeholder="Nama pemain SAVAGE 2 (opsional)"></div>
+          <div class="field"><label>SAVAGE #3</label><input id="playoffSavagePlayer3" maxlength="60" placeholder="Nama pemain SAVAGE 3 (opsional)"></div>
+        </div>
+      </div>
+      <div class="field"><label>Warna latar kartu</label><input id="playoffCardBg" type="color" value="#0B2D21"></div>
+      <div class="field"><label>Warna border kartu</label><input id="playoffCardBorder" type="color" value="#C7A45E"></div>
+      <div class="field"><label>Warna teks kartu</label><input id="playoffCardText" type="color" value="#FFF8EA"></div>
+      <div class="field"><label>Radius sudut (px)</label><input id="playoffCardRadius" type="number" min="0" max="24" value="3"></div>
+    </div>
+    <div class="notice">Catatan: skor menentukan pemenang dan jalur bracket jika status COMPLETED. Isi IGN MVP dan SAVAGE (maksimal 3 nama masing-masing). Nama playoff hanya dihitung di TOP MVP dan TOP SAVAGE setelah status COMPLETED. IGN harus cocok dengan roster di menu TIM.</div>
+    <div class="actions"><button class="btn" id="playoffSave" type="button">Simpan kartu playoff</button><button class="btn secondary" id="playoffCancel" type="button">Batal</button></div>
+  </div>
+</section>
 <section class="tab" id="tab-standings">
   <div class="heading"><div><div class="eyebrow">LEAGUE TABLE</div><h1>Klasemen</h1><p>Kelola poin dan statistik tim per grup.</p></div><button class="btn" id="addStanding">+ Tambah baris</button></div>
   <div class="panel"><div id="standingList" class="list"></div></div>
@@ -283,11 +362,6 @@ input,textarea,select{width:100%;border:1px solid #d5def1;padding:11px 12px;back
     <div class="field"><label>Seri</label><input id="standingDraw" type="number" min="0"></div><div class="field"><label>Kalah</label><input id="standingLost" type="number" min="0"></div>
     <div class="field"><label>Selisih gol</label><input id="standingDiff" type="number"></div><div class="field"><label>Poin</label><input id="standingPoints" type="number" min="0"></div>
   </div><div class="actions"><button class="btn" id="standingSave">Simpan</button><button class="btn secondary" id="standingCancel">Batal</button></div></div>
-</section>
-<section class="tab" id="tab-playoff">
-  <div class="heading"><div><div class="eyebrow">BRACKET MANAGER</div><h1>Playoff</h1><p>Edit jadwal dan hasil pada setiap kartu M1 sampai M8. Susunan bracket website tetap.</p></div></div>
-  <div class="notice">Isi tanggal, jam SLT, BO, wasit, skor, dan status untuk setiap match. Tim pada kartu tetap mengikuti alur seed dan winner/loser bracket secara otomatis.</div>
-  <div id="playoffMatchEditors" class="playoff-match-grid"></div>
 </section>
 <section class="tab" id="tab-prizes">
   <div class="heading"><div><div class="eyebrow">REWARDS MANAGER</div><h1>Prize Pool</h1><p>Ubah hadiah juara dan penghargaan khusus.</p></div></div>
@@ -381,7 +455,7 @@ const SUPABASE_URL="https://pdsvlarihrjsvvumygjm.supabase.co";
 const SUPABASE_ANON_KEY="sb_publishable_fwuTJA-n2EDqOvthJGpg4w_q793PlbQ";
 const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
 const ADMIN_UID="7c9d907c-b5d5-4cbf-85ca-5814bea313bd";
-let data=structuredClone(DEFAULT),apiUrl="",editingTeam=-1,editingMatch=-1,editingStanding=-1,editingPlayoff=-1,editingSponsor=-1,editingAlbumPlayer=-1;
+let data=structuredClone(DEFAULT),apiUrl="",editingTeam=-1,editingMatch=-1,editingStanding=-1,editingSponsor=-1,editingAlbumPlayer=-1,editingPlayoff=-1;
 const $=id=>document.getElementById(id),status=(msg,type="")=>{$("status").textContent=msg;$("status").className="status "+type};
 const pathGet=(obj,path)=>path.split(".").reduce((v,k)=>v?.[k],obj);
 const pathSet=(obj,path,val)=>{let parts=path.split("."),last=parts.pop(),cur=obj;for(const k of parts)cur=cur[k]??(cur[k]={});cur[last]=val};
@@ -416,13 +490,13 @@ function normalizeScheduleDay(match,index){
  if(raw!==undefined&&raw!==null&&String(raw).trim()!==""){
   const numeric=Number(raw);
   if(Number.isFinite(numeric)&&numeric>=1&&numeric<=9)return Math.floor(numeric);
-  const explicit=String(raw).match(/HARI\\s*0*(\\d+)/i);
+  const explicit=String(raw).match(/HARI\s*0*(\d+)/i);
   if(explicit)return Math.min(9,Math.max(1,Number(explicit[1])));
  }
  const fallback=Number(match&&match.dayNumber);
  if(Number.isFinite(fallback)&&fallback>=1&&fallback<=9)return Math.floor(fallback);
  const label=String((match&&(match.group||match.label||match.matchLabel))||"");
- const oldDay=label.match(/HARI\\s*0*(\\d+)/i);
+ const oldDay=label.match(/HARI\s*0*(\d+)/i);
  if(oldDay)return Math.min(9,Math.max(1,Number(oldDay[1])));
  return Math.min(9,Math.max(1,Math.floor(index/4)+1));
 }
@@ -482,7 +556,7 @@ function render(){
  $("statTeams").textContent=data.teams.length;$("statPrize").textContent=(data.prizes.currency||"LKR")+" "+Number(data.prizes.first||0).toLocaleString("en-US");$("statMatches").textContent=data.schedule.length+"/36";$("statApi").textContent="SUPABASE";
  $("previewTitle").textContent=data.home.title;$("previewDesc").textContent=data.home.description;
  $("miniTeams").innerHTML="";data.teams.forEach(t=>{let el=document.createElement("div");el.className="team";if(t.logo){let im=document.createElement("img");im.src=t.logo;im.alt="";el.append(im)}let tx=document.createElement("span");tx.textContent=t.code;el.append(tx);$("miniTeams").append(el)});
-  renderTeams();renderMatches();renderScheduleDays();renderStandings();renderPlayoff();renderSponsors();renderPlayerAlbum();fillTeamSelects();renderRoundRobinBuilder();hydrate();
+  renderTeams();renderMatches();renderScheduleDays();renderPlayoffAdmin();renderStandings();renderSponsors();renderPlayerAlbum();fillTeamSelects();renderRoundRobinBuilder();hydrate();
 }
 function renderTeams(){
  $("teamList").innerHTML="";
@@ -530,7 +604,7 @@ async function deleteTeam(index){
  }
 }
 function fillTeamSelects(){
- ["matchA","matchB","playA","playB","standingTeam","rrTeam1","rrTeam2","rrTeam3","rrTeam4","rrTeam5","rrTeam6","rrTeam7","rrTeam8","rrTeam9"].forEach(id=>{
+ ["matchA","matchB","playA","playB","standingTeam","playoffTeamA","playoffTeamB","rrTeam1","rrTeam2","rrTeam3","rrTeam4","rrTeam5","rrTeam6","rrTeam7","rrTeam8","rrTeam9"].forEach(id=>{
   let s=$(id);if(!s)return;let old=s.value;s.innerHTML="";
   if(id.indexOf("rrTeam")===0){let ph=document.createElement("option");ph.value="";ph.textContent="Pilih tim...";s.append(ph);}
   data.teams.forEach(t=>{let o=document.createElement("option");o.value=t.code;o.textContent=t.code+" · "+t.name;s.append(o)});
@@ -615,7 +689,6 @@ function renderMatches(){
  const days=Array.from({length:9},()=>[]);
  data.schedule.forEach((match,index)=>{
   const day=normalizeScheduleDay(match,index);
-  match.day=day;
   days[day-1].push({match,index});
  });
  const populated=days.filter(items=>items.length>0).length;
@@ -718,83 +791,105 @@ $("matchSave").onclick=()=>{
  $("matchEditor").hidden=true;render();
  scheduleAutoSave();
 };
+
+const PLAYOFF_DEFAULTS=[
+ {round:"M1",label:"PLAY-IN 1",bo:"BO3",referee:"",date:"",time:"",teamA:"",teamB:"",scoreA:null,scoreB:null,status:"UPCOMING"},
+ {round:"M2",label:"PLAY-IN 2",bo:"BO3",referee:"",date:"",time:"",teamA:"",teamB:"",scoreA:null,scoreB:null,status:"UPCOMING"},
+ {round:"M3",label:"UPPER SEMI 1",bo:"BO3",referee:"",date:"",time:"",teamA:"",teamB:"",scoreA:null,scoreB:null,status:"UPCOMING"},
+ {round:"M4",label:"UPPER SEMI 2",bo:"BO3",referee:"",date:"",time:"",teamA:"",teamB:"",scoreA:null,scoreB:null,status:"UPCOMING"},
+ {round:"M5",label:"UPPER FINAL",bo:"BO5",referee:"",date:"",time:"",teamA:"",teamB:"",scoreA:null,scoreB:null,status:"UPCOMING"},
+ {round:"M6",label:"LOWER SEMI",bo:"BO3",referee:"",date:"",time:"",teamA:"",teamB:"",scoreA:null,scoreB:null,status:"UPCOMING"},
+ {round:"M7",label:"LOWER FINAL",bo:"BO5",referee:"",date:"",time:"",teamA:"",teamB:"",scoreA:null,scoreB:null,status:"UPCOMING"},
+ {round:"M8",label:"GRAND FINAL",bo:"BO5",referee:"",date:"",time:"",teamA:"",teamB:"",scoreA:null,scoreB:null,status:"UPCOMING"}
+];
+function ensurePlayoffData(){
+ data.playoff=Array.isArray(data.playoff)?data.playoff:[];
+ PLAYOFF_DEFAULTS.forEach(base=>{
+  let found=data.playoff.find(m=>String(m.round||"").toUpperCase().match(new RegExp("(^| )"+base.round+"( |$)")));
+  if(!found)data.playoff.push({...base});
+  else Object.assign(found,{round:base.round,label:found.label||base.label,bo:found.bo||found.bestOf||base.bo,status:found.status||"UPCOMING"});
+ });
+ data.playoff.sort((a,b)=>Number(String(a.round).replace(/\D/g,""))-Number(String(b.round).replace(/\D/g,"")));
+}
+function renderPlayoffAdmin(){
+ const root=$("playoffAdminList");if(!root)return;
+ ensurePlayoffData();root.innerHTML="";
+ data.playoff.forEach((m,i)=>{
+  const item=document.createElement("div");item.className="item playoff-admin-item";
+  const code=document.createElement("div");code.className="playoff-admin-code";code.textContent=m.round||("M"+(i+1));
+  const info=document.createElement("div"),title=document.createElement("strong");
+  title.textContent=(m.round||"MATCH")+" · "+(m.label||"PLAYOFF");
+  const detail=document.createElement("small");
+  const teamName=code=>{const t=data.teams.find(x=>x.code===code);return t?t.name:(code||"OTOMATIS DARI BRACKET");};
+  detail.textContent=(m.bo||"BO3")+" · "+teamName(m.teamA)+" vs "+teamName(m.teamB)+" · "+(m.referee||"WASIT BELUM DIATUR")+" · "+(m.status||"UPCOMING");
+  info.append(title,detail);
+  const actions=document.createElement("div");actions.className="row";
+  const edit=document.createElement("button");edit.type="button";edit.textContent="Edit";edit.onclick=()=>editPlayoff(i);
+  actions.append(edit);item.append(code,info,actions);root.append(item);
+ });
+}
+function editPlayoff(i){
+ ensurePlayoffData();editingPlayoff=i;const m=data.playoff[i];if(!m)return;
+ $("playoffEditor").hidden=false;$("playoffEditorTitle").textContent="Edit "+m.round+" · KARTU PLAYOFF";
+ $("playoffRound").value=m.round||"";
+ $("playoffLabel").value=m.label||"";
+ $("playoffBO").value=String(m.bo||m.bestOf||"BO3").toUpperCase();
+ $("playoffReferee").value=m.referee||"";
+ $("playoffDate").value=String(m.date||"").split("T")[0];
+ $("playoffTime").value=String(m.time||String(m.date||"").split("T")[1]||"").slice(0,5);
+ ["playoffTeamA","playoffTeamB"].forEach(id=>{
+  const s=$(id),current=id==="playoffTeamA"?m.teamA:m.teamB;
+  s.innerHTML='<option value="">OTOMATIS DARI BRACKET</option>';
+  data.teams.forEach(t=>{const o=document.createElement("option");o.value=t.code;o.textContent=t.code+" · "+t.name;s.append(o);});
+  s.value=current||"";
+ });
+ $("playoffScoreA").value=m.scoreA??"";
+ $("playoffScoreB").value=m.scoreB??"";
+ $("playoffStatus").value=["UPCOMING","LIVE","COMPLETED"].includes(String(m.status||"").toUpperCase())?String(m.status).toUpperCase():"UPCOMING";
+ const mvpNames=Array.isArray(m.mvpPlayers)?m.mvpPlayers:(m.mvpPlayer?[m.mvpPlayer]:[]);
+ const savageNames=Array.isArray(m.savagePlayers)?m.savagePlayers:(m.savagePlayer?[m.savagePlayer]:[]);
+ [1,2,3].forEach((n,index)=>{
+  $("playoffMvpPlayer"+n).value=mvpNames[index]||"";
+  $("playoffSavagePlayer"+n).value=savageNames[index]||"";
+ });
+ const style=m.cardStyle||{};
+ $("playoffCardBg").value=/^#[0-9a-f]{6}$/i.test(style.background||"")?style.background:"#0B2D21";
+ $("playoffCardBorder").value=/^#[0-9a-f]{6}$/i.test(style.border||"")?style.border:"#C7A45E";
+ $("playoffCardText").value=/^#[0-9a-f]{6}$/i.test(style.text||"")?style.text:"#FFF8EA";
+ $("playoffCardRadius").value=Math.max(0,Math.min(24,Number(style.radius??3)));
+ $("playoffEditor").scrollIntoView({behavior:"auto",block:"start"});
+}
+$("playoffSave").onclick=()=>{
+ const m=data.playoff[editingPlayoff];if(!m)return;
+ const date=$("playoffDate").value,time=$("playoffTime").value;
+ Object.assign(m,{
+  round:$("playoffRound").value.trim().toUpperCase(),
+  label:$("playoffLabel").value.trim()||$("playoffRound").value,
+  bo:$("playoffBO").value,
+  referee:$("playoffReferee").value.trim(),
+  date:date?(date+"T"+(time||"00:00")):"",
+  time:time,
+  teamA:$("playoffTeamA").value,
+  teamB:$("playoffTeamB").value,
+  scoreA:$("playoffScoreA").value===""?null:Number($("playoffScoreA").value),
+  scoreB:$("playoffScoreB").value===""?null:Number($("playoffScoreB").value),
+  status:$("playoffStatus").value,
+  mvpPlayers:[1,2,3].map(n=>$("playoffMvpPlayer"+n).value.trim()).filter(Boolean),
+  savagePlayers:[1,2,3].map(n=>$("playoffSavagePlayer"+n).value.trim()).filter(Boolean),
+  // Legacy aliases keep compatibility with older public page scripts.
+  mvpPlayer:[1,2,3].map(n=>$("playoffMvpPlayer"+n).value.trim()).find(Boolean)||"",
+  savagePlayer:[1,2,3].map(n=>$("playoffSavagePlayer"+n).value.trim()).find(Boolean)||"",
+  cardStyle:{background:$("playoffCardBg").value,border:$("playoffCardBorder").value,text:$("playoffCardText").value,radius:Math.max(0,Math.min(24,Number($("playoffCardRadius").value)||0))}
+ });
+ $("playoffEditor").hidden=true;renderPlayoffAdmin();scheduleAutoSave();
+ status(m.round+" berhasil diperbarui. Menyimpan ke Supabase...","ok");
+};
+$("playoffCancel").onclick=()=>{$("playoffEditor").hidden=true;};
+
 function renderStandings(){$("standingList").innerHTML="";data.standings.forEach((m,i)=>$("standingList").append(listItem(m.group+" · "+m.team+" · "+m.points+" poin","M "+m.played+" | W "+m.won+" | D "+m.draw+" | L "+m.lost,()=>editStanding(i),()=>{data.standings.splice(i,1);render()})))}
 function editStanding(i){editingStanding=i;let m=data.standings[i]||{};$("standingEditor").hidden=false;["Group","Played","Won","Draw","Lost","Diff","Points"].forEach(k=>{let id="standing"+k;$(id).value=m[k.toLowerCase()]??(k==="Group"?"GROUP A":"")});$("standingTeam").value=m.team||data.teams[0]?.code;$("standingEditor").scrollIntoView({behavior:"auto"})}
 $("addStanding").onclick=()=>editStanding(-1);$("standingCancel").onclick=()=>$("standingEditor").hidden=true;
 $("standingSave").onclick=()=>{let m={group:$("standingGroup").value,team:$("standingTeam").value,played:+$("standingPlayed").value,won:+$("standingWon").value,draw:+$("standingDraw").value,lost:+$("standingLost").value,diff:+$("standingDiff").value,points:+$("standingPoints").value};if(editingStanding<0)data.standings.push(m);else data.standings[editingStanding]=m;$("standingEditor").hidden=true;render();scheduleAutoSave()};
-const PLAYOFF_MATCHES=[
- {id:"M1",name:"PLAY-IN 1",day:1,bo:"BO3"},
- {id:"M2",name:"PLAY-IN 2",day:1,bo:"BO3"},
- {id:"M3",name:"UPPER SEMI 1",day:2,bo:"BO3"},
- {id:"M4",name:"UPPER SEMI 2",day:2,bo:"BO3"},
- {id:"M5",name:"UPPER FINAL",day:3,bo:"BO5"},
- {id:"M6",name:"LOWER SEMI",day:3,bo:"BO3"},
- {id:"M7",name:"LOWER FINAL",day:3,bo:"BO5"},
- {id:"M8",name:"GRAND FINAL",day:4,bo:"BO5"}
-];
-function playoffRecord(id){
- const re=new RegExp("(^| )"+id+"( |$)");
- return data.playoff.find(m=>re.test(String(m.round||"").toUpperCase().replace(/[^A-Z0-9]+/g," ")))||null;
-}
-function renderPlayoff(){
- const root=$("playoffMatchEditors");if(!root)return;root.innerHTML="";
- data.playoff=Array.isArray(data.playoff)?data.playoff:[];
- PLAYOFF_MATCHES.forEach(def=>{
-  const m=playoffRecord(def.id)||{};
-  const card=document.createElement("article");card.className="playoff-admin-card";
-  const head=document.createElement("div");head.className="playoff-admin-card-head";
-  const title=document.createElement("strong");title.textContent=def.id+" · "+def.name;
-  const day=document.createElement("small");day.textContent="DAY "+def.day+" · "+(m.bo||def.bo);
-  head.append(title,day);
-  const fields=document.createElement("div");fields.className="playoff-admin-fields";
-  function field(label,type,value,key,options){
-   const wrap=document.createElement("div");wrap.className="field";
-   const lab=document.createElement("label");lab.textContent=label;wrap.append(lab);
-   let el=document.createElement(type==="select"?"select":"input");
-   if(type!=="select")el.type=type;
-   el.value=value??"";
-   if(type==="select")options.forEach(v=>{const op=document.createElement("option");op.value=v;op.textContent=v;el.append(op)});
-   el.dataset.playoffField=key;wrap.append(el);fields.append(wrap);return el;
-  }
-  const date=field("TANGGAL & JAM (SLT)","datetime-local",String(m.date||"").slice(0,16),"date");
-  const referee=field("WASIT","text",m.referee||"","referee");
-  const bo=field("FORMAT","select",m.bo||def.bo,"bo",["BO3","BO5"]);
-  const dayInput=field("HARI BRACKET","select",String(m.day||def.day),"day",["1","2","3","4"]);
-  const scoreA=field("SKOR TIM KIRI","number",m.scoreA??"","scoreA");
-  const scoreB=field("SKOR TIM KANAN","number",m.scoreB??"","scoreB");
-  const statusSelect=field("STATUS","select",m.status||"UPCOMING","status",["UPCOMING","LIVE","COMPLETED"]);
-  const mvpNames=Array.isArray(m.mvpPlayers)?m.mvpPlayers:(m.mvpPlayer?[m.mvpPlayer]:[]);
-  const savageNames=Array.isArray(m.savagePlayers)?m.savagePlayers:(m.savagePlayer?[m.savagePlayer]:[]);
-  const mvp1=field("MVP #1","text",mvpNames[0]||"","mvp1");
-  const mvp2=field("MVP #2","text",mvpNames[1]||"","mvp2");
-  const mvp3=field("MVP #3","text",mvpNames[2]||"","mvp3");
-  const savage1=field("SAVAGE #1","text",savageNames[0]||"","savage1");
-  const savage2=field("SAVAGE #2","text",savageNames[1]||"","savage2");
-  const savage3=field("SAVAGE #3","text",savageNames[2]||"","savage3");
-  const awardHint=document.createElement("div");awardHint.className="notice";
-  awardHint.style.gridColumn="1/-1";
-  awardHint.textContent="Isi nama sesuai IGN pada roster halaman TIM. Pemain yang dimasukkan hanya dihitung di TOP MVP / TOP SAVAGE setelah status pertandingan COMPLETED.";
-  fields.append(awardHint);
-  const actions=document.createElement("div");actions.className="actions";
-  const save=document.createElement("button");save.type="button";save.className="btn save-playoff-match";save.textContent="SIMPAN "+def.id;
-  save.addEventListener("click",()=>{
-   const current=playoffRecord(def.id)||{};
-   const updated={...current,round:def.id+" · "+def.name,day:Number(dayInput.value)||def.day,
-    date:date.value,time:date.value?date.value.slice(11,16):"",referee:referee.value.trim(),
-    bo:bo.value,scoreA:scoreA.value===""?null:Number(scoreA.value),
-    scoreB:scoreB.value===""?null:Number(scoreB.value),status:statusSelect.value,
-    mvpPlayers:[mvp1,mvp2,mvp3].map(el=>el.value.trim()).filter(Boolean),
-    savagePlayers:[savage1,savage2,savage3].map(el=>el.value.trim()).filter(Boolean),
-    mvpPlayer:[mvp1,mvp2,mvp3].map(el=>el.value.trim()).find(Boolean)||"",
-    savagePlayer:[savage1,savage2,savage3].map(el=>el.value.trim()).find(Boolean)||""};
-   const index=data.playoff.indexOf(current);
-   if(index<0)data.playoff.push(updated);else data.playoff[index]=updated;
-   renderPlayoff();scheduleAutoSave();
-  });
-  actions.append(save);card.append(head,fields,actions);root.append(card);
- });
-}
-
 function renderSponsors(){
  const root=$("sponsorList"); if(!root)return; root.innerHTML="";
  data.sponsorsGallery=Array.isArray(data.sponsorsGallery)?data.sponsorsGallery:[];
@@ -872,6 +967,7 @@ async function loadContent(){
  if(error) throw error;
  if(row?.content) data={...structuredClone(DEFAULT),...row.content};
  data.schedule=Array.isArray(data.schedule)?data.schedule:[];
+  data.playoff=Array.isArray(data.playoff)?data.playoff:[];
  data.schedule=data.schedule.map((match,index)=>({...match,day:normalizeScheduleDay(match,index)}));
  data.sponsorsGallery=Array.isArray(data.sponsorsGallery)?data.sponsorsGallery:[];
  data.scheduleDays={...structuredClone(DEFAULT.scheduleDays),...(data.scheduleDays||{})};for(let day=10;day<=11;day++)delete data.scheduleDays[String(day)];
@@ -885,86 +981,89 @@ async function loadContent(){
    })};
  });
 
- // Preset GROUP D SL3: use the nine named teams and enforce unique team codes.
- const presetNames=["WHY U BOHONG ME","KING EMYU","TIM YANG KALAH","SAWALDEKSS","ECM","CABE RAWIT","TIM KIBO","BON APPÉTIT","NASDAQ REAPERS"];
- const normalizeTeamName=value=>String(value||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toUpperCase().replace(/[^A-Z0-9]+/g," ").trim();
- const presetTeams=presetNames.map(name=>data.teams.find(team=>normalizeTeamName(team.name)===normalizeTeamName(name)));
- let presetScheduleUpdated=false;
- if(presetTeams.every(Boolean) && new Set(presetTeams).size===9){
-   // The old Supabase records can contain duplicate/blank team codes. Give only
-   // duplicated codes stable unique IDs so each match resolves to the right team.
-   const codes=presetTeams.map(team=>String(team.code||"").trim());
-   if(codes.some(code=>!code) || new Set(codes).size!==9){
-     presetTeams.forEach((team,index)=>{team.code="D"+(index+1);team.badge=team.badge||team.code;});
-     presetScheduleUpdated=true;
-   }
-   const participants=presetTeams.map(team=>team.code);
-   const expectedPairs=new Set();
-   for(let i=0;i<participants.length;i++)for(let j=i+1;j<participants.length;j++)expectedPairs.add([participants[i],participants[j]].sort().join("|"));
-   const actualPairs=new Set((data.schedule||[]).map(match=>[String(match.teamA||""),String(match.teamB||"")].sort().join("|")));
-   const validSchedule=data.schedule.length===36 &&
-     data.schedule.every((match,index)=>Number(match.day)===Math.floor(index/4)+1 && match.teamA!==match.teamB && participants.includes(match.teamA) && participants.includes(match.teamB)) &&
-     actualPairs.size===36 && [...expectedPairs].every(pair=>actualPairs.has(pair));
-   const currentParticipants=Array.isArray(data.scheduleParticipants)?data.scheduleParticipants:[];
-   const currentIsPreset=currentParticipants.length===9&&participants.every((code,i)=>currentParticipants[i]===code);
-   if(!currentIsPreset||!validSchedule||presetScheduleUpdated){
-     const rotation=participants.concat(["__BYE__"]),matches=[];
-     for(let round=0;round<9;round++){
-       const dayMatches=[];
-       for(let i=0;i<5;i++){
-         const a=rotation[i],b=rotation[9-i];
-         if(a==="__BYE__"||b==="__BYE__")continue;
-         const number=round*4+dayMatches.length+1;
-         dayMatches.push({day:round+1,group:"G"+number+" · GROUP A · BO3",referee:"",date:"",time:"",teamA:a,teamB:b,versusLabel:"VS",slotLabel:"",slotCode:"",slotLogo:"",scoreA:null,scoreB:null,status:"UPCOMING",note:""});
-       }
-       matches.push(...dayMatches);
-       rotation.splice(1,0,rotation.pop());
-     }
-     data.schedule=matches;
-     data.scheduleParticipants=participants;
-     data.scheduleDays={...structuredClone(DEFAULT.scheduleDays),...(data.scheduleDays||{})};
-     for(let day=10;day<=11;day++)delete data.scheduleDays[String(day)];
-     presetScheduleUpdated=true;
-   }
- }
-
- // Force KING EMYU to have the Day 8 bye in the live 9-team round robin.
- // Exchange the complete Day 8 round with KING EMYU's current bye round.
- if(presetTeams.every(Boolean) && data.schedule.length===36){
-   const kingEmyuCode=String(presetTeams[1].code);
-   const participantCodes=presetTeams.map(team=>String(team.code));
-   const getByeForDay=function(day){
-     const playing=new Set();
-     data.schedule.filter(match=>Number(match.day)===day).forEach(match=>{
+ // Sinkronkan tampilan admin dengan aturan yang dipakai halaman Jadwal website.
+ // Jangan membuat ulang Round Robin, mengganti kode tim, atau menyimpan perubahan
+ // otomatis saat halaman admin baru dibuka.
+ const websiteTeams=(data.teams||[]).slice(0,9);
+ const participantCodes=websiteTeams.map(team=>String(team.code||""));
+ const getWebsiteDay=function(match){
+   const explicit=Number(match&&match.day);
+   if(Number.isFinite(explicit)&&explicit>=1&&explicit<=9)return Math.floor(explicit);
+   const label=String((match&&(match.group||match.label||match.matchLabel))||"");
+   const game=label.match(/\bG\s*0*(\d+)\b/i);
+   if(game)return Math.min(9,Math.max(1,Math.ceil(Number(game[1])/4)));
+   const dayLabel=label.match(/HARI\s*0*(\d+)/i);
+   if(dayLabel)return Math.min(9,Math.max(1,Number(dayLabel[1])));
+   return 1;
+ };
+ const getWebsiteBye=function(day){
+   const playing=new Set();
+   data.schedule.forEach(match=>{
+     if(getWebsiteDay(match)===day){
        playing.add(String(match.teamA||""));
        playing.add(String(match.teamB||""));
-     });
-     return participantCodes.find(code=>!playing.has(code))||"";
-   };
-   const kingEmyuByeDay=Array.from({length:9},(_,i)=>i+1)
-     .find(day=>getByeForDay(day)===kingEmyuCode);
-   if(kingEmyuByeDay && kingEmyuByeDay!==8){
-     const dayEight=data.schedule.filter(match=>Number(match.day)===8);
-     const kingByeRound=data.schedule.filter(match=>Number(match.day)===kingEmyuByeDay);
-     if(dayEight.length===4 && kingByeRound.length===4){
-       dayEight.forEach(match=>match.day=kingEmyuByeDay);
-       kingByeRound.forEach(match=>match.day=8);
-       data.schedule.sort((a,b)=>Number(a.day)-Number(b.day));
-       for(let day=1;day<=9;day++){
-         const round=data.schedule.filter(match=>Number(match.day)===day);
-         round.forEach((match,index)=>{
-           const newNumber=(day-1)*4+index+1;
-           match.group=String(match.group||"G"+newNumber+" · GROUP A · BO3")
-             .replace(/^G\\d+/, "G"+newNumber);
-         });
-       }
-       presetScheduleUpdated=true;
      }
+   });
+   return participantCodes.find(code=>code&&!playing.has(code))||"";
+ };
+ const moveWebsiteBye=function(teamCode,targetDay){
+   if(!teamCode)return;
+   let sourceDay=0;
+   for(let day=1;day<=9;day++){
+     if(getWebsiteBye(day)===teamCode){sourceDay=day;break;}
    }
+   if(!sourceDay||sourceDay===targetDay)return;
+   const sourceRound=data.schedule.filter(match=>getWebsiteDay(match)===sourceDay);
+   const targetRound=data.schedule.filter(match=>getWebsiteDay(match)===targetDay);
+   if(sourceRound.length!==4||targetRound.length!==4)return;
+   sourceRound.forEach(match=>match.day=targetDay);
+   targetRound.forEach(match=>match.day=sourceDay);
+ };
+ const findWebsiteTeamCode=function(name){
+   const norm=value=>String(value||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toUpperCase().replace(/[^A-Z0-9]+/g," ").trim();
+   const team=data.teams.find(item=>norm(item.name)===norm(name));
+   return team?String(team.code||""):"";
+ };
+ const kingCode=findWebsiteTeamCode("KING EMYU");
+ const kiboCode=findWebsiteTeamCode("TIM KIBO");
+ // Sama persis dengan website utama: KING EMYU libur hari 7, TIM KIBO hari 8.
+ moveWebsiteBye(kingCode,7);
+ moveWebsiteBye(kiboCode,8);
+
+ // Pertahankan seluruh pasangan pertandingan yang tersimpan. Urutan tampilan
+ // dikelompokkan per hari seperti website, lalu nomor G diselaraskan.
+ data.schedule.forEach(match=>{match.day=getWebsiteDay(match);});
+ data.schedule.sort((a,b)=>getWebsiteDay(a)-getWebsiteDay(b));
+ for(let day=1;day<=9;day++){
+   const round=data.schedule.filter(match=>getWebsiteDay(match)===day);
+   round.forEach((match,index)=>{
+     const number=(day-1)*4+index+1;
+     const current=String(match.group||"");
+     match.group=/^G\s*\d+/i.test(current)
+       ? current.replace(/^G\s*\d+/i,"G"+number)
+       : "G"+number+" · GROUP A · BO3";
+   });
  }
- if(presetScheduleUpdated) await saveContent();
+
+ // Pasangan HARI 5 berikut diambil dari tampilan website yang diberikan.
+ // Ini hanya memperbaiki pasangan di panel admin; skor, wasit, MVP, dan metadata
+ // tiap pertandingan tetap dipertahankan.
+ const dayFivePairs=[
+   ["WHY U BOHONG ME","TIM YANG KALAH"],
+   ["SAWALDEKSS","KING EMYU"],
+   ["CABE RAWIT","LAST RAWR"],
+   ["TIM KIBO","BON APPÉTIT"]
+ ];
+ const dayFive=data.schedule.filter(match=>Number(match.day)===5);
+ if(dayFive.length===4){
+   dayFivePairs.forEach((pair,index)=>{
+     const teamA=findWebsiteTeamCode(pair[0]);
+     const teamB=findWebsiteTeamCode(pair[1]);
+     if(teamA&&teamB){dayFive[index].teamA=teamA;dayFive[index].teamB=teamB;}
+   });
+ }
+
  render();
- if(presetScheduleUpdated) await saveContent();
 }
 let autoSaveTimer=null;
 let autoSaveQueue=Promise.resolve();
