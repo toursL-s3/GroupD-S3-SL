@@ -12816,6 +12816,35 @@ footer .legal-co{margin-top:14px}
 }
 </style>
 
+
+<!-- MUSIK NATAL GLOBAL: autoplay + mulai setelah interaksi pertama, tanpa tombol. -->
+<audio id="groupdChristmasMusicAudio" preload="auto" loop playsinline>
+  <source src="https://www.image2url.com/r2/default/audio/1797561137829-45c45878-10d5-4866-9db9-e251c60bc4c7.mp3" type="audio/mpeg">
+</audio>
+<script id="groupd-global-christmas-music">
+(function(){
+  var audio=document.getElementById("groupdChristmasMusicAudio");
+  if(!audio || audio.dataset.autoInit==="1") return;
+  audio.dataset.autoInit="1";
+  audio.loop=true;
+  audio.volume=0.65;
+
+  function startMusic(){
+    if(!audio.paused) return;
+    var attempt=audio.play();
+    if(attempt && typeof attempt.catch==="function"){
+      attempt.catch(function(){});
+    }
+  }
+
+  /* Coba langsung; jika browser memblokir autoplay, mulai pada klik/tap/tekan tombol pertama di halaman. */
+  startMusic();
+  ["pointerdown","touchstart","keydown","click"].forEach(function(eventName){
+    document.addEventListener(eventName, startMusic, {once:true, passive:true});
+  });
+})();
+</script>
+
 </body>
 
 <style id="sponsor-eyebrow-visible-fix">
