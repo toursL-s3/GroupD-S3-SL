@@ -10715,16 +10715,111 @@ footer .legal-co{margin-top:14px}
     live.innerHTML='<section class="gdpo-seeds"><div class="gdpo-seeds-title"><span>REGULAR SEASON</span><b>DAFTAR SEED PLAYOFF</b><small>6 TIM TERATAS · GROUP A</small></div><div class="gdpo-seed-list">'+seedRows+'</div></section>'+
       '<div class="gdpo-bracket-legend"><span><i class="gdpo-dot gdpo-upper-dot"></i> SEMIFINAL & FINAL</span><span><i class="gdpo-dot gdpo-lower-dot"></i> PEREBUTAN JUARA 3</span></div>'+
       '<div class="gdpo-bracket-scroll"><div class="gdpo-bracket-canvas gdpo-six-team-final-layout">'+
-      '<section class="gdpo-bracket-stage gdpo-playin"><header><small>DAY 1 · BO3</small><b>PLAY-IN</b><em>KALAH GUGUR</em></header>'+day1+'</section>'+
-      '<section class="gdpo-bracket-stage gdpo-upper-semi"><header><small>DAY 2 · BO3</small><b>SEMIFINAL</b><em>RANK 1 & 2 MASUK</em></header>'+day2+'</section>'+
-      '<section class="gdpo-bracket-stage gdpo-finals-stage"><div class="gdpo-upper-path"><header><small>DAY 3 · BO5</small><b>FINAL · JUARA 1 & 2</b></header>'+matchCard("M5","M5 · FINAL","BO5",w3||"",w4||"","WINNER M3","WINNER M4")+'</div>'+
-      '<div class="gdpo-lower-path"><header><small>DAY 3 · BO3</small><b>PEREBUTAN JUARA 3</b></header>'+matchCard("M6","M6 · JUARA 3","BO3",l3||"",l4||"","LOSER M3","LOSER M4")+'</div>'+
+      '<header class="gdpo-clean-heading gdpo-playin-heading"><small>DAY 1 · BO3</small><b>PLAY-IN</b><em>KALAH GUGUR</em></header>'+
+      '<header class="gdpo-clean-heading gdpo-semi-heading"><small>DAY 2 · BO3</small><b>SEMIFINAL</b><em>RANK 1 & 2 MASUK</em></header>'+
+      '<header class="gdpo-clean-heading gdpo-final-heading"><small>DAY 3 · BO5</small><b>FINAL · JUARA 1 & 2</b></header>'+
+      matchCard("M1","PLAY-IN 1","BO3",r3,r6,"RANK 3","RANK 6")+
+      matchCard("M3","UPPER SEMI 1","BO3",r1,w1||"","RANK 1","WINNER M1")+
+      matchCard("M2","PLAY-IN 2","BO3",r4,r5,"RANK 4","RANK 5")+
+      matchCard("M4","UPPER SEMI 2","BO3",r2,w2||"","RANK 2","WINNER M2")+
+      matchCard("M5","FINAL · JUARA 1 & 2","BO5",w3||"",w4||"","WINNER M3","WINNER M4")+
+      '<header class="gdpo-clean-heading gdpo-third-heading"><small>DAY 3 · BO3</small><b>PEREBUTAN JUARA 3</b></header>'+
+      matchCard("M6","PEREBUTAN JUARA 3","BO3",l3||"",l4||"","LOSER M3","LOSER M4")+
       '<div class="gdpo-podium-results">'+
       '<div class="gdpo-champion gdpo-third-place"><small>JUARA 3</small><b>'+(o6?esc(teamName(o6.winner)):"TBD")+'</b></div>'+
       '<div class="gdpo-champion gdpo-second-place"><small>JUARA 2</small><b>'+(l5?esc(teamName(l5)):"TBD")+'</b></div>'+
       '<div class="gdpo-champion gdpo-first-place"><small>JUARA 1</small><b>'+(o5?esc(teamName(o5.winner)):"TBD")+'</b></div>'+
-      '</div></section>'+
-      '</div></div>';
+      '</div></div></div>';
+
+    // Explicit grid placement on direct children avoids nested-stage CSS collisions.
+    var cleanCanvas=live.querySelector(".gdpo-bracket-canvas");
+    if(cleanCanvas){
+      function setImportant(el, props){
+        if(!el) return;
+        Object.keys(props).forEach(function(key){
+          el.style.setProperty(key, props[key], "important");
+        });
+      }
+      setImportant(cleanCanvas,{
+        display:"grid",position:"relative",boxSizing:"border-box",
+        width:"100%",minWidth:"0",maxWidth:"100%",height:"auto",minHeight:"0",
+        gridTemplateColumns:"minmax(0,1fr) minmax(0,1fr) minmax(0,1fr)",
+        gridTemplateRows:"auto auto auto auto auto",
+        gridTemplateAreas:'"playinhead semihead finalhead" "m1 m3 ." "m2 m4 m5" "thirdhead thirdhead podium" "m6 . podium"',
+        alignItems:"center",alignContent:"start",gap:"14px 18px",
+        padding:"14px 10px 18px",overflow:"visible"
+      });
+      var scrollBox=live.querySelector(".gdpo-bracket-scroll");
+      setImportant(scrollBox,{
+        width:"100%",maxWidth:"100%",boxSizing:"border-box",
+        overflowX:"hidden",overflowY:"visible",padding:"14px 12px 18px"
+      });
+      var areas=[
+        [".gdpo-playin-heading","playinhead"],
+        [".gdpo-semi-heading","semihead"],
+        [".gdpo-final-heading","finalhead"],
+        ['[data-match="M1"]',"m1"],
+        ['[data-match="M2"]',"m2"],
+        ['[data-match="M3"]',"m3"],
+        ['[data-match="M4"]',"m4"],
+        ['[data-match="M5"]',"m5"],
+        [".gdpo-third-heading","thirdhead"],
+        ['[data-match="M6"]',"m6"],
+        [".gdpo-podium-results","podium"]
+      ];
+      areas.forEach(function(entry){
+        var el=cleanCanvas.querySelector(entry[0]);
+        if(!el) return;
+        setImportant(el,{
+          gridArea:entry[1],position:"relative",inset:"auto",
+          transform:"none",width:"100%",minWidth:"0",maxWidth:"100%",
+          margin:"0",alignSelf:"center",justifySelf:"stretch",zIndex:"2"
+        });
+      });
+      cleanCanvas.querySelectorAll(".gdpo-clean-heading").forEach(function(el){
+        setImportant(el,{
+          display:"flex",flexDirection:"column",gap:"3px",
+          minWidth:"0",padding:"4px 3px 7px",margin:"0",
+          borderBottom:"2px solid rgba(185,220,255,.75)",
+          background:"transparent",boxShadow:"none"
+        });
+      });
+      var thirdHead=cleanCanvas.querySelector(".gdpo-third-heading");
+      setImportant(thirdHead,{borderBottom:"2px solid rgba(196,62,72,.85)"});
+      var thirdHeadTitle=thirdHead&&thirdHead.querySelector("b");
+      setImportant(thirdHeadTitle,{color:"#17251f"});
+      cleanCanvas.querySelectorAll(".gdpo-match").forEach(function(el){
+        setImportant(el,{
+          display:"block",boxSizing:"border-box",position:"relative",
+          width:"100%",minWidth:"0",maxWidth:"100%",minHeight:"96px",
+          height:"auto",margin:"0",padding:"8px 9px",transform:"none",inset:"auto"
+        });
+      });
+      var podium=cleanCanvas.querySelector(".gdpo-podium-results");
+      setImportant(podium,{
+        display:"grid",position:"relative",width:"100%",height:"100%",
+        minHeight:"170px",gridTemplateColumns:"repeat(3,minmax(0,1fr))",
+        alignItems:"end",gap:"7px",margin:"0",padding:"0",transform:"none"
+      });
+      [
+        [".gdpo-third-place","82px"],
+        [".gdpo-second-place","116px"],
+        [".gdpo-first-place","150px"]
+      ].forEach(function(entry){
+        var card=podium&&podium.querySelector(entry[0]);
+        setImportant(card,{
+          display:"flex",position:"relative",boxSizing:"border-box",
+          minWidth:"0",height:entry[1],minHeight:entry[1],
+          alignItems:"center",justifyContent:"center",flexDirection:"column",
+          margin:"0",padding:"7px 4px",transform:"none",textAlign:"center"
+        });
+      });
+      // On phones, keep cards readable and allow horizontal swiping rather than shrinking them excessively.
+      if(window.matchMedia && window.matchMedia("(max-width:760px)").matches){
+        setImportant(scrollBox,{overflowX:"auto",overflowY:"hidden"});
+        setImportant(cleanCanvas,{width:"900px",minWidth:"900px",maxWidth:"none"});
+      }
+    }
     root.appendChild(live);
 
     // Bracket connector lines are calculated from the actual card positions,
@@ -16894,6 +16989,39 @@ html body .view[data-view="playoff"] .gdpo-match .gdpo-scores i{
     width:900px!important;min-width:900px!important;max-width:none!important;
     gap:14px 16px!important;padding:10px 8px 14px!important;
   }
+}
+</style>
+
+
+<style id="groupd-playoff-clean-layout-final">
+.view[data-view="playoff"] .gdpo-clean-heading small{
+  color:#a77b32!important;font:800 8px var(--display)!important;letter-spacing:.13em!important;
+}
+.view[data-view="playoff"] .gdpo-clean-heading b{
+  color:#17251f!important;font:900 13px var(--display)!important;letter-spacing:.04em!important;
+}
+.view[data-view="playoff"] .gdpo-clean-heading em{
+  color:#a33b42!important;font:800 8px var(--display)!important;font-style:normal!important;
+}
+.view[data-view="playoff"] .gdpo-six-team-final-layout .gdpo-match{
+  border-radius:4px!important;
+  box-shadow:0 5px 14px rgba(0,20,45,.18)!important;
+}
+.view[data-view="playoff"] .gdpo-six-team-final-layout .gdpo-podium-results .gdpo-champion{
+  border-radius:4px!important;min-width:0!important;
+}
+.view[data-view="playoff"] .gdpo-six-team-final-layout .gdpo-third-place{
+  background:linear-gradient(145deg,rgba(196,62,72,.24),rgba(10,38,31,.92))!important;
+  border-color:rgba(196,62,72,.82)!important;
+}
+.view[data-view="playoff"] .gdpo-six-team-final-layout .gdpo-podium-results .gdpo-champion small{
+  font-size:clamp(7px,.75vw,10px)!important;margin-bottom:5px!important;
+}
+.view[data-view="playoff"] .gdpo-six-team-final-layout .gdpo-podium-results .gdpo-champion b{
+  font-size:clamp(9px,1vw,13px)!important;overflow-wrap:anywhere!important;
+}
+@media(max-width:760px){
+ .view[data-view="playoff"] .gdpo-bracket-scroll{overflow-x:auto!important;overflow-y:hidden!important}
 }
 </style>
 
