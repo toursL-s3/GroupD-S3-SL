@@ -12852,6 +12852,67 @@ footer .legal-co{margin-top:14px}
 })();
 </script>
 
+<style id="groupd-red-mist-all-screen-sizes">
+/* Red mist sizing across compact phones, large phones, tablets, laptops and wide displays.
+   The smoke stays inside the hero video region and does not cover the upper header. */
+.hero-pink{position:absolute!important;inset:0!important;overflow:hidden!important;contain:paint;}
+.hero-pink .hero-background-video{
+  position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+  display:block!important;object-fit:cover!important;object-position:center center!important;
+}
+.hero-pink::after{
+  content:"";position:absolute!important;inset:0!important;pointer-events:none!important;z-index:1!important;
+  background:
+    radial-gradient(ellipse 74% 23% at 4% 78%,rgba(75,4,18,.76) 0%,rgba(139,10,34,.64) 43%,rgba(177,18,47,.38) 70%,transparent 96%),
+    radial-gradient(ellipse 96% 28% at 50% 94%,rgba(73,3,17,.80) 0%,rgba(142,9,34,.68) 45%,rgba(179,17,47,.42) 72%,transparent 97%),
+    radial-gradient(ellipse 74% 23% at 96% 78%,rgba(75,4,18,.76) 0%,rgba(139,10,34,.64) 43%,rgba(177,18,47,.38) 70%,transparent 96%),
+    radial-gradient(ellipse 100% 18% at 50% 80%,rgba(125,7,29,.46) 0%,rgba(158,13,40,.34) 52%,transparent 95%);
+  filter:blur(clamp(10px,1.8vw,26px)) saturate(1.4);
+  opacity:1;transform:translateZ(0);will-change:transform,opacity;
+  animation:groupDRedMistDrift 18s ease-in-out infinite alternate;
+}
+@keyframes groupDRedMistDrift{
+  0%{transform:translate3d(-1.2%,0,0) scale(1);opacity:.88}
+  100%{transform:translate3d(1.2%,-.5%,0) scale(1.035);opacity:1}
+}
+/* Extra-small phones */
+@media (max-width:360px){
+  .hero-pink::after{background:
+    radial-gradient(ellipse 100% 22% at 2% 79%,rgba(75,4,18,.78),rgba(145,10,35,.62) 48%,transparent 96%),
+    radial-gradient(ellipse 120% 28% at 50% 94%,rgba(73,3,17,.82),rgba(145,9,34,.68) 48%,transparent 97%),
+    radial-gradient(ellipse 100% 22% at 98% 79%,rgba(75,4,18,.78),rgba(145,10,35,.62) 48%,transparent 96%);
+    filter:blur(12px) saturate(1.4);}
+}
+/* Standard and large phones, including tall aspect ratios */
+@media (min-width:361px) and (max-width:600px){
+  .hero-pink::after{background:
+    radial-gradient(ellipse 96% 22% at 3% 78%,rgba(75,4,18,.78),rgba(145,10,35,.64) 48%,transparent 96%),
+    radial-gradient(ellipse 116% 28% at 50% 94%,rgba(73,3,17,.82),rgba(145,9,34,.68) 48%,transparent 97%),
+    radial-gradient(ellipse 96% 22% at 97% 78%,rgba(75,4,18,.78),rgba(145,10,35,.64) 48%,transparent 96%);
+    filter:blur(clamp(12px,3vw,18px)) saturate(1.4);}
+}
+/* Tablets and compact laptops */
+@media (min-width:601px) and (max-width:1024px){
+  .hero-pink::after{background:
+    radial-gradient(ellipse 82% 24% at 4% 79%,rgba(75,4,18,.78),rgba(145,10,35,.65) 46%,transparent 96%),
+    radial-gradient(ellipse 104% 29% at 50% 94%,rgba(73,3,17,.82),rgba(145,9,34,.68) 47%,transparent 97%),
+    radial-gradient(ellipse 82% 24% at 96% 79%,rgba(75,4,18,.78),rgba(145,10,35,.65) 46%,transparent 96%);
+    filter:blur(clamp(16px,2.5vw,24px)) saturate(1.4);}
+}
+/* Desktop and widescreen monitors */
+@media (min-width:1025px){
+  .hero-pink::after{filter:blur(clamp(18px,2vw,30px)) saturate(1.4);}
+}
+/* Landscape phones/tablets: keep the mist anchored to the lower video edge */
+@media (orientation:landscape) and (max-height:600px){
+  .hero-pink::after{background:
+    radial-gradient(ellipse 80% 30% at 3% 82%,rgba(75,4,18,.78),rgba(145,10,35,.64) 48%,transparent 96%),
+    radial-gradient(ellipse 110% 34% at 50% 96%,rgba(73,3,17,.82),rgba(145,9,34,.68) 48%,transparent 97%),
+    radial-gradient(ellipse 80% 30% at 97% 82%,rgba(75,4,18,.78),rgba(145,10,35,.64) 48%,transparent 96%);
+    filter:blur(14px) saturate(1.4);}
+}
+@media (prefers-reduced-motion:reduce){.hero-pink::after{animation:none!important;}}
+</style>
 </body>
 
 <style id="sponsor-eyebrow-visible-fix">
