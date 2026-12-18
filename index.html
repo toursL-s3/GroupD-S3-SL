@@ -626,6 +626,9 @@ section{padding-block:120px}
 .hero .hero-word{background:linear-gradient(180deg,#FFFFFF 0%,var(--wc) 55%,transparent 115%);-webkit-background-clip:text;background-clip:text;filter:none}
 .hero-pink{position:absolute;inset:0;z-index:0;opacity:0;transition:opacity .9s ease;pointer-events:none;
   background:radial-gradient(ellipse 45% 55% at 50% 52%,rgba(255,190,220,.55),transparent 70%),radial-gradient(ellipse 70% 70% at 70% 40%,rgba(229,103,156,.45),transparent 75%),linear-gradient(160deg,#B3346F 0%,#6E1647 50%,#3A0A27 100%)}
+/* Background MP4: visible in the default hero state, without changing carousel cards. */
+.hero-pink{opacity:1 !important;overflow:hidden;background:#071d16 !important;}
+.hero-pink .hero-background-video{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;object-position:center;z-index:0;pointer-events:none;}
 .hero.is-dolls .hero-pink{opacity:1}
 .hero .shards i{transition:filter .9s ease}
 .hero.is-dolls .shards i{filter: drop-shadow(0 0 2px rgba(235,242,255,.22));--muted:#F6CADC}
@@ -5725,7 +5728,11 @@ footer .foot > div:nth-child(2) ul a{
 <div class="view" data-view="home" hidden>
 <!-- ============ HERO ============ -->
 <header class="hero dark" id="top">
-  <div class="hero-pink" aria-hidden="true"></div>
+  <div class="hero-pink" aria-hidden="true">
+    <video class="hero-background-video" autoplay muted loop playsinline webkit-playsinline preload="auto" aria-hidden="true">
+      <source src="https://www.image2url.com/r2/default/videos/1797623400684-6cb532ee-96a3-4f50-9eb9-cc89622d116b.mp4" type="video/mp4">
+    </video>
+  </div>
   <canvas class="hero-fx" id="hero-fx" aria-hidden="true"></canvas>
   <div class="shards" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
   <div class="hero-stage" id="hero-stage">
@@ -14281,39 +14288,52 @@ footer .brand{color:#FFF9EC!important}
   opacity:1!important;
   pointer-events:none!important;
   background-color:#062d20!important;
-  background-image:url("https://imglink.cc/cdn/ibWrYeLW70.png")!important;
+  background-image:none!important;
   background-position:center center!important;
   background-size:cover!important;
   background-repeat:no-repeat!important;
   transition:none!important;
 }
-/* Dense drifting green fog sits above the image, without covering the carousel/UI. */
+/* MP4 replaces only the full-hero character background; the original carousel/cards stay intact. */
+.hero-pink .hero-background-video{
+  position:absolute!important;
+  inset:0!important;
+  z-index:0!important;
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  object-fit:cover!important;
+  object-position:center center!important;
+  opacity:1!important;
+  pointer-events:none!important;
+}
+/* Softer drifting crimson-red mist above the video; keep carousel and UI unchanged. */
 .hero-pink::after{
   content:"";
   position:absolute;
   inset:-12%;
+  z-index:1;
   pointer-events:none;
   background:
-    /* Extra-dense smoke band focused on the lower area marked in the screenshot */
-    radial-gradient(ellipse 48% 24% at 22% 84%,rgba(1,27,19,.99) 0%,rgba(2,43,29,.96) 38%,rgba(3,58,39,.82) 66%,transparent 92%),
-    radial-gradient(ellipse 56% 27% at 52% 91%,rgba(1,25,18,.99) 0%,rgba(2,42,29,.96) 40%,rgba(4,62,42,.84) 68%,transparent 94%),
-    radial-gradient(ellipse 48% 25% at 83% 83%,rgba(1,26,18,.99) 0%,rgba(2,43,29,.95) 42%,rgba(4,61,41,.82) 70%,transparent 93%),
-    radial-gradient(ellipse 62% 22% at 50% 76%,rgba(2,36,25,.88) 0%,rgba(3,54,37,.76) 48%,transparent 92%),
-    radial-gradient(ellipse 48% 34% at 10% 72%,rgba(1,34,23,.98) 0%,rgba(2,48,32,.90) 38%,rgba(3,58,39,.70) 64%,transparent 88%),
-    radial-gradient(ellipse 54% 36% at 82% 70%,rgba(1,31,22,.98) 0%,rgba(2,43,30,.90) 40%,rgba(4,66,44,.72) 66%,transparent 90%),
-    radial-gradient(ellipse 52% 32% at 48% 94%,rgba(1,38,26,.98) 0%,rgba(2,54,37,.88) 42%,rgba(5,72,48,.68) 68%,transparent 92%),
-    radial-gradient(ellipse 44% 30% at 88% 22%,rgba(3,51,35,.78) 0%,transparent 88%),
-    radial-gradient(ellipse 46% 30% at 22% 28%,rgba(4,65,43,.76) 0%,transparent 90%),
-    radial-gradient(ellipse 58% 28% at 50% 52%,rgba(1,28,20,.76) 0%,rgba(2,42,29,.54) 52%,transparent 88%);
+    radial-gradient(ellipse 48% 24% at 22% 84%,rgba(65,5,15,.58) 0%,rgba(112,8,24,.48) 38%,rgba(145,12,32,.30) 66%,transparent 92%),
+    radial-gradient(ellipse 56% 27% at 52% 91%,rgba(72,4,16,.60) 0%,rgba(120,8,26,.48) 40%,rgba(158,15,38,.32) 68%,transparent 94%),
+    radial-gradient(ellipse 48% 25% at 83% 83%,rgba(66,5,16,.56) 0%,rgba(116,8,25,.46) 42%,rgba(150,13,35,.30) 70%,transparent 93%),
+    radial-gradient(ellipse 62% 22% at 50% 76%,rgba(88,7,22,.48) 0%,rgba(132,12,34,.38) 48%,transparent 92%),
+    radial-gradient(ellipse 48% 34% at 10% 72%,rgba(70,5,18,.52) 0%,rgba(118,9,29,.42) 38%,rgba(150,15,39,.26) 64%,transparent 88%),
+    radial-gradient(ellipse 54% 36% at 82% 70%,rgba(72,5,18,.52) 0%,rgba(120,9,29,.42) 40%,rgba(154,15,40,.28) 66%,transparent 90%),
+    radial-gradient(ellipse 52% 32% at 48% 94%,rgba(76,5,18,.54) 0%,rgba(128,10,31,.42) 42%,rgba(164,18,43,.26) 68%,transparent 92%),
+    radial-gradient(ellipse 44% 30% at 88% 22%,rgba(132,12,34,.34) 0%,transparent 88%),
+    radial-gradient(ellipse 46% 30% at 22% 28%,rgba(148,15,39,.32) 0%,transparent 90%),
+    radial-gradient(ellipse 58% 28% at 50% 52%,rgba(72,5,18,.40) 0%,rgba(118,9,29,.28) 52%,transparent 88%);
   filter:blur(34px);
-  opacity:1;
+  opacity:.76;
   transform:translate3d(-1.5%,0,0) scale(1.08);
   animation:heroDeepGreenFog 18s ease-in-out infinite alternate;
 }
 @keyframes heroDeepGreenFog{
-  0%{transform:translate3d(-2.5%,1%,0) scale(1.07);opacity:.92}
-  50%{transform:translate3d(1.5%,-1%,0) scale(1.12);opacity:1}
-  100%{transform:translate3d(2.5%,1.5%,0) scale(1.09);opacity:.96}
+  0%{transform:translate3d(-2.5%,1%,0) scale(1.07);opacity:.68}
+  50%{transform:translate3d(1.5%,-1%,0) scale(1.12);opacity:.78}
+  100%{transform:translate3d(2.5%,1.5%,0) scale(1.09);opacity:.72}
 }
 @media(prefers-reduced-motion:reduce){
   .hero-pink::after{animation:none}
