@@ -16769,15 +16769,13 @@ html body .view[data-view="playoff"] .gdpo-match .gdpo-scores i{
 
 
 
-<style id="groupd-playoff-playin-semi-cards-lower">
-/* Turunkan hanya M1 dan M3 ke kotak yang ditandai; M2/M4 dan elemen lain tetap. */
-.view[data-view="playoff"] .gdpo-playin>[data-match="M1"],
-.view[data-view="playoff"] .gdpo-upper-semi>[data-match="M3"]{
-  transform:translateY(240px)!important;
-}
-.view[data-view="playoff"] .gdpo-playin>[data-match="M2"],
-.view[data-view="playoff"] .gdpo-upper-semi>[data-match="M4"]{
-  transform:translateY(-195px)!important;
+<style id="groupd-playoff-m1-m3-exact-lower-position-v6">
+/* Geser hanya kartu M1 dan M3 turun ke area kotak merah pada screenshot.
+   Selector dibuat lebih spesifik agar mengalahkan aturan posisi lama.
+   M2, M4, M5, M6, judul, dan garis bracket tetap. */
+.view[data-view="playoff"] .gdpo-six-team-final-layout > .gdpo-playin > .gdpo-match:first-of-type,
+.view[data-view="playoff"] .gdpo-six-team-final-layout > .gdpo-upper-semi > .gdpo-match:first-of-type{
+  transform:translateY(-133px)!important;
 }
 </style>
 
