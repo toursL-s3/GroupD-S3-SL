@@ -16780,3 +16780,11 @@ html body .view[data-view="playoff"] .gdpo-match .gdpo-scores i{
 </style>
 
 </html>
+
+<style id="final-fix-only-m1-m3-down">
+/* FINAL FIX: turunkan HANYA kartu M1 dan M3. Tidak menggeser judul atau stage lain. */
+.view[data-view="playoff"] .gdpo-six-team-final-layout [data-match="M1"],
+.view[data-view="playoff"] .gdpo-six-team-final-layout [data-match="M3"]{
+  transform:translateY(130px)!important;
+}
+</style>
