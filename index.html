@@ -6091,45 +6091,48 @@ footer .foot > div:nth-child(2) ul a{
 </style>
 
 
-<style id="groupd-m6-position-directly-under-m4-v1">
-/* M6 dipindah ke kolom semifinal, tepat di bawah M4. Posisi M1-M5 lain tetap. */
+<style id="groupd-playoff-m6-under-m4-only-final">
+/* Hanya M6 dan judul perebutan juara 3 diposisikan di bawah M4.
+   M1-M5, panel juara, dan ukuran/posisi bracket lainnya tetap memakai layout sebelumnya. */
 .view[data-view="playoff"] .gdpo-six-team-final-layout{
+  position:relative!important;
   grid-template-columns:1fr 1fr 1.18fr!important;
-  grid-template-rows:auto auto!important;
-  align-items:start!important;
 }
-.view[data-view="playoff"] .gdpo-six-team-final-layout > .gdpo-playin{
-  grid-column:1!important;grid-row:1!important;
-}
-.view[data-view="playoff"] .gdpo-six-team-final-layout > .gdpo-upper-semi{
-  grid-column:2!important;grid-row:1!important;
-}
-.view[data-view="playoff"] .gdpo-six-team-final-layout > .gdpo-finals-stage{
-  grid-column:3!important;grid-row:1!important;
-}
-.view[data-view="playoff"] .gdpo-six-team-final-layout > .gdpo-m6-under-m4{
-  grid-column:2!important;grid-row:2!important;
-  align-self:start!important;justify-self:stretch!important;
-  width:100%!important;min-width:0!important;
+.view[data-view="playoff"] .gdpo-six-team-final-layout>.gdpo-m6-under-m4{
+  display:block!important;
+  position:absolute!important;
+  left:calc(33.333% + 8px)!important;
+  top:300px!important;
+  width:calc(33.333% - 16px)!important;
   margin:0!important;padding:0!important;
-  position:relative!important;transform:none!important;
+  transform:none!important;
+  z-index:4!important;
 }
-.view[data-view="playoff"] .gdpo-six-team-final-layout > .gdpo-m6-under-m4>header{
-  margin:0 0 10px!important;
+.view[data-view="playoff"] .gdpo-six-team-final-layout>.gdpo-m6-under-m4>header{
+  display:flex!important;flex-direction:column!important;gap:4px!important;
+  width:100%!important;min-height:53px!important;
+  margin:0 0 10px!important;padding:8px 11px 9px!important;
+  border:0!important;border-bottom:2px solid rgba(218,231,255,.9)!important;
+  background:rgba(48,66,112,.82)!important;
+  transform:none!important;
 }
-.view[data-view="playoff"] .gdpo-six-team-final-layout > .gdpo-m6-under-m4>[data-match="M6"]{
-  width:100%!important;margin:0!important;position:relative!important;
-  transform:none!important;inset:auto!important;
+.view[data-view="playoff"] .gdpo-six-team-final-layout>.gdpo-m6-under-m4>[data-match="M6"]{
+  display:block!important;position:relative!important;width:100%!important;
+  margin:0!important;transform:none!important;inset:auto!important;
+  border-left:4px solid #bd3444!important;
 }
-.view[data-view="playoff"] .gdpo-six-team-final-layout .gdpo-finals-stage .gdpo-podium-results{
-  margin-top:16px!important;
+.view[data-view="playoff"] .gdpo-six-team-final-layout>.gdpo-m6-under-m4>[data-match="M6"]:before,
+.view[data-view="playoff"] .gdpo-six-team-final-layout>.gdpo-m6-under-m4>[data-match="M6"]:after{
+  display:none!important;content:none!important;
 }
 @media(max-width:760px){
-  .view[data-view="playoff"] .gdpo-six-team-final-layout > .gdpo-m6-under-m4{
-    grid-column:2!important;grid-row:2!important;
+  .view[data-view="playoff"] .gdpo-six-team-final-layout>.gdpo-m6-under-m4{
+    left:calc(33.333% + 8px)!important;top:300px!important;
+    width:calc(33.333% - 16px)!important;
   }
 }
 </style>
+
 </head>
 <body>
 <!-- ============ NAV ============ -->
