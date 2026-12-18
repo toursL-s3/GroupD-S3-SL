@@ -5877,6 +5877,63 @@ footer .foot > div:nth-child(2) ul a{
 }
 </style>
 
+
+<style id="groupd-playoff-m6-direct-card-clean-layout">
+/* M6 receives the two losing teams directly from M3/M4; no drawn feeder lines. */
+.view[data-view="playoff"] .gdpo-six-team-final-layout .gdpo-finals-stage{
+  display:flex!important;flex-direction:column!important;justify-content:center!important;
+  align-self:stretch!important;min-height:0!important;height:auto!important;gap:20px!important;
+  grid-column:3!important;grid-row:1!important;position:relative!important;
+}
+.view[data-view="playoff"] .gdpo-six-team-final-layout .gdpo-upper-path,
+.view[data-view="playoff"] .gdpo-six-team-final-layout .gdpo-lower-path{
+  display:block!important;position:relative!important;transform:none!important;
+  inset:auto!important;margin:0!important;padding:0!important;border:0!important;
+  width:100%!important;min-height:0!important;flex:0 0 auto!important;
+}
+.view[data-view="playoff"] .gdpo-six-team-final-layout .gdpo-upper-path>header,
+.view[data-view="playoff"] .gdpo-six-team-final-layout .gdpo-lower-path>header{
+  display:block!important;position:static!important;transform:none!important;margin:0 0 10px!important;
+  padding:0 0 8px!important;border-bottom:2px solid rgba(20,35,45,.8)!important;
+  background:transparent!important;
+}
+.view[data-view="playoff"] .gdpo-six-team-final-layout .gdpo-upper-path>[data-match="M5"],
+.view[data-view="playoff"] .gdpo-six-team-final-layout .gdpo-lower-path>[data-match="M6"]{
+  display:block!important;position:relative!important;transform:none!important;inset:auto!important;
+  grid-column:auto!important;grid-row:auto!important;margin:0!important;width:100%!important;
+  min-height:94px!important;
+}
+.view[data-view="playoff"] .gdpo-six-team-final-layout .gdpo-lower-path>[data-match="M6"]:before,
+.view[data-view="playoff"] .gdpo-six-team-final-layout .gdpo-lower-path>[data-match="M6"]:after{
+  display:none!important;content:none!important;
+}
+.view[data-view="playoff"] .gdpo-six-team-final-layout .gdpo-lower-path>[data-match="M6"]{
+  border-left:4px solid #bd3444!important;
+}
+.view[data-view="playoff"] .gdpo-six-team-final-layout .gdpo-podium-results{
+  margin-top:2px!important;position:static!important;transform:none!important;
+}
+.view[data-view="playoff"] .gdpo-bracket-wires path{
+  pointer-events:none!important;
+}
+@media(max-width:760px){
+ .view[data-view="playoff"] .gdpo-six-team-final-layout .gdpo-finals-stage{
+   min-height:0!important;height:auto!important;gap:16px!important;
+ }
+ .view[data-view="playoff"] .gdpo-six-team-final-layout .gdpo-upper-path,
+ .view[data-view="playoff"] .gdpo-six-team-final-layout .gdpo-lower-path{
+   transform:none!important;margin:0!important;padding:0!important;
+ }
+ .view[data-view="playoff"] .gdpo-six-team-final-layout .gdpo-upper-path>header,
+ .view[data-view="playoff"] .gdpo-six-team-final-layout .gdpo-lower-path>header{
+   transform:none!important;margin-bottom:8px!important;
+ }
+ .view[data-view="playoff"] .gdpo-six-team-final-layout .gdpo-lower-path>[data-match="M6"]{
+   transform:none!important;margin:0!important;
+ }
+}
+</style>
+
 </head>
 <body>
 <!-- ============ NAV ============ -->
@@ -10348,7 +10405,6 @@ footer .legal-co{margin-top:14px}
         case "M4": return [r2,winner("M2")];
         case "M5": return [winner("M3"),winner("M4")];
         case "M6": return [loser("M3"),loser("M4")];
-        case "M6": return [loser("M3"),loser("M4")];
         default: return ["",""];
       }
     }
@@ -10553,21 +10609,19 @@ footer .legal-co{margin-top:14px}
           if(!a||!b) return;
           drawPath([a,{x:channelX,y:a.y},{x:channelX,y:channelY},{x:b.x,y:channelY},b],color,2);
         }
-        var upper="#F3E8D8", lower="#c43e48";
+        var upper="#F3E8D8";
         var m1r=point("M1","right"),m2r=point("M2","right"),
             m3l=point("M3","left"),m4l=point("M4","left"),
             m3r=point("M3","right"),m4r=point("M4","right"),
-            m5l=point("M5","left"),m6l=point("M6","left");
+            m5l=point("M5","left");
         // Winners M1/M2 advance to M3/M4.
         if(m1r&&m3l) elbow(m1r,m3l,upper,m1r.x+(m3l.x-m1r.x)*.5,(m1r.y+m3l.y)/2);
         if(m2r&&m4l) elbow(m2r,m4l,upper,m2r.x+(m4l.x-m2r.x)*.5,(m2r.y+m4l.y)/2);
         // Winners of M3/M4 enter M5 for champion and runner-up.
         if(m3r&&m5l) elbow(m3r,m5l,upper,m3r.x+(m5l.x-m3r.x)*.5,(m3r.y+m5l.y)/2);
         if(m4r&&m5l) elbow(m4r,m5l,upper,m4r.x+(m5l.x-m4r.x)*.5,(m4r.y+m5l.y)/2);
-        // Losers of M3/M4 meet in M6 for third place.
-        if(m3r&&m6l) elbow(m3r,{x:m6l.x,y:m6l.y-8},lower,m3r.x+(m6l.x-m3r.x)*.55,m6l.y-8);
-        if(m4r&&m6l) elbow(m4r,{x:m6l.x,y:m6l.y+8},lower,m4r.x+(m6l.x-m4r.x)*.55,m6l.y+8);
-        if(m6l) drawPath([{x:m6l.x,y:m6l.y-8},{x:m6l.x,y:m6l.y+8}],lower,2);
+        // M6 intentionally has no connector lines: its participants are filled directly
+        // from the losing teams of M3 and M4 inside the M6 match card.
       }
       drawBracketWires();
       requestAnimationFrame(drawBracketWires);
