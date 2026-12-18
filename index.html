@@ -6090,6 +6090,46 @@ footer .foot > div:nth-child(2) ul a{
 }
 </style>
 
+
+<style id="groupd-m6-position-directly-under-m4-v1">
+/* M6 dipindah ke kolom semifinal, tepat di bawah M4. Posisi M1-M5 lain tetap. */
+.view[data-view="playoff"] .gdpo-six-team-final-layout{
+  grid-template-columns:1fr 1fr 1.18fr!important;
+  grid-template-rows:auto auto!important;
+  align-items:start!important;
+}
+.view[data-view="playoff"] .gdpo-six-team-final-layout > .gdpo-playin{
+  grid-column:1!important;grid-row:1!important;
+}
+.view[data-view="playoff"] .gdpo-six-team-final-layout > .gdpo-upper-semi{
+  grid-column:2!important;grid-row:1!important;
+}
+.view[data-view="playoff"] .gdpo-six-team-final-layout > .gdpo-finals-stage{
+  grid-column:3!important;grid-row:1!important;
+}
+.view[data-view="playoff"] .gdpo-six-team-final-layout > .gdpo-m6-under-m4{
+  grid-column:2!important;grid-row:2!important;
+  align-self:start!important;justify-self:stretch!important;
+  width:100%!important;min-width:0!important;
+  margin:0!important;padding:0!important;
+  position:relative!important;transform:none!important;
+}
+.view[data-view="playoff"] .gdpo-six-team-final-layout > .gdpo-m6-under-m4>header{
+  margin:0 0 10px!important;
+}
+.view[data-view="playoff"] .gdpo-six-team-final-layout > .gdpo-m6-under-m4>[data-match="M6"]{
+  width:100%!important;margin:0!important;position:relative!important;
+  transform:none!important;inset:auto!important;
+}
+.view[data-view="playoff"] .gdpo-six-team-final-layout .gdpo-finals-stage .gdpo-podium-results{
+  margin-top:16px!important;
+}
+@media(max-width:760px){
+  .view[data-view="playoff"] .gdpo-six-team-final-layout > .gdpo-m6-under-m4{
+    grid-column:2!important;grid-row:2!important;
+  }
+}
+</style>
 </head>
 <body>
 <!-- ============ NAV ============ -->
@@ -10718,8 +10758,8 @@ footer .legal-co{margin-top:14px}
       '<section class="gdpo-bracket-stage gdpo-playin"><header><small>DAY 1 · BO3</small><b>PLAY-IN</b><em>KALAH GUGUR</em></header>'+day1+'</section>'+
       '<section class="gdpo-bracket-stage gdpo-upper-semi"><header><small>DAY 2 · BO3</small><b>SEMIFINAL</b><em>RANK 1 & 2 MASUK</em></header>'+day2+'</section>'+
       '<section class="gdpo-bracket-stage gdpo-finals-stage"><div class="gdpo-upper-path"><header><small>DAY 3 · BO5</small><b>FINAL · JUARA 1 & 2</b></header>'+matchCard("M5","M5 · FINAL","BO5",w3||"",w4||"","WINNER M3","WINNER M4")+'</div>'+
-      '<div class="gdpo-lower-path"><header><small>DAY 3 · BO3</small><b>PEREBUTAN JUARA 3</b></header>'+matchCard("M6","M6 · JUARA 3","BO3",l3||"",l4||"","LOSER M3","LOSER M4")+'</div>'+
       '<div class="gdpo-podium-results"><div class="gdpo-champion"><small>JUARA 1</small><b>'+(o5?esc(teamName(o5.winner)):"TBD")+'</b></div><div class="gdpo-champion gdpo-third-place"><small>JUARA 3</small><b>'+(o6?esc(teamName(o6.winner)):"TBD")+'</b></div></div></section>'+
+      '<div class="gdpo-lower-path gdpo-m6-under-m4"><header><small>DAY 3 · BO3</small><b>PEREBUTAN JUARA 3</b></header>'+matchCard("M6","M6 · JUARA 3","BO3",l3||"",l4||"","LOSER M3","LOSER M4")+'</div>'+
       '</div></div>';
     root.appendChild(live);
 
