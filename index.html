@@ -1639,9 +1639,9 @@ body.reg-on .mock-switch{bottom:calc(max(12px,calc(env(safe-area-inset-bottom,0p
 .cup-last .ctas{display:flex;justify-content:center}
 .cup-last .hero-partner{margin-top:14px}
 
-/* home: Cup strip, prize first (no card fan) */
+/* home: Cup strip, prize first (no card fan) — crimson to match the hero mist */
 .cupstrip2{position:relative;z-index:6;padding:0;color:#fff;border-top:1px solid rgba(245,184,46,.4);border-bottom:1px solid rgba(245,184,46,.4);overflow:hidden;
-  background:radial-gradient(ellipse 30% 130% at 10% 50%,rgba(245,184,46,.22),transparent 70%),#071D16}
+  background:radial-gradient(ellipse 30% 130% at 10% 50%,rgba(190,35,55,.30),transparent 70%),linear-gradient(160deg,#8A1830 0%,#650D25 52%,#430817 100%)}
 .cs2-in{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:18px 40px;padding-block:28px}
 .cs2-prize{display:flex;flex-direction:column;line-height:1}
 .cs2-prize b{display:flex;align-items:flex-start;font-family:var(--display);font-weight:700;font-size:clamp(64px,7vw,92px);line-height:.85;color:var(--gold);text-shadow: 0 0 1px rgba(255,255,255,.42), 0 0 3px rgba(210,225,255,.18);margin:.08em .03em 0 0}
@@ -12913,6 +12913,16 @@ footer .legal-co{margin-top:14px}
 }
 @media (prefers-reduced-motion:reduce){.hero-pink::after{animation:none!important;}}
 </style>
+
+<style id="cupstrip-force-crimson-background">
+/* Force only the home prize banner background to match the crimson hero mist. */
+html body #cupstrip.cupstrip2.dark {
+  background: radial-gradient(ellipse 34% 135% at 12% 50%, rgba(255,92,112,.24), transparent 72%),
+              linear-gradient(160deg, #8A1830 0%, #650D25 54%, #430817 100%) !important;
+  background-color: #650D25 !important;
+}
+</style>
+
 </body>
 
 <style id="sponsor-eyebrow-visible-fix">
