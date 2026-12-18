@@ -5934,6 +5934,29 @@ footer .foot > div:nth-child(2) ul a{
 }
 </style>
 
+
+<style id="groupd-playoff-all-bracket-stages-raised">
+/* Naikkan susunan bracket M1-M6 dan panel hasil secara seragam; tidak mengubah ukuran atau alur pertandingan. */
+.view[data-view="playoff"] .gdpo-six-team-final-layout > .gdpo-playin,
+.view[data-view="playoff"] .gdpo-six-team-final-layout > .gdpo-upper-semi,
+.view[data-view="playoff"] .gdpo-six-team-final-layout > .gdpo-finals-stage{
+  transform:translateY(-38px)!important;
+}
+@media(max-width:760px){
+ .view[data-view="playoff"] .gdpo-six-team-final-layout > .gdpo-playin,
+ .view[data-view="playoff"] .gdpo-six-team-final-layout > .gdpo-upper-semi,
+ .view[data-view="playoff"] .gdpo-six-team-final-layout > .gdpo-finals-stage{
+   transform:translateY(-24px)!important;
+ }
+}
+@media(min-width:1400px){
+ .view[data-view="playoff"] .gdpo-six-team-final-layout > .gdpo-playin,
+ .view[data-view="playoff"] .gdpo-six-team-final-layout > .gdpo-upper-semi,
+ .view[data-view="playoff"] .gdpo-six-team-final-layout > .gdpo-finals-stage{
+   transform:translateY(-44px)!important;
+ }
+}
+</style>
 </head>
 <body>
 <!-- ============ NAV ============ -->
