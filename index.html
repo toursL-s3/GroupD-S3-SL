@@ -16761,3 +16761,30 @@ html body .view[data-view="playoff"] .gdpo-match .gdpo-scores i{
 </style>
 
 </html>
+<style id="groupd-playoff-m6-under-m2-correction">
+/* Koreksi terarah: judul perebutan juara 3 dan M6 berada di kolom M2.
+   Panel hasil juara tetap di area kanan; kolom semifinal/final tidak digeser. */
+.view[data-view="playoff"] .gdpo-lower-path{transform:none!important;}
+.view[data-view="playoff"] .gdpo-lower-path>header{
+  grid-column:1!important;grid-row:2!important;
+  align-self:start!important;margin:0!important;
+  padding:7px 4px 9px!important;transform:none!important;
+  position:relative!important;z-index:3!important;
+}
+.view[data-view="playoff"] .gdpo-lower-path>[data-match="M6"]{
+  grid-column:1!important;grid-row:3!important;
+  align-self:start!important;margin:0!important;
+  width:100%!important;transform:none!important;
+  position:relative!important;z-index:3!important;
+}
+.view[data-view="playoff"] .gdpo-podium-results{
+  grid-column:3!important;grid-row:2!important;
+  align-self:start!important;justify-self:stretch!important;
+  margin-top:0!important;position:relative!important;z-index:2!important;
+}
+@media(max-width:760px){
+  .view[data-view="playoff"] .gdpo-lower-path>header{grid-column:1!important;grid-row:2!important;transform:none!important;}
+  .view[data-view="playoff"] .gdpo-lower-path>[data-match="M6"]{grid-column:1!important;grid-row:3!important;transform:none!important;}
+  .view[data-view="playoff"] .gdpo-podium-results{grid-column:3!important;grid-row:2!important;}
+}
+</style>
