@@ -16770,12 +16770,14 @@ html body .view[data-view="playoff"] .gdpo-match .gdpo-scores i{
 
 
 <style id="groupd-playoff-playin-semi-cards-lower">
-/* Turunkan hanya empat kartu M1-M4 sesuai penandaan; header dan seluruh elemen lain tetap. */
+/* Posisi kartu: M1 dan M3 tetap; hanya M2 dan M4 dinaikkan ke kotak merah. */
 .view[data-view="playoff"] .gdpo-playin>[data-match="M1"],
-.view[data-view="playoff"] .gdpo-playin>[data-match="M2"],
-.view[data-view="playoff"] .gdpo-upper-semi>[data-match="M3"],
-.view[data-view="playoff"] .gdpo-upper-semi>[data-match="M4"]{
+.view[data-view="playoff"] .gdpo-upper-semi>[data-match="M3"]{
   transform:translateY(8px)!important;
+}
+.view[data-view="playoff"] .gdpo-playin>[data-match="M2"],
+.view[data-view="playoff"] .gdpo-upper-semi>[data-match="M4"]{
+  transform:translateY(-195px)!important;
 }
 </style>
 
