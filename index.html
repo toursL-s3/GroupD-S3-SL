@@ -10780,13 +10780,49 @@ footer .legal-co{margin-top:14px}
         // from the losing teams of M3 and M4 inside the M6 match card.
       }
       drawBracketWires();
-      requestAnimationFrame(drawBracketWires);
+
+      /* Pindahkan hanya judul dan kartu M6 tepat di bawah kartu M2.
+         Posisi dihitung dari ukuran aktual M2 agar tetap tepat saat layar berubah. */
+      function placeThirdPlaceBelowM2(){
+        if(!canvas.isConnected) return;
+        var m2=canvas.querySelector('[data-match="M2"]');
+        var lower=canvas.querySelector(".gdpo-lower-path");
+        var heading=lower&&lower.querySelector(":scope > header");
+        var m6=lower&&lower.querySelector(':scope > [data-match="M6"]');
+        if(!m2||!heading||!m6) return;
+        canvas.style.position="relative";
+        lower.style.setProperty("position","static","important");
+        lower.style.setProperty("display","contents","important");
+        var cr=canvas.getBoundingClientRect();
+        var r=m2.getBoundingClientRect();
+        var left=r.left-cr.left;
+        var top=r.bottom-cr.top+14;
+        [heading,m6].forEach(function(el){
+          el.style.setProperty("position","absolute","important");
+          el.style.setProperty("left",left+"px","important");
+          el.style.setProperty("width",r.width+"px","important");
+          el.style.setProperty("right","auto","important");
+          el.style.setProperty("transform","none","important");
+          el.style.setProperty("margin","0","important");
+          el.style.setProperty("z-index","4","important");
+        });
+        heading.style.setProperty("top",top+"px","important");
+        m6.style.setProperty("top",(top+heading.offsetHeight+10)+"px","important");
+      }
+      placeThirdPlaceBelowM2();
+      requestAnimationFrame(function(){placeThirdPlaceBelowM2();drawBracketWires();});
       if(window.ResizeObserver){
-        var bracketRO=new ResizeObserver(drawBracketWires);
+        var bracketRO=new ResizeObserver(function(){
+          placeThirdPlaceBelowM2();
+          drawBracketWires();
+        });
         bracketRO.observe(canvas);
         canvas.querySelectorAll(".gdpo-match").forEach(function(card){bracketRO.observe(card);});
       }else{
-        window.addEventListener("resize",drawBracketWires,{passive:true});
+        window.addEventListener("resize",function(){
+          placeThirdPlaceBelowM2();
+          drawBracketWires();
+        },{passive:true});
       }
     }
   }
