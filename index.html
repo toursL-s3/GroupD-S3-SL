@@ -7893,7 +7893,7 @@ var heroFan=(function(){
 
   var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches, paused=false, timer;
   function tick(){ if(!paused && !document.hidden && Date.now()-lastMove>5000){ cur=(cur+1)%N; layout(); } }
-  timer=setInterval(tick,reduce?5200:3200);
+  timer=setInterval(tick,reduce?6000:4500);
   fan.addEventListener("mouseenter",function(){paused=true;});
   fan.addEventListener("mouseleave",function(){paused=false;});
   fan.addEventListener("focusin",function(){paused=true;});
@@ -13005,6 +13005,87 @@ button, a, .btn, .player, .team-card, .sponsor-card {
   .hero-background-video { will-change: auto; }
 }
 </style>
+
+
+
+<style id="groupd-ultra-smooth-performance">
+/* GPU-friendly rendering for the hero video and moving carousel cards. */
+.hero-pink,
+.hero-pink .hero-background-video {
+  transform: translate3d(0,0,0);
+  -webkit-transform: translate3d(0,0,0);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.hero-pink .hero-background-video {
+  will-change: transform;
+  object-fit: cover;
+  -webkit-transform: translateZ(0) scale(1.001);
+}
+#hero-fan .fan-card {
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform-style: preserve-3d;
+  transition:
+    transform 1.05s cubic-bezier(.22,.61,.36,1),
+    opacity .75s ease,
+    box-shadow .55s ease !important;
+}
+#hero-fan .fan-card img {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.hero-word {
+  will-change: transform;
+}
+@media (prefers-reduced-motion: reduce) {
+  #hero-fan .fan-card,
+  .hero-pink .hero-background-video {
+    will-change: auto;
+    transition: none !important;
+  }
+}
+</style>
+
+<script id="groupd-video-playback-stability">
+(function () {
+  function setupHeroVideo() {
+    var video = document.querySelector(".hero-background-video");
+    if (!video || video.dataset.stabilityReady === "1") return;
+    video.dataset.stabilityReady = "1";
+    video.muted = true;
+    video.defaultMuted = true;
+    video.playsInline = true;
+    video.setAttribute("muted", "");
+    video.setAttribute("playsinline", "");
+    video.setAttribute("webkit-playsinline", "");
+    video.preload = "auto";
+
+    function tryPlay() {
+      if (document.hidden) return;
+      var p = video.play();
+      if (p && typeof p.catch === "function") p.catch(function () {});
+    }
+    video.addEventListener("canplay", tryPlay, { passive: true });
+    video.addEventListener("playing", function () {
+      video.classList.add("is-playing");
+    }, { passive: true });
+    document.addEventListener("visibilitychange", function () {
+      if (!document.hidden && video.paused) tryPlay();
+    });
+    window.addEventListener("pageshow", tryPlay);
+    window.addEventListener("online", tryPlay);
+    setTimeout(tryPlay, 250);
+    setTimeout(tryPlay, 1200);
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", setupHeroVideo, { once: true });
+  } else {
+    setupHeroVideo();
+  }
+})();
+</script>
 
 </body>
 
