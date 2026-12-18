@@ -12950,6 +12950,62 @@ html body .hero {
 }
 </style>
 
+
+
+<style id="groupd-smooth-motion-performance">
+/* Smooth motion: hardware-friendly rendering for the hero, carousel and video background. */
+html { scroll-behavior: smooth; }
+.hero, .hero-stage, .hero-fan, .hero-pink,
+.hero-background-video, .fan-card, .fan-card img {
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+.hero-background-video {
+  transform: translate3d(0,0,0);
+  will-change: transform;
+  object-fit: cover;
+}
+.hero-pink {
+  transform: translateZ(0);
+  isolation: isolate;
+}
+.hero-fan {
+  transform: translateZ(0);
+}
+.fan-card {
+  will-change: transform, opacity;
+  transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
+  transition:
+    transform .9s cubic-bezier(.22,.75,.2,1),
+    opacity .65s ease,
+    box-shadow .55s ease;
+}
+.fan-card img {
+  transform: translateZ(0);
+}
+.nav {
+  transition:
+    transform .42s cubic-bezier(.22,.75,.2,1),
+    background .3s ease,
+    border-color .3s ease,
+    box-shadow .3s ease;
+}
+button, a, .btn, .player, .team-card, .sponsor-card {
+  -webkit-tap-highlight-color: transparent;
+}
+@media (max-width: 820px) {
+  /* Keep the phone GPU workload light while preserving the visual effects. */
+  .fan-card { transition-duration: .72s, .55s, .45s; }
+  .hero-background-video { will-change: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  .fan-card, .nav { transition: none !important; }
+  .hero-background-video { will-change: auto; }
+}
+</style>
+
 </body>
 
 <style id="sponsor-eyebrow-visible-fix">
