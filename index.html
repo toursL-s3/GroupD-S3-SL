@@ -10745,7 +10745,7 @@ footer .legal-co{margin-top:14px}
         width:"100%",minWidth:"0",maxWidth:"100%",height:"auto",minHeight:"0",
         gridTemplateColumns:"minmax(0,1fr) minmax(0,1fr) minmax(0,1fr)",
         gridTemplateRows:"auto auto auto auto auto",
-        gridTemplateAreas:'"playinhead semihead finalhead" "m1 m3 m5" "m2 m4 podium" "thirdhead . podium" "m6 . podium"',
+        gridTemplateAreas:'"playinhead semihead finalhead" "m1 m3 m5" "m2 m4 ." "thirdhead . ." "m6 . podium"',
         alignItems:"center",alignContent:"start",gap:"14px 18px",
         padding:"14px 10px 18px",overflow:"visible"
       });
@@ -17047,6 +17047,26 @@ html body .view[data-view="playoff"] .gdpo-match .gdpo-scores i{
 }
 .view[data-view="playoff"] .gdpo-six-team-final-layout .gdpo-third-heading{
   border-bottom-color:rgba(190,55,65,.8)!important;
+}
+</style>
+
+
+<style id="groupd-podium-moved-to-bottom-right">
+/* The three podium blocks now occupy the reserved bottom-right area only. */
+.view[data-view="playoff"] .gdpo-six-team-final-layout .gdpo-podium-results{
+  grid-area:podium!important;
+  align-self:stretch!important;
+  min-height:150px!important;
+  height:100%!important;
+  margin:8px 0 0!important;
+}
+.view[data-view="playoff"] .gdpo-six-team-final-layout .gdpo-podium-results .gdpo-champion{
+  min-height:0!important;
+  height:auto!important;
+  align-self:end!important;
+}
+.view[data-view="playoff"] .gdpo-six-team-final-layout [data-match="M6"]{
+  align-self:start!important;
 }
 </style>
 
