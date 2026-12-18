@@ -6091,73 +6091,72 @@ footer .foot > div:nth-child(2) ul a{
 </style>
 
 
-<style id="groupd-playoff-m6-and-heading-moved-to-lower-left-box">
-/* Pindahkan judul DAY 3 - BO3 dan kartu M6 bersama-sama ke area kosong kiri bawah.
-   M1-M5, hasil juara, dan isi pertandingan tidak disentuh. */
+<style id="groupd-playoff-restore-layout-m6-below-m2-m4">
+/* Kembalikan susunan bracket utama seperti semula.
+   M6 saja ditempatkan di bawah area M2 dan M4; elemen lain tidak digeser. */
 .view[data-view="playoff"] .gdpo-six-team-final-layout{
   position:relative!important;
-  padding-bottom:150px!important;
+  grid-template-columns:1fr 1fr 1.18fr!important;
+  grid-auto-rows:auto!important;
+  align-items:center!important;
+}
+.view[data-view="playoff"] .gdpo-six-team-final-layout .gdpo-playin{
+  grid-column:1!important;
+  grid-row:1!important;
+}
+.view[data-view="playoff"] .gdpo-six-team-final-layout .gdpo-upper-semi{
+  grid-column:2!important;
+  grid-row:1!important;
 }
 .view[data-view="playoff"] .gdpo-six-team-final-layout .gdpo-finals-stage{
-  display:contents!important;
-}
-.view[data-view="playoff"] .gdpo-six-team-final-layout .gdpo-lower-path{
-  position:absolute!important;
-  left:15%!important;
-  bottom:24px!important;
-  width:34%!important;
-  margin:0!important;
-  padding:0!important;
-  transform:none!important;
-  z-index:5!important;
-}
-.view[data-view="playoff"] .gdpo-six-team-final-layout .gdpo-lower-path>header{
+  grid-column:3!important;
+  grid-row:1 / span 3!important;
   display:flex!important;
   flex-direction:column!important;
-  align-items:flex-start!important;
-  gap:4px!important;
-  margin:0 0 10px!important;
+  justify-content:center!important;
+  align-self:stretch!important;
+  min-height:560px!important;
+  gap:22px!important;
+}
+/* Lepaskan wrapper M6 saja supaya judul dan kartu bisa menempati baris bawah
+   pada dua kolom kiri, tepat di bawah M2/M4. */
+.view[data-view="playoff"] .gdpo-six-team-final-layout .gdpo-lower-path{
+  display:contents!important;
+}
+.view[data-view="playoff"] .gdpo-six-team-final-layout .gdpo-lower-path>header{
+  grid-column:1 / 3!important;
+  grid-row:2!important;
+  justify-self:center!important;
+  width:48%!important;
+  margin:18px 0 8px!important;
   padding:0 0 8px!important;
   border:0!important;
-  border-bottom:2px solid rgba(20,35,45,.8)!important;
+  border-bottom:2px solid rgba(20,35,45,.75)!important;
   background:transparent!important;
-  text-align:left!important;
+  transform:none!important;
 }
 .view[data-view="playoff"] .gdpo-six-team-final-layout .gdpo-lower-path>header small{
-  display:block!important;
   color:#68717a!important;
-  font:800 8px var(--display)!important;
-  letter-spacing:.15em!important;
 }
 .view[data-view="playoff"] .gdpo-six-team-final-layout .gdpo-lower-path>header b{
-  display:block!important;
   color:#17212b!important;
-  font:900 13px var(--display)!important;
-  letter-spacing:.06em!important;
 }
 .view[data-view="playoff"] .gdpo-six-team-final-layout .gdpo-lower-path>[data-match="M6"]{
-  display:block!important;
-  position:relative!important;
-  width:100%!important;
-  min-height:94px!important;
-  margin:0!important;
+  grid-column:1 / 3!important;
+  grid-row:3!important;
+  justify-self:center!important;
+  align-self:start!important;
+  width:48%!important;
+  margin:0 0 12px!important;
   transform:none!important;
-  inset:auto!important;
+  position:relative!important;
 }
 @media(max-width:760px){
-  .view[data-view="playoff"] .gdpo-six-team-final-layout{
-    padding-bottom:145px!important;
+  .view[data-view="playoff"] .gdpo-six-team-final-layout .gdpo-lower-path>header{
+    width:58%!important;
   }
-  .view[data-view="playoff"] .gdpo-six-team-final-layout .gdpo-lower-path{
-    left:15%!important;
-    bottom:20px!important;
-    width:34%!important;
-  }
-}
-@media(max-width:520px){
-  .view[data-view="playoff"] .gdpo-six-team-final-layout .gdpo-lower-path{
-    left:4%!important;
-    width:44%!important;
+  .view[data-view="playoff"] .gdpo-six-team-final-layout .gdpo-lower-path>[data-match="M6"]{
+    width:58%!important;
   }
 }
 </style>
