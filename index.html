@@ -5984,6 +5984,28 @@ footer .foot > div:nth-child(2) ul a{
 }
 </style>
 
+
+<style id="groupd-playoff-only-m2-m4-raised">
+/* Hanya kartu M2 dan M4 dinaikkan ke kotak merah yang ditandai.
+   Tidak mengubah M1, M3, M5, M6, judul, garis, atau panel lain. */
+.view[data-view="playoff"] .gdpo-six-team-final-layout [data-match="M2"],
+.view[data-view="playoff"] .gdpo-six-team-final-layout [data-match="M4"]{
+  transform:translateY(-255px)!important;
+}
+@media(max-width:900px){
+  .view[data-view="playoff"] .gdpo-six-team-final-layout [data-match="M2"],
+  .view[data-view="playoff"] .gdpo-six-team-final-layout [data-match="M4"]{
+    transform:translateY(-205px)!important;
+  }
+}
+@media(max-width:600px){
+  .view[data-view="playoff"] .gdpo-six-team-final-layout [data-match="M2"],
+  .view[data-view="playoff"] .gdpo-six-team-final-layout [data-match="M4"]{
+    transform:translateY(-165px)!important;
+  }
+}
+</style>
+
 </head>
 <body>
 <!-- ============ NAV ============ -->
