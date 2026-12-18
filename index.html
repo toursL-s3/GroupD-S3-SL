@@ -6090,6 +6090,78 @@ footer .foot > div:nth-child(2) ul a{
 }
 </style>
 
+
+<style id="groupd-playoff-m6-and-heading-moved-to-lower-left-box">
+/* Pindahkan judul DAY 3 - BO3 dan kartu M6 bersama-sama ke area kosong kiri bawah.
+   M1-M5, hasil juara, dan isi pertandingan tidak disentuh. */
+.view[data-view="playoff"] .gdpo-six-team-final-layout{
+  position:relative!important;
+  padding-bottom:150px!important;
+}
+.view[data-view="playoff"] .gdpo-six-team-final-layout .gdpo-finals-stage{
+  display:contents!important;
+}
+.view[data-view="playoff"] .gdpo-six-team-final-layout .gdpo-lower-path{
+  position:absolute!important;
+  left:15%!important;
+  bottom:24px!important;
+  width:34%!important;
+  margin:0!important;
+  padding:0!important;
+  transform:none!important;
+  z-index:5!important;
+}
+.view[data-view="playoff"] .gdpo-six-team-final-layout .gdpo-lower-path>header{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:flex-start!important;
+  gap:4px!important;
+  margin:0 0 10px!important;
+  padding:0 0 8px!important;
+  border:0!important;
+  border-bottom:2px solid rgba(20,35,45,.8)!important;
+  background:transparent!important;
+  text-align:left!important;
+}
+.view[data-view="playoff"] .gdpo-six-team-final-layout .gdpo-lower-path>header small{
+  display:block!important;
+  color:#68717a!important;
+  font:800 8px var(--display)!important;
+  letter-spacing:.15em!important;
+}
+.view[data-view="playoff"] .gdpo-six-team-final-layout .gdpo-lower-path>header b{
+  display:block!important;
+  color:#17212b!important;
+  font:900 13px var(--display)!important;
+  letter-spacing:.06em!important;
+}
+.view[data-view="playoff"] .gdpo-six-team-final-layout .gdpo-lower-path>[data-match="M6"]{
+  display:block!important;
+  position:relative!important;
+  width:100%!important;
+  min-height:94px!important;
+  margin:0!important;
+  transform:none!important;
+  inset:auto!important;
+}
+@media(max-width:760px){
+  .view[data-view="playoff"] .gdpo-six-team-final-layout{
+    padding-bottom:145px!important;
+  }
+  .view[data-view="playoff"] .gdpo-six-team-final-layout .gdpo-lower-path{
+    left:15%!important;
+    bottom:20px!important;
+    width:34%!important;
+  }
+}
+@media(max-width:520px){
+  .view[data-view="playoff"] .gdpo-six-team-final-layout .gdpo-lower-path{
+    left:4%!important;
+    width:44%!important;
+  }
+}
+</style>
+
 </head>
 <body>
 <!-- ============ NAV ============ -->
