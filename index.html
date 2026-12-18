@@ -12923,6 +12923,33 @@ html body #cupstrip.cupstrip2.dark {
 }
 </style>
 
+
+
+<style id="groupd-hero-background-extra-height-all-devices">
+/* Mempertebal area background/asap di bawah tombol HOME.
+   Hanya menambah tinggi area HERO; posisi carousel, tombol, ticker,
+   dan komponen lain tidak diubah. Responsif untuk semua ukuran layar. */
+html body .hero {
+  min-height: calc(100vh + clamp(90px, 12svh, 150px)) !important;
+  min-height: calc(100svh + clamp(90px, 12svh, 150px)) !important;
+  padding-bottom: clamp(150px, 18svh, 220px) !important;
+}
+@media (max-width: 820px) {
+  html body .hero {
+    min-height: calc(100vh + clamp(100px, 15svh, 160px)) !important;
+    min-height: calc(100svh + clamp(100px, 15svh, 160px)) !important;
+    padding-bottom: clamp(160px, 20svh, 230px) !important;
+  }
+}
+@media (max-width: 520px) {
+  html body .hero {
+    min-height: calc(100vh + clamp(110px, 17svh, 170px)) !important;
+    min-height: calc(100svh + clamp(110px, 17svh, 170px)) !important;
+    padding-bottom: clamp(170px, 22svh, 240px) !important;
+  }
+}
+</style>
+
 </body>
 
 <style id="sponsor-eyebrow-visible-fix">
