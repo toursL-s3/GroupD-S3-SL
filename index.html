@@ -10727,6 +10727,99 @@ footer .legal-co{margin-top:14px}
       '</div></div>';
     root.appendChild(live);
 
+    // Place the existing match cards directly into the user's marked boxes.
+    // Moving the original nodes preserves their data, event handlers and team bindings.
+    var layoutCanvas=live.querySelector(".gdpo-bracket-canvas");
+    if(layoutCanvas){
+      function important(el, props){
+        Object.keys(props).forEach(function(k){
+          el.style.setProperty(k, props[k], "important");
+        });
+      }
+      important(layoutCanvas,{
+        position:"relative",display:"block",width:"100%",minWidth:"0",maxWidth:"100%",
+        height:"605px",minHeight:"605px",padding:"0",margin:"0",
+        gridTemplateColumns:"none",gridTemplateRows:"none",gap:"0",overflow:"visible"
+      });
+      var scroll=live.querySelector(".gdpo-bracket-scroll");
+      if(scroll) important(scroll,{
+        position:"relative",height:"605px",maxHeight:"605px",
+        padding:"0",overflowX:"hidden",overflowY:"hidden"
+      });
+
+      var playin=layoutCanvas.querySelector(".gdpo-playin");
+      var semi=layoutCanvas.querySelector(".gdpo-upper-semi");
+      var finals=layoutCanvas.querySelector(".gdpo-finals-stage");
+      [playin,semi,finals].forEach(function(el){
+        if(el) important(el,{display:"contents",position:"static",transform:"none",margin:"0",padding:"0"});
+      });
+
+      var upper=layoutCanvas.querySelector(".gdpo-upper-path");
+      var lower=layoutCanvas.querySelector(".gdpo-lower-path");
+      [upper,lower].forEach(function(el){
+        if(el) important(el,{display:"contents",position:"static",transform:"none",margin:"0",padding:"0"});
+      });
+
+      function moveToCanvas(selector, props){
+        var el=layoutCanvas.querySelector(selector);
+        if(!el) return null;
+        layoutCanvas.appendChild(el);
+        important(el,Object.assign({
+          display:"block",position:"absolute",boxSizing:"border-box",
+          minWidth:"0",maxWidth:"none",height:"auto",margin:"0",
+          transform:"none",inset:"auto",zIndex:"3"
+        },props));
+        return el;
+      }
+      // Hide only the old column headings; final and third-place headings are positioned separately.
+      [playin,semi].forEach(function(stage){
+        var h=stage&&stage.querySelector(":scope > header");
+        if(h) important(h,{display:"none"});
+      });
+
+      moveToCanvas('[data-match="M1"]',{left:"2.4%",top:"18.2%",width:"27.7%",minHeight:"12.7%"});
+      moveToCanvas('[data-match="M2"]',{left:"2.2%",top:"50%",width:"28.2%",minHeight:"12.9%"});
+      moveToCanvas('[data-match="M3"]',{left:"34%",top:"18.2%",width:"28.3%",minHeight:"12.7%"});
+      moveToCanvas('[data-match="M4"]',{left:"33.9%",top:"50%",width:"28.5%",minHeight:"12.9%"});
+      var upperHead=upper&&upper.querySelector(":scope > header");
+      if(upperHead){
+        layoutCanvas.appendChild(upperHead);
+        important(upperHead,{
+          display:"block",position:"absolute",left:"65.6%",top:"21%",width:"33.5%",
+          margin:"0",padding:"0 0 7px",transform:"none",zIndex:"3",
+          borderBottom:"2px solid rgba(20,35,45,.8)",background:"transparent"
+        });
+      }
+      moveToCanvas('[data-match="M5"]',{left:"65.6%",top:"29.8%",width:"33.5%",minHeight:"16.5%",borderLeft:"4px solid #d5b36b"});
+      var lowerHead=lower&&lower.querySelector(":scope > header");
+      if(lowerHead){
+        layoutCanvas.appendChild(lowerHead);
+        important(lowerHead,{
+          display:"block",position:"absolute",left:"19.3%",top:"64%",width:"27%",
+          margin:"0",padding:"0 0 7px",transform:"none",zIndex:"3",
+          borderBottom:"2px solid rgba(190,45,50,.78)",background:"transparent"
+        });
+      }
+      moveToCanvas('[data-match="M6"]',{left:"19.3%",top:"70.7%",width:"26.7%",minHeight:"19.5%",borderLeft:"4px solid #bd3444"});
+      var podium=layoutCanvas.querySelector(".gdpo-podium-results");
+      if(podium){
+        layoutCanvas.appendChild(podium);
+        important(podium,{display:"block",position:"absolute",left:"0",top:"0",width:"100%",height:"100%",margin:"0",padding:"0",transform:"none",zIndex:"2"});
+        [
+          [".gdpo-third-place",{left:"59.6%",top:"84%",width:"10.8%",height:"15.4%"}],
+          [".gdpo-second-place",{left:"70.5%",top:"75.2%",width:"13.6%",height:"23.5%"}],
+          [".gdpo-first-place",{left:"83.7%",top:"67.8%",width:"17.3%",height:"30.6%"}]
+        ].forEach(function(item){
+          var card=podium.querySelector(item[0]);
+          if(card) important(card,Object.assign({
+            display:"flex",position:"absolute",boxSizing:"border-box",
+            minWidth:"0",alignItems:"center",justifyContent:"center",
+            margin:"0",padding:"7px 4px",textAlign:"center",transform:"none"
+          },item[1]));
+        });
+      }
+    }
+
     // Bracket connector lines are calculated from the actual card positions,
     // so they stay attached when team names/logos or viewport dimensions change.
     var canvas=live.querySelector(".gdpo-bracket-canvas");
@@ -16729,113 +16822,14 @@ html body .view[data-view="playoff"] .gdpo-match .gdpo-scores i{
 </style>
 
 
-<style id="groupd-playoff-match-positions-from-user-boxes">
-/* Bracket placement follows the user's red guide boxes exactly.
-   This overrides only the playoff diagram, not other pages or app sections. */
-.view[data-view="playoff"] .gdpo-bracket-scroll{
-  height:605px!important;max-height:605px!important;
-  overflow-x:hidden!important;overflow-y:hidden!important;
-  padding:0!important;position:relative!important;
-}
-.view[data-view="playoff"] .gdpo-bracket-canvas.gdpo-six-team-final-layout{
-  position:relative!important;display:block!important;
-  width:100%!important;min-width:0!important;max-width:100%!important;
-  height:605px!important;min-height:605px!important;
-  margin:0!important;padding:0!important;overflow:visible!important;
-  grid-template-columns:none!important;grid-template-rows:none!important;gap:0!important;
-}
-.view[data-view="playoff"] .gdpo-six-team-final-layout > .gdpo-playin,
-.view[data-view="playoff"] .gdpo-six-team-final-layout > .gdpo-upper-semi,
-.view[data-view="playoff"] .gdpo-six-team-final-layout > .gdpo-finals-stage,
-.view[data-view="playoff"] .gdpo-six-team-final-layout .gdpo-upper-path,
-.view[data-view="playoff"] .gdpo-six-team-final-layout .gdpo-lower-path{
-  display:contents!important;position:static!important;transform:none!important;
-  inset:auto!important;width:auto!important;height:auto!important;min-height:0!important;
-  margin:0!important;padding:0!important;
-}
-.view[data-view="playoff"] .gdpo-six-team-final-layout > .gdpo-playin > header,
-.view[data-view="playoff"] .gdpo-six-team-final-layout > .gdpo-upper-semi > header{
-  display:none!important;
-}
-.view[data-view="playoff"] .gdpo-six-team-final-layout [data-match="M1"],
-.view[data-view="playoff"] .gdpo-six-team-final-layout [data-match="M2"],
-.view[data-view="playoff"] .gdpo-six-team-final-layout [data-match="M3"],
-.view[data-view="playoff"] .gdpo-six-team-final-layout [data-match="M4"],
-.view[data-view="playoff"] .gdpo-six-team-final-layout [data-match="M5"],
-.view[data-view="playoff"] .gdpo-six-team-final-layout [data-match="M6"]{
-  display:block!important;position:absolute!important;box-sizing:border-box!important;
-  min-width:0!important;max-width:none!important;height:auto!important;min-height:0!important;
-  margin:0!important;transform:none!important;inset:auto!important;z-index:3!important;
-}
-.view[data-view="playoff"] .gdpo-six-team-final-layout [data-match="M1"]{
-  left:2.4%!important;top:18.2%!important;width:27.7%!important;min-height:12.7%!important;
-}
-.view[data-view="playoff"] .gdpo-six-team-final-layout [data-match="M2"]{
-  left:2.2%!important;top:50%!important;width:28.2%!important;min-height:12.9%!important;
-}
-.view[data-view="playoff"] .gdpo-six-team-final-layout [data-match="M3"]{
-  left:34%!important;top:18.2%!important;width:28.3%!important;min-height:12.7%!important;
-}
-.view[data-view="playoff"] .gdpo-six-team-final-layout [data-match="M4"]{
-  left:33.9%!important;top:50%!important;width:28.5%!important;min-height:12.9%!important;
-}
-.view[data-view="playoff"] .gdpo-six-team-final-layout .gdpo-upper-path>header{
-  display:block!important;position:absolute!important;left:65.6%!important;top:21%!important;
-  width:33.5%!important;margin:0!important;padding:0 0 7px!important;
-  transform:none!important;z-index:3!important;
-  border-bottom:2px solid rgba(20,35,45,.8)!important;background:transparent!important;
-}
-.view[data-view="playoff"] .gdpo-six-team-final-layout [data-match="M5"]{
-  left:65.6%!important;top:29.8%!important;width:33.5%!important;min-height:16.5%!important;
-  border-left:4px solid #d5b36b!important;
-}
-.view[data-view="playoff"] .gdpo-six-team-final-layout .gdpo-lower-path>header{
-  display:block!important;position:absolute!important;left:19.3%!important;top:64%!important;
-  width:27%!important;margin:0!important;padding:0 0 7px!important;
-  transform:none!important;z-index:3!important;
-  border-bottom:2px solid rgba(190,45,50,.78)!important;background:transparent!important;
-}
-.view[data-view="playoff"] .gdpo-six-team-final-layout .gdpo-lower-path>header b{color:#171717!important}
-.view[data-view="playoff"] .gdpo-six-team-final-layout [data-match="M6"]{
-  left:19.3%!important;top:70.7%!important;width:26.7%!important;min-height:19.5%!important;
-  border-left:4px solid #bd3444!important;
-}
-.view[data-view="playoff"] .gdpo-six-team-final-layout [data-match="M6"]:before,
-.view[data-view="playoff"] .gdpo-six-team-final-layout [data-match="M6"]:after{
-  display:none!important;content:none!important;
-}
-.view[data-view="playoff"] .gdpo-six-team-final-layout .gdpo-podium-results{
-  display:block!important;position:absolute!important;left:0!important;top:0!important;
-  width:100%!important;height:100%!important;margin:0!important;padding:0!important;
-  transform:none!important;z-index:2!important;
-}
-.view[data-view="playoff"] .gdpo-six-team-final-layout .gdpo-podium-results .gdpo-champion{
-  display:flex!important;position:absolute!important;box-sizing:border-box!important;
-  min-width:0!important;align-items:center!important;justify-content:center!important;
-  margin:0!important;padding:7px 4px!important;text-align:center!important;transform:none!important;
-}
-.view[data-view="playoff"] .gdpo-six-team-final-layout .gdpo-third-place{
-  left:59.6%!important;top:84%!important;width:10.8%!important;height:15.4%!important;
-}
-.view[data-view="playoff"] .gdpo-six-team-final-layout .gdpo-second-place{
-  left:70.5%!important;top:75.2%!important;width:13.6%!important;height:23.5%!important;
-}
-.view[data-view="playoff"] .gdpo-six-team-final-layout .gdpo-first-place{
-  left:83.7%!important;top:67.8%!important;width:17.3%!important;height:30.6%!important;
-}
-.view[data-view="playoff"] .gdpo-six-team-final-layout .gdpo-podium-results .gdpo-champion b{
-  font-size:clamp(8px,1vw,13px)!important;line-height:1.2!important;
-}
-.view[data-view="playoff"] .gdpo-six-team-final-layout .gdpo-bracket-wires{
-  position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
-  z-index:1!important;pointer-events:none!important;
-}
+<style id="groupd-reference-boxes-mobile">
 @media(max-width:760px){
   .view[data-view="playoff"] .gdpo-bracket-scroll{
-    height:650px!important;max-height:650px!important;overflow-x:auto!important;overflow-y:hidden!important;
+    height:650px!important;max-height:650px!important;
+    overflow-x:auto!important;overflow-y:hidden!important;
   }
-  .view[data-view="playoff"] .gdpo-bracket-canvas.gdpo-six-team-final-layout{
-    width:900px!important;min-width:900px!important;height:650px!important;min-height:650px!important;
+  .view[data-view="playoff"] .gdpo-bracket-canvas{
+    width:900px!important;min-width:900px!important;height:605px!important;min-height:605px!important;
   }
 }
 </style>
