@@ -16829,4 +16829,26 @@ html body .view[data-view="playoff"] .gdpo-match .gdpo-scores i{
 }
 </style>
 
+
+
+<style id="groupd-playoff-all-match-cards-same-size-v2">
+/* Samakan ukuran M1-M6 mengikuti ukuran referensi M1-M4 (250 x 86px).
+   Hanya ukuran kartu yang diatur; posisi/grid/transform setiap kartu dipertahankan. */
+.view[data-view="playoff"] .gdpo-six-team-final-layout > [data-match="M1"],
+.view[data-view="playoff"] .gdpo-six-team-final-layout > [data-match="M2"],
+.view[data-view="playoff"] .gdpo-six-team-final-layout > [data-match="M3"],
+.view[data-view="playoff"] .gdpo-six-team-final-layout > [data-match="M4"],
+.view[data-view="playoff"] .gdpo-six-team-final-layout .gdpo-upper-path > [data-match="M5"],
+.view[data-view="playoff"] .gdpo-six-team-final-layout .gdpo-lower-path > [data-match="M6"]{
+  box-sizing:border-box!important;
+  width:250px!important;
+  min-width:250px!important;
+  max-width:250px!important;
+  height:86px!important;
+  min-height:86px!important;
+  max-height:86px!important;
+  flex:0 0 250px!important;
+}
+</style>
+
 </html>
