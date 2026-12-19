@@ -6090,6 +6090,54 @@ footer .foot > div:nth-child(2) ul a{
 }
 </style>
 
+
+<style id="groupd-playoff-zoom-stable">
+/* PLAYOFF ONLY: keep one fixed bracket geometry at every browser zoom level.
+   Narrower effective viewports scroll horizontally instead of reflowing the stages. */
+.view[data-view="playoff"] .gdpo-bracket-scroll{
+  width:100%!important;
+  max-width:100%!important;
+  box-sizing:border-box!important;
+  overflow-x:auto!important;
+  overflow-y:hidden!important;
+  -webkit-overflow-scrolling:touch!important;
+}
+.view[data-view="playoff"] .gdpo-bracket-canvas{
+  display:grid!important;
+  box-sizing:border-box!important;
+  width:1240px!important;
+  min-width:1240px!important;
+  max-width:none!important;
+  min-height:650px!important;
+  grid-template-columns:220px 220px 250px 220px!important;
+  grid-template-rows:1fr!important;
+  gap:82px!important;
+  align-items:stretch!important;
+  padding:24px 18px 30px!important;
+  position:relative!important;
+}
+.view[data-view="playoff"] .gdpo-bracket-stage,
+.view[data-view="playoff"] .gdpo-finals-stage,
+.view[data-view="playoff"] .gdpo-upper-path,
+.view[data-view="playoff"] .gdpo-lower-path,
+.view[data-view="playoff"] .gdpo-grand-stage{
+  min-width:0!important;
+  width:100%!important;
+  max-width:none!important;
+}
+.view[data-view="playoff"] .gdpo-bracket-stage .gdpo-match,
+.view[data-view="playoff"] .gdpo-finals-stage .gdpo-match{
+  width:100%!important;
+  min-width:0!important;
+  box-sizing:border-box!important;
+}
+.view[data-view="playoff"] .gdpo-bracket-wires{
+  width:100%!important;
+  height:100%!important;
+  pointer-events:none!important;
+}
+</style>
+
 </head>
 <body>
 <!-- ============ NAV ============ -->
