@@ -16852,3 +16852,13 @@ html body .view[data-view="playoff"] .gdpo-match .gdpo-scores i{
   }
 }
 </style>
+
+<style id="groupd-playoff-day1-day2-header-line-match-card">
+/* Potong hanya garis bawah judul PLAY-IN dan SEMIFINAL agar selebar kartu M1/M3. */
+.view[data-view="playoff"] .gdpo-six-team-final-layout > .gdpo-playin > header,
+.view[data-view="playoff"] .gdpo-six-team-final-layout > .gdpo-upper-semi > header{
+  box-sizing:border-box!important;
+  width:calc(100% - 12px)!important;
+  align-self:flex-start!important;
+}
+</style>
