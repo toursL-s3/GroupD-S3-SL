@@ -10713,7 +10713,7 @@ footer .legal-co{margin-top:14px}
       '<div class="gdpo-bracket-scroll"><div class="gdpo-bracket-canvas gdpo-six-team-final-layout">'+
       '<section class="gdpo-bracket-stage gdpo-playin"><header><small>DAY 1 · BO3</small><b>PLAY-IN</b><em>KALAH GUGUR</em></header>'+day1+'</section>'+
       '<section class="gdpo-bracket-stage gdpo-upper-semi"><header><small>DAY 2 · BO3</small><b>SEMIFINAL</b><em>RANK 1 & 2 MASUK</em></header>'+day2+'</section>'+
-      '<section class="gdpo-bracket-stage gdpo-finals-stage"><div class="gdpo-upper-path"><header><small>DAY 3 · BO5</small><b>FINAL · JUARA 1 & 2</b></header>'+matchCard("M5","M5 · FINAL","BO5",w3||"",w4||"","WINNER M3","WINNER M4")+'<div class="gdpo-champion"><small>JUARA 1</small><b>'+(o5?esc(teamName(o5.winner)):"TBD")+'</b></div></div>'+
+      '<section class="gdpo-bracket-stage gdpo-finals-stage"><div class="gdpo-upper-path"><header><small>DAY 3 · BO5</small><b>FINAL · JUARA 1 & 2</b></header>'+matchCard("M5","M5 · FINAL","BO5",w3||"",w4||"","WINNER M3","WINNER M4")+'<div class="gdpo-champion"><small>JUARA 1</small>'+(o5 && teamLogo(o5.winner)?'<img class="gdpo-champion-logo" src="'+esc(teamLogo(o5.winner))+'" alt="'+esc(teamName(o5.winner))+'">':'')+'<b>'+(o5?esc(teamName(o5.winner)):"TBD")+'</b></div></div>'+
       '<div class="gdpo-lower-path"><header><small>DAY 3 · BO3</small><b>PEREBUTAN JUARA 3</b></header>'+matchCard("M6","M6 · JUARA 3","BO3",l3||"",l4||"","LOSER M3","LOSER M4")+'</div></section>'+
       '</div></div>';
     root.appendChild(live);
@@ -17011,5 +17011,28 @@ html body .view[data-view="playoff"] .gdpo-match .gdpo-scores i{
     0 0 5px rgba(105, 0, 28, .78),
     0 0 12px rgba(105, 0, 28, .52),
     0 5px 14px rgba(65, 0, 18, .34)!important;
+}
+</style>
+
+
+<style id="groupd-juara1-winner-team-logo-sync">
+/* Logo pemenang M5 tampil di card JUARA 1; nama dan logo dirender ulang dari data playoff. */
+.view[data-view="playoff"] .gdpo-six-team-final-layout .gdpo-upper-path>.gdpo-champion>.gdpo-champion-logo{
+  display:block!important;
+  width:48px!important;
+  height:48px!important;
+  max-width:48px!important;
+  max-height:48px!important;
+  margin:0 auto 5px!important;
+  object-fit:contain!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+@media(max-width:760px){
+  .view[data-view="playoff"] .gdpo-six-team-final-layout .gdpo-upper-path>.gdpo-champion>.gdpo-champion-logo{
+    width:40px!important;height:40px!important;max-width:40px!important;max-height:40px!important;
+  }
 }
 </style>
