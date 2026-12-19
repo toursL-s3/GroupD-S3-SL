@@ -10731,6 +10731,11 @@ footer .legal-co{margin-top:14px}
         if(!canvas.isConnected) return;
         var cr=canvas.getBoundingClientRect();
         var width=Math.max(canvas.scrollWidth,cr.width), height=Math.max(canvas.scrollHeight,cr.height);
+        /* Keep the SVG wire layer at the same pixel dimensions as the bracket canvas.
+           A forced CSS width:100% was shrinking the SVG viewBox on scrollable layouts,
+           shifting connector endpoints away from the match-card edges. */
+        wire.style.setProperty("width",width+"px","important");
+        wire.style.setProperty("height",height+"px","important");
         wire.setAttribute("viewBox","0 0 "+width+" "+height);
         wire.setAttribute("width",width);wire.setAttribute("height",height);
         wire.innerHTML="";
