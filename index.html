@@ -17112,3 +17112,45 @@ html body .view[data-view="playoff"] .gdpo-match .gdpo-scores i{
   }
 }
 </style>
+
+
+<style id="arena-mobile-desktop-mode-hero-gap-fix">
+/* Kurangi ruang kosong hero pada HP, termasuk Chrome "Situs desktop".
+   Konten hero tetap di atas dan tinggi section mengikuti isi sebenarnya. */
+@media (max-width: 1200px){
+  header.hero,
+  .hero{
+    height:auto!important;
+    min-height:0!important;
+    min-height:auto!important;
+    align-items:flex-start!important;
+    padding-top:76px!important;
+    padding-bottom:28px!important;
+  }
+  .hero-stage{
+    margin-top:0!important;
+  }
+}
+@media (max-width: 620px){
+  header.hero,
+  .hero{
+    min-height:0!important;
+    min-height:auto!important;
+    padding-top:66px!important;
+    padding-bottom:22px!important;
+  }
+  .hero-fan{
+    margin-bottom:0!important;
+  }
+  .hero-copy{
+    margin-top:12px!important;
+  }
+}
+@media (max-width: 380px){
+  header.hero,
+  .hero{
+    padding-top:60px!important;
+    padding-bottom:18px!important;
+  }
+}
+</style>
