@@ -16834,3 +16834,21 @@ html body .view[data-view="playoff"] .gdpo-match .gdpo-scores i{
   }
 }
 </style>
+
+<style id="groupd-playoff-semifinal-heading-raise-12px">
+/* Naikkan hanya judul DAY 2 / SEMIFINAL sedikit agar tepat di atas kartu M3.
+   Kartu M3/M4, judul PLAY-IN, garis bracket, dan elemen lain tetap. */
+.view[data-view="playoff"] .gdpo-six-team-final-layout > .gdpo-upper-semi > header{
+  transform:translateY(-202px)!important;
+}
+@media(max-width:900px){
+  .view[data-view="playoff"] .gdpo-six-team-final-layout > .gdpo-upper-semi > header{
+    transform:translateY(-162px)!important;
+  }
+}
+@media(max-width:600px){
+  .view[data-view="playoff"] .gdpo-six-team-final-layout > .gdpo-upper-semi > header{
+    transform:translateY(-122px)!important;
+  }
+}
+</style>
