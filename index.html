@@ -16862,3 +16862,30 @@ html body .view[data-view="playoff"] .gdpo-match .gdpo-scores i{
   align-self:flex-start!important;
 }
 </style>
+
+
+<style id="groupd-playoff-champion-card-match-red-box-only">
+/* Perbesar hanya card JUARA 1 mengikuti kotak merah pada referensi. Card M5 dan elemen lain tetap. */
+.view[data-view="playoff"] .gdpo-six-team-final-layout .gdpo-upper-path{
+  grid-template-rows:auto 94px!important;
+}
+.view[data-view="playoff"] .gdpo-six-team-final-layout .gdpo-upper-path>.gdpo-champion{
+  box-sizing:border-box!important;
+  width:168px!important;
+  height:158px!important;
+  min-height:158px!important;
+  max-height:158px!important;
+  align-self:end!important;
+  transform:translateX(-6px)!important;
+  margin:0!important;
+}
+@media(max-width:760px){
+  .view[data-view="playoff"] .gdpo-six-team-final-layout .gdpo-upper-path>.gdpo-champion{
+    width:150px!important;
+    height:140px!important;
+    min-height:140px!important;
+    max-height:140px!important;
+    transform:translateX(-5px)!important;
+  }
+}
+</style>
