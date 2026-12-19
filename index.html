@@ -16952,3 +16952,18 @@ html body .view[data-view="playoff"] .gdpo-match .gdpo-scores i{
   }
 }
 </style>
+
+
+<style id="groupd-playoff-trophy-above-juara1-enlarged">
+/* Perbesar hanya gambar piala di atas card JUARA 1; posisi dan elemen lain tetap. */
+.view[data-view="playoff"] .gdpo-six-team-final-layout .gdpo-upper-path>.gdpo-champion::before{
+  width:130%!important;
+  height:170px!important;
+}
+@media(max-width:760px){
+  .view[data-view="playoff"] .gdpo-six-team-final-layout .gdpo-upper-path>.gdpo-champion::before{
+    width:120%!important;
+    height:135px!important;
+  }
+}
+</style>
