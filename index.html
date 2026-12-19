@@ -17080,3 +17080,25 @@ html body .view[data-view="playoff"] .gdpo-match .gdpo-scores i{
   }
 }
 </style>
+
+
+<style id="groupd-playoff-extra-thick-white-smoke">
+/* Tebalkan asap putih di bagian bawah area bracket hingga sekitar setengah tinggi panel.
+   Tetap berada di belakang card dan garis bracket; tidak mengubah layout. */
+.view[data-view="playoff"] .gdpo-bracket-scroll::after{
+  height:52%!important;
+  background:
+    radial-gradient(ellipse 48% 56% at 12% 100%,rgba(255,255,255,.99) 0%,rgba(255,255,255,.94) 38%,rgba(255,255,255,.08) 78%,transparent 100%),
+    radial-gradient(ellipse 54% 62% at 42% 105%,rgba(255,255,255,.99) 0%,rgba(255,255,255,.96) 42%,rgba(255,255,255,.10) 82%,transparent 100%),
+    radial-gradient(ellipse 52% 58% at 78% 104%,rgba(255,255,255,.99) 0%,rgba(255,255,255,.94) 40%,rgba(255,255,255,.08) 80%,transparent 100%),
+    radial-gradient(ellipse 78% 46% at 52% 88%,rgba(255,255,255,.84) 0%,rgba(255,255,255,.56) 48%,transparent 100%),
+    linear-gradient(to bottom,rgba(255,255,255,0) 0%,rgba(255,255,255,.18) 12%,rgba(248,252,255,.72) 48%,rgba(255,255,255,.98) 100%)!important;
+  filter:blur(9px)!important;
+}
+@media(max-width:760px){
+  .view[data-view="playoff"] .gdpo-bracket-scroll::after{
+    height:50%!important;
+    filter:blur(8px)!important;
+  }
+}
+</style>
