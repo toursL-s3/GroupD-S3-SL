@@ -16891,17 +16891,19 @@ html body .view[data-view="playoff"] .gdpo-match .gdpo-scores i{
 </style>
 
 
-<style id="groupd-final-heading-line-match-m5-only">
-/* Pendekkan hanya garis bawah judul FINAL agar selebar card M5. */
+<style id="groupd-final-heading-line-match-m5-width-thicker">
+/* Hanya garis bawah judul FINAL: samakan lebar dengan kolom card M5 dan pertebal sedikit. */
 .view[data-view="playoff"] .gdpo-six-team-final-layout .gdpo-upper-path>header{
+  width:calc(100% - 160px)!important;
+  max-width:calc(100% - 160px)!important;
   box-sizing:border-box!important;
-  width:calc(100% - 180px)!important;
-  max-width:calc(100% - 180px)!important;
+  border-bottom-width:3px!important;
 }
 @media(max-width:760px){
   .view[data-view="playoff"] .gdpo-six-team-final-layout .gdpo-upper-path>header{
-    width:calc(100% - 159px)!important;
-    max-width:calc(100% - 159px)!important;
+    width:calc(100% - 141px)!important;
+    max-width:calc(100% - 141px)!important;
+    border-bottom-width:3px!important;
   }
 }
 </style>
