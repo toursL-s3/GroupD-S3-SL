@@ -10722,6 +10722,17 @@ footer .legal-co{margin-top:14px}
     // so they stay attached when team names/logos or viewport dimensions change.
     var canvas=live.querySelector(".gdpo-bracket-canvas");
     if(canvas){
+      /* Add a faint duplicate of the existing large background trophy artwork
+         as a separate layer so only the trophy receives the maroon drop shadow. */
+      var bracketScroll=live.querySelector(".gdpo-bracket-scroll");
+      if(bracketScroll && !bracketScroll.querySelector(".gdpo-large-trophy-shadow-layer")){
+        var trophyShadow=document.createElement("img");
+        trophyShadow.className="gdpo-large-trophy-shadow-layer";
+        trophyShadow.src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhyJRcxnTp23yhw_uKJ94JUkVyUs6sbmtZjMX0ctoTTMH_0R6fhiKtPgOWBeJEU-UiooeMlNCkILpCk8AJfFu8KaD0dbiAosgWOukj2y6QvzJz98I1ndAbi4khLzzfAZiSSJuzWMitKXlUY01NlQVWaCn3sB3iJ5zFJE5cA5bMqItaz77M7UHoKbJYDNAs/s1600/image.png";
+        trophyShadow.alt="";
+        trophyShadow.setAttribute("aria-hidden","true");
+        bracketScroll.insertBefore(trophyShadow,canvas);
+      }
       var wire=document.createElementNS("http://www.w3.org/2000/svg","svg");
       wire.setAttribute("class","gdpo-bracket-wires");
       wire.setAttribute("aria-hidden","true");
@@ -17033,6 +17044,39 @@ html body .view[data-view="playoff"] .gdpo-match .gdpo-scores i{
 @media(max-width:760px){
   .view[data-view="playoff"] .gdpo-six-team-final-layout .gdpo-upper-path>.gdpo-champion>.gdpo-champion-logo{
     width:40px!important;height:40px!important;max-width:40px!important;max-height:40px!important;
+  }
+}
+</style>
+
+
+<style id="groupd-large-background-trophy-maroon-shadow">
+/* Shadow merah hati hanya pada artwork piala besar di background bracket. */
+.view[data-view="playoff"] .gdpo-bracket-scroll{
+  position:relative!important;
+}
+.view[data-view="playoff"] .gdpo-bracket-scroll>.gdpo-large-trophy-shadow-layer{
+  position:absolute!important;
+  z-index:1!important;
+  top:50%!important;
+  right:1%!important;
+  transform:translateY(-50%)!important;
+  display:block!important;
+  width:auto!important;
+  height:94%!important;
+  max-width:none!important;
+  object-fit:contain!important;
+  object-position:center!important;
+  opacity:.22!important;
+  pointer-events:none!important;
+  filter:
+    drop-shadow(0 0 7px rgba(128,0,24,.95))
+    drop-shadow(0 0 15px rgba(96,0,18,.78))
+    drop-shadow(0 8px 13px rgba(80,0,18,.62))!important;
+}
+@media(max-width:760px){
+  .view[data-view="playoff"] .gdpo-bracket-scroll>.gdpo-large-trophy-shadow-layer{
+    right:-8%!important;
+    height:82%!important;
   }
 }
 </style>
