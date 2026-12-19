@@ -16889,3 +16889,26 @@ html body .view[data-view="playoff"] .gdpo-match .gdpo-scores i{
   }
 }
 </style>
+
+<style id="groupd-playoff-final-header-line-match-champion-card">
+/* Potong hanya garis bawah judul FINAL agar panjangnya sama dengan card JUARA 1. */
+.view[data-view="playoff"] .gdpo-six-team-final-layout .gdpo-upper-path>header{
+  position:relative!important;
+  border-bottom:0!important;
+}
+.view[data-view="playoff"] .gdpo-six-team-final-layout .gdpo-upper-path>header::after{
+  content:""!important;
+  position:absolute!important;
+  right:0!important;
+  bottom:0!important;
+  width:168px!important;
+  height:0!important;
+  border-bottom:2px solid rgba(185,230,255,.88)!important;
+  pointer-events:none!important;
+}
+@media(max-width:760px){
+  .view[data-view="playoff"] .gdpo-six-team-final-layout .gdpo-upper-path>header::after{
+    width:150px!important;
+  }
+}
+</style>
