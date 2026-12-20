@@ -13760,6 +13760,18 @@ button, a, .btn, .player, .team-card, .sponsor-card {
 }
 </style>
 
+
+
+<style id="groupd-home-lower-section-raised-v22">
+/* Raise the home prize strip and the content following it 48px further on desktop.
+   Mobile keeps its existing cupstrip positioning rules. */
+@media (min-width: 621px){
+  #cupstrip.cupstrip2{
+    margin-top:-144px!important;
+  }
+}
+</style>
+
 </body>
 
 <style id="sponsor-eyebrow-visible-fix">
@@ -17356,4 +17368,28 @@ html body .view[data-view="playoff"] .gdpo-match .gdpo-scores i{
 }
 /* Avoid costly animated transitions on devices that request reduced motion. */
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}}
+</style>
+
+
+<style id="groupd-sponsor-edge-raised-v17">
+/* Keep sponsor credit anchored to the right edge and raise it on desktop only. */
+@media (min-width: 701px){
+  .hero .hero-values{
+    right: clamp(6px, 1.2vw, 14px)!important;
+    left: auto!important;
+    bottom: 226px!important;
+    text-align: right!important;
+  }
+}
+</style>
+
+
+<style id="groupd-home-cupstrip-zoom75-clearance-v23">
+/* Keep the prize strip below the hero controls at desktop browser zoom levels.
+   Retain most of the raised position, but prevent overlap when zooming out. */
+@media (min-width: 621px){
+  #cupstrip.cupstrip2{
+    margin-top:-48px!important;
+  }
+}
 </style>
