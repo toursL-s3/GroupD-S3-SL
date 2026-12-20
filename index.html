@@ -13627,6 +13627,61 @@ button, a, .btn, .player, .team-card, .sponsor-card {
   overflow:hidden!important;
 }
 </style>
+
+
+<style id="groupd-chrome-video-compositing-fix-v6">
+/* Chrome desktop: avoid forcing the video and its ancestors into transformed GPU layers. */
+.hero-pink,
+.hero-pink .hero-background-video {
+  transform: none !important;
+  -webkit-transform: none !important;
+  will-change: auto !important;
+  backface-visibility: visible !important;
+  -webkit-backface-visibility: visible !important;
+}
+.hero-pink { isolation: auto !important; }
+.hero-pink .hero-background-video {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center center !important;
+}
+@media (min-width: 821px) {
+  .hero-pink::after { will-change: auto !important; }
+}
+</style>
+
+
+<style id="groupd-chrome-zoom-stability-v7">
+/* Stabilize video compositing when Chrome browser zoom changes.
+   Keep the existing video framing and visual overlay; avoid forced GPU transforms. */
+.hero-pink {
+  transform: none !important;
+  isolation: auto !important;
+  contain: none !important;
+}
+.hero-pink .hero-background-video {
+  transform: none !important;
+  will-change: auto !important;
+  backface-visibility: visible !important;
+  -webkit-backface-visibility: visible !important;
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center center !important;
+}
+/* Avoid a continuously blurred, animated full-screen layer over the video. */
+.hero-pink::after {
+  animation: none !important;
+  will-change: auto !important;
+  transform: none !important;
+  filter: none !important;
+}
+</style>
 </body>
 
 <style id="sponsor-eyebrow-visible-fix">
