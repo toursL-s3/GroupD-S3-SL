@@ -6090,6 +6090,14 @@ footer .foot > div:nth-child(2) ul a{
 }
 </style>
 
+
+<style id="groupd-performance-video-optimization">
+/* Performance-only: preserve video framing and visual design while avoiding unnecessary paint work. */
+.hero-pink .hero-background-video{backface-visibility:hidden;-webkit-backface-visibility:hidden;}
+@media (prefers-reduced-motion: no-preference){
+  .nav.scrolled,.nav.open{ -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); }
+}
+</style>
 </head>
 <body>
 <!-- ============ NAV ============ -->
@@ -6122,7 +6130,7 @@ footer .foot > div:nth-child(2) ul a{
 <header class="hero dark" id="top">
   <div class="hero-pink" aria-hidden="true">
     <video class="hero-background-video" autoplay muted loop playsinline webkit-playsinline preload="auto" aria-hidden="true">
-      <source src="https://imglink.cc/cdn/BayMngGYVm.mp4" type="video/mp4">
+      <source src="https://www.image2url.com/r2/default/videos/1797727759908-8fa4d109-e8fc-496d-9e51-12c5f9ff78fb.mp4" type="video/mp4">
     </video>
   </div>
   <canvas class="hero-fx" id="hero-fx" aria-hidden="true"></canvas>
@@ -8324,12 +8332,15 @@ var heroFan=(function(){
   var cv=document.getElementById("hero-fx"); if(!cv||!cv.getContext) return;
   var ctx=cv.getContext("2d"), hero=document.getElementById("top"), W,H,dpr, parts=[];
   var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
-  function size(){ dpr=Math.min(window.devicePixelRatio||1,2); W=hero.offsetWidth; H=hero.offsetHeight; cv.width=W*dpr; cv.height=H*dpr; cv.style.width=W+"px"; cv.style.height=H+"px"; ctx.setTransform(dpr,0,0,dpr,0,0); }
+  function size(){ dpr=Math.min(window.devicePixelRatio||1,1.25); W=hero.offsetWidth; H=hero.offsetHeight; cv.width=W*dpr; cv.height=H*dpr; cv.style.width=W+"px"; cv.style.height=H+"px"; ctx.setTransform(dpr,0,0,dpr,0,0); }
   function spawn(init){ return {x:Math.random()*W, y:init?Math.random()*H:H+10, r:Math.random()*1.8+.4, vy:-(Math.random()*.45+.12), vx:(Math.random()-.5)*.18, a:Math.random()*.6+.25, t:Math.random()*6.28}; }
-  size(); var count=W<700?40:90; for(var i=0;i<count;i++) parts.push(spawn(true));
+  size(); var count=W<700?22:42; for(var i=0;i<count;i++) parts.push(spawn(true));
   addEventListener("resize",function(){ size(); });
-  var mix=0;
-  function draw(){
+  var mix=0, running=false, raf=0, lastFrame=0, visible=true;
+  function draw(now){
+    if(!running) return;
+    if(now-lastFrame<33){ raf=requestAnimationFrame(draw); return; }
+    lastFrame=now;
     mix+=((window.__heroPink?1:0)-mix)*.04;
     ctx.clearRect(0,0,W,H);
     parts.forEach(function(p,i){
@@ -8341,9 +8352,16 @@ var heroFan=(function(){
       ctx.fillStyle="rgba("+rC+","+gC+","+bC+","+al+")"; ctx.fill();
       if(p.r>1.7){ ctx.beginPath(); ctx.arc(p.x,p.y,p.r*4,0,6.283); ctx.fillStyle="rgba("+Math.round(140+110*mix)+","+Math.round(170-40*mix)+","+Math.round(255-55*mix)+","+(al*.14)+")"; ctx.fill(); }
     });
-    if(!reduce) requestAnimationFrame(draw);
+    if(!reduce && running) raf=requestAnimationFrame(draw);
   }
-  draw();
+  function start(){ if(reduce||running||document.hidden||!visible) return; running=true; lastFrame=0; raf=requestAnimationFrame(draw); }
+  function stop(){ running=false; if(raf) cancelAnimationFrame(raf); raf=0; }
+  if("IntersectionObserver" in window && hero){
+    var io=new IntersectionObserver(function(entries){ visible=entries[0].isIntersecting; if(visible) start(); else stop(); },{threshold:0.01});
+    io.observe(hero);
+  }
+  document.addEventListener("visibilitychange",function(){ if(document.hidden) stop(); else start(); });
+  start();
 })();
 
 /* animated counters */
@@ -8719,9 +8737,13 @@ document.querySelectorAll(".reveal").forEach(function(el){ io.observe(el); });
     var ctx=cv.getContext("2d"), W=0, H=0, dpr=1, P=[];
     function size(){ var b=cv.parentNode; dpr=Math.min(devicePixelRatio||1,cv.dataset.dpr?+cv.dataset.dpr:2); W=b.offsetWidth; H=b.offsetHeight; cv.width=W*dpr; cv.height=H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0); }
     function spawn(init,i){ var d=false; return {d:d, x:Math.random()*W, y:init?Math.random()*H:H+12, r:d?Math.random()*4+4:Math.random()*1.9+.5, vy:-(Math.random()*.45+(d?.12:.15)), vx:(Math.random()-.5)*.2, a:Math.random()*.5+(d?.3:.25), g:Math.random()<.7, rot:Math.random()*6, vr:(Math.random()-.5)*.01}; }
-    size(); for(var i=0;i<66;i++) P.push(spawn(true,i));
+    size(); for(var i=0;i<34;i++) P.push(spawn(true,i));
     addEventListener("resize",size);
-    (function draw(){
+    var running=false, raf=0, lastFrame=0;
+    function draw(now){
+      if(!running) return;
+      if(now-lastFrame<33){ raf=requestAnimationFrame(draw); return; }
+      lastFrame=now;
       if(cv.offsetParent){
         ctx.clearRect(0,0,W,H);
         P.forEach(function(p,i){ p.x+=p.vx; p.y+=p.vy; p.rot+=p.vr; if(p.y<-14) P[i]=spawn(false,i);
@@ -8729,8 +8751,15 @@ document.querySelectorAll(".reveal").forEach(function(el){ io.observe(el); });
             ctx.strokeStyle="rgba(140,203,255,"+p.a+")"; ctx.lineWidth=1.3; ctx.stroke(); ctx.fillStyle="rgba(140,203,255,"+(p.a*.18)+")"; ctx.fill(); ctx.restore(); }
           else { ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2); ctx.fillStyle=p.g?"rgba(255,209,92,"+p.a+")":"rgba(220,229,255,"+(p.a*.8)+")"; ctx.fill(); } });
       }
-      requestAnimationFrame(draw);
-    })();
+      if(running) raf=requestAnimationFrame(draw);
+    }
+    function start(){ if(running||document.hidden) return; running=true; lastFrame=0; raf=requestAnimationFrame(draw); }
+    function stop(){ running=false; if(raf) cancelAnimationFrame(raf); raf=0; }
+    if("IntersectionObserver" in window){
+      var io=new IntersectionObserver(function(entries){ if(entries[0].isIntersecting) start(); else stop(); },{threshold:0.01});
+      io.observe(cv);
+    } else { start(); }
+    document.addEventListener("visibilitychange",function(){ if(document.hidden) stop(); else if(cv.getBoundingClientRect().bottom>0 && cv.getBoundingClientRect().top<innerHeight) start(); });
   });
 })();
 
