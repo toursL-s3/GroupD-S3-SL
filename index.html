@@ -17978,3 +17978,14 @@ html body .view[data-view="playoff"] .gdpo-match .gdpo-scores i{
     drop-shadow(0 0 16px rgba(255, 48, 16, .24)) !important;
 }
 </style>
+
+
+<style id="groupd-playoff-trim-right-empty-strip">
+/* Potong hanya ruang kosong berlebih di sisi kanan panel bracket.
+   Isi bracket, ukuran kartu, posisi podium, dan efek tetap sama. */
+.view[data-view="playoff"] .gdpo-bracket-scroll{
+  width:calc(100% - 30px)!important;
+  max-width:calc(100% - 30px)!important;
+  box-sizing:border-box!important;
+}
+</style>
