@@ -17222,33 +17222,49 @@ html body .view[data-view="playoff"] .gdpo-match .gdpo-scores i{
 
 
 <style id="groupd-juara1-winner-team-logo-sync">
-/* Logo pemenang M5 memenuhi seluruh bidang kotak podium JUARA 1. */
+/* JUARA 1: tampilkan logo tim pemenang M5 saja, tanpa kartu/kotak podium.
+   Sumber logo tetap otomatis mengikuti data pemenang M5. */
 .view[data-view="playoff"] .gdpo-six-team-final-layout .gdpo-upper-path>.gdpo-champion{
   position:relative!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:100%!important;
+  min-height:0!important;
+  height:auto!important;
+  margin:16px 0!important;
+  padding:0!important;
   overflow:visible!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
 }
 .view[data-view="playoff"] .gdpo-six-team-final-layout .gdpo-upper-path>.gdpo-champion>.gdpo-champion-logo{
-  position:absolute!important;
-  inset:0!important;
+  position:relative!important;
+  inset:auto!important;
   display:block!important;
-  width:100%!important;
-  height:100%!important;
-  max-width:none!important;
+  width:clamp(100px, 11vw, 150px)!important;
+  height:clamp(100px, 11vw, 150px)!important;
+  max-width:100%!important;
   max-height:none!important;
-  margin:0!important;
-  padding:8px!important;
+  margin:0 auto!important;
+  padding:0!important;
   object-fit:contain!important;
   border:0!important;
   border-radius:0!important;
   background:transparent!important;
   box-shadow:none!important;
-  z-index:0!important;
 }
 .view[data-view="playoff"] .gdpo-six-team-final-layout .gdpo-upper-path>.gdpo-champion>small,
 .view[data-view="playoff"] .gdpo-six-team-final-layout .gdpo-upper-path>.gdpo-champion>b{
-  position:relative!important;
-  z-index:1!important;
-  text-shadow:0 1px 5px rgba(0,0,0,.9)!important;
+  display:none!important;
+}
+@media(max-width:760px){
+  .view[data-view="playoff"] .gdpo-six-team-final-layout .gdpo-upper-path>.gdpo-champion>.gdpo-champion-logo{
+    width:clamp(82px, 22vw, 120px)!important;
+    height:clamp(82px, 22vw, 120px)!important;
+  }
 }
 </style>
 
