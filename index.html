@@ -13859,6 +13859,10 @@ button, a, .btn, .player, .team-card, .sponsor-card {
 }
 </style>
 
+
+
+
+
 </body>
 
 <style id="sponsor-eyebrow-visible-fix">
@@ -17814,3 +17818,89 @@ html body .view[data-view="playoff"] .gdpo-match .gdpo-scores i{
   .gdpo-upper-path>.gdpo-champion.has-winner::after{opacity:.85!important;}
 }
 </style>
+
+<style id="groupd-champion-small-bottom-flames-only">
+/* Small animated flame tongues ONLY along the bottom edge of the JUARA 1 podium.
+   This is an extra child overlay so the existing trophy and side flames remain untouched. */
+.view[data-view="playoff"] .gdpo-six-team-final-layout
+.gdpo-upper-path>.gdpo-champion .gdpo-bottom-flame-strip{
+  position:absolute!important;
+  left:0!important;
+  right:0!important;
+  bottom:-1px!important;
+  height:22px!important;
+  overflow:visible!important;
+  pointer-events:none!important;
+  z-index:8!important;
+  display:block!important;
+}
+.view[data-view="playoff"] .gdpo-six-team-final-layout
+.gdpo-upper-path>.gdpo-champion .gdpo-bottom-flame-strip i{
+  position:absolute!important;
+  bottom:0!important;
+  width:clamp(7px, 1.05vw, 12px)!important;
+  height:var(--flame-height, 15px)!important;
+  display:block!important;
+  transform-origin:50% 100%!important;
+  clip-path:polygon(50% 0%, 68% 28%, 100% 52%, 82% 100%, 18% 100%, 0% 55%, 34% 31%)!important;
+  background:linear-gradient(to top,#b51608 0%,#f04412 42%,#ff9b22 76%,#ffe39a 100%)!important;
+  filter:drop-shadow(0 0 2px rgba(255,105,20,.55))!important;
+  animation:gdpoBottomFlameFlicker var(--flame-speed, .62s) ease-in-out infinite alternate!important;
+  opacity:.94!important;
+}
+.view[data-view="playoff"] .gdpo-six-team-final-layout
+.gdpo-upper-path>.gdpo-champion .gdpo-bottom-flame-strip i:nth-child(1){left:2%;--flame-height:12px;--flame-speed:.48s}
+.view[data-view="playoff"] .gdpo-six-team-final-layout
+.gdpo-upper-path>.gdpo-champion .gdpo-bottom-flame-strip i:nth-child(2){left:11%;--flame-height:17px;--flame-speed:.66s}
+.view[data-view="playoff"] .gdpo-six-team-final-layout
+.gdpo-upper-path>.gdpo-champion .gdpo-bottom-flame-strip i:nth-child(3){left:21%;--flame-height:13px;--flame-speed:.55s}
+.view[data-view="playoff"] .gdpo-six-team-final-layout
+.gdpo-upper-path>.gdpo-champion .gdpo-bottom-flame-strip i:nth-child(4){left:31%;--flame-height:19px;--flame-speed:.72s}
+.view[data-view="playoff"] .gdpo-six-team-final-layout
+.gdpo-upper-path>.gdpo-champion .gdpo-bottom-flame-strip i:nth-child(5){left:41%;--flame-height:14px;--flame-speed:.51s}
+.view[data-view="playoff"] .gdpo-six-team-final-layout
+.gdpo-upper-path>.gdpo-champion .gdpo-bottom-flame-strip i:nth-child(6){left:51%;--flame-height:18px;--flame-speed:.69s}
+.view[data-view="playoff"] .gdpo-six-team-final-layout
+.gdpo-upper-path>.gdpo-champion .gdpo-bottom-flame-strip i:nth-child(7){left:61%;--flame-height:13px;--flame-speed:.57s}
+.view[data-view="playoff"] .gdpo-six-team-final-layout
+.gdpo-upper-path>.gdpo-champion .gdpo-bottom-flame-strip i:nth-child(8){left:71%;--flame-height:18px;--flame-speed:.64s}
+.view[data-view="playoff"] .gdpo-six-team-final-layout
+.gdpo-upper-path>.gdpo-champion .gdpo-bottom-flame-strip i:nth-child(9){left:81%;--flame-height:14px;--flame-speed:.53s}
+.view[data-view="playoff"] .gdpo-six-team-final-layout
+.gdpo-upper-path>.gdpo-champion .gdpo-bottom-flame-strip i:nth-child(10){left:91%;--flame-height:17px;--flame-speed:.71s}
+@keyframes gdpoBottomFlameFlicker{
+  0%{transform:scaleY(.72) scaleX(.88) skewX(-5deg);opacity:.72}
+  45%{transform:scaleY(1.08) scaleX(1.02) skewX(4deg);opacity:1}
+  100%{transform:scaleY(.82) scaleX(.92) skewX(-2deg);opacity:.84}
+}
+@media(prefers-reduced-motion:reduce){
+  .view[data-view="playoff"] .gdpo-six-team-final-layout
+  .gdpo-upper-path>.gdpo-champion .gdpo-bottom-flame-strip i{animation:none!important}
+}
+</style>
+
+<script id="groupd-champion-small-bottom-flames-sync">
+(function(){
+  function syncBottomFlames(){
+    document.querySelectorAll('.view[data-view="playoff"] .gdpo-six-team-final-layout .gdpo-upper-path>.gdpo-champion').forEach(function(card){
+      var active=card.classList.contains('has-winner') && !card.classList.contains('no-winner');
+      var strip=card.querySelector(':scope > .gdpo-bottom-flame-strip');
+      if(active && !strip){
+        strip=document.createElement('span');
+        strip.className='gdpo-bottom-flame-strip';
+        strip.setAttribute('aria-hidden','true');
+        strip.innerHTML='<i></i>'.repeat(10);
+        card.appendChild(strip);
+      }else if(!active && strip){
+        strip.remove();
+      }
+    });
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',syncBottomFlames,{once:true});
+  else syncBottomFlames();
+  var root=document.documentElement;
+  if(root && window.MutationObserver){
+    new MutationObserver(syncBottomFlames).observe(root,{subtree:true,childList:true,attributes:true,attributeFilter:['class']});
+  }
+})();
+</script>
