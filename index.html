@@ -17222,17 +17222,20 @@ html body .view[data-view="playoff"] .gdpo-match .gdpo-scores i{
 
 
 <style id="groupd-juara1-winner-team-logo-sync">
-/* Logo juara 1 diperbesar seukuran area kotak merah pada referensi,
-   dengan outline terang dan shadow; sumber logo tetap otomatis dari pemenang M5. */
+/* Area logo juara 1 dikunci mengikuti kotak merah.
+   Semua rasio logo tim memakai area dan titik tengah yang sama;
+   object-fit:contain menjaga logo tidak gepeng atau terpotong. */
 .view[data-view="playoff"] .gdpo-six-team-final-layout .gdpo-upper-path>.gdpo-champion{
   position:relative!important;
-  display:flex!important;
-  align-items:center!important;
-  justify-content:center!important;
-  width:100%!important;
-  min-height:0!important;
-  height:auto!important;
-  margin:16px 0!important;
+  display:block!important;
+  box-sizing:border-box!important;
+  width:164px!important;
+  min-width:164px!important;
+  max-width:164px!important;
+  height:158px!important;
+  min-height:158px!important;
+  max-height:158px!important;
+  margin:16px auto!important;
   padding:0!important;
   overflow:visible!important;
   border:0!important;
@@ -17241,16 +17244,20 @@ html body .view[data-view="playoff"] .gdpo-match .gdpo-scores i{
   box-shadow:none!important;
 }
 .view[data-view="playoff"] .gdpo-six-team-final-layout .gdpo-upper-path>.gdpo-champion>.gdpo-champion-logo{
-  position:relative!important;
-  inset:auto!important;
+  position:absolute!important;
+  inset:0!important;
   display:block!important;
-  width:clamp(132px, 13vw, 148px)!important;
-  height:clamp(132px, 13vw, 148px)!important;
-  max-width:none!important;
-  max-height:none!important;
-  margin:0 auto!important;
+  box-sizing:border-box!important;
+  width:100%!important;
+  min-width:100%!important;
+  max-width:100%!important;
+  height:100%!important;
+  min-height:100%!important;
+  max-height:100%!important;
+  margin:0!important;
   padding:0!important;
   object-fit:contain!important;
+  object-position:center center!important;
   border:0!important;
   border-radius:0!important;
   background:transparent!important;
@@ -17267,9 +17274,13 @@ html body .view[data-view="playoff"] .gdpo-match .gdpo-scores i{
   display:none!important;
 }
 @media(max-width:760px){
-  .view[data-view="playoff"] .gdpo-six-team-final-layout .gdpo-upper-path>.gdpo-champion>.gdpo-champion-logo{
-    width:clamp(112px, 28vw, 138px)!important;
-    height:clamp(112px, 28vw, 138px)!important;
+  .view[data-view="playoff"] .gdpo-six-team-final-layout .gdpo-upper-path>.gdpo-champion{
+    width:min(164px, 38vw)!important;
+    min-width:min(164px, 38vw)!important;
+    max-width:min(164px, 38vw)!important;
+    height:min(158px, 36.6vw)!important;
+    min-height:min(158px, 36.6vw)!important;
+    max-height:min(158px, 36.6vw)!important;
   }
 }
 </style>
