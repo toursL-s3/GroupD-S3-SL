@@ -13853,6 +13853,67 @@ button, a, .btn, .player, .team-card, .sponsor-card {
 }
 </style>
 
+<style id="groupd-final-fix-podium-logo-and-trophy-visible">
+/* FINAL OVERRIDE: keep the full-card winner logo AND allow the trophy above it to render.
+   The previous no-white-gap rule used overflow:hidden, which clipped the trophy pseudo-element.
+   This final rule overrides only the JUARA 1 podium card and its logo/trophy layers. */
+.view[data-view="playoff"] .gdpo-six-team-final-layout .gdpo-upper-path>.gdpo-champion{
+  position:relative!important;
+  box-sizing:border-box!important;
+  padding:0!important;
+  overflow:visible!important;
+  isolation:isolate!important;
+  background:#111111!important;
+  z-index:20!important;
+}
+.view[data-view="playoff"] .gdpo-six-team-final-layout .gdpo-upper-path>.gdpo-champion>.gdpo-champion-logo{
+  position:absolute!important;
+  inset:0!important;
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  max-width:none!important;
+  max-height:none!important;
+  margin:0!important;
+  padding:0!important;
+  box-sizing:border-box!important;
+  object-fit:cover!important;
+  object-position:center!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  z-index:1!important;
+}
+.view[data-view="playoff"] .gdpo-six-team-final-layout .gdpo-upper-path>.gdpo-champion::before{
+  content:""!important;
+  display:block!important;
+  position:absolute!important;
+  left:50%!important;
+  bottom:calc(100% + 7px)!important;
+  transform:translateX(-50%)!important;
+  width:130%!important;
+  height:170px!important;
+  background-image:url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAcwAAAIRCAYAAADHk43qAAABCGlDQ1BJQ0MgUHJvZmlsZQAAeJxjYGA8wQAELAYMDLl5JUVB7k4KEZFRCuwPGBiBEAwSk4sLGHADoKpv1yBqL+viUYcLcKakFicD6Q9ArFIEtBxopAiQLZIOYWuA2EkQtg2IXV5SUAJkB4DYRSFBzkB2CpCtkY7ETkJiJxcUgdT3ANk2uTmlyQh3M/Ck5oUGA2kOIJZhKGYIYnBncAL5H6IkfxEDg8VXBgbmCQixpJkMDNtbGRgkbiHEVBYwMPC3MDBsO48QQ4RJQWJRIliIBYiZ0tIYGD4tZ2DgjWRgEL7AwMAVDQsIHG5TALvNnSEfCNMZchhSgSKeDHkMyQx6QJYRgwGDIYMZAKbWPz9HbOBQAAEAAElEQVR42ux9d3wd1bX12uecKbeqF0uWZMtVlhvYpoMlQm8hRSIJkISQB4Hw0itJ0BUQkryE8KVBKCHUABIEAoSOLYwpBgy4yb03WV26fWbOOd8fc2U7PGoeCZjo+KefLOlqNHdmzl67rL02YXSNro/A0lrTyP9jAMUAtLe3EwCUlJRQSUkJmzFjhnPP7QtmO2AndyxevPjmG3/87N133cMBoKmpScViMYrFYnr/4xKRfj/P7f0+9ugaXR/Gvfhhf7b/wV7EYvvvT1ZfX6+bm5vl/PlN4SlTamcP9/UN3HXvjZ0dHTE+endH10dmk458tGjNtNasra2Nt7S0CK210FrTTdc/eMLq5TsWD+5xhn586Y1bPvOFb39ba81aWlpY7nXU0qJZS4tmI8d6v8/tjR+jd250ja4P1l5orcm3FQsFALS1aX7B+T85/aY/3fX3F5e8vuMPf7h1y5lnnnMBESBGL93o+qitGKABEACcfvrpxBhz77vvsXMOObzuiprJJWOVlKnGhqPLkg95P//6Rb+queSMQ787+ZSTHaCDAw3qX3Ve7e3tbNWqEorFGhT8czwgvPHRNbo+amD5xn0JtKO1td37whe+NXX9put++OnPnHbWoYfOtKIR26kaO16sWL6h9ZRTvrB09OqNro+kx6j9KFMAwOOPv3TO68s27Eqm3dSO7oH4irU7U2tWx1O/uPz+ZMuPbtNf+tJP777z2ocLAGAk0nw/I8CWlhamtWb7f6+pqYnnzpFGwH10ja7R9e+zF342qUUQAb/5799Y3/rWL7582x1/W7dlW48eTGQzvf2JVCLpZV94fmPih9/7g3vyyV/8Fhu9dKPro+YxxmKgpUuXciLyH")!important;
+  background-repeat:no-repeat!important;
+  background-position:center bottom!important;
+  background-size:contain!important;
+  filter:drop-shadow(0 7px 10px rgba(15,42,110,.22)) drop-shadow(0 0 12px rgba(128,0,24,.35))!important;
+  pointer-events:none!important;
+  z-index:30!important;
+}
+@media(max-width:760px){
+  .view[data-view="playoff"] .gdpo-six-team-final-layout .gdpo-upper-path>.gdpo-champion::before{
+    width:120%!important;
+    height:135px!important;
+  }
+}
+.view[data-view="playoff"] .gdpo-six-team-final-layout .gdpo-upper-path>.gdpo-champion>small,
+.view[data-view="playoff"] .gdpo-six-team-final-layout .gdpo-upper-path>.gdpo-champion>b{
+  display:none!important;
+}
+</style>
+
 </body>
 
 <style id="sponsor-eyebrow-visible-fix">
@@ -17590,3 +17651,5 @@ html body .view[data-view="playoff"] .gdpo-match .gdpo-scores i{
   display:none!important;
 }
 </style>
+
+
