@@ -17966,3 +17966,15 @@ html body .view[data-view="playoff"] .gdpo-match .gdpo-scores i{
   transform: translateX(0px) !important;
 }
 </style>
+
+
+<style id="groupd-trophy-shadow-match-juara1-fire-red">
+/* Samakan warna shadow gambar piala dengan shadow merah api pada card Juara 1.
+   Hanya efek shadow piala yang diubah; posisi, ukuran, gambar, dan card lain tetap. */
+.view[data-view="playoff"] .gdpo-six-team-final-layout .gdpo-upper-path > .gdpo-champion::before{
+  filter:
+    drop-shadow(0 0 5px rgba(255, 88, 35, .52))
+    drop-shadow(0 5px 9px rgba(255, 67, 24, .42))
+    drop-shadow(0 0 16px rgba(255, 48, 16, .24)) !important;
+}
+</style>
