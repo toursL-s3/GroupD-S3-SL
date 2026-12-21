@@ -17915,3 +17915,11 @@ html body .view[data-view="playoff"] .gdpo-match .gdpo-scores i{
     0 0 14px rgba(0,0,0,.95)!important;
 }
 </style>
+
+<style id="groupd-tbd-hide-overlay-labels-only">
+/* Sembunyikan hanya label overlay CHAMPIONSHIP dan TBD pada podium yang belum memiliki pemenang. */
+.view[data-view="playoff"] .gdpo-six-team-final-layout .gdpo-upper-path>.gdpo-champion.no-winner>small,
+.view[data-view="playoff"] .gdpo-six-team-final-layout .gdpo-upper-path>.gdpo-champion.no-winner>b{
+  display:none!important;
+}
+</style>
