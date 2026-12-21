@@ -13791,40 +13791,6 @@ button, a, .btn, .player, .team-card, .sponsor-card {
 }
 </style>
 
-
-
-<style id="groupd-juara1-logo-true-full-bleed-final-fix">
-/* Final fix: remove the champion card's inner padding so the live winner logo
-   reaches every inside edge of the podium card. Keep the trophy outside intact. */
-.view[data-view="playoff"] .gdpo-six-team-final-layout .gdpo-upper-path>.gdpo-champion{
-  padding:0!important;
-  box-sizing:border-box!important;
-  overflow:visible!important;
-}
-.view[data-view="playoff"] .gdpo-six-team-final-layout .gdpo-upper-path>.gdpo-champion>.gdpo-champion-logo{
-  position:absolute!important;
-  inset:0!important;
-  display:block!important;
-  width:100%!important;
-  height:100%!important;
-  min-width:0!important;
-  min-height:0!important;
-  max-width:none!important;
-  max-height:none!important;
-  margin:0!important;
-  padding:0!important;
-  border:0!important;
-  border-radius:0!important;
-  object-fit:cover!important;
-  object-position:center center!important;
-  z-index:5!important;
-}
-.view[data-view="playoff"] .gdpo-six-team-final-layout .gdpo-upper-path>.gdpo-champion>small,
-.view[data-view="playoff"] .gdpo-six-team-final-layout .gdpo-upper-path>.gdpo-champion>b{
-  display:none!important;
-}
-</style>
-
 </body>
 
 <style id="sponsor-eyebrow-visible-fix">
@@ -17525,5 +17491,40 @@ html body .view[data-view="playoff"] .gdpo-match .gdpo-scores i{
   font-weight:800!important;
   letter-spacing:.055em!important;
   text-shadow:0 1px 2px rgba(255,255,255,.95),0 1px 7px rgba(255,255,255,.9)!important;
+}
+</style>
+
+
+<style id="groupd-juara1-podium-no-white-gap-final">
+/* Hanya area podium JUARA 1: hilangkan seluruh padding putih agar logo menutup bidang card. */
+.view[data-view="playoff"] .gdpo-six-team-final-layout .gdpo-upper-path>.gdpo-champion{
+  position:relative!important;
+  box-sizing:border-box!important;
+  padding:0!important;
+  overflow:hidden!important;
+  background:#111111!important;
+}
+.view[data-view="playoff"] .gdpo-six-team-final-layout .gdpo-upper-path>.gdpo-champion>.gdpo-champion-logo{
+  position:absolute!important;
+  inset:0!important;
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  max-width:none!important;
+  max-height:none!important;
+  margin:0!important;
+  padding:0!important;
+  box-sizing:border-box!important;
+  object-fit:cover!important;
+  object-position:center!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  z-index:1!important;
+}
+.view[data-view="playoff"] .gdpo-six-team-final-layout .gdpo-upper-path>.gdpo-champion>small,
+.view[data-view="playoff"] .gdpo-six-team-final-layout .gdpo-upper-path>.gdpo-champion>b{
+  display:none!important;
 }
 </style>
