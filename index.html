@@ -17393,3 +17393,46 @@ html body .view[data-view="playoff"] .gdpo-match .gdpo-scores i{
   }
 }
 </style>
+
+<style id="groupd-juara1-logo-full-podium-card">
+/* Hanya logo tim pemenang JUARA 1: jadikan logo artwork penuh di dalam card podium.
+   Ukuran/posisi card, piala, bracket, dan elemen lain tetap seperti semula. */
+.view[data-view="playoff"] .gdpo-six-team-final-layout .gdpo-upper-path>.gdpo-champion{
+  position:relative!important;
+  overflow:visible!important;
+  isolation:isolate!important;
+}
+.view[data-view="playoff"] .gdpo-six-team-final-layout .gdpo-upper-path>.gdpo-champion>.gdpo-champion-logo{
+  position:absolute!important;
+  inset:0!important;
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  max-width:none!important;
+  max-height:none!important;
+  margin:0!important;
+  padding:7px!important;
+  box-sizing:border-box!important;
+  object-fit:contain!important;
+  object-position:center!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  z-index:0!important;
+}
+.view[data-view="playoff"] .gdpo-six-team-final-layout .gdpo-upper-path>.gdpo-champion>small,
+.view[data-view="playoff"] .gdpo-six-team-final-layout .gdpo-upper-path>.gdpo-champion>b{
+  position:relative!important;
+  z-index:1!important;
+  text-shadow:0 1px 5px rgba(0,0,0,.95),0 0 10px rgba(0,0,0,.85)!important;
+}
+.view[data-view="playoff"] .gdpo-six-team-final-layout .gdpo-upper-path>.gdpo-champion>small{
+  align-self:center!important;
+}
+.view[data-view="playoff"] .gdpo-six-team-final-layout .gdpo-upper-path>.gdpo-champion>b{
+  margin-top:auto!important;
+  padding-top:5px!important;
+  text-align:center!important;
+}
+</style>
