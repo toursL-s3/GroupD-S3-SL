@@ -17777,3 +17777,64 @@ html body .view[data-view="playoff"] .gdpo-match .gdpo-scores i{
   text-shadow:none!important;
 }
 </style>
+
+
+<style id="groupd-champion-animated-fire-only-when-winner">
+/* Animated fire rim is enabled only after M5 has a confirmed winner.
+   Keep the existing ::before trophy image untouched. */
+.view[data-view="playoff"] .gdpo-six-team-final-layout
+.gdpo-upper-path>.gdpo-champion.has-winner{
+  isolation:isolate!important;
+}
+.view[data-view="playoff"] .gdpo-six-team-final-layout
+.gdpo-upper-path>.gdpo-champion.has-winner::after{
+  content:""!important;
+  position:absolute!important;
+  inset:-9px!important;
+  z-index:1!important;
+  pointer-events:none!important;
+  border-radius:7px!important;
+  padding:9px!important;
+  box-sizing:border-box!important;
+  background:
+    radial-gradient(ellipse at 50% 100%,rgba(255,239,130,.95) 0%,rgba(255,111,15,.82) 24%,transparent 62%),
+    radial-gradient(ellipse at 0% 55%,rgba(255,75,12,.9) 0%,transparent 58%),
+    radial-gradient(ellipse at 100% 55%,rgba(255,95,10,.9) 0%,transparent 58%),
+    repeating-conic-gradient(from 0deg at 50% 55%,
+      transparent 0deg 9deg,
+      rgba(255,75,8,.88) 11deg 14deg,
+      rgba(255,205,66,.9) 15deg 17deg,
+      transparent 20deg 29deg);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0)!important;
+  -webkit-mask-composite:xor!important;
+  mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0)!important;
+  mask-composite:exclude!important;
+  opacity:.88!important;
+  filter:blur(1.2px) saturate(1.15)!important;
+  transform-origin:50% 85%!important;
+  animation:groupdChampionFire 780ms ease-in-out infinite alternate!important;
+}
+@keyframes groupdChampionFire{
+  0%{
+    opacity:.66;
+    transform:translateY(1px) scale(.985,.97);
+    filter:blur(1.5px) saturate(1.05);
+  }
+  50%{
+    opacity:.94;
+    transform:translateY(-2px) scale(1.015,1.035);
+    filter:blur(.8px) saturate(1.25);
+  }
+  100%{
+    opacity:.78;
+    transform:translateY(-1px) scale(.995,1.015);
+    filter:blur(1.1px) saturate(1.15);
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .view[data-view="playoff"] .gdpo-six-team-final-layout
+  .gdpo-upper-path>.gdpo-champion.has-winner::after{
+    animation:none!important;
+  }
+}
+</style>
