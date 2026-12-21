@@ -17444,3 +17444,49 @@ html body .view[data-view="playoff"] .gdpo-match .gdpo-scores i{
   transform:translate(-50%, 40px)!important;
 }
 </style>
+
+
+<style id="groupd-playoff-trophy-auto-anchor-final">
+/* PIALA JUARA 1: selalu dikunci tepat di tengah atas card pemenang.
+   Posisi mengikuti elemen .gdpo-champion, bukan posisi layar/bracket.
+   Otomatis tetap sejajar saat ukuran layar atau lebar layout berubah. */
+.view[data-view="playoff"] .gdpo-six-team-final-layout
+.gdpo-upper-path > .gdpo-champion{
+  position:relative!important;
+  overflow:visible!important;
+  isolation:isolate!important;
+}
+.view[data-view="playoff"] .gdpo-six-team-final-layout
+.gdpo-upper-path > .gdpo-champion::before{
+  content:""!important;
+  position:absolute!important;
+  left:50%!important;
+  right:auto!important;
+  top:auto!important;
+  bottom:calc(100% + 8px)!important;
+  transform:translateX(-50%)!important;
+  transform-origin:center bottom!important;
+  display:block!important;
+  width:clamp(150px, 18vw, 220px)!important;
+  min-width:0!important;
+  max-width:none!important;
+  height:clamp(135px, 16vw, 180px)!important;
+  margin:0!important;
+  padding:0!important;
+  background-image:url("https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhyJRcxnTp23yhw_uKJ94JUkVyUs6sbmtZjMX0ctoTTMH_0R6fhiKtPgOWBeJEU-UiooeMlNCkILpCk8AJfFu8KaD0dbiAosgWOukj2y6QvzJz98I1ndAbi4khLzzfAZiSSJuzWMitKXlUY01NlQVWaCn3sB3iJ5zFJE5cA5bMqItaz77M7UHoKbJYDNAs/s1600/image.png")!important;
+  background-repeat:no-repeat!important;
+  background-position:center bottom!important;
+  background-size:contain!important;
+  pointer-events:none!important;
+  z-index:20!important;
+}
+@media(max-width:760px){
+  .view[data-view="playoff"] .gdpo-six-team-final-layout
+  .gdpo-upper-path > .gdpo-champion::before{
+    width:clamp(120px, 34vw, 175px)!important;
+    height:clamp(110px, 31vw, 150px)!important;
+    bottom:calc(100% + 6px)!important;
+  }
+}
+</style>
+
