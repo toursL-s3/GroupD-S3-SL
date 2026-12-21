@@ -13772,6 +13772,25 @@ button, a, .btn, .player, .team-card, .sponsor-card {
 }
 </style>
 
+
+
+<style id="groupd-juara1-podium-logo-edge-to-edge">
+/* Hanya logo JUARA 1: penuhi seluruh bidang card podium tanpa teks overlay. */
+.view[data-view="playoff"] .gdpo-six-team-final-layout .gdpo-upper-path>.gdpo-champion>.gdpo-champion-logo{
+  inset:0!important;
+  width:100%!important;
+  height:100%!important;
+  padding:0!important;
+  object-fit:cover!important;
+  object-position:center!important;
+  z-index:2!important;
+}
+.view[data-view="playoff"] .gdpo-six-team-final-layout .gdpo-upper-path>.gdpo-champion>small,
+.view[data-view="playoff"] .gdpo-six-team-final-layout .gdpo-upper-path>.gdpo-champion>b{
+  display:none!important;
+}
+</style>
+
 </body>
 
 <style id="sponsor-eyebrow-visible-fix">
