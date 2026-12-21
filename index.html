@@ -17436,3 +17436,11 @@ html body .view[data-view="playoff"] .gdpo-match .gdpo-scores i{
   }
 }
 </style>
+
+<style id="groupd-juara1-trophy-align-with-winner-logo">
+/* Sejajarkan piala dengan posisi logo juara 1 yang sudah diturunkan 40px.
+   Piala tetap berada tepat di atas area logo pada desktop dan HP. */
+.view[data-view="playoff"] .gdpo-six-team-final-layout .gdpo-upper-path>.gdpo-champion::before{
+  transform:translate(-50%, 40px)!important;
+}
+</style>
