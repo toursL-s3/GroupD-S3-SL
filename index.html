@@ -17222,8 +17222,8 @@ html body .view[data-view="playoff"] .gdpo-match .gdpo-scores i{
 
 
 <style id="groupd-juara1-winner-team-logo-sync">
-/* JUARA 1: tampilkan logo tim pemenang M5 saja, tanpa kartu/kotak podium.
-   Sumber logo tetap otomatis mengikuti data pemenang M5. */
+/* Logo juara 1 diperbesar seukuran area kotak merah pada referensi,
+   dengan outline terang dan shadow; sumber logo tetap otomatis dari pemenang M5. */
 .view[data-view="playoff"] .gdpo-six-team-final-layout .gdpo-upper-path>.gdpo-champion{
   position:relative!important;
   display:flex!important;
@@ -17244,9 +17244,9 @@ html body .view[data-view="playoff"] .gdpo-match .gdpo-scores i{
   position:relative!important;
   inset:auto!important;
   display:block!important;
-  width:clamp(100px, 11vw, 150px)!important;
-  height:clamp(100px, 11vw, 150px)!important;
-  max-width:100%!important;
+  width:clamp(132px, 13vw, 148px)!important;
+  height:clamp(132px, 13vw, 148px)!important;
+  max-width:none!important;
   max-height:none!important;
   margin:0 auto!important;
   padding:0!important;
@@ -17255,6 +17255,12 @@ html body .view[data-view="playoff"] .gdpo-match .gdpo-scores i{
   border-radius:0!important;
   background:transparent!important;
   box-shadow:none!important;
+  filter:
+    drop-shadow(0 0 1px #ffffff)
+    drop-shadow(0 0 3px #ffffff)
+    drop-shadow(0 0 6px rgba(220,235,255,.95))
+    drop-shadow(0 5px 7px rgba(0,0,0,.55))
+    drop-shadow(0 0 12px rgba(205,170,91,.55))!important;
 }
 .view[data-view="playoff"] .gdpo-six-team-final-layout .gdpo-upper-path>.gdpo-champion>small,
 .view[data-view="playoff"] .gdpo-six-team-final-layout .gdpo-upper-path>.gdpo-champion>b{
@@ -17262,8 +17268,8 @@ html body .view[data-view="playoff"] .gdpo-match .gdpo-scores i{
 }
 @media(max-width:760px){
   .view[data-view="playoff"] .gdpo-six-team-final-layout .gdpo-upper-path>.gdpo-champion>.gdpo-champion-logo{
-    width:clamp(82px, 22vw, 120px)!important;
-    height:clamp(82px, 22vw, 120px)!important;
+    width:clamp(112px, 28vw, 138px)!important;
+    height:clamp(112px, 28vw, 138px)!important;
   }
 }
 </style>
