@@ -17926,15 +17926,18 @@ html body .view[data-view="playoff"] .gdpo-match .gdpo-scores i{
 
 
 <style id="groupd-juara1-podium-maroon-frame-final">
-/* Hanya card podium JUARA 1: outline dan shadow merah hati. */
+/* Hanya card podium JUARA 1: outline merah hati dan shadow/glow lebih kuat. */
 .view[data-view="playoff"] .gdpo-six-team-final-layout
 .gdpo-upper-path > .gdpo-champion {
+  position: relative !important;
+  z-index: 4 !important;
   border: 3px solid #7B1E35 !important;
-  border-radius: 4px !important;
+  border-radius: 5px !important;
   box-shadow:
-    0 0 0 1px rgba(255, 120, 145, .55),
-    0 0 12px rgba(123, 30, 53, .82),
-    0 0 26px rgba(123, 30, 53, .58),
-    0 10px 24px rgba(45, 5, 18, .48) !important;
+    0 0 0 2px rgba(255, 115, 145, .72),
+    0 0 10px 3px rgba(183, 45, 70, .92),
+    0 0 22px 7px rgba(123, 30, 53, .82),
+    0 0 38px 10px rgba(123, 30, 53, .55),
+    0 12px 28px rgba(45, 5, 18, .62) !important;
 }
 </style>
