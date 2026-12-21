@@ -17887,3 +17887,31 @@ html body .view[data-view="playoff"] .gdpo-match .gdpo-scores i{
   background-size:100% 100%,100% 100%!important;
 }
 </style>
+
+<style id="groupd-tbd-text-strong-black-outline-final">
+/* Hanya memperjelas tulisan CHAMPIONSHIP dan TBD di podium saat belum ada pemenang. */
+.view[data-view="playoff"] .gdpo-six-team-final-layout .gdpo-upper-path>.gdpo-champion.no-winner>small{
+  color:#FFE6A6!important;
+  -webkit-text-stroke:1px #090909!important;
+  paint-order:stroke fill!important;
+  text-shadow:
+    0 1px 0 #000,
+    1px 0 0 #000,
+    -1px 0 0 #000,
+    0 -1px 0 #000,
+    0 2px 5px rgba(0,0,0,.98),
+    0 4px 10px rgba(0,0,0,.95)!important;
+}
+.view[data-view="playoff"] .gdpo-six-team-final-layout .gdpo-upper-path>.gdpo-champion.no-winner>b{
+  color:#FFF8E8!important;
+  -webkit-text-stroke:1.5px #050505!important;
+  paint-order:stroke fill!important;
+  text-shadow:
+    0 2px 0 #000,
+    2px 0 0 #000,
+    -2px 0 0 #000,
+    0 -2px 0 #000,
+    0 4px 8px rgba(0,0,0,.98),
+    0 0 14px rgba(0,0,0,.95)!important;
+}
+</style>
