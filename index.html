@@ -17222,66 +17222,23 @@ html body .view[data-view="playoff"] .gdpo-match .gdpo-scores i{
 
 
 <style id="groupd-juara1-winner-team-logo-sync">
-/* Area logo juara 1 dikunci mengikuti kotak merah.
-   Semua rasio logo tim memakai area dan titik tengah yang sama;
-   object-fit:contain menjaga logo tidak gepeng atau terpotong. */
-.view[data-view="playoff"] .gdpo-six-team-final-layout .gdpo-upper-path>.gdpo-champion{
-  position:relative!important;
-  display:block!important;
-  box-sizing:border-box!important;
-  width:164px!important;
-  min-width:164px!important;
-  max-width:164px!important;
-  height:158px!important;
-  min-height:158px!important;
-  max-height:158px!important;
-  margin:16px auto!important;
-  padding:0!important;
-  overflow:visible!important;
-  border:0!important;
-  border-radius:0!important;
-  background:transparent!important;
-  box-shadow:none!important;
-}
+/* Logo pemenang M5 tampil di card JUARA 1; nama dan logo dirender ulang dari data playoff. */
 .view[data-view="playoff"] .gdpo-six-team-final-layout .gdpo-upper-path>.gdpo-champion>.gdpo-champion-logo{
-  position:absolute!important;
-  inset:0!important;
   display:block!important;
-  box-sizing:border-box!important;
-  width:100%!important;
-  min-width:100%!important;
-  max-width:100%!important;
-  height:100%!important;
-  min-height:100%!important;
-  max-height:100%!important;
-  margin:0!important;
-  padding:0!important;
-  transform:translateY(40px)!important;
+  width:48px!important;
+  height:48px!important;
+  max-width:48px!important;
+  max-height:48px!important;
+  margin:0 auto 5px!important;
   object-fit:contain!important;
-  object-position:center center!important;
   border:0!important;
   border-radius:0!important;
   background:transparent!important;
   box-shadow:none!important;
-  filter:
-    drop-shadow(0 0 1px #ffffff)
-    drop-shadow(0 0 3px #ffffff)
-    drop-shadow(0 0 6px rgba(220,235,255,.95))
-    drop-shadow(0 5px 7px rgba(0,0,0,.55))
-    drop-shadow(0 0 12px rgba(205,170,91,.55))!important;
-}
-.view[data-view="playoff"] .gdpo-six-team-final-layout .gdpo-upper-path>.gdpo-champion>small,
-.view[data-view="playoff"] .gdpo-six-team-final-layout .gdpo-upper-path>.gdpo-champion>b{
-  display:none!important;
 }
 @media(max-width:760px){
-  .view[data-view="playoff"] .gdpo-six-team-final-layout .gdpo-upper-path>.gdpo-champion{
-    width:min(164px, 38vw)!important;
-    min-width:min(164px, 38vw)!important;
-    max-width:min(164px, 38vw)!important;
-    height:min(158px, 36.6vw)!important;
-    min-height:min(158px, 36.6vw)!important;
-    max-height:min(158px, 36.6vw)!important;
+  .view[data-view="playoff"] .gdpo-six-team-final-layout .gdpo-upper-path>.gdpo-champion>.gdpo-champion-logo{
+    width:40px!important;height:40px!important;max-width:40px!important;max-height:40px!important;
   }
 }
 </style>
@@ -17436,57 +17393,3 @@ html body .view[data-view="playoff"] .gdpo-match .gdpo-scores i{
   }
 }
 </style>
-
-<style id="groupd-juara1-trophy-align-with-winner-logo">
-/* Sejajarkan piala dengan posisi logo juara 1 yang sudah diturunkan 40px.
-   Piala tetap berada tepat di atas area logo pada desktop dan HP. */
-.view[data-view="playoff"] .gdpo-six-team-final-layout .gdpo-upper-path>.gdpo-champion::before{
-  transform:translate(-50%, 40px)!important;
-}
-</style>
-
-
-<style id="groupd-playoff-trophy-auto-anchor-final">
-/* PIALA JUARA 1: selalu dikunci tepat di tengah atas card pemenang.
-   Posisi mengikuti elemen .gdpo-champion, bukan posisi layar/bracket.
-   Otomatis tetap sejajar saat ukuran layar atau lebar layout berubah. */
-.view[data-view="playoff"] .gdpo-six-team-final-layout
-.gdpo-upper-path > .gdpo-champion{
-  position:relative!important;
-  overflow:visible!important;
-  isolation:isolate!important;
-}
-.view[data-view="playoff"] .gdpo-six-team-final-layout
-.gdpo-upper-path > .gdpo-champion::before{
-  content:""!important;
-  position:absolute!important;
-  left:50%!important;
-  right:auto!important;
-  top:auto!important;
-  bottom:calc(100% + 8px)!important;
-  transform:translateX(-50%)!important;
-  transform-origin:center bottom!important;
-  display:block!important;
-  width:clamp(150px, 18vw, 220px)!important;
-  min-width:0!important;
-  max-width:none!important;
-  height:clamp(135px, 16vw, 180px)!important;
-  margin:0!important;
-  padding:0!important;
-  background-image:url("https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhyJRcxnTp23yhw_uKJ94JUkVyUs6sbmtZjMX0ctoTTMH_0R6fhiKtPgOWBeJEU-UiooeMlNCkILpCk8AJfFu8KaD0dbiAosgWOukj2y6QvzJz98I1ndAbi4khLzzfAZiSSJuzWMitKXlUY01NlQVWaCn3sB3iJ5zFJE5cA5bMqItaz77M7UHoKbJYDNAs/s1600/image.png")!important;
-  background-repeat:no-repeat!important;
-  background-position:center bottom!important;
-  background-size:contain!important;
-  pointer-events:none!important;
-  z-index:20!important;
-}
-@media(max-width:760px){
-  .view[data-view="playoff"] .gdpo-six-team-final-layout
-  .gdpo-upper-path > .gdpo-champion::before{
-    width:clamp(120px, 34vw, 175px)!important;
-    height:clamp(110px, 31vw, 150px)!important;
-    bottom:calc(100% + 6px)!important;
-  }
-}
-</style>
-
