@@ -13791,6 +13791,28 @@ button, a, .btn, .player, .team-card, .sponsor-card {
 }
 </style>
 
+
+
+<style id="groupd-podium-keep-trophy-visible-final">
+/* Pertahankan piala di atas podium: jangan potong pseudo-element piala.
+   Logo tetap memenuhi card; perubahan hanya pada overflow card JUARA 1. */
+.view[data-view="playoff"] .gdpo-six-team-final-layout .gdpo-upper-path>.gdpo-champion{
+  overflow:visible!important;
+}
+.view[data-view="playoff"] .gdpo-six-team-final-layout .gdpo-upper-path>.gdpo-champion>.gdpo-champion-logo{
+  inset:0!important;
+  width:100%!important;
+  height:100%!important;
+  padding:0!important;
+  object-fit:cover!important;
+  object-position:center!important;
+  z-index:1!important;
+}
+.view[data-view="playoff"] .gdpo-six-team-final-layout .gdpo-upper-path>.gdpo-champion::before{
+  z-index:6!important;
+}
+</style>
+
 </body>
 
 <style id="sponsor-eyebrow-visible-fix">
