@@ -17779,62 +17779,50 @@ html body .view[data-view="playoff"] .gdpo-match .gdpo-scores i{
 </style>
 
 
-<style id="groupd-champion-animated-fire-only-when-winner">
-/* Animated fire rim is enabled only after M5 has a confirmed winner.
-   Keep the existing ::before trophy image untouched. */
+<style id="groupd-champion-animated-fire-clean-final">
+/* Efek api elegan hanya pada podium yang sudah memiliki pemenang.
+   Tidak mengubah ukuran, posisi, overflow, logo, atau elemen piala. */
 .view[data-view="playoff"] .gdpo-six-team-final-layout
 .gdpo-upper-path>.gdpo-champion.has-winner{
+  position:relative!important;
   isolation:isolate!important;
+  overflow:visible!important;
 }
 .view[data-view="playoff"] .gdpo-six-team-final-layout
 .gdpo-upper-path>.gdpo-champion.has-winner::after{
   content:""!important;
   position:absolute!important;
-  inset:-9px!important;
-  z-index:1!important;
+  inset:-5px!important;
+  z-index:2!important;
   pointer-events:none!important;
-  border-radius:7px!important;
-  padding:9px!important;
+  border:3px solid transparent!important;
+  border-radius:6px!important;
   box-sizing:border-box!important;
   background:
-    radial-gradient(ellipse at 50% 100%,rgba(255,239,130,.95) 0%,rgba(255,111,15,.82) 24%,transparent 62%),
-    radial-gradient(ellipse at 0% 55%,rgba(255,75,12,.9) 0%,transparent 58%),
-    radial-gradient(ellipse at 100% 55%,rgba(255,95,10,.9) 0%,transparent 58%),
-    repeating-conic-gradient(from 0deg at 50% 55%,
-      transparent 0deg 9deg,
-      rgba(255,75,8,.88) 11deg 14deg,
-      rgba(255,205,66,.9) 15deg 17deg,
-      transparent 20deg 29deg);
-  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0)!important;
-  -webkit-mask-composite:xor!important;
-  mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0)!important;
-  mask-composite:exclude!important;
-  opacity:.88!important;
-  filter:blur(1.2px) saturate(1.15)!important;
-  transform-origin:50% 85%!important;
-  animation:groupdChampionFire 780ms ease-in-out infinite alternate!important;
+    linear-gradient(transparent,transparent) padding-box,
+    linear-gradient(110deg,#8f1d12 0%,#ff5a18 18%,#ffc45a 34%,#e52d12 52%,#ff9b24 70%,#8f1d12 100%) border-box!important;
+  background-size:100% 100%,260% 100%!important;
+  background-position:0 0,0% 50%!important;
+  opacity:.92!important;
+  box-shadow:0 0 0 1px rgba(255,102,30,.25),
+             0 0 9px rgba(255,75,18,.38),
+             inset 0 0 5px rgba(255,128,30,.18)!important;
+  animation:groupdChampionFireClean 1.8s ease-in-out infinite!important;
 }
-@keyframes groupdChampionFire{
-  0%{
-    opacity:.66;
-    transform:translateY(1px) scale(.985,.97);
-    filter:blur(1.5px) saturate(1.05);
+@keyframes groupdChampionFireClean{
+  0%,100%{
+    background-position:0 0,0% 50%!important;
+    opacity:.78;
+    box-shadow:0 0 0 1px rgba(255,102,30,.2),0 0 6px rgba(255,75,18,.28),inset 0 0 4px rgba(255,128,30,.12);
   }
   50%{
-    opacity:.94;
-    transform:translateY(-2px) scale(1.015,1.035);
-    filter:blur(.8px) saturate(1.25);
-  }
-  100%{
-    opacity:.78;
-    transform:translateY(-1px) scale(.995,1.015);
-    filter:blur(1.1px) saturate(1.15);
+    background-position:0 0,100% 50%!important;
+    opacity:1;
+    box-shadow:0 0 0 1px rgba(255,150,55,.34),0 0 11px rgba(255,75,18,.48),inset 0 0 7px rgba(255,180,55,.2);
   }
 }
 @media(prefers-reduced-motion:reduce){
   .view[data-view="playoff"] .gdpo-six-team-final-layout
-  .gdpo-upper-path>.gdpo-champion.has-winner::after{
-    animation:none!important;
-  }
+  .gdpo-upper-path>.gdpo-champion.has-winner::after{animation:none!important;}
 }
 </style>
