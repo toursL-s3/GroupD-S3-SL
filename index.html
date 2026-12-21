@@ -10663,9 +10663,30 @@ footer .legal-co{margin-top:14px}
       return typeof window.teamLogoSrc==="function" ? window.teamLogoSrc(t) : (t.logo||"");
     }
     function findMatch(id){
+      // Admin versi lama/baru dapat menyimpan identitas pertandingan pada
+      // field yang berbeda. Cocokkan ID dan nama babak agar M3-M6 terbaca
+      // sama seperti M1-M2, tanpa mengubah data atau urutan bracket.
+      var aliases={
+        M1:["M1","PLAY IN 1","PLAYIN 1"],
+        M2:["M2","PLAY IN 2","PLAYIN 2"],
+        M3:["M3","UPPER SEMI 1","UPPER SEMIFINAL 1","SEMIFINAL 1"],
+        M4:["M4","UPPER SEMI 2","UPPER SEMIFINAL 2","SEMIFINAL 2"],
+        M5:["M5","FINAL","GRAND FINAL","JUARA 1 2"],
+        M6:["M6","PEREBUTAN JUARA 3","THIRD PLACE","3RD PLACE"]
+      };
+      var wanted=aliases[id]||[id];
+      function normalize(value){return String(value||"").toUpperCase().replace(/[^A-Z0-9]+/g," ").trim();}
+      function hasToken(label,token){
+        return (" "+label+" ").indexOf(" "+token+" ")!==-1;
+      }
       return items.find(function(m){
-        var label=String(m.round||"").toUpperCase().replace(/[^A-Z0-9]+/g," ");
-        return new RegExp("(^| )"+id+"( |$)").test(label);
+        if(!m || typeof m!=="object") return false;
+        var fields=[m.round,m.id,m.matchId,m.matchID,m.code,m.label,m.name,m.title,m.match,m.stage];
+        var labels=fields.map(normalize).filter(Boolean);
+        return wanted.some(function(alias){
+          var token=normalize(alias);
+          return labels.some(function(label){return hasToken(label,token);});
+        });
       }) || null;
     }
     function scoreValue(m,key){
