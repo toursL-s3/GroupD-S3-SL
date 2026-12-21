@@ -10408,9 +10408,35 @@ footer .legal-co{margin-top:14px}
   }
 
   function getAwardNames(match,arrayKey,legacyKey){
-    var values=Array.isArray(match&&match[arrayKey])?match[arrayKey]:[];
-    if(!values.length && match && match[legacyKey]) values=[match[legacyKey]];
-    return values.map(function(value){return String(value||"").trim();}).filter(Boolean).slice(0,3);
+    if(!match || typeof match!=="object") return [];
+    var isMvp=/mvp/i.test(arrayKey+" "+legacyKey);
+    var aliases=isMvp
+      ? [arrayKey,legacyKey,"mvp","MVP","mvpName","mvpNames","topMvp","topMVP","mvpPlayerName","mvp_player","mvp_players"]
+      : [arrayKey,legacyKey,"savage","SAVAGE","savageName","savageNames","topSavage","topSAVAGE","savagePlayerName","savage_player","savage_players"];
+    var containers=[match];
+    ["awards","award","matchAwards","playerAwards","result","stats","performance"].forEach(function(key){
+      var value=match[key];
+      if(value && typeof value==="object") containers.push(value);
+    });
+    function namesFrom(value){
+      if(value==null || value==="" || value===false) return [];
+      if(Array.isArray(value)) return value.reduce(function(out,item){return out.concat(namesFrom(item));},[]);
+      if(typeof value==="object"){
+        var candidate=value.ign||value.name||value.username||value.nickname||value.playerName||value.player||value.value||value.label;
+        if(candidate && typeof candidate!=="object") return namesFrom(candidate);
+        return [];
+      }
+      var name=String(value).trim();
+      if(!name || /^(none|null|undefined|false|-)$/i.test(name)) return [];
+      return [name];
+    }
+    var result=[];
+    containers.forEach(function(container){
+      aliases.forEach(function(key){
+        if(Object.prototype.hasOwnProperty.call(container,key)) result=result.concat(namesFrom(container[key]));
+      });
+    });
+    return result.filter(function(name,index,list){return list.findIndex(function(other){return other.toLocaleLowerCase()===name.toLocaleLowerCase();})===index;}).slice(0,3);
   }
 
   function renderSchedule(items, daySettings) {
