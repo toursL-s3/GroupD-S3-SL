@@ -13865,6 +13865,78 @@ button, a, .btn, .player, .team-card, .sponsor-card {
 
 
 
+
+
+<style id="prizepool-juara1-playoff-winner-logo-only">
+/* Hanya ikon di card JUARA 1 Prize Pool yang diganti logo pemenang FINAL Playoff. */
+.view[data-view="prizepool"] .prize-winner .prize-cup.is-team-logo{
+  width:58px!important;
+  height:58px!important;
+  margin:18px auto 10px!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  font-size:0!important;
+  line-height:0!important;
+}
+.view[data-view="prizepool"] .prize-winner .prize-cup.is-team-logo img{
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  max-width:100%!important;
+  max-height:100%!important;
+  object-fit:contain!important;
+  object-position:center!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  filter:drop-shadow(0 2px 5px rgba(0,0,0,.38));
+}
+</style>
+
+<script id="prizepool-juara1-sync-playoff-winner-logo-only">
+(function(){
+  "use strict";
+  var prizeRoot='.view[data-view="prizepool"] .prize-winner .prize-cup';
+  var playoffRoot='.view[data-view="playoff"] .gdpo-six-team-final-layout .gdpo-upper-path > .gdpo-champion';
+  var lastSrc="";
+  function syncWinnerLogo(){
+    var target=document.querySelector(prizeRoot);
+    var champion=document.querySelector(playoffRoot);
+    if(!target||!champion)return;
+    var winnerLogo=champion.querySelector('.gdpo-champion-logo');
+    var src=winnerLogo?(winnerLogo.currentSrc||winnerLogo.getAttribute('src')||""):"";
+    if(champion.classList.contains('no-winner')||!src){
+      if(lastSrc){target.textContent='♛';target.classList.remove('is-team-logo');lastSrc="";}
+      return;
+    }
+    if(src===lastSrc&&target.querySelector('img'))return;
+    var img=document.createElement('img');
+    img.src=src;
+    img.alt=(winnerLogo.getAttribute('alt')||champion.querySelector('b')?.textContent||'Tim Juara 1')+' logo';
+    img.decoding='async';
+    img.onerror=function(){
+      target.textContent='♛';
+      target.classList.remove('is-team-logo');
+      lastSrc="";
+    };
+    target.replaceChildren(img);
+    target.classList.add('is-team-logo');
+    lastSrc=src;
+  }
+  document.addEventListener('groupd-supabase-content-loaded',function(){
+    syncWinnerLogo();
+    requestAnimationFrame(syncWinnerLogo);
+    setTimeout(syncWinnerLogo,120);
+  });
+  document.addEventListener('team-data-updated',syncWinnerLogo);
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',syncWinnerLogo,{once:true});
+  else syncWinnerLogo();
+  var observer=new MutationObserver(function(){syncWinnerLogo();});
+  observer.observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['src','class']});
+})();
+</script>
+
 </body>
 
 <style id="sponsor-eyebrow-visible-fix">
