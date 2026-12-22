@@ -7031,10 +7031,13 @@ footer .foot > div:nth-child(2) ul a{
           <div><span class="prize-rank">SPECIAL AWARD</span><h3>TOP SAVAGE</h3><div class="prize-savage-player-list" data-prize-savage-player-list><strong class="prize-leader-sync is-empty">Memuat leaderboard...</strong></div></div>
           <strong>LKR 20,000</strong>
         </article>
-        <article class="prize-special">
-          <span class="prize-special-icon" data-prize-team-logo="mvp">★</span>
-          <div><span class="prize-rank">SPECIAL AWARD</span><h3>TOP MVP</h3><strong class="prize-leader-sync" data-prize-leader="mvp">Memuat leaderboard...</strong><span class="prize-team-name" data-prize-team-name="mvp"></span></div>
-          <strong>LKR 20,000</strong>
+        <article class="prize-special prize-special-mvp">
+          <div class="prize-mvp-team-stack">
+            <span class="prize-special-icon" data-prize-team-logo="mvp">★</span>
+            <span class="prize-team-name" data-prize-team-name="mvp"></span>
+          </div>
+          <div class="prize-mvp-info"><span class="prize-rank">SPECIAL AWARD</span><h3>TOP MVP</h3><strong class="prize-leader-sync" data-prize-leader="mvp">Memuat leaderboard...</strong></div>
+          <strong class="prize-mvp-value">LKR 20,000</strong>
         </article>
       </div>
       <p class="prize-note">Total hadiah dan penghargaan khusus sesuai nominal yang tercantum di atas.</p>
@@ -14408,6 +14411,92 @@ button, a, .btn, .player, .team-card, .sponsor-card {
   }
   .view[data-view="prizepool"] .prize-savage-winner small{
     font-size:7px!important;
+  }
+}
+</style>
+
+
+
+<style id="prizepool-mvp-layout-match-savage">
+/* TOP MVP uses the same enlarged logo-over-team-name arrangement as TOP SAVAGE. */
+.view[data-view="prizepool"] .prize-special-mvp{
+  display:grid!important;
+  grid-template-columns:minmax(92px,.9fr) minmax(120px,1.2fr) auto!important;
+  align-items:center!important;
+  column-gap:12px!important;
+}
+.view[data-view="prizepool"] .prize-mvp-team-stack{
+  min-width:0!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:5px!important;
+}
+.view[data-view="prizepool"] .prize-special-mvp .prize-special-icon.has-team-logo{
+  flex:0 0 104px!important;
+  width:104px!important;
+  height:104px!important;
+  min-width:104px!important;
+  padding:0!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+.view[data-view="prizepool"] .prize-special-mvp .prize-special-icon.has-team-logo img{
+  width:100%!important;
+  height:100%!important;
+  max-width:100%!important;
+  max-height:100%!important;
+  object-fit:contain!important;
+  object-position:center!important;
+}
+.view[data-view="prizepool"] .prize-special-mvp .prize-team-name{
+  display:block!important;
+  width:100%!important;
+  min-height:12px!important;
+  text-align:center!important;
+  font-size:8px!important;
+  line-height:1.15!important;
+  font-weight:900!important;
+  overflow-wrap:anywhere!important;
+}
+.view[data-view="prizepool"] .prize-mvp-info{
+  min-width:0!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:flex-start!important;
+  justify-content:center!important;
+}
+.view[data-view="prizepool"] .prize-mvp-info .prize-leader-sync{
+  white-space:normal!important;
+  line-height:1.25!important;
+  overflow-wrap:anywhere!important;
+}
+.view[data-view="prizepool"] .prize-special-mvp .prize-mvp-value{
+  white-space:nowrap!important;
+  justify-self:end!important;
+}
+@media(max-width:620px){
+  .view[data-view="prizepool"] .prize-special-mvp{
+    grid-template-columns:minmax(86px,.85fr) minmax(92px,1fr)!important;
+    column-gap:8px!important;
+    padding:14px 10px!important;
+  }
+  .view[data-view="prizepool"] .prize-special-mvp .prize-special-icon.has-team-logo{
+    flex-basis:90px!important;
+    width:90px!important;
+    height:90px!important;
+    min-width:90px!important;
+  }
+  .view[data-view="prizepool"] .prize-special-mvp .prize-team-name{font-size:7px!important}
+  .view[data-view="prizepool"] .prize-special-mvp .prize-mvp-value{
+    grid-column:1/-1!important;
+    justify-self:end!important;
+    margin-top:2px!important;
   }
 }
 </style>
