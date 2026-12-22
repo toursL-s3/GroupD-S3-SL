@@ -14043,6 +14043,31 @@ button, a, .btn, .player, .team-card, .sponsor-card {
 })();
 </script>
 
+
+
+<style id="prizepool-juara1-fire-bottom-extension">
+/* Extend the same animated Playoff flame artwork across the lower edge of Prize Pool JUARA 1. */
+.view[data-view="prizepool"] .prize-winner > .prize-pool-champion-fire::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  display:block;
+  background-image:inherit;
+  background-repeat:no-repeat;
+  background-position:center;
+  background-size:100% 100%;
+  transform:rotate(90deg);
+  transform-origin:center;
+  pointer-events:none;
+  opacity:1;
+}
+@media(prefers-reduced-motion:reduce){
+  .view[data-view="prizepool"] .prize-winner > .prize-pool-champion-fire::after{
+    display:none!important;
+  }
+}
+</style>
+
 </body>
 
 <style id="sponsor-eyebrow-visible-fix">
