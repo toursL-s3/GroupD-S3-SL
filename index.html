@@ -10902,9 +10902,11 @@ footer .legal-co{margin-top:14px}
       if (title) title.textContent = labels[i];
       if (amount) amount.textContent = money(prizes.currency, value);
     });
-    var special = root.querySelectorAll(".prize-special strong");
-    if (special[0]) special[0].textContent = money(prizes.currency, prizes.savage);
-    if (special[1]) special[1].textContent = money(prizes.currency, prizes.mvp);
+    // Target only the amount at the end of each special-award card.
+    // The other <strong> elements contain the TOP SAVAGE / TOP MVP player names.
+    var specialAmounts = root.querySelectorAll(".prize-special > strong:last-child");
+    if (specialAmounts[0]) specialAmounts[0].textContent = money(prizes.currency, prizes.savage);
+    if (specialAmounts[1]) specialAmounts[1].textContent = money(prizes.currency, prizes.mvp);
   }
 
   function renderHome(home) {
