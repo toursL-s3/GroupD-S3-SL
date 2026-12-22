@@ -13937,6 +13937,55 @@ button, a, .btn, .player, .team-card, .sponsor-card {
 })();
 </script>
 
+
+
+<style id="prizepool-juara1-team-logo-full-card-only">
+/* Hanya logo tim pemenang pada card JUARA 1 Prize Pool diperbesar memenuhi bidang card. */
+.view[data-view="prizepool"] .prize-winner{
+  position:relative!important;
+  isolation:isolate!important;
+  overflow:hidden!important;
+}
+.view[data-view="prizepool"] .prize-winner .prize-cup.is-team-logo{
+  position:absolute!important;
+  inset:0!important;
+  z-index:0!important;
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  max-width:none!important;
+  max-height:none!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-sizing:border-box!important;
+  font-size:0!important;
+  line-height:0!important;
+}
+.view[data-view="prizepool"] .prize-winner .prize-cup.is-team-logo img{
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  max-width:none!important;
+  max-height:none!important;
+  object-fit:cover!important;
+  object-position:center!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  filter:none!important;
+}
+.view[data-view="prizepool"] .prize-winner > .prize-rank,
+.view[data-view="prizepool"] .prize-winner > h2,
+.view[data-view="prizepool"] .prize-winner > .prize-value,
+.view[data-view="prizepool"] .prize-winner > .prize-caption{
+  position:relative!important;
+  z-index:1!important;
+  text-shadow:0 2px 5px rgba(0,0,0,.95),0 0 12px rgba(0,0,0,.8)!important;
+}
+</style>
 </body>
 
 <style id="sponsor-eyebrow-visible-fix">
