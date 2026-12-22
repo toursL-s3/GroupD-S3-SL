@@ -19196,18 +19196,32 @@ html body .view[data-view="playoff"] .gdpo-match .gdpo-scores i{
     targets.forEach(function(item){
       var target=document.querySelector(item.selector);
       if(!target)return;
+      var label=target.nextElementSibling;
+      if(!label||!label.classList.contains('prize-place-team-name')){
+        label=document.createElement('span');
+        label.className='prize-place-team-name';
+        label.setAttribute('aria-live','polite');
+        target.insertAdjacentElement('afterend',label);
+      }
       var data=getResult(item.match,item.mode);
       if(!data){
+        label.textContent='';
         if(target.classList.contains('is-team-logo')){
-          target.textContent=item.fallback;target.classList.remove('is-team-logo');
+          target.textContent=item.fallback;
+          target.classList.remove('is-team-logo');
         }
         return;
       }
+      label.textContent=data.name;
       var current=target.querySelector('img');
       if(current&&(current.currentSrc||current.getAttribute('src'))===data.src)return;
       var image=document.createElement('img');
       image.src=data.src;image.alt=data.name+' logo';image.decoding='async';
-      image.onerror=function(){target.textContent=item.fallback;target.classList.remove('is-team-logo');};
+      image.onerror=function(){
+        target.textContent=item.fallback;
+        target.classList.remove('is-team-logo');
+        label.textContent='';
+      };
       target.replaceChildren(image);target.classList.add('is-team-logo');
     });
   }
@@ -19235,3 +19249,26 @@ html body .view[data-view="playoff"] .gdpo-match .gdpo-scores i{
     0 12px 28px rgba(0,0,0,.42)!important;
 }
 </style>
+
+
+<style id="prizepool-juara2-3-team-name-under-logo">
+/* Tambahan nama tim saja: tepat di bawah logo JUARA 2 dan JUARA 3. */
+.view[data-view="prizepool"] .prize-grid > .prize-card:nth-child(2) .prize-place-team-name,
+.view[data-view="prizepool"] .prize-grid > .prize-card:nth-child(3) .prize-place-team-name{
+  display:block!important;
+  width:max-content!important;
+  max-width:100%!important;
+  margin:0 auto 5px!important;
+  padding:2px 6px!important;
+  border:1px solid rgba(229,201,135,.42)!important;
+  border-radius:4px!important;
+  background:rgba(8,35,25,.62)!important;
+  color:#FFF0C5!important;
+  font:700 8px/1.2 var(--display,sans-serif)!important;
+  letter-spacing:.04em!important;
+  text-align:center!important;
+  text-transform:uppercase!important;
+  overflow-wrap:anywhere!important;
+}
+</style>
+
