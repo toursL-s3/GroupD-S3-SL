@@ -14122,6 +14122,21 @@ button, a, .btn, .player, .team-card, .sponsor-card {
 })();
 </script>
 
+
+<style id="prizepool-savage-team-logos-larger">
+/* Enlarge only the two synced TOP SAVAGE team logos. */
+.view[data-view="prizepool"] .prize-savage-winners{gap:9px!important}
+.view[data-view="prizepool"] .prize-savage-winner{width:82px!important;gap:5px!important}
+.view[data-view="prizepool"] .prize-savage-winner img{width:62px!important;height:62px!important;padding:2px!important;object-fit:contain!important}
+.view[data-view="prizepool"] .prize-savage-winner small{max-width:82px!important}
+.view[data-view="prizepool"] .prize-savage-empty{width:62px!important;height:62px!important}
+@media(max-width:520px){
+ .view[data-view="prizepool"] .prize-savage-winner{width:70px!important}
+ .view[data-view="prizepool"] .prize-savage-winner img{width:54px!important;height:54px!important}
+ .view[data-view="prizepool"] .prize-savage-winner small{max-width:70px!important}
+ .view[data-view="prizepool"] .prize-savage-empty{width:54px!important;height:54px!important}
+}
+</style>
 </body>
 
 <style id="sponsor-eyebrow-visible-fix">
