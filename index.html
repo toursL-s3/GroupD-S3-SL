@@ -14921,6 +14921,54 @@ button, a, .btn, .player, .team-card, .sponsor-card {
 }
 </style>
 
+
+
+<style id="prizepool-juara2-3-team-name-labels">
+/* Show the matching playoff team name directly beneath the JUARA 2/3 team logo. */
+.view[data-view="prizepool"] .prize-grid > .prize-card:nth-child(2),
+.view[data-view="prizepool"] .prize-grid > .prize-card:nth-child(3){
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
+}
+.view[data-view="prizepool"] .prize-grid > .prize-card:nth-child(2) .prize-cup.is-team-logo,
+.view[data-view="prizepool"] .prize-grid > .prize-card:nth-child(3) .prize-cup.is-team-logo{
+  flex:0 0 58px!important;
+  margin:14px auto 0!important;
+}
+.view[data-view="prizepool"] .prize-place-team-name{
+  display:block!important;
+  width:max-content!important;
+  max-width:100%!important;
+  min-width:68px!important;
+  margin:7px auto 8px!important;
+  padding:3px 8px!important;
+  border:1px solid rgba(229,201,135,.42)!important;
+  border-radius:5px!important;
+  background:linear-gradient(180deg,rgba(229,201,135,.16),rgba(8,35,25,.5))!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08)!important;
+  color:#FFF0C5!important;
+  font:700 8px/1.2 var(--display)!important;
+  letter-spacing:.045em!important;
+  text-align:center!important;
+  text-transform:uppercase!important;
+  overflow-wrap:anywhere!important;
+}
+.view[data-view="prizepool"] .prize-grid > .prize-card:nth-child(2) .prize-cup:not(.is-team-logo),
+.view[data-view="prizepool"] .prize-grid > .prize-card:nth-child(3) .prize-cup:not(.is-team-logo){
+  margin:14px auto 0!important;
+}
+@media(max-width:700px){
+  .view[data-view="prizepool"] .prize-place-team-name{
+    min-width:62px!important;
+    margin:7px auto 7px!important;
+    padding:3px 6px!important;
+    font-size:7px!important;
+  }
+}
+</style>
+
 </body>
 
 <style id="sponsor-eyebrow-visible-fix">
@@ -19204,11 +19252,20 @@ html body .view[data-view="playoff"] .gdpo-match .gdpo-scores i{
         return;
       }
       var current=target.querySelector('img');
-      if(current&&(current.currentSrc||current.getAttribute('src'))===data.src)return;
-      var image=document.createElement('img');
-      image.src=data.src;image.alt=data.name+' logo';image.decoding='async';
-      image.onerror=function(){target.textContent=item.fallback;target.classList.remove('is-team-logo');};
-      target.replaceChildren(image);target.classList.add('is-team-logo');
+      if(!current||(current.currentSrc||current.getAttribute('src'))!==data.src){
+        var image=document.createElement('img');
+        image.src=data.src;image.alt=data.name+' logo';image.decoding='async';
+        image.onerror=function(){target.textContent=item.fallback;target.classList.remove('is-team-logo');var oldLabel=target.parentElement.querySelector('.prize-place-team-name');if(oldLabel)oldLabel.textContent='';};
+        target.replaceChildren(image);target.classList.add('is-team-logo');
+      }
+      var label=target.parentElement.querySelector('.prize-place-team-name');
+      if(!label){
+        label=document.createElement('span');
+        label.className='prize-place-team-name';
+        label.setAttribute('aria-live','polite');
+        target.insertAdjacentElement('afterend',label);
+      }
+      label.textContent=data.name||'';
     });
   }
   function queue(){sync();requestAnimationFrame(sync);setTimeout(sync,150);}
