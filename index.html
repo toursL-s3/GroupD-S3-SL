@@ -18213,3 +18213,75 @@ html body .view[data-view="playoff"] .gdpo-match .gdpo-scores i{
   text-shadow:0 2px 3px #000,0 0 6px rgba(255,188,62,.5) !important;
 }
 </style>
+
+
+<style id="prizepool-juara2-3-playoff-winner-logos">
+/* JUARA 2 dan JUARA 3: logo diambil otomatis dari hasil FINAL M5 dan M6 Playoff. */
+.view[data-view="prizepool"] .prize-grid > .prize-card:nth-child(2) .prize-cup.is-team-logo,
+.view[data-view="prizepool"] .prize-grid > .prize-card:nth-child(3) .prize-cup.is-team-logo{
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  width:58px!important;height:58px!important;margin:18px auto 10px!important;
+  padding:3px!important;font-size:0!important;line-height:0!important;
+}
+.view[data-view="prizepool"] .prize-grid > .prize-card:nth-child(2) .prize-cup.is-team-logo img,
+.view[data-view="prizepool"] .prize-grid > .prize-card:nth-child(3) .prize-cup.is-team-logo img{
+  display:block!important;width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;
+  object-fit:contain!important;object-position:center!important;border:0!important;border-radius:0!important;
+  background:transparent!important;filter:drop-shadow(0 2px 5px rgba(0,0,0,.42));
+}
+</style>
+<script id="prizepool-juara2-3-sync-playoff-winner-logos">
+(function(){
+  "use strict";
+  var targets=[
+    {selector:'.view[data-view="prizepool"] .prize-grid > .prize-card:nth-child(2) .prize-cup',match:'M5',mode:'loser',fallback:'✦',label:'Juara 2'},
+    {selector:'.view[data-view="prizepool"] .prize-grid > .prize-card:nth-child(3) .prize-cup',match:'M6',mode:'winner',fallback:'✦',label:'Juara 3'}
+  ];
+  function clean(v){return String(v||'').replace(/^WINNER\s*[·:-]\s*/i,'').trim().toLocaleLowerCase();}
+  function getResult(matchId,mode){
+    var card=document.querySelector('.view[data-view="playoff"] [data-match="'+matchId+'"]');
+    if(!card)return null;
+    var result=card.querySelector('.gdpo-winner');
+    if(!result)return null;
+    var winnerName=clean(result.textContent);
+    if(!winnerName)return null;
+    var teams=Array.from(card.querySelectorAll('.gdpo-team'));
+    var winner=teams.find(function(team){
+      var name=team.querySelector('b');
+      return name&&name.textContent.trim().toLocaleLowerCase()===winnerName;
+    });
+    if(!winner)return null;
+    var chosen=mode==='winner'?winner:teams.find(function(team){return team!==winner;});
+    var img=chosen&&chosen.querySelector('img');
+    var name=chosen&&chosen.querySelector('b');
+    var src=img?(img.currentSrc||img.getAttribute('src')||''):'';
+    return src?{src:src,name:name?name.textContent.trim():'Team'}:null;
+  }
+  function sync(){
+    targets.forEach(function(item){
+      var target=document.querySelector(item.selector);
+      if(!target)return;
+      var data=getResult(item.match,item.mode);
+      if(!data){
+        if(target.classList.contains('is-team-logo')){
+          target.textContent=item.fallback;target.classList.remove('is-team-logo');
+        }
+        return;
+      }
+      var current=target.querySelector('img');
+      if(current&&(current.currentSrc||current.getAttribute('src'))===data.src)return;
+      var image=document.createElement('img');
+      image.src=data.src;image.alt=data.name+' logo';image.decoding='async';
+      image.onerror=function(){target.textContent=item.fallback;target.classList.remove('is-team-logo');};
+      target.replaceChildren(image);target.classList.add('is-team-logo');
+    });
+  }
+  function queue(){sync();requestAnimationFrame(sync);setTimeout(sync,150);}
+  document.addEventListener('groupd-supabase-content-loaded',queue);
+  document.addEventListener('team-data-updated',queue);
+  document.addEventListener('DOMContentLoaded',queue,{once:true});
+  if(document.readyState!=='loading')queue();
+  var observer=new MutationObserver(function(){queue();});
+  observer.observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['src','class']});
+})();
+</script>
