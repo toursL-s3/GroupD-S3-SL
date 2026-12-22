@@ -423,10 +423,12 @@ html,body{
       <div class="field"><label>Skor tim kanan</label><input id="scoreB" type="number" min="0"></div>
       <div class="field"><label>Status</label><select id="matchStatus"><option>UPCOMING</option><option>LIVE</option><option>COMPLETED</option></select></div>
       <div class="field"><label>Lokasi / catatan</label><input id="matchNote"></div>
-      <div class="field full"><label>DAFTAR PEMAIN MVP (MAKSIMAL 3)</label></div>
+      <div class="field full"><label>DAFTAR PEMAIN MVP (MAKSIMAL 5)</label></div>
       <div class="field"><label>MVP #1</label><input id="matchMvpPlayer1" maxlength="60" placeholder="Nama pemain MVP 1"></div>
       <div class="field"><label>MVP #2</label><input id="matchMvpPlayer2" maxlength="60" placeholder="Nama pemain MVP 2 (opsional)"></div>
       <div class="field"><label>MVP #3</label><input id="matchMvpPlayer3" maxlength="60" placeholder="Nama pemain MVP 3 (opsional)"></div>
+      <div class="field"><label>MVP #4</label><input id="matchMvpPlayer4" maxlength="60" placeholder="Nama pemain MVP 4 (opsional)"></div>
+      <div class="field"><label>MVP #5</label><input id="matchMvpPlayer5" maxlength="60" placeholder="Nama pemain MVP 5 (opsional)"></div>
       <div class="field full"><label>DAFTAR PEMAIN SAVAGE (MAKSIMAL 3)</label></div>
       <div class="field"><label>SAVAGE #1</label><input id="matchSavagePlayer1" maxlength="60" placeholder="Nama pemain SAVAGE 1"></div>
       <div class="field"><label>SAVAGE #2</label><input id="matchSavagePlayer2" maxlength="60" placeholder="Nama pemain SAVAGE 2 (opsional)"></div>
@@ -459,11 +461,13 @@ html,body{
       <div class="field"><label>Status</label><select id="playoffStatus"><option value="UPCOMING">UPCOMING</option><option value="LIVE">LIVE</option><option value="COMPLETED">COMPLETED</option></select></div>
       <div class="field full playoff-award-group">
         <h3>★ DAFTAR PEMAIN MVP</h3>
-        <p>Isi nama IGN maksimal 3 pemain. Data dihitung setelah pertandingan berstatus COMPLETED.</p>
+        <p>Isi nama IGN maksimal 5 pemain. Data dihitung setelah pertandingan berstatus COMPLETED.</p>
         <div class="playoff-award-grid">
           <div class="field"><label>MVP #1</label><input id="playoffMvpPlayer1" maxlength="60" placeholder="Nama pemain MVP 1"></div>
           <div class="field"><label>MVP #2</label><input id="playoffMvpPlayer2" maxlength="60" placeholder="Nama pemain MVP 2 (opsional)"></div>
           <div class="field"><label>MVP #3</label><input id="playoffMvpPlayer3" maxlength="60" placeholder="Nama pemain MVP 3 (opsional)"></div>
+          <div class="field"><label>MVP #4</label><input id="playoffMvpPlayer4" maxlength="60" placeholder="Nama pemain MVP 4 (opsional)"></div>
+          <div class="field"><label>MVP #5</label><input id="playoffMvpPlayer5" maxlength="60" placeholder="Nama pemain MVP 5 (opsional)"></div>
         </div>
       </div>
       <div class="field full playoff-award-group savage">
@@ -480,7 +484,7 @@ html,body{
       <div class="field"><label>Warna teks kartu</label><input id="playoffCardText" type="color" value="#FFF8EA"></div>
       <div class="field"><label>Radius sudut (px)</label><input id="playoffCardRadius" type="number" min="0" max="24" value="3"></div>
     </div>
-    <div class="notice">Catatan: skor menentukan pemenang dan jalur bracket jika status COMPLETED. Isi IGN MVP dan SAVAGE (maksimal 3 nama masing-masing). Nama playoff hanya dihitung di TOP MVP dan TOP SAVAGE setelah status COMPLETED. IGN harus cocok dengan roster di menu TIM.</div>
+    <div class="notice">Catatan: skor menentukan pemenang dan jalur bracket jika status COMPLETED. Isi IGN MVP maksimal 5 nama dan SAVAGE maksimal 3 nama. Nama playoff hanya dihitung di TOP MVP dan TOP SAVAGE setelah status COMPLETED. IGN harus cocok dengan roster di menu TIM.</div>
     <div class="actions"><button class="btn" id="playoffSave" type="button">Simpan kartu playoff</button><button class="btn secondary" id="playoffCancel" type="button">Batal</button></div>
   </div>
 </section>
@@ -916,10 +920,10 @@ $("matchSave").onclick=()=>{
   scoreB:$("scoreB").value===""?null:Number($("scoreB").value),
   status:$("matchStatus").value,
   note:$("matchNote").value.trim(),
-  mvpPlayers:[1,2,3].map(n=>$("matchMvpPlayer"+n).value.trim()).filter(Boolean),
+  mvpPlayers:[1,2,3,4,5].map(n=>$("matchMvpPlayer"+n).value.trim()).filter(Boolean),
   savagePlayers:[1,2,3].map(n=>$("matchSavagePlayer"+n).value.trim()).filter(Boolean),
   // Keep first-name aliases for compatibility with older page versions.
-  mvpPlayer:[1,2,3].map(n=>$("matchMvpPlayer"+n).value.trim()).find(Boolean)||"",
+  mvpPlayer:[1,2,3,4,5].map(n=>$("matchMvpPlayer"+n).value.trim()).find(Boolean)||"",
   savagePlayer:[1,2,3].map(n=>$("matchSavagePlayer"+n).value.trim()).find(Boolean)||""
  };
  if(editingMatch<0)data.schedule.push(m);else data.schedule[editingMatch]=m;
@@ -1009,10 +1013,10 @@ $("playoffSave").onclick=()=>{
   scoreA:$("playoffScoreA").value===""?null:Number($("playoffScoreA").value),
   scoreB:$("playoffScoreB").value===""?null:Number($("playoffScoreB").value),
   status:$("playoffStatus").value,
-  mvpPlayers:[1,2,3].map(n=>$("playoffMvpPlayer"+n).value.trim()).filter(Boolean),
+  mvpPlayers:[1,2,3,4,5].map(n=>$("playoffMvpPlayer"+n).value.trim()).filter(Boolean),
   savagePlayers:[1,2,3].map(n=>$("playoffSavagePlayer"+n).value.trim()).filter(Boolean),
   // Legacy aliases keep compatibility with older public page scripts.
-  mvpPlayer:[1,2,3].map(n=>$("playoffMvpPlayer"+n).value.trim()).find(Boolean)||"",
+  mvpPlayer:[1,2,3,4,5].map(n=>$("playoffMvpPlayer"+n).value.trim()).find(Boolean)||"",
   savagePlayer:[1,2,3].map(n=>$("playoffSavagePlayer"+n).value.trim()).find(Boolean)||"",
   cardStyle:{background:$("playoffCardBg").value,border:$("playoffCardBorder").value,text:$("playoffCardText").value,radius:Math.max(0,Math.min(24,Number($("playoffCardRadius").value)||0))}
  });
