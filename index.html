@@ -9861,7 +9861,7 @@ footer .legal-co{margin-top:14px}
 
 <style id="prize-pool-premium-refresh">
 /* Premium prize-pool presentation: preserve existing GROUP D blue, white and gold palette. */
-[data-view="prizepool"] .tournament-page{
+.view[data-view="prizepool"] .tournament-page{
   background:
     radial-gradient(ellipse at 50% 32%,rgba(47,91,255,.22),transparent 58%),
     linear-gradient(180deg,#101d78 0%,#08134f 100%);
@@ -9869,14 +9869,14 @@ footer .legal-co{margin-top:14px}
   min-height:100%;
   padding:clamp(48px,7vw,88px) 0 clamp(56px,8vw,100px);
 }
-[data-view="prizepool"] .tournament-page>.wrap{position:relative}
-[data-view="prizepool"] .tournament-page .eyebrow{
+.view[data-view="prizepool"] .tournament-page>.wrap{position:relative}
+.view[data-view="prizepool"] .tournament-page .eyebrow{
   color:#D5B36B;
   letter-spacing:.28em;
   font-size:11px;
   font-weight:700;
 }
-[data-view="prizepool"] .tournament-page h1{
+.view[data-view="prizepool"] .tournament-page h1{
   color:#fff;
   font-size:clamp(44px,7vw,78px);
   line-height:.98;
@@ -9884,20 +9884,20 @@ footer .legal-co{margin-top:14px}
   margin:14px 0 14px;
   text-shadow:0 8px 35px rgba(0,0,0,.2);
 }
-[data-view="prizepool"] .tournament-page h1 em{
+.view[data-view="prizepool"] .tournament-page h1 em{
   color:#D5B36B;
   font-style:normal;
 }
-[data-view="prizepool"] .tournament-page .lead{
+.view[data-view="prizepool"] .tournament-page .lead{
   color:#E5C987;
   max-width:620px;
   margin-bottom:34px;
 }
-[data-view="prizepool"] .prize-grid{
+.view[data-view="prizepool"] .prize-grid{
   gap:16px;
   align-items:stretch;
 }
-[data-view="prizepool"] .prize-card{
+.view[data-view="prizepool"] .prize-card{
   min-height:278px;
   display:flex;
   flex-direction:column;
@@ -9912,14 +9912,14 @@ footer .legal-co{margin-top:14px}
   box-shadow:0 18px 42px rgba(0,0,0,.2),inset 0 1px rgba(255,255,255,.1);
   transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease;
 }
-[data-view="prizepool"] .prize-card::before{
+.view[data-view="prizepool"] .prize-card::before{
   content:"";
   position:absolute;
   inset:9px;
   border:1px solid rgba(255,255,255,.07);
   pointer-events:none;
 }
-[data-view="prizepool"] .prize-card::after{
+.view[data-view="prizepool"] .prize-card::after{
   content:"";
   position:absolute;
   width:210px;height:210px;
@@ -9930,56 +9930,56 @@ footer .legal-co{margin-top:14px}
   filter:blur(34px);
   pointer-events:none;
 }
-[data-view="prizepool"] .prize-card:hover{
+.view[data-view="prizepool"] .prize-card:hover{
   transform:translateY(-5px);
   border-color:rgba(190,207,255,.62);
   box-shadow:0 24px 48px rgba(0,0,0,.28),0 0 28px rgba(66,105,255,.12);
 }
-[data-view="prizepool"] .prize-winner{
+.view[data-view="prizepool"] .prize-winner{
   border-color:rgba(255,207,91,.78);
   background:
     radial-gradient(ellipse at 50% 0%,rgba(255,225,139,.48),transparent 62%),
     linear-gradient(145deg,#5b4a23 0%,#28316e 52%,#111d5d 100%);
   box-shadow:0 20px 48px rgba(0,0,0,.24),0 0 36px rgba(255,194,55,.12),inset 0 1px rgba(255,255,255,.24);
 }
-[data-view="prizepool"] .prize-winner::before{border-color:rgba(255,220,135,.2)}
-[data-view="prizepool"] .prize-rank{
+.view[data-view="prizepool"] .prize-winner::before{border-color:rgba(255,220,135,.2)}
+.view[data-view="prizepool"] .prize-rank{
   color:#E5C987;
   font-size:11px;
   letter-spacing:.24em;
 }
-[data-view="prizepool"] .prize-winner .prize-rank{color:#ffe19a}
-[data-view="prizepool"] .prize-cup{
+.view[data-view="prizepool"] .prize-winner .prize-rank{color:#ffe19a}
+.view[data-view="prizepool"] .prize-cup{
   font-size:39px;
   margin:18px 0 10px;
   color:#E5C987;
   text-shadow:0 0 25px rgba(158,185,255,.55);
 }
-[data-view="prizepool"] .prize-winner .prize-cup{
+.view[data-view="prizepool"] .prize-winner .prize-cup{
   color:#ffda75;
   text-shadow:0 0 28px rgba(255,197,67,.55);
 }
-[data-view="prizepool"] .prize-card h2{
+.view[data-view="prizepool"] .prize-card h2{
   font-size:clamp(19px,2vw,23px);
   letter-spacing:.025em;
   margin:0 0 12px;
 }
-[data-view="prizepool"] .prize-value{
+.view[data-view="prizepool"] .prize-value{
   color:#fff;
   font-size:clamp(23px,2.8vw,32px);
   letter-spacing:-.025em;
   text-shadow:0 4px 18px rgba(0,0,0,.24);
 }
-[data-view="prizepool"] .prize-winner .prize-value{color:#ffdc79}
-[data-view="prizepool"] .prize-caption{
+.view[data-view="prizepool"] .prize-winner .prize-value{color:#ffdc79}
+.view[data-view="prizepool"] .prize-caption{
   color:#E5C987;
   font-size:10px;
   letter-spacing:.2em;
   margin-top:9px;
 }
-[data-view="prizepool"] .prize-winner .prize-caption{color:#ffe6ae}
-[data-view="prizepool"] .prize-specials{gap:16px;margin-top:17px}
-[data-view="prizepool"] .prize-special{
+.view[data-view="prizepool"] .prize-winner .prize-caption{color:#ffe6ae}
+.view[data-view="prizepool"] .prize-specials{gap:16px;margin-top:17px}
+.view[data-view="prizepool"] .prize-special{
   position:relative;
   min-height:122px;
   padding:22px 24px;
@@ -9990,67 +9990,67 @@ footer .legal-co{margin-top:14px}
     linear-gradient(120deg,rgba(52,78,174,.32),rgba(13,26,83,.72));
   box-shadow:0 14px 32px rgba(0,0,0,.16),inset 0 1px rgba(255,255,255,.08);
 }
-[data-view="prizepool"] .prize-special-icon{
+.view[data-view="prizepool"] .prize-special-icon{
   width:50px;height:50px;flex-basis:50px;
   border:1px solid rgba(166,190,255,.22);
   background:linear-gradient(145deg,rgba(81,119,255,.32),rgba(30,49,129,.65));
   color:#F3E8D8;
   box-shadow:0 8px 20px rgba(0,0,0,.18);
 }
-[data-view="prizepool"] .prize-special h3{
+.view[data-view="prizepool"] .prize-special h3{
   font-size:20px;
   letter-spacing:.02em;
 }
-[data-view="prizepool"] .prize-special p{
+.view[data-view="prizepool"] .prize-special p{
   color:#c1cdf5;
   line-height:1.55;
 }
-[data-view="prizepool"] .prize-special strong{
+.view[data-view="prizepool"] .prize-special strong{
   color:#ffdc79;
   font-size:13px;
 }
-[data-view="prizepool"] .prize-note{
+.view[data-view="prizepool"] .prize-note{
   color:#E5C987;
   margin-top:20px;
   letter-spacing:.015em;
 }
 @media(max-width:820px){
-  [data-view="prizepool"] .tournament-page{padding:44px 0 64px}
-  [data-view="prizepool"] .prize-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-  [data-view="prizepool"] .prize-card:first-child{grid-column:1/-1;min-height:235px}
-  [data-view="prizepool"] .prize-card{min-height:210px;padding:23px 12px}
-  [data-view="prizepool"] .prize-specials{gap:12px}
-  [data-view="prizepool"] .prize-special{padding:18px 16px}
+  .view[data-view="prizepool"] .tournament-page{padding:44px 0 64px}
+  .view[data-view="prizepool"] .prize-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .view[data-view="prizepool"] .prize-card:first-child{grid-column:1/-1;min-height:235px}
+  .view[data-view="prizepool"] .prize-card{min-height:210px;padding:23px 12px}
+  .view[data-view="prizepool"] .prize-specials{gap:12px}
+  .view[data-view="prizepool"] .prize-special{padding:18px 16px}
 }
 @media(max-width:520px){
-  [data-view="prizepool"] .tournament-page{padding:38px 0 52px}
-  [data-view="prizepool"] .tournament-page .lead{margin-bottom:24px}
-  [data-view="prizepool"] .prize-grid{grid-template-columns:1fr 1fr;gap:10px}
-  [data-view="prizepool"] .prize-card:first-child{grid-column:1/-1;min-height:220px}
-  [data-view="prizepool"] .prize-card{min-height:184px;padding:20px 9px}
-  [data-view="prizepool"] .prize-card h2{font-size:17px}
-  [data-view="prizepool"] .prize-value{font-size:clamp(19px,5.4vw,26px)}
-  [data-view="prizepool"] .prize-caption{font-size:8px;letter-spacing:.12em}
-  [data-view="prizepool"] .prize-specials{grid-template-columns:1fr}
-  [data-view="prizepool"] .prize-special{min-height:108px;flex-wrap:nowrap;align-items:center}
-  [data-view="prizepool"] .prize-special strong{margin-left:auto}
+  .view[data-view="prizepool"] .tournament-page{padding:38px 0 52px}
+  .view[data-view="prizepool"] .tournament-page .lead{margin-bottom:24px}
+  .view[data-view="prizepool"] .prize-grid{grid-template-columns:1fr 1fr;gap:10px}
+  .view[data-view="prizepool"] .prize-card:first-child{grid-column:1/-1;min-height:220px}
+  .view[data-view="prizepool"] .prize-card{min-height:184px;padding:20px 9px}
+  .view[data-view="prizepool"] .prize-card h2{font-size:17px}
+  .view[data-view="prizepool"] .prize-value{font-size:clamp(19px,5.4vw,26px)}
+  .view[data-view="prizepool"] .prize-caption{font-size:8px;letter-spacing:.12em}
+  .view[data-view="prizepool"] .prize-specials{grid-template-columns:1fr}
+  .view[data-view="prizepool"] .prize-special{min-height:108px;flex-wrap:nowrap;align-items:center}
+  .view[data-view="prizepool"] .prize-special strong{margin-left:auto}
 }
 @media(prefers-reduced-motion:reduce){
-  [data-view="prizepool"] .prize-card{transition:none}
+  .view[data-view="prizepool"] .prize-card{transition:none}
 }
 </style>
 
 
 <style id="prize-pool-alternate-layout">
 /* Alternate layout: featured champion panel on the left, runner-up and third stacked on the right. */
-[data-view="prizepool"] .prize-grid{
+.view[data-view="prizepool"] .prize-grid{
   display:grid;
   grid-template-columns:minmax(0,1.12fr) minmax(0,1fr) minmax(0,1fr);
   grid-template-rows:repeat(2,minmax(145px,auto));
   gap:14px;
   align-items:stretch;
 }
-[data-view="prizepool"] .prize-card{
+.view[data-view="prizepool"] .prize-card{
   min-height:0;
   padding:22px 18px;
   display:flex;
@@ -10064,7 +10064,7 @@ footer .legal-co{margin-top:14px}
   border:1px solid rgba(174,197,255,.3);
   box-shadow:0 15px 34px rgba(0,0,0,.22),inset 0 1px rgba(255,255,255,.12);
 }
-[data-view="prizepool"] .prize-card:first-child{
+.view[data-view="prizepool"] .prize-card:first-child{
   grid-column:1;
   grid-row:1 / span 2;
   min-height:304px;
@@ -10074,10 +10074,10 @@ footer .legal-co{margin-top:14px}
   border:1px solid rgba(255,211,111,.75);
   box-shadow:0 18px 44px rgba(0,0,0,.25),0 0 34px rgba(255,193,63,.12),inset 0 0 0 5px rgba(255,224,153,.07);
 }
-[data-view="prizepool"] .prize-card:nth-child(2){grid-column:2 / 4;grid-row:1}
-[data-view="prizepool"] .prize-card:nth-child(3){grid-column:2 / 4;grid-row:2}
-[data-view="prizepool"] .prize-card:nth-child(2),
-[data-view="prizepool"] .prize-card:nth-child(3){
+.view[data-view="prizepool"] .prize-card:nth-child(2){grid-column:2 / 4;grid-row:1}
+.view[data-view="prizepool"] .prize-card:nth-child(3){grid-column:2 / 4;grid-row:2}
+.view[data-view="prizepool"] .prize-card:nth-child(2),
+.view[data-view="prizepool"] .prize-card:nth-child(3){
   display:grid;
   grid-template-columns:74px minmax(0,1fr) auto;
   grid-template-rows:auto auto auto;
@@ -10086,12 +10086,12 @@ footer .legal-co{margin-top:14px}
   text-align:left;
   padding:18px 24px;
 }
-[data-view="prizepool"] .prize-card:nth-child(2) .prize-rank,
-[data-view="prizepool"] .prize-card:nth-child(3) .prize-rank{
+.view[data-view="prizepool"] .prize-card:nth-child(2) .prize-rank,
+.view[data-view="prizepool"] .prize-card:nth-child(3) .prize-rank{
   grid-column:1/-1;
 }
-[data-view="prizepool"] .prize-card:nth-child(2) .prize-cup,
-[data-view="prizepool"] .prize-card:nth-child(3) .prize-cup{
+.view[data-view="prizepool"] .prize-card:nth-child(2) .prize-cup,
+.view[data-view="prizepool"] .prize-card:nth-child(3) .prize-cup{
   grid-column:1;grid-row:2 / span 2;
   align-self:center;justify-self:center;
   width:64px;height:64px;display:grid;place-items:center;
@@ -10100,64 +10100,64 @@ footer .legal-co{margin-top:14px}
   border:1px solid rgba(183,204,255,.22);
   font-size:30px;
 }
-[data-view="prizepool"] .prize-card:nth-child(2) h2,
-[data-view="prizepool"] .prize-card:nth-child(3) h2{
+.view[data-view="prizepool"] .prize-card:nth-child(2) h2,
+.view[data-view="prizepool"] .prize-card:nth-child(3) h2{
   grid-column:2;grid-row:2;align-self:end;margin:0 0 5px;
 }
-[data-view="prizepool"] .prize-card:nth-child(2) .prize-value,
-[data-view="prizepool"] .prize-card:nth-child(3) .prize-value{
+.view[data-view="prizepool"] .prize-card:nth-child(2) .prize-value,
+.view[data-view="prizepool"] .prize-card:nth-child(3) .prize-value{
   grid-column:2;grid-row:3;align-self:start;
 }
-[data-view="prizepool"] .prize-card:nth-child(2) .prize-caption,
-[data-view="prizepool"] .prize-card:nth-child(3) .prize-caption{
+.view[data-view="prizepool"] .prize-card:nth-child(2) .prize-caption,
+.view[data-view="prizepool"] .prize-card:nth-child(3) .prize-caption{
   grid-column:3;grid-row:2 / span 2;align-self:center;
 }
-[data-view="prizepool"] .prize-winner .prize-cup{font-size:54px;margin:26px 0 15px}
-[data-view="prizepool"] .prize-winner h2{font-size:clamp(23px,2.5vw,30px)}
-[data-view="prizepool"] .prize-winner .prize-value{font-size:clamp(30px,3.5vw,42px);color:#ffdc80}
-[data-view="prizepool"] .prize-specials{
+.view[data-view="prizepool"] .prize-winner .prize-cup{font-size:54px;margin:26px 0 15px}
+.view[data-view="prizepool"] .prize-winner h2{font-size:clamp(23px,2.5vw,30px)}
+.view[data-view="prizepool"] .prize-winner .prize-value{font-size:clamp(30px,3.5vw,42px);color:#ffdc80}
+.view[data-view="prizepool"] .prize-specials{
   display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px
 }
-[data-view="prizepool"] .prize-special{
+.view[data-view="prizepool"] .prize-special{
   min-height:116px;padding:20px 22px;
   border-radius:4px;
   background:linear-gradient(120deg,rgba(53,82,171,.38),rgba(12,25,83,.82));
   border:1px solid rgba(174,197,255,.26);
   box-shadow:0 12px 28px rgba(0,0,0,.17),inset 0 1px rgba(255,255,255,.1);
 }
-[data-view="prizepool"] .prize-special-icon{
+.view[data-view="prizepool"] .prize-special-icon{
   border-radius:3px;
   background:linear-gradient(145deg,rgba(83,123,255,.34),rgba(31,53,139,.5));
   border:1px solid rgba(177,199,255,.25);
 }
-[data-view="prizepool"] .prize-special strong{color:#ffdc80}
+.view[data-view="prizepool"] .prize-special strong{color:#ffdc80}
 @media(max-width:700px){
-  [data-view="prizepool"] .prize-grid{
+  .view[data-view="prizepool"] .prize-grid{
     grid-template-columns:1fr 1fr;
     grid-template-rows:auto auto auto;
     gap:10px;
   }
-  [data-view="prizepool"] .prize-card:first-child{
+  .view[data-view="prizepool"] .prize-card:first-child{
     grid-column:1/-1;grid-row:1;min-height:220px
   }
-  [data-view="prizepool"] .prize-card:nth-child(2){grid-column:1;grid-row:2}
-  [data-view="prizepool"] .prize-card:nth-child(3){grid-column:2;grid-row:2}
-  [data-view="prizepool"] .prize-card:nth-child(2),
-  [data-view="prizepool"] .prize-card:nth-child(3){
+  .view[data-view="prizepool"] .prize-card:nth-child(2){grid-column:1;grid-row:2}
+  .view[data-view="prizepool"] .prize-card:nth-child(3){grid-column:2;grid-row:2}
+  .view[data-view="prizepool"] .prize-card:nth-child(2),
+  .view[data-view="prizepool"] .prize-card:nth-child(3){
     display:flex;align-items:center;text-align:center;justify-content:center;
     min-height:190px;padding:17px 9px
   }
-  [data-view="prizepool"] .prize-card:nth-child(2) .prize-cup,
-  [data-view="prizepool"] .prize-card:nth-child(3) .prize-cup{
+  .view[data-view="prizepool"] .prize-card:nth-child(2) .prize-cup,
+  .view[data-view="prizepool"] .prize-card:nth-child(3) .prize-cup{
     width:auto;height:auto;border:0;background:none;margin:8px 0 4px
   }
-  [data-view="prizepool"] .prize-card:nth-child(2) .prize-caption,
-  [data-view="prizepool"] .prize-card:nth-child(3) .prize-caption{margin-top:7px}
-  [data-view="prizepool"] .prize-specials{grid-template-columns:1fr}
+  .view[data-view="prizepool"] .prize-card:nth-child(2) .prize-caption,
+  .view[data-view="prizepool"] .prize-card:nth-child(3) .prize-caption{margin-top:7px}
+  .view[data-view="prizepool"] .prize-specials{grid-template-columns:1fr}
 }
 @media(max-width:360px){
-  [data-view="prizepool"] .prize-card:nth-child(2) .prize-value,
-  [data-view="prizepool"] .prize-card:nth-child(3) .prize-value{font-size:18px}
+  .view[data-view="prizepool"] .prize-card:nth-child(2) .prize-value,
+  .view[data-view="prizepool"] .prize-card:nth-child(3) .prize-value{font-size:18px}
 }
 </style>
 
@@ -10890,7 +10890,7 @@ footer .legal-co{margin-top:14px}
 
   function renderPrizes(prizes) {
     if (!prizes) return;
-    var root = document.querySelector('[data-view="prizepool"]');
+    var root = document.querySelector('.view[data-view="prizepool"]');
     if (!root) return;
     var cards = root.querySelectorAll(".prize-card");
     var values = [prizes.first, prizes.second, prizes.third];
@@ -12742,13 +12742,13 @@ footer .legal-co{margin-top:14px}
 
 
 <style id="prizepool-team-logo-from-tim-style">
-[data-view="prizepool"] .prize-special-icon.has-team-logo{
+.view[data-view="prizepool"] .prize-special-icon.has-team-logo{
   display:grid;
   place-items:center;
   overflow:hidden;
   padding:4px;
 }
-[data-view="prizepool"] .prize-special-icon.has-team-logo img{
+.view[data-view="prizepool"] .prize-special-icon.has-team-logo img{
   display:block;
   width:100%;
   height:100%;
@@ -12758,7 +12758,7 @@ footer .legal-co{margin-top:14px}
 </style>
 
 <style id="prizepool-live-leader-names-style">
-[data-view="prizepool"] .prize-special .prize-leader-sync {
+.view[data-view="prizepool"] .prize-special .prize-leader-sync {
   display:block;
   margin:5px 0 7px;
   color:#FFF8EA;
@@ -12766,7 +12766,7 @@ footer .legal-co{margin-top:14px}
   letter-spacing:.045em;
   overflow-wrap:anywhere;
 }
-[data-view="prizepool"] .prize-special .prize-leader-sync.is-empty {
+.view[data-view="prizepool"] .prize-special .prize-leader-sync.is-empty {
   color:rgba(255,248,234,.65);
   font:600 11px/1.3 var(--display);
   letter-spacing:.04em;
@@ -12781,9 +12781,9 @@ footer .legal-co{margin-top:14px}
   function teamsFrom(content){return Array.isArray(content&&content.teams)?content.teams:(Array.isArray(window.TEAMS)?window.TEAMS:[]);}
   function findPlayer(playerName,teams){var wanted=norm(playerName);if(!wanted)return null;for(var i=0;i<teams.length;i++){var team=teams[i],players=Array.isArray(team&&team.players)?team.players:[];for(var j=0;j<players.length;j++){var p=players[j],ign=typeof p==="string"?p:(p&&(p.ign||p.name||p.username||p.nickname));if(norm(ign)===wanted)return {name:String(ign).trim(),team:team};}}return null;}
   function collect(schedule,key,arrayKey,teams){var totals=new Map();(Array.isArray(schedule)?schedule:[]).forEach(function(match){if(String(match.status||"UPCOMING").toUpperCase()!=="COMPLETED")return;var names=Array.isArray(match[arrayKey])?match[arrayKey]:[];if(!names.length&&match[key])names=[match[key]];names.slice(0,key==="mvpPlayer"?5:3).forEach(function(raw){var name=typeof raw==="string"?raw:(raw&&(raw.ign||raw.name||raw.username||raw.nickname));var player=findPlayer(name,teams);if(!player)return;var id=norm(player.name),entry=totals.get(id)||{name:player.name,count:0};entry.count++;totals.set(id,entry);});});return Array.from(totals.values()).sort(function(a,b){return b.count-a.count||a.name.localeCompare(b.name);});}
-  function updateTeamLogo(type,playerName,teams){var target=document.querySelector('[data-view="prizepool"] [data-prize-team-logo="'+type+'"]');if(!target)return null;var found=findPlayer(playerName,teams),team=found&&found.team;var logo=team?((team.logo||team.logoUrl||team.crestImage||team.badgeImage)||(typeof window.teamLogoSrc==="function"?window.teamLogoSrc(team):"")):"";target.textContent="";target.classList.remove("has-team-logo");target.removeAttribute("title");if(!team||!logo){target.textContent="";return team||null;}var img=document.createElement("img");img.src=logo;img.alt=(team.name||team.code||"Tim pemain")+" logo";img.onerror=function(){target.classList.remove("has-team-logo");target.textContent="";};target.appendChild(img);target.classList.add("has-team-logo");target.title=(team.name||team.code||"Tim pemain")+" — logo sesuai roster halaman TIM";return team;}
-  function updateTeamName(type,team){var target=document.querySelector('[data-view="prizepool"] [data-prize-team-name="'+type+'"]');if(!target)return;target.textContent=team?(team.name||team.code||""):"";target.classList.toggle("is-visible",!!team);}
-  function updateLeader(type,rows,label,teams){var target=document.querySelector('[data-view="prizepool"] [data-prize-leader="'+type+'"]');if(!target)return;if(rows.length){target.textContent=rows[0].name+" · "+rows[0].count+" "+label;target.classList.remove("is-empty");target.setAttribute("aria-label","Peringkat 1 "+label+": "+rows[0].name+", "+rows[0].count);var team=updateTeamLogo(type,rows[0].name,teams);updateTeamName(type,team);}else{target.textContent="Belum ada pemain cocok roster";target.classList.add("is-empty");target.setAttribute("aria-label","Belum ada data "+label+" yang cocok dengan roster");updateTeamLogo(type,"",teams);updateTeamName(type,null);}}
+  function updateTeamLogo(type,playerName,teams){var target=document.querySelector('.view[data-view="prizepool"] [data-prize-team-logo="'+type+'"]');if(!target)return null;var found=findPlayer(playerName,teams),team=found&&found.team;var logo=team?((team.logo||team.logoUrl||team.crestImage||team.badgeImage)||(typeof window.teamLogoSrc==="function"?window.teamLogoSrc(team):"")):"";target.textContent="";target.classList.remove("has-team-logo");target.removeAttribute("title");if(!team||!logo){target.textContent="";return team||null;}var img=document.createElement("img");img.src=logo;img.alt=(team.name||team.code||"Tim pemain")+" logo";img.onerror=function(){target.classList.remove("has-team-logo");target.textContent="";};target.appendChild(img);target.classList.add("has-team-logo");target.title=(team.name||team.code||"Tim pemain")+" — logo sesuai roster halaman TIM";return team;}
+  function updateTeamName(type,team){var target=document.querySelector('.view[data-view="prizepool"] [data-prize-team-name="'+type+'"]');if(!target)return;target.textContent=team?(team.name||team.code||""):"";target.classList.toggle("is-visible",!!team);}
+  function updateLeader(type,rows,label,teams){var target=document.querySelector('.view[data-view="prizepool"] [data-prize-leader="'+type+'"]');if(!target)return;if(rows.length){target.textContent=rows[0].name+" · "+rows[0].count+" "+label;target.classList.remove("is-empty");target.setAttribute("aria-label","Peringkat 1 "+label+": "+rows[0].name+", "+rows[0].count);var team=updateTeamLogo(type,rows[0].name,teams);updateTeamName(type,team);}else{target.textContent="Belum ada pemain cocok roster";target.classList.add("is-empty");target.setAttribute("aria-label","Belum ada data "+label+" yang cocok dengan roster");updateTeamLogo(type,"",teams);updateTeamName(type,null);}}
   function render(content){if(!content)return;var teams=teamsFrom(content),matches=(Array.isArray(content.schedule)?content.schedule:[]).concat(Array.isArray(content.playoff)?content.playoff:[]);updateLeader("mvp",collect(matches,"mvpPlayer","mvpPlayers",teams),"MVP",teams);updateLeader("savage",collect(matches,"savagePlayer","savagePlayers",teams),"SAVAGE",teams);}
   document.addEventListener("groupd-supabase-content-loaded",function(event){render(event.detail||window.__GROUPD_LAST_CONTENT);});
   document.addEventListener("team-data-updated",function(){if(window.__GROUPD_LAST_CONTENT)render(window.__GROUPD_LAST_CONTENT);});
@@ -12794,7 +12794,7 @@ footer .legal-co{margin-top:14px}
 
 <style id="prizepool-full-team-logo-and-name-style">
 /* Keep the entire official team crest visible and show its team name below the winner. */
-[data-view="prizepool"] .prize-special-icon.has-team-logo{
+.view[data-view="prizepool"] .prize-special-icon.has-team-logo{
   flex:0 0 88px !important;
   width:88px !important;
   height:88px !important;
@@ -12808,7 +12808,7 @@ footer .legal-co{margin-top:14px}
   border:0 !important;
   box-shadow:none !important;
 }
-[data-view="prizepool"] .prize-special-icon.has-team-logo img{
+.view[data-view="prizepool"] .prize-special-icon.has-team-logo img{
   display:block !important;
   width:auto !important;
   height:auto !important;
@@ -12819,7 +12819,7 @@ footer .legal-co{margin-top:14px}
   border:0 !important;
   border-radius:0 !important;
 }
-[data-view="prizepool"] .prize-team-name{
+.view[data-view="prizepool"] .prize-team-name{
   display:none;
   margin:2px 0 0;
   color:#D9E9DC;
@@ -12827,9 +12827,9 @@ footer .legal-co{margin-top:14px}
   letter-spacing:.06em;
   text-transform:uppercase;
 }
-[data-view="prizepool"] .prize-team-name.is-visible{display:block}
+.view[data-view="prizepool"] .prize-team-name.is-visible{display:block}
 @media(max-width:700px){
-  [data-view="prizepool"] .prize-special-icon.has-team-logo{
+  .view[data-view="prizepool"] .prize-special-icon.has-team-logo{
     flex-basis:72px !important;
     width:72px !important;
     height:72px !important;
@@ -13025,7 +13025,7 @@ footer .legal-co{margin-top:14px}
 
 <style id="prizepool-team-logo-fill-highlighted-area">
 /* Hanya memperbesar area logo TOP SAVAGE dan TOP MVP sesuai kotak yang ditandai. */
-[data-view="prizepool"] .prize-special-icon.has-team-logo{
+.view[data-view="prizepool"] .prize-special-icon.has-team-logo{
   flex:0 0 96px !important;
   width:96px !important;
   height:128px !important;
@@ -13040,7 +13040,7 @@ footer .legal-co{margin-top:14px}
   border:0 !important;
   box-shadow:none !important;
 }
-[data-view="prizepool"] .prize-special-icon.has-team-logo img{
+.view[data-view="prizepool"] .prize-special-icon.has-team-logo img{
   display:block !important;
   width:100% !important;
   height:100% !important;
@@ -13050,7 +13050,7 @@ footer .legal-co{margin-top:14px}
   object-position:center !important;
 }
 @media(max-width:700px){
-  [data-view="prizepool"] .prize-special-icon.has-team-logo{
+  .view[data-view="prizepool"] .prize-special-icon.has-team-logo{
     flex:0 0 82px !important;
     width:82px !important;
     height:108px !important;
@@ -13062,10 +13062,10 @@ footer .legal-co{margin-top:14px}
 
 <style id="prizepool-team-logo-larger-only">
 /* Hanya memperbesar tampilan logo TOP SAVAGE dan TOP MVP; elemen lain tetap. */
-[data-view="prizepool"] .prize-special-icon.has-team-logo{
+.view[data-view="prizepool"] .prize-special-icon.has-team-logo{
   overflow:hidden !important;
 }
-[data-view="prizepool"] .prize-special-icon.has-team-logo img{
+.view[data-view="prizepool"] .prize-special-icon.has-team-logo img{
   display:block !important;
   width:100% !important;
   height:100% !important;
@@ -13869,7 +13869,7 @@ button, a, .btn, .player, .team-card, .sponsor-card {
 
 <style id="prizepool-juara1-playoff-winner-logo-only">
 /* Hanya ikon di card JUARA 1 Prize Pool yang diganti logo pemenang FINAL Playoff. */
-[data-view="prizepool"] .prize-winner .prize-cup.is-team-logo{
+.view[data-view="prizepool"] .prize-winner .prize-cup.is-team-logo{
   width:58px!important;
   height:58px!important;
   margin:18px auto 10px!important;
@@ -13879,7 +13879,7 @@ button, a, .btn, .player, .team-card, .sponsor-card {
   font-size:0!important;
   line-height:0!important;
 }
-[data-view="prizepool"] .prize-winner .prize-cup.is-team-logo img{
+.view[data-view="prizepool"] .prize-winner .prize-cup.is-team-logo img{
   display:block!important;
   width:100%!important;
   height:100%!important;
@@ -13897,7 +13897,7 @@ button, a, .btn, .player, .team-card, .sponsor-card {
 <script id="prizepool-juara1-sync-playoff-winner-logo-only">
 (function(){
   "use strict";
-  var prizeRoot='[data-view="prizepool"] .prize-winner .prize-cup';
+  var prizeRoot='.view[data-view="prizepool"] .prize-winner .prize-cup';
   var playoffRoot='.view[data-view="playoff"] .gdpo-six-team-final-layout .gdpo-upper-path > .gdpo-champion';
   var lastSrc="";
   function syncWinnerLogo(){
@@ -13941,12 +13941,12 @@ button, a, .btn, .player, .team-card, .sponsor-card {
 
 <style id="prizepool-juara1-team-logo-full-card-only">
 /* Hanya logo tim pemenang pada card JUARA 1 Prize Pool diperbesar memenuhi bidang card. */
-[data-view="prizepool"] .prize-winner{
+.view[data-view="prizepool"] .prize-winner{
   position:relative!important;
   isolation:isolate!important;
   overflow:hidden!important;
 }
-[data-view="prizepool"] .prize-winner .prize-cup.is-team-logo{
+.view[data-view="prizepool"] .prize-winner .prize-cup.is-team-logo{
   position:absolute!important;
   inset:0!important;
   z-index:0!important;
@@ -13964,7 +13964,7 @@ button, a, .btn, .player, .team-card, .sponsor-card {
   font-size:0!important;
   line-height:0!important;
 }
-[data-view="prizepool"] .prize-winner .prize-cup.is-team-logo img{
+.view[data-view="prizepool"] .prize-winner .prize-cup.is-team-logo img{
   display:block!important;
   width:100%!important;
   height:100%!important;
@@ -13977,10 +13977,10 @@ button, a, .btn, .player, .team-card, .sponsor-card {
   background:transparent!important;
   filter:none!important;
 }
-[data-view="prizepool"] .prize-winner > .prize-rank,
-[data-view="prizepool"] .prize-winner > h2,
-[data-view="prizepool"] .prize-winner > .prize-value,
-[data-view="prizepool"] .prize-winner > .prize-caption{
+.view[data-view="prizepool"] .prize-winner > .prize-rank,
+.view[data-view="prizepool"] .prize-winner > h2,
+.view[data-view="prizepool"] .prize-winner > .prize-value,
+.view[data-view="prizepool"] .prize-winner > .prize-caption{
   position:relative!important;
   z-index:1!important;
   text-shadow:0 2px 5px rgba(0,0,0,.95),0 0 12px rgba(0,0,0,.8)!important;
@@ -13990,12 +13990,12 @@ button, a, .btn, .player, .team-card, .sponsor-card {
 
 <style id="prizepool-juara1-playoff-matching-fire">
 /* Prize Pool JUARA 1 only: reuse the exact animated fire artwork from the Playoff champion podium. */
-[data-view="prizepool"] .prize-winner{
+.view[data-view="prizepool"] .prize-winner{
   position:relative!important;
   isolation:isolate!important;
   overflow:visible!important;
 }
-[data-view="prizepool"] .prize-winner > .prize-pool-champion-fire{
+.view[data-view="prizepool"] .prize-winner > .prize-pool-champion-fire{
   position:absolute!important;
   left:-5%!important;
   right:-5%!important;
@@ -14009,14 +14009,14 @@ button, a, .btn, .player, .team-card, .sponsor-card {
   background-size:100% 100%!important;
   opacity:.98!important;
 }
-[data-view="prizepool"] .prize-winner > .prize-rank,
-[data-view="prizepool"] .prize-winner > h2,
-[data-view="prizepool"] .prize-winner > .prize-value,
-[data-view="prizepool"] .prize-winner > .prize-caption{
+.view[data-view="prizepool"] .prize-winner > .prize-rank,
+.view[data-view="prizepool"] .prize-winner > h2,
+.view[data-view="prizepool"] .prize-winner > .prize-value,
+.view[data-view="prizepool"] .prize-winner > .prize-caption{
   z-index:4!important;
 }
 @media(prefers-reduced-motion:reduce){
-  [data-view="prizepool"] .prize-winner > .prize-pool-champion-fire{
+  .view[data-view="prizepool"] .prize-winner > .prize-pool-champion-fire{
     background-image:none!important;
   }
 }
@@ -14024,7 +14024,7 @@ button, a, .btn, .player, .team-card, .sponsor-card {
 <script id="prizepool-juara1-playoff-matching-fire-sync">
 (function(){
   function syncPrizePoolChampionFire(){
-    document.querySelectorAll('[data-view="prizepool"] .prize-winner').forEach(function(card){
+    document.querySelectorAll('.view[data-view="prizepool"] .prize-winner').forEach(function(card){
       var fire=card.querySelector(':scope > .prize-pool-champion-fire');
       if(!fire){
         fire=document.createElement('span');
@@ -14036,72 +14036,12 @@ button, a, .btn, .player, .team-card, .sponsor-card {
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',syncPrizePoolChampionFire,{once:true});
   else syncPrizePoolChampionFire();
-  var root=document.querySelector('[data-view="prizepool"]');
+  var root=document.querySelector('.view[data-view="prizepool"]');
   if(root && window.MutationObserver){
     new MutationObserver(syncPrizePoolChampionFire).observe(root,{subtree:true,childList:true});
   }
 })();
 </script>
-
-
-
-<style id="prizepool-juara1-fire-bottom-visible-fix">
-/* Add animated flames along the bottom edge of the Prize Pool JUARA 1 card only. */
-[data-view="prizepool"] .prize-card.prize-winner{
-  position:relative!important;
-  isolation:isolate!important;
-  overflow:visible!important;
-}
-[data-view="prizepool"] .prize-card.prize-winner > .prize-pool-champion-fire{
-  position:absolute!important;
-  inset:-7% -5% 0!important;
-  z-index:3!important;
-  pointer-events:none!important;
-  background-repeat:no-repeat!important;
-  background-position:center bottom!important;
-  background-size:100% 100%!important;
-}
-[data-view="prizepool"] .prize-card.prize-winner > .prize-pool-champion-fire::after{
-  content:"";
-  position:absolute;
-  left:0;
-  right:0;
-  bottom:-1%;
-  height:31%;
-  pointer-events:none;
-  background:
-    radial-gradient(ellipse 9% 78% at 5% 100%,#fff3a1 0 17%,#ffb52e 36%,#ff4a12 61%,rgba(205,24,10,0) 78%),
-    radial-gradient(ellipse 8% 92% at 17% 100%,#fff0a0 0 15%,#ff9c1d 35%,#f2380b 62%,rgba(205,24,10,0) 80%),
-    radial-gradient(ellipse 10% 84% at 30% 100%,#fff2a1 0 15%,#ffad25 36%,#ef310b 62%,rgba(205,24,10,0) 80%),
-    radial-gradient(ellipse 8% 96% at 43% 100%,#fff0a0 0 15%,#ff9c1d 35%,#f2380b 62%,rgba(205,24,10,0) 80%),
-    radial-gradient(ellipse 10% 82% at 57% 100%,#fff2a1 0 15%,#ffad25 36%,#ef310b 62%,rgba(205,24,10,0) 80%),
-    radial-gradient(ellipse 8% 94% at 70% 100%,#fff0a0 0 15%,#ff9c1d 35%,#f2380b 62%,rgba(205,24,10,0) 80%),
-    radial-gradient(ellipse 10% 84% at 83% 100%,#fff2a1 0 15%,#ffad25 36%,#ef310b 62%,rgba(205,24,10,0) 80%),
-    radial-gradient(ellipse 9% 90% at 96% 100%,#fff0a0 0 15%,#ff9c1d 35%,#f2380b 62%,rgba(205,24,10,0) 80%);
-  filter:drop-shadow(0 0 5px rgba(255,91,13,.85));
-  transform-origin:bottom center;
-  animation:prizePoolBottomFlames .72s ease-in-out infinite alternate;
-  opacity:.98;
-}
-@keyframes prizePoolBottomFlames{
-  0%{transform:scaleY(.82) skewX(-1deg);filter:drop-shadow(0 0 4px rgba(255,91,13,.7))}
-  50%{transform:scaleY(1.08) skewX(1deg);filter:drop-shadow(0 0 8px rgba(255,145,24,.95))}
-  100%{transform:scaleY(.9) skewX(-.6deg);filter:drop-shadow(0 0 6px rgba(255,64,10,.9))}
-}
-[data-view="prizepool"] .prize-card.prize-winner > .prize-rank,
-[data-view="prizepool"] .prize-card.prize-winner > .prize-cup,
-[data-view="prizepool"] .prize-card.prize-winner > h2,
-[data-view="prizepool"] .prize-card.prize-winner > .prize-value,
-[data-view="prizepool"] .prize-card.prize-winner > .prize-caption{
-  position:relative!important;
-  z-index:4!important;
-}
-@media(prefers-reduced-motion:reduce){
-  [data-view="prizepool"] .prize-card.prize-winner > .prize-pool-champion-fire::after{
-    animation:none!important;
-  }
-}
-</style>
 
 </body>
 
@@ -14390,7 +14330,7 @@ footer .brand{color:#FFF9EC!important}
 
 <style id="prizepool-running-text-neat">
 /* PRIZE POOL only: clean spacing and sizing to match the KLASEMEN/PLAYOFF sponsor ribbon. */
-[data-view="prizepool"] > .kinetic {
+.view[data-view="prizepool"] > .kinetic {
   position: relative !important;
   z-index: 8 !important;
   display: block !important;
@@ -14402,7 +14342,7 @@ footer .brand{color:#FFF9EC!important}
   margin: 0 !important;
   padding: 30px 0 28px !important;
 }
-[data-view="prizepool"] > .kinetic > .k-band {
+.view[data-view="prizepool"] > .kinetic > .k-band {
   display: block !important;
   width: auto !important;
   max-width: none !important;
@@ -14414,7 +14354,7 @@ footer .brand{color:#FFF9EC!important}
   background: linear-gradient(112deg, #0A3B29 0%, #17643F 48%, #8F202D 100%) !important;
   box-shadow: 0 12px 28px rgba(0,0,0,.24) !important;
 }
-[data-view="prizepool"] > .kinetic .k-row {
+.view[data-view="prizepool"] > .kinetic .k-row {
   display: block !important;
   width: 100% !important;
   max-width: 100% !important;
@@ -14423,7 +14363,7 @@ footer .brand{color:#FFF9EC!important}
   box-sizing: border-box !important;
   line-height: 1.15 !important;
 }
-[data-view="prizepool"] > .kinetic .k-track {
+.view[data-view="prizepool"] > .kinetic .k-track {
   display: inline-flex !important;
   align-items: center !important;
   width: max-content !important;
@@ -14432,7 +14372,7 @@ footer .brand{color:#FFF9EC!important}
   white-space: nowrap !important;
   gap: 0 !important;
 }
-[data-view="prizepool"] > .kinetic .k-track span {
+.view[data-view="prizepool"] > .kinetic .k-track span {
   display: inline-flex !important;
   align-items: center !important;
   gap: 10px !important;
@@ -14445,7 +14385,7 @@ footer .brand{color:#FFF9EC!important}
   line-height: 1.15 !important;
   white-space: nowrap !important;
 }
-[data-view="prizepool"] > .kinetic .k-row:first-child .k-track span::after {
+.view[data-view="prizepool"] > .kinetic .k-row:first-child .k-track span::after {
   content: "" !important;
   display: inline-block !important;
   width: .28em !important;
@@ -14455,10 +14395,10 @@ footer .brand{color:#FFF9EC!important}
   clip-path: polygon(50% 0,100% 50%,50% 100%,0 50%) !important;
   opacity: .7 !important;
 }
-[data-view="prizepool"] > .kinetic .k-row:first-child .playoff-sponsor-gap-entry {
+.view[data-view="prizepool"] > .kinetic .k-row:first-child .playoff-sponsor-gap-entry {
   gap: 10px !important;
 }
-[data-view="prizepool"] > .kinetic .k-row:first-child .playoff-sponsor-gap-entry img {
+.view[data-view="prizepool"] > .kinetic .k-row:first-child .playoff-sponsor-gap-entry img {
   display: block !important;
   flex: 0 0 38px !important;
   width: 38px !important;
@@ -14470,29 +14410,29 @@ footer .brand{color:#FFF9EC!important}
   padding: 2px !important;
   box-shadow: 0 2px 8px rgba(0,0,0,.25) !important;
 }
-[data-view="prizepool"] > .kinetic .k-row.rev .k-track {
+.view[data-view="prizepool"] > .kinetic .k-row.rev .k-track {
   animation-direction: reverse !important;
   animation-duration: 46s !important;
 }
-[data-view="prizepool"] > .kinetic .k-row.rev .k-track span {
+.view[data-view="prizepool"] > .kinetic .k-row.rev .k-track span {
   color: transparent !important;
   -webkit-text-stroke: 1.5px rgba(255,255,255,.75) !important;
 }
-[data-view="prizepool"] > .kinetic .k-row.rev .k-track span::after {
+.view[data-view="prizepool"] > .kinetic .k-row.rev .k-track span::after {
   background: rgba(255,255,255,.75) !important;
 }
 @media (max-width: 820px) {
-  [data-view="prizepool"] > .kinetic {
+  .view[data-view="prizepool"] > .kinetic {
     padding: 24px 0 22px !important;
   }
-  [data-view="prizepool"] > .kinetic > .k-band {
+  .view[data-view="prizepool"] > .kinetic > .k-band {
     margin: 0 -4vw !important;
     transform: rotate(-2.2deg) !important;
   }
-  [data-view="prizepool"] > .kinetic .k-track span {
+  .view[data-view="prizepool"] > .kinetic .k-track span {
     font-size: clamp(20px, 5.2vw, 32px) !important;
   }
-  [data-view="prizepool"] > .kinetic .k-row:first-child .playoff-sponsor-gap-entry img {
+  .view[data-view="prizepool"] > .kinetic .k-row:first-child .playoff-sponsor-gap-entry img {
     flex-basis: 32px !important;
     width: 32px !important;
     height: 32px !important;
@@ -14503,21 +14443,21 @@ footer .brand{color:#FFF9EC!important}
 
 <style id="prizepool-running-text-raise">
 /* PRIZE POOL only: lift the sponsor ribbons and reduce the gap before the footer. */
-[data-view="prizepool"] > .kinetic {
+.view[data-view="prizepool"] > .kinetic {
   padding: 7px 0 5px !important;
   margin-top: -12px !important;
   margin-bottom: -8px !important;
 }
-[data-view="prizepool"] > .kinetic > .k-band {
+.view[data-view="prizepool"] > .kinetic > .k-band {
   padding: 6px 0 !important;
 }
 @media (max-width: 820px) {
-  [data-view="prizepool"] > .kinetic {
+  .view[data-view="prizepool"] > .kinetic {
     padding: 5px 0 3px !important;
     margin-top: -8px !important;
     margin-bottom: -6px !important;
   }
-  [data-view="prizepool"] > .kinetic > .k-band {
+  .view[data-view="prizepool"] > .kinetic > .k-band {
     padding: 5px 0 !important;
   }
 }
@@ -14526,29 +14466,29 @@ footer .brand{color:#FFF9EC!important}
 
 <style id="prizepool-homepage-green-palette">
 /* PRIZE POOL palette only: match the site's deep forest-green Beranda theme. */
-[data-view="prizepool"] .tournament-page {
+.view[data-view="prizepool"] .tournament-page {
   background:
     radial-gradient(ellipse 58% 52% at 78% 24%, rgba(42,112,75,.20), transparent 70%),
     linear-gradient(160deg, #0B4A31 0%, #0B2D21 52%, #071D16 100%) !important;
   color: #FFF8EA !important;
 }
-[data-view="prizepool"] .prize-card {
+.view[data-view="prizepool"] .prize-card {
   border-color: rgba(174,205,183,.28) !important;
   background:
     radial-gradient(circle at 50% 0%, rgba(40,121,78,.24), transparent 60%),
     linear-gradient(145deg, rgba(18,91,58,.78), rgba(5,40,28,.94)) !important;
 }
-[data-view="prizepool"] .prize-winner {
+.view[data-view="prizepool"] .prize-winner {
   border-color: rgba(255,211,106,.72) !important;
   background:
     radial-gradient(circle at 50% 0%, rgba(201,154,66,.22), transparent 62%),
     linear-gradient(145deg, rgba(23,92,58,.9), rgba(7,39,27,.96)) !important;
 }
-[data-view="prizepool"] .prize-special {
+.view[data-view="prizepool"] .prize-special {
   border-color: rgba(174,205,183,.24) !important;
   background: linear-gradient(145deg, rgba(19,79,54,.62), rgba(7,40,29,.78)) !important;
 }
-[data-view="prizepool"] .prize-special-icon {
+.view[data-view="prizepool"] .prize-special-icon {
   background: rgba(201,154,66,.16) !important;
   border: 1px solid rgba(255,255,255,.18) !important;
   color: #E5C987 !important;
@@ -14558,7 +14498,7 @@ footer .brand{color:#FFF9EC!important}
 
 <style id="prizepool-special-team-logos-larger">
 /* Enlarge only the synced team crests in TOP SAVAGE and TOP MVP cards. */
-[data-view="prizepool"] .prize-special-icon.has-team-logo{
+.view[data-view="prizepool"] .prize-special-icon.has-team-logo{
   flex:0 0 76px !important;
   width:76px !important;
   height:76px !important;
@@ -14566,13 +14506,13 @@ footer .brand{color:#FFF9EC!important}
   padding:3px !important;
   box-sizing:border-box !important;
 }
-[data-view="prizepool"] .prize-special-icon.has-team-logo img{
+.view[data-view="prizepool"] .prize-special-icon.has-team-logo img{
   width:100% !important;
   height:100% !important;
   object-fit:contain !important;
 }
 @media(max-width:700px){
-  [data-view="prizepool"] .prize-special-icon.has-team-logo{
+  .view[data-view="prizepool"] .prize-special-icon.has-team-logo{
     flex-basis:62px !important;
     width:62px !important;
     height:62px !important;
@@ -14682,11 +14622,11 @@ footer .brand{color:#FFF9EC!important}
 <style id="prizepool-mobile-responsive-no-cut">
 /* Mobile/tablet only: keep both special-award cards and their contents inside the viewport. */
 @media (max-width: 820px) {
-  [data-view="prizepool"] .prize-specials {
+  .view[data-view="prizepool"] .prize-specials {
     grid-template-columns: minmax(0, 1fr) !important;
     width: 100% !important;
   }
-  [data-view="prizepool"] .prize-special {
+  .view[data-view="prizepool"] .prize-special {
     display: grid !important;
     grid-template-columns: clamp(76px, 22vw, 96px) minmax(0, 1fr) !important;
     align-items: center !important;
@@ -14696,7 +14636,7 @@ footer .brand{color:#FFF9EC!important}
     padding: 16px !important;
     overflow: hidden !important;
   }
-  [data-view="prizepool"] .prize-special-icon.has-team-logo {
+  .view[data-view="prizepool"] .prize-special-icon.has-team-logo {
     grid-column: 1 !important;
     grid-row: 1 / span 2 !important;
     display: grid !important;
@@ -14707,7 +14647,7 @@ footer .brand{color:#FFF9EC!important}
     flex: none !important;
     overflow: hidden !important;
   }
-  [data-view="prizepool"] .prize-special-icon.has-team-logo img {
+  .view[data-view="prizepool"] .prize-special-icon.has-team-logo img {
     width: 100% !important;
     height: 100% !important;
     max-width: none !important;
@@ -14717,13 +14657,13 @@ footer .brand{color:#FFF9EC!important}
     transform: scale(1.35) !important;
     transform-origin: center !important;
   }
-  [data-view="prizepool"] .prize-special > div {
+  .view[data-view="prizepool"] .prize-special > div {
     grid-column: 2 !important;
     min-width: 0 !important;
     width: 100% !important;
     overflow-wrap: anywhere !important;
   }
-  [data-view="prizepool"] .prize-special > strong {
+  .view[data-view="prizepool"] .prize-special > strong {
     grid-column: 2 !important;
     grid-row: 2 !important;
     justify-self: end !important;
@@ -14735,29 +14675,29 @@ footer .brand{color:#FFF9EC!important}
     text-align: right !important;
     overflow-wrap: anywhere !important;
   }
-  [data-view="prizepool"] .prize-special h3,
-  [data-view="prizepool"] .prize-special p,
-  [data-view="prizepool"] .prize-special .prize-rank,
-  [data-view="prizepool"] .prize-special .prize-leader-sync,
-  [data-view="prizepool"] .prize-special .prize-team-name {
+  .view[data-view="prizepool"] .prize-special h3,
+  .view[data-view="prizepool"] .prize-special p,
+  .view[data-view="prizepool"] .prize-special .prize-rank,
+  .view[data-view="prizepool"] .prize-special .prize-leader-sync,
+  .view[data-view="prizepool"] .prize-special .prize-team-name {
     max-width: 100% !important;
     overflow-wrap: anywhere !important;
   }
 }
 @media (max-width: 380px) {
-  [data-view="prizepool"] .prize-special {
+  .view[data-view="prizepool"] .prize-special {
     grid-template-columns: 68px minmax(0, 1fr) !important;
     gap: 10px !important;
     padding: 12px !important;
   }
-  [data-view="prizepool"] .prize-special-icon.has-team-logo {
+  .view[data-view="prizepool"] .prize-special-icon.has-team-logo {
     width: 68px !important;
     height: 68px !important;
   }
-  [data-view="prizepool"] .prize-special-icon.has-team-logo img {
+  .view[data-view="prizepool"] .prize-special-icon.has-team-logo img {
     transform: scale(1.25) !important;
   }
-  [data-view="prizepool"] .prize-special > strong {
+  .view[data-view="prizepool"] .prize-special > strong {
     font-size: 11px !important;
   }
 }
@@ -14907,9 +14847,9 @@ footer .brand{color:#FFF9EC!important}
 .view[data-view="klasemen"] .group-title,
 .view[data-view="teams"] .team-rank,
 .view[data-view="results"] .result-tag{color:#17643F!important}
-[data-view="prizepool"] .prize-rank,
-[data-view="prizepool"] .prize-special-icon{color:#E5C987!important}
-[data-view="prizepool"] .prize-special-icon{background:rgba(201,154,66,.16)!important}
+.view[data-view="prizepool"] .prize-rank,
+.view[data-view="prizepool"] .prize-special-icon{color:#E5C987!important}
+.view[data-view="prizepool"] .prize-special-icon{background:rgba(201,154,66,.16)!important}
 .view[data-view="topmvp"] .award-page-icon,
 .view[data-view="topsavage"] .award-page-icon{color:#D5B36B!important}
 .view[data-view="cup"] .cup-hero,.view[data-view="lens"] .lens2,
@@ -15443,88 +15383,88 @@ footer .brand{color:#FFF9EC!important}
 
 <style id="groupd-prizepool-three-running-text">
 /* PRIZE POOL only: three running-text ribbons matching the PLAYOFF layout. */
-[data-view="prizepool"] .prizepool-three-running-text{
+.view[data-view="prizepool"] .prizepool-three-running-text{
   position:relative!important;z-index:9!important;width:100%!important;
   display:flex!important;flex-direction:column!important;align-items:stretch!important;
   gap:0!important;overflow:hidden!important;margin:0!important;padding:18px 0 8px!important;
 }
-[data-view="prizepool"] .prizepool-extra-running-text{
+.view[data-view="prizepool"] .prizepool-extra-running-text{
   position:relative!important;display:block!important;width:calc(100% + 8vw)!important;
   margin-left:-4vw!important;padding:10px 0!important;overflow:hidden!important;
   white-space:nowrap!important;box-shadow:0 12px 28px rgba(0,0,0,.24)!important;
 }
-[data-view="prizepool"] .prizepool-extra-top{
+.view[data-view="prizepool"] .prizepool-extra-top{
   background:linear-gradient(105deg,#0B4A31 0%,#17643F 58%,#7A2530 100%)!important;
   transform:rotate(2.2deg)!important;transform-origin:center center!important;
   margin-top:10px!important;margin-bottom:-8px!important;
 }
-[data-view="prizepool"] .prizepool-extra-bottom{
+.view[data-view="prizepool"] .prizepool-extra-bottom{
   background:linear-gradient(105deg,#7A2530 0%,#17643F 45%,#0B4A31 100%)!important;
   transform:rotate(-2.2deg)!important;transform-origin:center center!important;
   margin-top:-8px!important;margin-bottom:10px!important;
 }
-[data-view="prizepool"] .prizepool-extra-track{
+.view[data-view="prizepool"] .prizepool-extra-track{
   display:inline-flex!important;align-items:center!important;gap:clamp(18px,2.5vw,34px)!important;
   width:max-content!important;min-width:max-content!important;padding-left:20px!important;
   animation:playoffThreeTickerMove 42s linear infinite!important;
 }
-[data-view="prizepool"] .prizepool-extra-bottom .prizepool-extra-track{
+.view[data-view="prizepool"] .prizepool-extra-bottom .prizepool-extra-track{
   animation-direction:reverse!important;animation-duration:48s!important;
 }
-[data-view="prizepool"] .prizepool-extra-track span{
+.view[data-view="prizepool"] .prizepool-extra-track span{
   display:inline-flex!important;align-items:center!important;color:#FFF8EA!important;
   font-family:var(--display)!important;font-size:clamp(24px,3.3vw,46px)!important;
   font-weight:900!important;line-height:1.12!important;letter-spacing:.07em!important;
   text-transform:uppercase!important;white-space:nowrap!important;
 }
-[data-view="prizepool"] .prizepool-extra-track span:nth-child(even){
+.view[data-view="prizepool"] .prizepool-extra-track span:nth-child(even){
   color:rgba(255,248,234,.75)!important;font-size:clamp(18px,2vw,27px)!important;
 }
-[data-view="prizepool"] .prizepool-sponsor-gap-ticker{
+.view[data-view="prizepool"] .prizepool-sponsor-gap-ticker{
   position:relative!important;z-index:12!important;width:100%!important;flex:0 0 auto!important;
   height:66px!important;min-height:66px!important;margin:0!important;padding:0!important;
   overflow:hidden!important;display:flex!important;align-items:center!important;
 }
-[data-view="prizepool"] .prizepool-sponsor-gap-band{
+.view[data-view="prizepool"] .prizepool-sponsor-gap-band{
   width:100%!important;height:54px!important;display:flex!important;align-items:center!important;
   overflow:hidden!important;transform:rotate(2deg)!important;transform-origin:center center!important;
   background:linear-gradient(90deg,rgba(13,77,51,.97),rgba(21,100,64,.97) 55%,rgba(112,31,43,.97))!important;
   box-shadow:0 7px 18px rgba(0,0,0,.24)!important;
   border-top:1px solid rgba(255,255,255,.2)!important;border-bottom:1px solid rgba(255,255,255,.2)!important;
 }
-[data-view="prizepool"] .prizepool-sponsor-gap-track{
+.view[data-view="prizepool"] .prizepool-sponsor-gap-track{
   display:inline-flex!important;align-items:center!important;gap:clamp(20px,3vw,42px)!important;
   width:max-content!important;min-width:max-content!important;white-space:nowrap!important;
   padding-left:24px!important;animation:tick 48s linear infinite!important;
 }
-[data-view="prizepool"] .playoff-sponsor-gap-heading,
-[data-view="prizepool"] .playoff-sponsor-gap-entry{
+.view[data-view="prizepool"] .playoff-sponsor-gap-heading,
+.view[data-view="prizepool"] .playoff-sponsor-gap-entry{
   display:inline-flex!important;align-items:center!important;color:#fff!important;
   font-family:var(--display)!important;font-weight:900!important;
 }
-[data-view="prizepool"] .playoff-sponsor-gap-heading{
+.view[data-view="prizepool"] .playoff-sponsor-gap-heading{
   font-size:clamp(15px,1.8vw,23px)!important;letter-spacing:.13em!important;
 }
-[data-view="prizepool"] .playoff-sponsor-gap-entry{
+.view[data-view="prizepool"] .playoff-sponsor-gap-entry{
   gap:10px!important;font-size:clamp(14px,1.5vw,20px)!important;
   letter-spacing:.06em!important;text-transform:uppercase!important;
 }
-[data-view="prizepool"] .playoff-sponsor-gap-entry img{
+.view[data-view="prizepool"] .playoff-sponsor-gap-entry img{
   display:block!important;width:38px!important;height:38px!important;object-fit:contain!important;
   border:2px solid rgba(255,255,255,.9)!important;border-radius:5px!important;
   background:#fff!important;padding:2px!important;box-shadow:0 2px 8px rgba(0,0,0,.25)!important;
 }
 @media(max-width:700px){
-  [data-view="prizepool"] .prizepool-three-running-text{padding:12px 0 6px!important}
-  [data-view="prizepool"] .prizepool-extra-running-text{padding:8px 0!important}
-  [data-view="prizepool"] .prizepool-extra-track{gap:16px!important}
-  [data-view="prizepool"] .prizepool-extra-track span{font-size:21px!important}
-  [data-view="prizepool"] .prizepool-extra-track span:nth-child(even){font-size:16px!important}
-  [data-view="prizepool"] .prizepool-extra-top{transform:rotate(1.8deg)!important;margin-top:7px!important;margin-bottom:-6px!important}
-  [data-view="prizepool"] .prizepool-sponsor-gap-ticker{height:58px!important;min-height:58px!important}
-  [data-view="prizepool"] .prizepool-sponsor-gap-band{height:48px!important;transform:rotate(1.6deg)!important}
-  [data-view="prizepool"] .playoff-sponsor-gap-entry img{width:32px!important;height:32px!important}
-  [data-view="prizepool"] .prizepool-extra-bottom{transform:rotate(-1.8deg)!important;margin-top:-6px!important;margin-bottom:7px!important}
+  .view[data-view="prizepool"] .prizepool-three-running-text{padding:12px 0 6px!important}
+  .view[data-view="prizepool"] .prizepool-extra-running-text{padding:8px 0!important}
+  .view[data-view="prizepool"] .prizepool-extra-track{gap:16px!important}
+  .view[data-view="prizepool"] .prizepool-extra-track span{font-size:21px!important}
+  .view[data-view="prizepool"] .prizepool-extra-track span:nth-child(even){font-size:16px!important}
+  .view[data-view="prizepool"] .prizepool-extra-top{transform:rotate(1.8deg)!important;margin-top:7px!important;margin-bottom:-6px!important}
+  .view[data-view="prizepool"] .prizepool-sponsor-gap-ticker{height:58px!important;min-height:58px!important}
+  .view[data-view="prizepool"] .prizepool-sponsor-gap-band{height:48px!important;transform:rotate(1.6deg)!important}
+  .view[data-view="prizepool"] .playoff-sponsor-gap-entry img{width:32px!important;height:32px!important}
+  .view[data-view="prizepool"] .prizepool-extra-bottom{transform:rotate(-1.8deg)!important;margin-top:-6px!important;margin-bottom:7px!important}
 }
 
 /* HERO BACKGROUND LAYERS: deep green base > supplied image > dark-green smoke.
@@ -16364,11 +16304,11 @@ footer .brand{color:#FFF9EC!important}
 <style id="prizepool-mobile-responsive-no-cut">
 /* Mobile/tablet only: keep both special-award cards and their contents inside the viewport. */
 @media (max-width: 820px) {
-  [data-view="prizepool"] .prize-specials {
+  .view[data-view="prizepool"] .prize-specials {
     grid-template-columns: minmax(0, 1fr) !important;
     width: 100% !important;
   }
-  [data-view="prizepool"] .prize-special {
+  .view[data-view="prizepool"] .prize-special {
     display: grid !important;
     grid-template-columns: clamp(76px, 22vw, 96px) minmax(0, 1fr) !important;
     align-items: center !important;
@@ -16378,7 +16318,7 @@ footer .brand{color:#FFF9EC!important}
     padding: 16px !important;
     overflow: hidden !important;
   }
-  [data-view="prizepool"] .prize-special-icon.has-team-logo {
+  .view[data-view="prizepool"] .prize-special-icon.has-team-logo {
     grid-column: 1 !important;
     grid-row: 1 / span 2 !important;
     display: grid !important;
@@ -16389,7 +16329,7 @@ footer .brand{color:#FFF9EC!important}
     flex: none !important;
     overflow: hidden !important;
   }
-  [data-view="prizepool"] .prize-special-icon.has-team-logo img {
+  .view[data-view="prizepool"] .prize-special-icon.has-team-logo img {
     width: 100% !important;
     height: 100% !important;
     max-width: none !important;
@@ -16399,13 +16339,13 @@ footer .brand{color:#FFF9EC!important}
     transform: scale(1.35) !important;
     transform-origin: center !important;
   }
-  [data-view="prizepool"] .prize-special > div {
+  .view[data-view="prizepool"] .prize-special > div {
     grid-column: 2 !important;
     min-width: 0 !important;
     width: 100% !important;
     overflow-wrap: anywhere !important;
   }
-  [data-view="prizepool"] .prize-special > strong {
+  .view[data-view="prizepool"] .prize-special > strong {
     grid-column: 2 !important;
     grid-row: 2 !important;
     justify-self: end !important;
@@ -16417,29 +16357,29 @@ footer .brand{color:#FFF9EC!important}
     text-align: right !important;
     overflow-wrap: anywhere !important;
   }
-  [data-view="prizepool"] .prize-special h3,
-  [data-view="prizepool"] .prize-special p,
-  [data-view="prizepool"] .prize-special .prize-rank,
-  [data-view="prizepool"] .prize-special .prize-leader-sync,
-  [data-view="prizepool"] .prize-special .prize-team-name {
+  .view[data-view="prizepool"] .prize-special h3,
+  .view[data-view="prizepool"] .prize-special p,
+  .view[data-view="prizepool"] .prize-special .prize-rank,
+  .view[data-view="prizepool"] .prize-special .prize-leader-sync,
+  .view[data-view="prizepool"] .prize-special .prize-team-name {
     max-width: 100% !important;
     overflow-wrap: anywhere !important;
   }
 }
 @media (max-width: 380px) {
-  [data-view="prizepool"] .prize-special {
+  .view[data-view="prizepool"] .prize-special {
     grid-template-columns: 68px minmax(0, 1fr) !important;
     gap: 10px !important;
     padding: 12px !important;
   }
-  [data-view="prizepool"] .prize-special-icon.has-team-logo {
+  .view[data-view="prizepool"] .prize-special-icon.has-team-logo {
     width: 68px !important;
     height: 68px !important;
   }
-  [data-view="prizepool"] .prize-special-icon.has-team-logo img {
+  .view[data-view="prizepool"] .prize-special-icon.has-team-logo img {
     transform: scale(1.25) !important;
   }
-  [data-view="prizepool"] .prize-special > strong {
+  .view[data-view="prizepool"] .prize-special > strong {
     font-size: 11px !important;
   }
 }
@@ -18221,7 +18161,7 @@ html body .view[data-view="playoff"] .gdpo-match .gdpo-scores i{
 
 <style id="prizepool-juara1-text-outline">
 /* JUARA 1 - smooth text outline and shadow; only the Prize Pool winner card. */
-[data-view="prizepool"] .prize-winner .prize-rank {
+.view[data-view="prizepool"] .prize-winner .prize-rank {
   color: #FFE8A0 !important;
   -webkit-text-stroke: .45px #713A12;
   text-shadow:
@@ -18229,7 +18169,7 @@ html body .view[data-view="playoff"] .gdpo-match .gdpo-scores i{
     0 0 5px rgba(255,190,65,.25);
 }
 
-[data-view="prizepool"] .prize-winner h2 {
+.view[data-view="prizepool"] .prize-winner h2 {
   color: #FFFFFF !important;
   -webkit-text-stroke: .7px #351509;
   paint-order: stroke fill;
@@ -18239,7 +18179,7 @@ html body .view[data-view="playoff"] .gdpo-match .gdpo-scores i{
     0 0 8px rgba(255,120,30,.22);
 }
 
-[data-view="prizepool"] .prize-winner .prize-value {
+.view[data-view="prizepool"] .prize-winner .prize-value {
   color: #FFD96B !important;
   -webkit-text-stroke: .8px #512000;
   paint-order: stroke fill;
@@ -18249,7 +18189,7 @@ html body .view[data-view="playoff"] .gdpo-match .gdpo-scores i{
     0 0 7px rgba(255,170,35,.3);
 }
 
-[data-view="prizepool"] .prize-winner .prize-caption {
+.view[data-view="prizepool"] .prize-winner .prize-caption {
   color: #FFF0C5 !important;
   -webkit-text-stroke: .3px #55300D;
   text-shadow:
@@ -18260,13 +18200,13 @@ html body .view[data-view="playoff"] .gdpo-match .gdpo-scores i{
 
 <style id="prizepool-juara1-ultra-readable-text">
 /* JUARA 1 Prize Pool only: stronger contrast over the synced winner logo. */
-[data-view="prizepool"] .prize-winner{
+.view[data-view="prizepool"] .prize-winner{
   isolation:isolate !important;
   overflow:hidden !important;
   border:2px solid rgba(255,211,106,.95) !important;
   box-shadow:0 0 0 1px rgba(25,10,0,.9),0 0 18px rgba(255,92,28,.32),0 12px 28px rgba(0,0,0,.42) !important;
 }
-[data-view="prizepool"] .prize-winner::after{
+.view[data-view="prizepool"] .prize-winner::after{
   content:"" !important;
   position:absolute !important;
   inset:0 !important;
@@ -18274,10 +18214,10 @@ html body .view[data-view="playoff"] .gdpo-match .gdpo-scores i{
   pointer-events:none !important;
   background:linear-gradient(180deg,rgba(0,0,0,.42) 0%,rgba(0,0,0,.18) 32%,rgba(0,0,0,.56) 65%,rgba(0,0,0,.72) 100%) !important;
 }
-[data-view="prizepool"] .prize-winner > .prize-rank,
-[data-view="prizepool"] .prize-winner > h2,
-[data-view="prizepool"] .prize-winner > .prize-value,
-[data-view="prizepool"] .prize-winner > .prize-caption{
+.view[data-view="prizepool"] .prize-winner > .prize-rank,
+.view[data-view="prizepool"] .prize-winner > h2,
+.view[data-view="prizepool"] .prize-winner > .prize-value,
+.view[data-view="prizepool"] .prize-winner > .prize-caption{
   position:relative !important;
   z-index:2 !important;
   font-weight:900 !important;
@@ -18285,7 +18225,7 @@ html body .view[data-view="playoff"] .gdpo-match .gdpo-scores i{
   -webkit-font-smoothing:antialiased !important;
   text-rendering:geometricPrecision !important;
 }
-[data-view="prizepool"] .prize-winner > .prize-rank{
+.view[data-view="prizepool"] .prize-winner > .prize-rank{
   display:inline-block !important;
   padding:5px 12px !important;
   border:1px solid rgba(255,225,154,.9) !important;
@@ -18297,7 +18237,7 @@ html body .view[data-view="playoff"] .gdpo-match .gdpo-scores i{
   -webkit-text-stroke:1px #321300 !important;
   text-shadow:0 2px 2px #000,0 0 8px rgba(255,177,50,.75) !important;
 }
-[data-view="prizepool"] .prize-winner > h2{
+.view[data-view="prizepool"] .prize-winner > h2{
   color:#fff !important;
   font-size:clamp(25px,3.2vw,36px) !important;
   font-weight:900 !important;
@@ -18305,7 +18245,7 @@ html body .view[data-view="playoff"] .gdpo-match .gdpo-scores i{
   -webkit-text-stroke:1.5px #170700 !important;
   text-shadow:0 2px 0 #260900,0 4px 7px rgba(0,0,0,.98),0 0 14px rgba(255,80,20,.7) !important;
 }
-[data-view="prizepool"] .prize-winner > .prize-value{
+.view[data-view="prizepool"] .prize-winner > .prize-value{
   display:inline-block !important;
   padding:3px 10px !important;
   border-radius:4px !important;
@@ -18317,7 +18257,7 @@ html body .view[data-view="playoff"] .gdpo-match .gdpo-scores i{
   -webkit-text-stroke:1.35px #351300 !important;
   text-shadow:0 2px 0 #2b1000,0 4px 7px rgba(0,0,0,.98),0 0 12px rgba(255,174,35,.8) !important;
 }
-[data-view="prizepool"] .prize-winner > .prize-caption{
+.view[data-view="prizepool"] .prize-winner > .prize-caption{
   display:inline-block !important;
   padding:4px 9px !important;
   border-radius:3px !important;
@@ -18334,14 +18274,14 @@ html body .view[data-view="playoff"] .gdpo-match .gdpo-scores i{
 
 <style id="prizepool-juara2-3-playoff-winner-logos">
 /* JUARA 2 dan JUARA 3: logo diambil otomatis dari hasil FINAL M5 dan M6 Playoff. */
-[data-view="prizepool"] .prize-grid > .prize-card:nth-child(2) .prize-cup.is-team-logo,
-[data-view="prizepool"] .prize-grid > .prize-card:nth-child(3) .prize-cup.is-team-logo{
+.view[data-view="prizepool"] .prize-grid > .prize-card:nth-child(2) .prize-cup.is-team-logo,
+.view[data-view="prizepool"] .prize-grid > .prize-card:nth-child(3) .prize-cup.is-team-logo{
   display:flex!important;align-items:center!important;justify-content:center!important;
   width:58px!important;height:58px!important;margin:18px auto 10px!important;
   padding:3px!important;font-size:0!important;line-height:0!important;
 }
-[data-view="prizepool"] .prize-grid > .prize-card:nth-child(2) .prize-cup.is-team-logo img,
-[data-view="prizepool"] .prize-grid > .prize-card:nth-child(3) .prize-cup.is-team-logo img{
+.view[data-view="prizepool"] .prize-grid > .prize-card:nth-child(2) .prize-cup.is-team-logo img,
+.view[data-view="prizepool"] .prize-grid > .prize-card:nth-child(3) .prize-cup.is-team-logo img{
   display:block!important;width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;
   object-fit:contain!important;object-position:center!important;border:0!important;border-radius:0!important;
   background:transparent!important;filter:drop-shadow(0 2px 5px rgba(0,0,0,.42));
@@ -18351,8 +18291,8 @@ html body .view[data-view="playoff"] .gdpo-match .gdpo-scores i{
 (function(){
   "use strict";
   var targets=[
-    {selector:'[data-view="prizepool"] .prize-grid > .prize-card:nth-child(2) .prize-cup',match:'M5',mode:'loser',fallback:'✦',label:'Juara 2'},
-    {selector:'[data-view="prizepool"] .prize-grid > .prize-card:nth-child(3) .prize-cup',match:'M6',mode:'winner',fallback:'✦',label:'Juara 3'}
+    {selector:'.view[data-view="prizepool"] .prize-grid > .prize-card:nth-child(2) .prize-cup',match:'M5',mode:'loser',fallback:'✦',label:'Juara 2'},
+    {selector:'.view[data-view="prizepool"] .prize-grid > .prize-card:nth-child(3) .prize-cup',match:'M6',mode:'winner',fallback:'✦',label:'Juara 3'}
   ];
   function clean(v){return String(v||'').replace(/^WINNER\s*[·:-]\s*/i,'').trim().toLocaleLowerCase();}
   function getResult(matchId,mode){
