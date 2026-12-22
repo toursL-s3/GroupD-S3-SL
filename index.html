@@ -18175,6 +18175,38 @@ html body .view[data-view="playoff"] .gdpo-match .gdpo-scores i{
 }
 </style>
 
+
+<style id="prizepool-juara2-3-name-under-logo">
+/* Nama tim saja, tepat di bawah logo JUARA 2 dan JUARA 3. */
+.view[data-view="prizepool"] .prize-grid > .prize-card:nth-child(2) .prize-cup,
+.view[data-view="prizepool"] .prize-grid > .prize-card:nth-child(3) .prize-cup{
+  position:relative!important;
+  overflow:visible!important;
+}
+.view[data-view="prizepool"] .prize-grid > .prize-card:nth-child(2) .prize-place-team-name,
+.view[data-view="prizepool"] .prize-grid > .prize-card:nth-child(3) .prize-place-team-name{
+  position:absolute!important;
+  top:calc(100% + 4px)!important;
+  left:50%!important;
+  transform:translateX(-50%)!important;
+  display:block!important;
+  width:max-content!important;
+  max-width:100px!important;
+  margin:0!important;
+  padding:3px 6px!important;
+  border:1px solid rgba(229,201,135,.48)!important;
+  border-radius:4px!important;
+  background:rgba(8,35,25,.88)!important;
+  color:#FFF0C5!important;
+  font:700 8px/1.2 var(--display,sans-serif)!important;
+  letter-spacing:.04em!important;
+  text-align:center!important;
+  text-transform:uppercase!important;
+  overflow-wrap:anywhere!important;
+  z-index:6!important;
+  pointer-events:none!important;
+}
+</style>
 </html>
 
 <style id="groupd-playoff-heading-align-red-line-final">
@@ -19167,87 +19199,77 @@ html body .view[data-view="playoff"] .gdpo-match .gdpo-scores i{
 </style>
 <script id="prizepool-juara2-3-sync-playoff-winner-logos">(function(){
   "use strict";
-  var latestContent=null;
   var targets=[
-    {selector:'.view[data-view="prizepool"] .prize-grid > .prize-card:nth-child(2) .prize-cup',match:"M5",mode:"loser"},
-    {selector:'.view[data-view="prizepool"] .prize-grid > .prize-card:nth-child(3) .prize-cup',match:"M6",mode:"winner"}
+    {card:2,match:"M5",mode:"loser"},
+    {card:3,match:"M6",mode:"winner"}
   ];
-
   function norm(value){
-    return String(value==null?"":value).trim().toLocaleLowerCase()
-      .replace(/^winner\s*[·:-]\s*/i,"");
+    return String(value==null?"":value).replace(/\s+/g," ").trim().toLocaleLowerCase()
+      .replace(/^winner\s*[·:-]\s*/i,"").trim();
   }
-  function findMatchData(content,id){
-    var list=Array.isArray(content&&content.playoff)?content.playoff:[];
-    return list.find(function(item){
-      var round=String(item&& (item.round||item.label||item.match||"")).toUpperCase();
-      return new RegExp("(^|[^A-Z0-9])"+id+"([^A-Z0-9]|$)").test(round);
-    })||null;
+  function findMatch(id){
+    return document.querySelector(
+      '.view[data-view="playoff"] .gdpo-live-bracket [data-match="'+id+'"]'
+    ) || document.querySelector(
+      '.view[data-view="playoff"] [data-match="'+id+'"]'
+    );
   }
-  function teamByCode(content,code){
-    var teams=Array.isArray(content&&content.teams)?content.teams:[];
-    var key=String(code||"").trim().toLocaleLowerCase();
-    return teams.find(function(team){
-      return [team&&team.code,team&&team.name,team&&team.id]
-        .some(function(value){return String(value||"").trim().toLocaleLowerCase()===key;});
-    })||null;
-  }
-  function teamLogo(team){
-    if(!team)return "";
-    var value=team.logo||team.logoUrl||team.crestImage||team.badgeImage||"";
-    if(!value&&typeof window.teamLogoSrc==="function"){
-      try{value=window.teamLogoSrc(team)||"";}catch(_){}
+  function getTeamFromRenderedMatch(item){
+    var card=findMatch(item.match);
+    if(!card || !card.classList.contains("is-complete"))return null;
+
+    var sides=Array.from(card.querySelectorAll(":scope > .gdpo-match-body .gdpo-team"));
+    if(sides.length!==2)return null;
+
+    var winnerNode=card.querySelector(":scope > .gdpo-winner");
+    var winnerName=winnerNode?norm(winnerNode.textContent):"";
+    var winnerIndex=-1;
+
+    if(winnerName){
+      winnerIndex=sides.findIndex(function(side){
+        var node=side.querySelector("b");
+        var name=node?norm(node.textContent):"";
+        return name && (name===winnerName || winnerName.endsWith(name) || name.endsWith(winnerName));
+      });
     }
-    return String(value||"");
-  }
-  function fromContent(content,item){
-    var match=findMatchData(content,item.match);
-    if(!match)return null;
-    var a=Number(match.scoreA),b=Number(match.scoreB);
-    if(match.scoreA===""||match.scoreA==null||match.scoreB===""||match.scoreB==null||
-       !Number.isFinite(a)||!Number.isFinite(b)||a===b)return null;
-    var codeA=match.teamA,codeB=match.teamB;
-    var winnerCode=a>b?codeA:codeB;
-    var loserCode=a>b?codeB:codeA;
-    var code=item.mode==="winner"?winnerCode:loserCode;
-    var team=teamByCode(content,code);
-    if(!team)return null;
-    var name=String(team.name||team.code||"").trim();
-    var logo=teamLogo(team);
-    return name&&logo?{name:name,src:logo}:null;
-  }
-  function fromPlayoffDom(item){
-    var card=document.querySelector('.view[data-view="playoff"] [data-match="'+item.match+'"]');
-    if(!card)return null;
-    var winnerNode=card.querySelector(".gdpo-winner");
-    if(!winnerNode)return null;
-    var winnerName=norm(winnerNode.textContent);
-    if(!winnerName)return null;
-    var teams=Array.from(card.querySelectorAll(".gdpo-team"));
-    var winner=teams.find(function(side){
-      var name=side.querySelector("b");
-      return name&&norm(name.textContent)===winnerName;
-    });
-    if(!winner)return null;
-    var chosen=item.mode==="winner"?winner:teams.find(function(side){return side!==winner;});
-    if(!chosen)return null;
-    var img=chosen.querySelector("img"),name=chosen.querySelector("b");
-    var src=img?(img.currentSrc||img.getAttribute("src")||""):"";
-    var teamName=name?name.textContent.trim():"";
-    return src&&teamName?{src:src,name:teamName}:null;
+
+    /* Fallback: determine winner from the rendered score when the WINNER line is absent. */
+    if(winnerIndex<0){
+      var scoreNodes=card.querySelectorAll(":scope > .gdpo-match-body .gdpo-scores b");
+      if(scoreNodes.length>=2){
+        var scoreA=Number(scoreNodes[0].textContent.trim());
+        var scoreB=Number(scoreNodes[1].textContent.trim());
+        if(Number.isFinite(scoreA)&&Number.isFinite(scoreB)&&scoreA!==scoreB)
+          winnerIndex=scoreA>scoreB?0:1;
+      }
+    }
+    if(winnerIndex<0)return null;
+
+    var chosenIndex=item.mode==="winner"?winnerIndex:1-winnerIndex;
+    var chosen=sides[chosenIndex];
+    var image=chosen.querySelector("img");
+    var nameNode=chosen.querySelector("b");
+    var src=image?(image.currentSrc||image.getAttribute("src")||""):"";
+    var name=nameNode?nameNode.textContent.replace(/\s+/g," ").trim():"";
+    return src&&name?{src:src,name:name}:null;
   }
   function sync(){
     targets.forEach(function(item){
-      var logo=document.querySelector(item.selector);
+      var card=document.querySelector(
+        '.view[data-view="prizepool"] .prize-grid > .prize-card:nth-child('+item.card+')'
+      );
+      if(!card)return;
+      var logo=card.querySelector(".prize-cup");
       if(!logo)return;
-      var data=fromContent(latestContent||window.__GROUPD_LAST_CONTENT,item)||fromPlayoffDom(item);
-      var label=logo.parentElement&&logo.parentElement.querySelector(":scope > .prize-place-team-name");
 
-      /* Do not leave a blank badge under the default star when no playoff result exists yet. */
+      var data=getTeamFromRenderedMatch(item);
+      var label=card.querySelector(":scope > .prize-place-team-name");
+
       if(!data){
         if(label)label.remove();
         return;
       }
+
       if(!label){
         label=document.createElement("span");
         label.className="prize-place-team-name";
@@ -19274,27 +19296,24 @@ html body .view[data-view="playoff"] .gdpo-match .gdpo-scores i{
       logo.classList.add("is-team-logo");
     });
   }
+  var queued=false;
   function queue(){
-    sync();
-    requestAnimationFrame(sync);
-    window.setTimeout(sync,250);
+    if(queued)return;
+    queued=true;
+    requestAnimationFrame(function(){
+      queued=false;
+      sync();
+    });
   }
-  document.addEventListener("groupd-supabase-content-loaded",function(event){
-    latestContent=event&&event.detail?event.detail:(window.__GROUPD_LAST_CONTENT||null);
-    queue();
-  });
+  document.addEventListener("groupd-supabase-content-loaded",queue);
   document.addEventListener("team-data-updated",queue);
   document.addEventListener("DOMContentLoaded",queue,{once:true});
-  window.addEventListener("load",queue,{once:true});
-  if(window.__GROUPD_LAST_CONTENT)latestContent=window.__GROUPD_LAST_CONTENT;
+  window.addEventListener("load",queue);
   if(document.readyState!=="loading")queue();
-  /* Retry briefly after async playoff/Supabase rendering without observing every DOM mutation. */
-  var attempts=0;
-  var retry=window.setInterval(function(){
-    queue();
-    attempts++;
-    if(attempts>=30)window.clearInterval(retry);
-  },1000);
+
+  /* Observe playoff bracket re-rendering, then refresh Prize Pool without changing other content. */
+  var observer=new MutationObserver(queue);
+  observer.observe(document.documentElement,{subtree:true,childList:true,characterData:true});
 })();</script>
 
 <style id="prizepool-juara1-flame-colored-outline">
@@ -19333,4 +19352,3 @@ html body .view[data-view="playoff"] .gdpo-match .gdpo-scores i{
   overflow-wrap:anywhere!important;
 }
 </style>
-
