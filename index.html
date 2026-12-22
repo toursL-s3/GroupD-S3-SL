@@ -19204,69 +19204,67 @@ html body .view[data-view="playoff"] .gdpo-match .gdpo-scores i{
     {card:3,match:"M6",mode:"winner"}
   ];
   function norm(value){
-    return String(value==null?"":value).replace(/\s+/g," ").trim().toLocaleLowerCase()
-      .replace(/^winner\s*[·:-]\s*/i,"").trim();
+    return String(value==null?"":value).replace(/\s+/g," ").trim()
+      .replace(/^WINNER\s*[·:-]\s*/i,"").toLocaleLowerCase();
   }
   function findMatch(id){
-    return document.querySelector(
-      '.view[data-view="playoff"] .gdpo-live-bracket [data-match="'+id+'"]'
-    ) || document.querySelector(
-      '.view[data-view="playoff"] [data-match="'+id+'"]'
-    );
+    var root=document.querySelector('.view[data-view="playoff"] .gdpo-live-bracket');
+    if(!root)return null;
+    return Array.from(root.querySelectorAll(".gdpo-match[data-match]"))
+      .find(function(node){return String(node.getAttribute("data-match")).toUpperCase()===id;})||null;
   }
-  function getTeamFromRenderedMatch(item){
-    var card=findMatch(item.match);
-    if(!card || !card.classList.contains("is-complete"))return null;
+  function getTeam(item){
+    var match=findMatch(item.match);
+    if(!match)return null;
 
-    var sides=Array.from(card.querySelectorAll(":scope > .gdpo-match-body .gdpo-team"));
+    var sides=Array.from(match.querySelectorAll(".gdpo-match-body .gdpo-team"));
     if(sides.length!==2)return null;
 
-    var winnerNode=card.querySelector(":scope > .gdpo-winner");
-    var winnerName=winnerNode?norm(winnerNode.textContent):"";
     var winnerIndex=-1;
-
-    if(winnerName){
+    var winnerNode=match.querySelector(".gdpo-winner");
+    if(winnerNode){
+      var winnerName=norm(winnerNode.textContent);
       winnerIndex=sides.findIndex(function(side){
-        var node=side.querySelector("b");
-        var name=node?norm(node.textContent):"";
-        return name && (name===winnerName || winnerName.endsWith(name) || name.endsWith(winnerName));
+        var nameNode=side.querySelector("b");
+        var sideName=norm(nameNode&&nameNode.textContent);
+        return sideName && winnerName && (
+          sideName===winnerName ||
+          winnerName.indexOf(sideName)>=0 ||
+          sideName.indexOf(winnerName)>=0
+        );
       });
     }
 
-    /* Fallback: determine winner from the rendered score when the WINNER line is absent. */
+    /* Gunakan skor sebagai fallback jika label WINNER belum dirender. */
     if(winnerIndex<0){
-      var scoreNodes=card.querySelectorAll(":scope > .gdpo-match-body .gdpo-scores b");
-      if(scoreNodes.length>=2){
-        var scoreA=Number(scoreNodes[0].textContent.trim());
-        var scoreB=Number(scoreNodes[1].textContent.trim());
-        if(Number.isFinite(scoreA)&&Number.isFinite(scoreB)&&scoreA!==scoreB)
-          winnerIndex=scoreA>scoreB?0:1;
+      var scores=Array.from(match.querySelectorAll(".gdpo-scores b"));
+      if(scores.length>=2){
+        var a=parseInt(scores[0].textContent,10);
+        var b=parseInt(scores[1].textContent,10);
+        if(Number.isFinite(a)&&Number.isFinite(b)&&a!==b)
+          winnerIndex=a>b?0:1;
       }
     }
     if(winnerIndex<0)return null;
 
-    var chosenIndex=item.mode==="winner"?winnerIndex:1-winnerIndex;
-    var chosen=sides[chosenIndex];
-    var image=chosen.querySelector("img");
+    var chosen=sides[item.mode==="winner"?winnerIndex:1-winnerIndex];
     var nameNode=chosen.querySelector("b");
-    var src=image?(image.currentSrc||image.getAttribute("src")||""):"";
+    var image=chosen.querySelector("img");
     var name=nameNode?nameNode.textContent.replace(/\s+/g," ").trim():"";
-    return src&&name?{src:src,name:name}:null;
+    var src=image?(image.currentSrc||image.getAttribute("src")||""):"";
+    return name?{name:name,src:src}:null;
   }
   function sync(){
     targets.forEach(function(item){
-      var card=document.querySelector(
-        '.view[data-view="prizepool"] .prize-grid > .prize-card:nth-child('+item.card+')'
-      );
+      var card=document.querySelector('.view[data-view="prizepool"] .prize-grid > .prize-card:nth-child('+item.card+')');
       if(!card)return;
       var logo=card.querySelector(".prize-cup");
       if(!logo)return;
 
-      var data=getTeamFromRenderedMatch(item);
-      var label=card.querySelector(":scope > .prize-place-team-name");
-
+      var data=getTeam(item);
+      var label=card.querySelector(".prize-place-team-name");
       if(!data){
-        if(label)label.remove();
+        if(label)label.textContent="";
         return;
       }
 
@@ -19278,42 +19276,48 @@ html body .view[data-view="playoff"] .gdpo-match .gdpo-scores i{
       }
       label.textContent=data.name;
 
-      var current=logo.querySelector("img");
-      var currentSrc=current&&(current.currentSrc||current.getAttribute("src")||"");
-      if(currentSrc!==data.src){
-        var image=document.createElement("img");
-        image.src=data.src;
-        image.alt=data.name+" logo";
-        image.loading="lazy";
-        image.decoding="async";
-        image.onerror=function(){
-          image.remove();
-          logo.classList.remove("is-team-logo");
-          if(label&&label.isConnected)label.remove();
-        };
-        logo.replaceChildren(image);
+      /* Perbarui logo hanya jika sumber gambar playoff tersedia. */
+      if(data.src){
+        var current=logo.querySelector("img");
+        var currentSrc=current&&(current.currentSrc||current.getAttribute("src")||"");
+        if(currentSrc!==data.src){
+          var image=document.createElement("img");
+          image.src=data.src;
+          image.alt=data.name+" logo";
+          image.loading="lazy";
+          image.decoding="async";
+          image.onerror=function(){image.remove();};
+          logo.replaceChildren(image);
+        }
+        logo.classList.add("is-team-logo");
       }
-      logo.classList.add("is-team-logo");
     });
   }
   var queued=false;
   function queue(){
     if(queued)return;
     queued=true;
-    requestAnimationFrame(function(){
-      queued=false;
-      sync();
-    });
+    requestAnimationFrame(function(){queued=false;sync();});
   }
+  document.addEventListener("DOMContentLoaded",queue,{once:true});
   document.addEventListener("groupd-supabase-content-loaded",queue);
   document.addEventListener("team-data-updated",queue);
-  document.addEventListener("DOMContentLoaded",queue,{once:true});
   window.addEventListener("load",queue);
   if(document.readyState!=="loading")queue();
 
-  /* Observe playoff bracket re-rendering, then refresh Prize Pool without changing other content. */
-  var observer=new MutationObserver(queue);
-  observer.observe(document.documentElement,{subtree:true,childList:true,characterData:true});
+  /* Pantau perubahan bracket saja agar nama ikut diperbarui setelah hasil M5/M6 berubah. */
+  var observer=new MutationObserver(function(records){
+    if(records.some(function(record){
+      return record.target.closest && record.target.closest(".gdpo-live-bracket");
+    }))queue();
+  });
+  function attachObserver(){
+    var bracket=document.querySelector('.view[data-view="playoff"] .gdpo-live-bracket');
+    if(bracket)observer.observe(bracket,{subtree:true,childList:true,characterData:true,attributes:true});
+  }
+  document.addEventListener("DOMContentLoaded",attachObserver,{once:true});
+  document.addEventListener("groupd-supabase-content-loaded",function(){attachObserver();queue();});
+  if(document.readyState!=="loading")attachObserver();
 })();</script>
 
 <style id="prizepool-juara1-flame-colored-outline">
@@ -19333,22 +19337,22 @@ html body .view[data-view="playoff"] .gdpo-match .gdpo-scores i{
 
 
 <style id="prizepool-juara2-3-team-name-under-logo">
-/* Tambahan nama tim saja: tepat di bawah logo JUARA 2 dan JUARA 3. */
 .view[data-view="prizepool"] .prize-grid > .prize-card:nth-child(2) .prize-place-team-name,
 .view[data-view="prizepool"] .prize-grid > .prize-card:nth-child(3) .prize-place-team-name{
   display:block!important;
   width:max-content!important;
-  max-width:100%!important;
-  margin:0 auto 5px!important;
-  padding:2px 6px!important;
-  border:1px solid rgba(229,201,135,.42)!important;
+  max-width:100px!important;
+  margin:3px auto 5px!important;
+  padding:2px 5px!important;
+  border:1px solid rgba(229,201,135,.48)!important;
   border-radius:4px!important;
-  background:rgba(8,35,25,.62)!important;
+  background:rgba(8,35,25,.88)!important;
   color:#FFF0C5!important;
   font:700 8px/1.2 var(--display,sans-serif)!important;
-  letter-spacing:.04em!important;
+  letter-spacing:.035em!important;
   text-align:center!important;
   text-transform:uppercase!important;
+  white-space:normal!important;
   overflow-wrap:anywhere!important;
 }
 </style>
