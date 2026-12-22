@@ -14369,6 +14369,49 @@ button, a, .btn, .player, .team-card, .sponsor-card {
 }
 </style>
 
+
+
+<style id="prizepool-savage-logo-size-match-team-label">
+/* Enlarge the team logo while keeping it centered over its matching team-name label. */
+.view[data-view="prizepool"] .prize-savage-winner{
+  align-items:center!important;
+  justify-content:flex-start!important;
+  gap:5px!important;
+}
+.view[data-view="prizepool"] .prize-savage-winner img,
+.view[data-view="prizepool"] .prize-savage-winner .prize-savage-empty{
+  flex:0 0 76px!important;
+  width:76px!important;
+  height:76px!important;
+  max-width:76px!important;
+  object-fit:contain!important;
+}
+.view[data-view="prizepool"] .prize-savage-winner small{
+  width:100%!important;
+  text-align:center!important;
+  font-size:8px!important;
+  line-height:1.15!important;
+  font-weight:800!important;
+  white-space:normal!important;
+}
+.view[data-view="prizepool"] .prize-savage-winners{
+  align-items:center!important;
+  justify-content:center!important;
+}
+@media(max-width:620px){
+  .view[data-view="prizepool"] .prize-savage-winner img,
+  .view[data-view="prizepool"] .prize-savage-winner .prize-savage-empty{
+    flex-basis:66px!important;
+    width:66px!important;
+    height:66px!important;
+    max-width:66px!important;
+  }
+  .view[data-view="prizepool"] .prize-savage-winner small{
+    font-size:7px!important;
+  }
+}
+</style>
+
 </body>
 
 <style id="sponsor-eyebrow-visible-fix">
