@@ -14154,7 +14154,7 @@ button, a, .btn, .player, .team-card, .sponsor-card {
  }
  function logo(team){return team&&((team.logo||team.logoUrl||team.crestImage||team.badgeImage)||(typeof window.teamLogoSrc==="function"?window.teamLogoSrc(team):""));}
  function render(content){if(!content)return;var root=document.querySelector('.view[data-view="prizepool"]');if(!root)return;var wrap=root.querySelector('[data-prize-savage-winners]'),list=root.querySelector('[data-prize-savage-player-list]');if(!wrap||!list)return;var teams=Array.isArray(content.teams)?content.teams:(Array.isArray(window.TEAMS)?window.TEAMS:[]),matches=(Array.isArray(content.schedule)?content.schedule:[]).concat(Array.isArray(content.playoff)?content.playoff:[]),qualified=qualifiedTeams(content),rows=collect(matches,teams,qualified);wrap.innerHTML=rows.map(function(row){var src=logo(row.team);return '<span class="prize-savage-winner">'+(src?'<img src="'+String(src).replace(/&/g,'&amp;').replace(/"/g,'&quot;')+'" alt="'+String(row.team.name||row.team.code||'Logo tim').replace(/"/g,'&quot;')+'">':'<span class="prize-savage-empty">⚔</span>')+'<small>'+String(row.team.name||row.team.code||'TIM').replace(/[<>&"]/g,'')+'</small></span>';}).join('')||'<span class="prize-savage-empty">⚔</span>';
- list.innerHTML=rows.map(function(row){return '<strong>'+String(row.name).replace(/[<>&"]/g,'')+'</strong><small>'+row.count+' SAVAGE</small>';}).join('')||'<strong class="is-empty">Belum ada data Savage</strong>';
+ list.innerHTML=rows.map(function(row){return '<span class="prize-savage-player-row"><strong>'+String(row.name).replace(/[<>&"]/g,'')+'</strong><small>'+row.count+' SAVAGE</small></span>';}).join('')||'<strong class="is-empty">Belum ada data Savage</strong>';
  }
  document.addEventListener('groupd-supabase-content-loaded',function(e){render(e.detail||window.__GROUPD_LAST_CONTENT);});
  document.addEventListener('team-data-updated',function(){render(window.__GROUPD_LAST_CONTENT);});
@@ -14177,6 +14177,98 @@ button, a, .btn, .player, .team-card, .sponsor-card {
  .view[data-view="prizepool"] .prize-savage-empty{width:54px!important;height:54px!important}
 }
 </style>
+
+
+<style id="prizepool-savage-aligned-rows">
+/* Align each team logo/name row with its matching player name and Savage score. */
+.view[data-view="prizepool"] .prize-special:has([data-prize-savage-winners]){
+  display:grid!important;
+  grid-template-columns:minmax(112px, .9fr) minmax(120px, 1.2fr) auto!important;
+  align-items:center!important;
+  column-gap:12px!important;
+}
+.view[data-view="prizepool"] .prize-savage-winners{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  justify-content:center!important;
+  gap:7px!important;
+  min-width:0!important;
+}
+.view[data-view="prizepool"] .prize-savage-winner{
+  width:100%!important;
+  min-height:44px!important;
+  display:flex!important;
+  flex-direction:row!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  gap:7px!important;
+}
+.view[data-view="prizepool"] .prize-savage-winner img,
+.view[data-view="prizepool"] .prize-savage-empty{
+  flex:0 0 38px!important;
+  width:38px!important;
+  height:38px!important;
+}
+.view[data-view="prizepool"] .prize-savage-winner small{
+  width:auto!important;
+  max-width:none!important;
+  min-width:0!important;
+  flex:1 1 auto!important;
+  text-align:left!important;
+  overflow-wrap:anywhere!important;
+}
+.view[data-view="prizepool"] [data-prize-savage-player-list]{
+  display:flex!important;
+  flex-direction:column!important;
+  justify-content:center!important;
+  gap:7px!important;
+  min-width:0!important;
+  margin:0!important;
+}
+.view[data-view="prizepool"] .prize-savage-player-row{
+  min-height:44px!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:flex-start!important;
+  justify-content:center!important;
+  gap:2px!important;
+  min-width:0!important;
+}
+.view[data-view="prizepool"] .prize-savage-player-row strong{
+  margin:0!important;
+  line-height:1.2!important;
+  text-align:left!important;
+}
+.view[data-view="prizepool"] .prize-savage-player-row small{
+  margin:0!important;
+  line-height:1.15!important;
+}
+.view[data-view="prizepool"] .prize-special:has([data-prize-savage-winners]) > strong{
+  margin-left:0!important;
+  justify-self:end!important;
+  white-space:nowrap!important;
+}
+@media(max-width:620px){
+  .view[data-view="prizepool"] .prize-special:has([data-prize-savage-winners]){
+    grid-template-columns:minmax(100px,.85fr) minmax(95px,1fr)!important;
+    column-gap:8px!important;
+    padding:14px 12px!important;
+  }
+  .view[data-view="prizepool"] .prize-special:has([data-prize-savage-winners]) > strong{
+    grid-column:1/-1!important;
+    justify-self:end!important;
+    margin-top:2px!important;
+  }
+  .view[data-view="prizepool"] .prize-savage-winner img,
+  .view[data-view="prizepool"] .prize-savage-empty{
+    flex-basis:34px!important;
+    width:34px!important;
+    height:34px!important;
+  }
+}
+</style>
+
 </body>
 
 <style id="sponsor-eyebrow-visible-fix">
