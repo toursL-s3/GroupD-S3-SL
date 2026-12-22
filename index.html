@@ -19165,75 +19165,137 @@ html body .view[data-view="playoff"] .gdpo-match .gdpo-scores i{
   background:transparent!important;filter:drop-shadow(0 2px 5px rgba(0,0,0,.42));
 }
 </style>
-<script id="prizepool-juara2-3-sync-playoff-winner-logos">
-(function(){
+<script id="prizepool-juara2-3-sync-playoff-winner-logos">(function(){
   "use strict";
+  var latestContent=null;
   var targets=[
-    {selector:'.view[data-view="prizepool"] .prize-grid > .prize-card:nth-child(2) .prize-cup',match:'M5',mode:'loser',fallback:'✦',label:'Juara 2'},
-    {selector:'.view[data-view="prizepool"] .prize-grid > .prize-card:nth-child(3) .prize-cup',match:'M6',mode:'winner',fallback:'✦',label:'Juara 3'}
+    {selector:'.view[data-view="prizepool"] .prize-grid > .prize-card:nth-child(2) .prize-cup',match:"M5",mode:"loser"},
+    {selector:'.view[data-view="prizepool"] .prize-grid > .prize-card:nth-child(3) .prize-cup',match:"M6",mode:"winner"}
   ];
-  function clean(v){return String(v||'').replace(/^WINNER\s*[·:-]\s*/i,'').trim().toLocaleLowerCase();}
-  function getResult(matchId,mode){
-    var card=document.querySelector('.view[data-view="playoff"] [data-match="'+matchId+'"]');
+
+  function norm(value){
+    return String(value==null?"":value).trim().toLocaleLowerCase()
+      .replace(/^winner\s*[·:-]\s*/i,"");
+  }
+  function findMatchData(content,id){
+    var list=Array.isArray(content&&content.playoff)?content.playoff:[];
+    return list.find(function(item){
+      var round=String(item&& (item.round||item.label||item.match||"")).toUpperCase();
+      return new RegExp("(^|[^A-Z0-9])"+id+"([^A-Z0-9]|$)").test(round);
+    })||null;
+  }
+  function teamByCode(content,code){
+    var teams=Array.isArray(content&&content.teams)?content.teams:[];
+    var key=String(code||"").trim().toLocaleLowerCase();
+    return teams.find(function(team){
+      return [team&&team.code,team&&team.name,team&&team.id]
+        .some(function(value){return String(value||"").trim().toLocaleLowerCase()===key;});
+    })||null;
+  }
+  function teamLogo(team){
+    if(!team)return "";
+    var value=team.logo||team.logoUrl||team.crestImage||team.badgeImage||"";
+    if(!value&&typeof window.teamLogoSrc==="function"){
+      try{value=window.teamLogoSrc(team)||"";}catch(_){}
+    }
+    return String(value||"");
+  }
+  function fromContent(content,item){
+    var match=findMatchData(content,item.match);
+    if(!match)return null;
+    var a=Number(match.scoreA),b=Number(match.scoreB);
+    if(match.scoreA===""||match.scoreA==null||match.scoreB===""||match.scoreB==null||
+       !Number.isFinite(a)||!Number.isFinite(b)||a===b)return null;
+    var codeA=match.teamA,codeB=match.teamB;
+    var winnerCode=a>b?codeA:codeB;
+    var loserCode=a>b?codeB:codeA;
+    var code=item.mode==="winner"?winnerCode:loserCode;
+    var team=teamByCode(content,code);
+    if(!team)return null;
+    var name=String(team.name||team.code||"").trim();
+    var logo=teamLogo(team);
+    return name&&logo?{name:name,src:logo}:null;
+  }
+  function fromPlayoffDom(item){
+    var card=document.querySelector('.view[data-view="playoff"] [data-match="'+item.match+'"]');
     if(!card)return null;
-    var result=card.querySelector('.gdpo-winner');
-    if(!result)return null;
-    var winnerName=clean(result.textContent);
+    var winnerNode=card.querySelector(".gdpo-winner");
+    if(!winnerNode)return null;
+    var winnerName=norm(winnerNode.textContent);
     if(!winnerName)return null;
-    var teams=Array.from(card.querySelectorAll('.gdpo-team'));
-    var winner=teams.find(function(team){
-      var name=team.querySelector('b');
-      return name&&name.textContent.trim().toLocaleLowerCase()===winnerName;
+    var teams=Array.from(card.querySelectorAll(".gdpo-team"));
+    var winner=teams.find(function(side){
+      var name=side.querySelector("b");
+      return name&&norm(name.textContent)===winnerName;
     });
     if(!winner)return null;
-    var chosen=mode==='winner'?winner:teams.find(function(team){return team!==winner;});
-    var img=chosen&&chosen.querySelector('img');
-    var name=chosen&&chosen.querySelector('b');
-    var src=img?(img.currentSrc||img.getAttribute('src')||''):'';
-    return src?{src:src,name:name?name.textContent.trim():'Team'}:null;
+    var chosen=item.mode==="winner"?winner:teams.find(function(side){return side!==winner;});
+    if(!chosen)return null;
+    var img=chosen.querySelector("img"),name=chosen.querySelector("b");
+    var src=img?(img.currentSrc||img.getAttribute("src")||""):"";
+    var teamName=name?name.textContent.trim():"";
+    return src&&teamName?{src:src,name:teamName}:null;
   }
   function sync(){
     targets.forEach(function(item){
-      var target=document.querySelector(item.selector);
-      if(!target)return;
-      var label=target.nextElementSibling;
-      if(!label||!label.classList.contains('prize-place-team-name')){
-        label=document.createElement('span');
-        label.className='prize-place-team-name';
-        label.setAttribute('aria-live','polite');
-        target.insertAdjacentElement('afterend',label);
-      }
-      var data=getResult(item.match,item.mode);
+      var logo=document.querySelector(item.selector);
+      if(!logo)return;
+      var data=fromContent(latestContent||window.__GROUPD_LAST_CONTENT,item)||fromPlayoffDom(item);
+      var label=logo.parentElement&&logo.parentElement.querySelector(":scope > .prize-place-team-name");
+
+      /* Do not leave a blank badge under the default star when no playoff result exists yet. */
       if(!data){
-        label.textContent='';
-        if(target.classList.contains('is-team-logo')){
-          target.textContent=item.fallback;
-          target.classList.remove('is-team-logo');
-        }
+        if(label)label.remove();
         return;
       }
+      if(!label){
+        label=document.createElement("span");
+        label.className="prize-place-team-name";
+        label.setAttribute("aria-live","polite");
+        logo.insertAdjacentElement("afterend",label);
+      }
       label.textContent=data.name;
-      var current=target.querySelector('img');
-      if(current&&(current.currentSrc||current.getAttribute('src'))===data.src)return;
-      var image=document.createElement('img');
-      image.src=data.src;image.alt=data.name+' logo';image.decoding='async';
-      image.onerror=function(){
-        target.textContent=item.fallback;
-        target.classList.remove('is-team-logo');
-        label.textContent='';
-      };
-      target.replaceChildren(image);target.classList.add('is-team-logo');
+
+      var current=logo.querySelector("img");
+      var currentSrc=current&&(current.currentSrc||current.getAttribute("src")||"");
+      if(currentSrc!==data.src){
+        var image=document.createElement("img");
+        image.src=data.src;
+        image.alt=data.name+" logo";
+        image.loading="lazy";
+        image.decoding="async";
+        image.onerror=function(){
+          image.remove();
+          logo.classList.remove("is-team-logo");
+          if(label&&label.isConnected)label.remove();
+        };
+        logo.replaceChildren(image);
+      }
+      logo.classList.add("is-team-logo");
     });
   }
-  function queue(){sync();requestAnimationFrame(sync);setTimeout(sync,150);}
-  document.addEventListener('groupd-supabase-content-loaded',queue);
-  document.addEventListener('team-data-updated',queue);
-  document.addEventListener('DOMContentLoaded',queue,{once:true});
-  if(document.readyState!=='loading')queue();
-  var observer=new MutationObserver(function(){queue();});
-  observer.observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['src','class']});
-})();
-</script>
+  function queue(){
+    sync();
+    requestAnimationFrame(sync);
+    window.setTimeout(sync,250);
+  }
+  document.addEventListener("groupd-supabase-content-loaded",function(event){
+    latestContent=event&&event.detail?event.detail:(window.__GROUPD_LAST_CONTENT||null);
+    queue();
+  });
+  document.addEventListener("team-data-updated",queue);
+  document.addEventListener("DOMContentLoaded",queue,{once:true});
+  window.addEventListener("load",queue,{once:true});
+  if(window.__GROUPD_LAST_CONTENT)latestContent=window.__GROUPD_LAST_CONTENT;
+  if(document.readyState!=="loading")queue();
+  /* Retry briefly after async playoff/Supabase rendering without observing every DOM mutation. */
+  var attempts=0;
+  var retry=window.setInterval(function(){
+    queue();
+    attempts++;
+    if(attempts>=30)window.clearInterval(retry);
+  },1000);
+})();</script>
 
 <style id="prizepool-juara1-flame-colored-outline">
 /* Match the JUARA 1 Prize Pool card outline to the surrounding fire GIF colors. */
