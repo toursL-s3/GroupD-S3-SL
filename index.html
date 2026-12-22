@@ -18140,3 +18140,76 @@ html body .view[data-view="playoff"] .gdpo-match .gdpo-scores i{
     0 0 4px rgba(255,190,65,.2);
 }
 </style>
+
+<style id="prizepool-juara1-ultra-readable-text">
+/* JUARA 1 Prize Pool only: stronger contrast over the synced winner logo. */
+.view[data-view="prizepool"] .prize-winner{
+  isolation:isolate !important;
+  overflow:hidden !important;
+  border:2px solid rgba(255,211,106,.95) !important;
+  box-shadow:0 0 0 1px rgba(25,10,0,.9),0 0 18px rgba(255,92,28,.32),0 12px 28px rgba(0,0,0,.42) !important;
+}
+.view[data-view="prizepool"] .prize-winner::after{
+  content:"" !important;
+  position:absolute !important;
+  inset:0 !important;
+  z-index:1 !important;
+  pointer-events:none !important;
+  background:linear-gradient(180deg,rgba(0,0,0,.42) 0%,rgba(0,0,0,.18) 32%,rgba(0,0,0,.56) 65%,rgba(0,0,0,.72) 100%) !important;
+}
+.view[data-view="prizepool"] .prize-winner > .prize-rank,
+.view[data-view="prizepool"] .prize-winner > h2,
+.view[data-view="prizepool"] .prize-winner > .prize-value,
+.view[data-view="prizepool"] .prize-winner > .prize-caption{
+  position:relative !important;
+  z-index:2 !important;
+  font-weight:900 !important;
+  paint-order:stroke fill !important;
+  -webkit-font-smoothing:antialiased !important;
+  text-rendering:geometricPrecision !important;
+}
+.view[data-view="prizepool"] .prize-winner > .prize-rank{
+  display:inline-block !important;
+  padding:5px 12px !important;
+  border:1px solid rgba(255,225,154,.9) !important;
+  border-radius:4px !important;
+  background:rgba(0,0,0,.72) !important;
+  color:#FFF1C2 !important;
+  font-size:clamp(12px,1.5vw,15px) !important;
+  letter-spacing:.22em !important;
+  -webkit-text-stroke:1px #321300 !important;
+  text-shadow:0 2px 2px #000,0 0 8px rgba(255,177,50,.75) !important;
+}
+.view[data-view="prizepool"] .prize-winner > h2{
+  color:#fff !important;
+  font-size:clamp(25px,3.2vw,36px) !important;
+  font-weight:900 !important;
+  letter-spacing:.045em !important;
+  -webkit-text-stroke:1.5px #170700 !important;
+  text-shadow:0 2px 0 #260900,0 4px 7px rgba(0,0,0,.98),0 0 14px rgba(255,80,20,.7) !important;
+}
+.view[data-view="prizepool"] .prize-winner > .prize-value{
+  display:inline-block !important;
+  padding:3px 10px !important;
+  border-radius:4px !important;
+  background:rgba(0,0,0,.68) !important;
+  color:#FFE17A !important;
+  font-size:clamp(27px,3.6vw,43px) !important;
+  font-weight:900 !important;
+  letter-spacing:.015em !important;
+  -webkit-text-stroke:1.35px #351300 !important;
+  text-shadow:0 2px 0 #2b1000,0 4px 7px rgba(0,0,0,.98),0 0 12px rgba(255,174,35,.8) !important;
+}
+.view[data-view="prizepool"] .prize-winner > .prize-caption{
+  display:inline-block !important;
+  padding:4px 9px !important;
+  border-radius:3px !important;
+  background:rgba(0,0,0,.7) !important;
+  color:#fff0c7 !important;
+  font-size:clamp(10px,1.2vw,12px) !important;
+  font-weight:900 !important;
+  letter-spacing:.2em !important;
+  -webkit-text-stroke:.55px #2a1000 !important;
+  text-shadow:0 2px 3px #000,0 0 6px rgba(255,188,62,.5) !important;
+}
+</style>
