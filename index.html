@@ -12392,17 +12392,40 @@ footer .legal-co{margin-top:14px}
       var key=norm(ign);if(key&&!out.some(function(x){return x.key===key;}))out.push({key:key,name:String(ign).trim(),team:team});
     });return out;
   },[]);}
-  function collect(schedule,key,arrayKey,teams){
+  function qualifiedTeams(content){
+    var teams=Array.isArray(content&&content.teams)?content.teams:[];
+    var schedule=Array.isArray(content&&content.schedule)?content.schedule:[];
+    if(teams.length!==9)return null;
+    var played=Object.create(null),stats=Object.create(null);
+    teams.forEach(function(t){var code=String(t&&t.code||"").trim().toUpperCase();if(code){played[code]=0;stats[code]={code:code,points:0,sel:0,won:0,mw:0,ml:0};}});
+    schedule.forEach(function(m){
+      if(String(m.status||"").toUpperCase()!=="COMPLETED")return;
+      var a=String(m.teamA||"").trim().toUpperCase(),b=String(m.teamB||"").trim().toUpperCase();
+      var sa=Number(m.scoreA),sb=Number(m.scoreB),A=stats[a],B=stats[b];
+      if(!A||!B||a===b||!Number.isInteger(sa)||!Number.isInteger(sb)||sa===sb||Math.max(sa,sb)!==2||Math.min(sa,sb)<0)return;
+      played[a]++;played[b]++;A.mw+=sa;A.ml+=sb;B.mw+=sb;B.ml+=sa;
+      if(sa>sb){A.points+=3;A.won++;}else{B.points+=3;B.won++;}
+      A.sel=A.mw-A.ml;B.sel=B.mw-B.ml;
+    });
+    var codes=Object.keys(played);
+    if(codes.length!==9||!codes.every(function(code){return played[code]>=8;}))return null;
+    var ordered=codes.map(function(code){return stats[code];}).sort(function(a,b){return b.points-a.points||b.sel-a.sel||b.won-a.won;});
+    return new Set(ordered.slice(0,6).map(function(row){return row.code;}));
+  }
+  function collect(schedule,key,arrayKey,teams,qualified){
     var players=roster(teams),totals=new Map();
     (Array.isArray(schedule)?schedule:[]).forEach(function(match){
       if(String(match.status||"UPCOMING").toUpperCase()!=="COMPLETED")return;
       var names=Array.isArray(match[arrayKey])?match[arrayKey]:[];if(!names.length&&match[key])names=[match[key]];
       names.slice(0,key==="mvpPlayer"?5:3).forEach(function(raw){var rawName=typeof raw==="string"?raw:(raw&&(raw.ign||raw.name||raw.username||raw.nickname));var keyName=norm(rawName);if(!keyName)return;
         var player=players.find(function(x){return x.key===keyName;});if(!player)return;
-        var entry=totals.get(player.key)||{name:player.name,count:0};entry.count++;totals.set(player.key,entry);
+        var entry=totals.get(player.key)||{name:player.name,count:0,team:player.team};entry.count++;totals.set(player.key,entry);
       });
     });
-    return Array.from(totals.values()).sort(function(a,b){return b.count-a.count||a.name.localeCompare(b.name);});
+    return Array.from(totals.values()).sort(function(a,b){
+      if(key==="savagePlayer"&&qualified){var aq=qualified.has(String(a.team&&a.team.code||"").toUpperCase()),bq=qualified.has(String(b.team&&b.team.code||"").toUpperCase());if(aq!==bq)return aq?-1:1;}
+      return b.count-a.count||a.name.localeCompare(b.name);
+    });
   }
   function paint(view,rows,label){
     var root=document.querySelector('.view[data-view="'+view+'"] .award-list');if(!root)return;
@@ -12410,7 +12433,7 @@ footer .legal-co{margin-top:14px}
     var html=rows.length?rows.map(function(item,index){return '<div class="award-list-row'+(index===0?' champion':'')+'"><b>'+(index+1)+'</b><strong>'+escapeHtml(item.name)+'</strong><span>'+item.count+' '+label+'</span></div>';}).join(''):'<div class="award-list-empty">Belum ada data '+label+' yang cocok dengan IGN di roster halaman TIM. Periksa nama pemain pada data pertandingan.</div>';
     root.querySelectorAll('.award-list-row,.award-list-empty').forEach(function(node){node.remove();});head.insertAdjacentHTML('afterend',html);
   }
-  function render(content){if(!content)return;var teams=Array.isArray(content.teams)?content.teams:(window.TEAMS||[]);var matches=(Array.isArray(content.schedule)?content.schedule:[]).concat(Array.isArray(content.playoff)?content.playoff:[]);paint('topmvp',collect(matches,'mvpPlayer','mvpPlayers',teams),'MVP');paint('topsavage',collect(matches,'savagePlayer','savagePlayers',teams),'SAVAGE');}
+  function render(content){if(!content)return;var teams=Array.isArray(content.teams)?content.teams:(window.TEAMS||[]);var matches=(Array.isArray(content.schedule)?content.schedule:[]).concat(Array.isArray(content.playoff)?content.playoff:[]);var qualified=qualifiedTeams(content);paint('topmvp',collect(matches,'mvpPlayer','mvpPlayers',teams,null),'MVP');paint('topsavage',collect(matches,'savagePlayer','savagePlayers',teams,qualified),'SAVAGE');}
   document.addEventListener('groupd-supabase-content-loaded',function(event){render(event.detail||window.__GROUPD_LAST_CONTENT);});
   document.addEventListener('team-data-updated',function(){if(window.__GROUPD_LAST_CONTENT)render(window.__GROUPD_LAST_CONTENT);});
   if(window.__GROUPD_LAST_CONTENT)render(window.__GROUPD_LAST_CONTENT);
@@ -14111,9 +14134,26 @@ button, a, .btn, .player, .team-card, .sponsor-card {
  "use strict";
  function norm(v){var s=String(v==null?"":v);return (s.normalize?s.normalize("NFKC"):s).toLocaleLowerCase().replace(/[^\p{L}\p{N}]+/gu,"");}
  function getPlayer(raw,teams){var name=typeof raw==="string"?raw:(raw&&(raw.ign||raw.name||raw.username||raw.nickname));var key=norm(name);if(!key)return null;for(var i=0;i<teams.length;i++){var team=teams[i],players=Array.isArray(team&&team.players)?team.players:[];for(var j=0;j<players.length;j++){var p=players[j],ign=typeof p==="string"?p:(p&&(p.ign||p.name||p.username||p.nickname));if(norm(ign)===key)return {name:String(ign).trim(),team:team};}}return null;}
- function collect(matches,teams){var totals=new Map();(Array.isArray(matches)?matches:[]).forEach(function(match){if(String(match.status||"UPCOMING").toUpperCase()!=="COMPLETED")return;var names=Array.isArray(match.savagePlayers)?match.savagePlayers:[];if(!names.length&&match.savagePlayer)names=[match.savagePlayer];names.slice(0,3).forEach(function(raw){var player=getPlayer(raw,teams);if(!player)return;var id=norm(player.name),entry=totals.get(id)||{name:player.name,team:player.team,count:0};entry.count++;totals.set(id,entry);});});return Array.from(totals.values()).sort(function(a,b){return b.count-a.count||a.name.localeCompare(b.name);}).slice(0,2);}
+ function qualifiedTeams(content){
+  var teams=Array.isArray(content&&content.teams)?content.teams:[];
+  var schedule=Array.isArray(content&&content.schedule)?content.schedule:[];
+  if(teams.length!==9)return null;
+  var played=Object.create(null),stats=Object.create(null);
+  teams.forEach(function(t){var code=String(t&&t.code||"").trim().toUpperCase();if(code){played[code]=0;stats[code]={code:code,points:0,sel:0,won:0,mw:0,ml:0};}});
+  schedule.forEach(function(m){if(String(m.status||"").toUpperCase()!=="COMPLETED")return;var a=String(m.teamA||"").trim().toUpperCase(),b=String(m.teamB||"").trim().toUpperCase(),sa=Number(m.scoreA),sb=Number(m.scoreB),A=stats[a],B=stats[b];if(!A||!B||a===b||!Number.isInteger(sa)||!Number.isInteger(sb)||sa===sb||Math.max(sa,sb)!==2||Math.min(sa,sb)<0)return;played[a]++;played[b]++;A.mw+=sa;A.ml+=sb;B.mw+=sb;B.ml+=sa;if(sa>sb){A.points+=3;A.won++;}else{B.points+=3;B.won++;}A.sel=A.mw-A.ml;B.sel=B.mw-B.ml;});
+  var codes=Object.keys(played);if(codes.length!==9||!codes.every(function(code){return played[code]>=8;}))return null;
+  var ordered=codes.map(function(code){return stats[code];}).sort(function(a,b){return b.points-a.points||b.sel-a.sel||b.won-a.won;});
+  return new Set(ordered.slice(0,6).map(function(row){return row.code;}));
+ }
+ function collect(matches,teams,qualified){
+  var totals=new Map();
+  (Array.isArray(matches)?matches:[]).forEach(function(match){if(String(match.status||"UPCOMING").toUpperCase()!=="COMPLETED")return;var names=Array.isArray(match.savagePlayers)?match.savagePlayers:[];if(!names.length&&match.savagePlayer)names=[match.savagePlayer];names.slice(0,3).forEach(function(raw){var player=getPlayer(raw,teams);if(!player)return;var id=norm(player.name),entry=totals.get(id)||{name:player.name,team:player.team,count:0};entry.count++;totals.set(id,entry);});});
+  var rows=Array.from(totals.values()).sort(function(a,b){var aq=qualified&&qualified.has(String(a.team&&a.team.code||"").toUpperCase()),bq=qualified&&qualified.has(String(b.team&&b.team.code||"").toUpperCase());if(qualified&&aq!==bq)return aq?-1:1;return b.count-a.count||a.name.localeCompare(b.name);});
+  if(qualified)rows=rows.filter(function(row){return qualified.has(String(row.team&&row.team.code||"").toUpperCase());});
+  return rows.slice(0,2);
+ }
  function logo(team){return team&&((team.logo||team.logoUrl||team.crestImage||team.badgeImage)||(typeof window.teamLogoSrc==="function"?window.teamLogoSrc(team):""));}
- function render(content){if(!content)return;var root=document.querySelector('.view[data-view="prizepool"]');if(!root)return;var wrap=root.querySelector('[data-prize-savage-winners]'),list=root.querySelector('[data-prize-savage-player-list]');if(!wrap||!list)return;var teams=Array.isArray(content.teams)?content.teams:(Array.isArray(window.TEAMS)?window.TEAMS:[]),matches=(Array.isArray(content.schedule)?content.schedule:[]).concat(Array.isArray(content.playoff)?content.playoff:[]),rows=collect(matches,teams);wrap.innerHTML=rows.map(function(row){var src=logo(row.team);return '<span class="prize-savage-winner">'+(src?'<img src="'+String(src).replace(/&/g,'&amp;').replace(/"/g,'&quot;')+'" alt="'+String(row.team.name||row.team.code||'Logo tim').replace(/"/g,'&quot;')+'">':'<span class="prize-savage-empty">⚔</span>')+'<small>'+String(row.team.name||row.team.code||'TIM').replace(/[<>&"]/g,'')+'</small></span>';}).join('')||'<span class="prize-savage-empty">⚔</span>';
+ function render(content){if(!content)return;var root=document.querySelector('.view[data-view="prizepool"]');if(!root)return;var wrap=root.querySelector('[data-prize-savage-winners]'),list=root.querySelector('[data-prize-savage-player-list]');if(!wrap||!list)return;var teams=Array.isArray(content.teams)?content.teams:(Array.isArray(window.TEAMS)?window.TEAMS:[]),matches=(Array.isArray(content.schedule)?content.schedule:[]).concat(Array.isArray(content.playoff)?content.playoff:[]),qualified=qualifiedTeams(content),rows=collect(matches,teams,qualified);wrap.innerHTML=rows.map(function(row){var src=logo(row.team);return '<span class="prize-savage-winner">'+(src?'<img src="'+String(src).replace(/&/g,'&amp;').replace(/"/g,'&quot;')+'" alt="'+String(row.team.name||row.team.code||'Logo tim').replace(/"/g,'&quot;')+'">':'<span class="prize-savage-empty">⚔</span>')+'<small>'+String(row.team.name||row.team.code||'TIM').replace(/[<>&"]/g,'')+'</small></span>';}).join('')||'<span class="prize-savage-empty">⚔</span>';
  list.innerHTML=rows.map(function(row){return '<strong>'+String(row.name).replace(/[<>&"]/g,'')+'</strong><small>'+row.count+' SAVAGE</small>';}).join('')||'<strong class="is-empty">Belum ada data Savage</strong>';
  }
  document.addEventListener('groupd-supabase-content-loaded',function(e){render(e.detail||window.__GROUPD_LAST_CONTENT);});
