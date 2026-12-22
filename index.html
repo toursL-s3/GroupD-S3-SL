@@ -19207,16 +19207,20 @@ html body .view[data-view="playoff"] .gdpo-match .gdpo-scores i{
     return String(value==null?"":value).replace(/\s+/g," ").trim()
       .replace(/^WINNER\s*[·:-]\s*/i,"").toLocaleLowerCase();
   }
+  function playoffRoot(){
+    return document.querySelector('.view[data-view="playoff"] .gdpo-six-team-final-layout')
+      || document.querySelector('.view[data-view="playoff"]');
+  }
   function findMatch(id){
-    var root=document.querySelector('.view[data-view="playoff"] .gdpo-live-bracket');
+    var root=playoffRoot();
     if(!root)return null;
-    return Array.from(root.querySelectorAll(".gdpo-match[data-match]"))
-      .find(function(node){return String(node.getAttribute("data-match")).toUpperCase()===id;})||null;
+    return Array.from(root.querySelectorAll("[data-match]")).find(function(node){
+      return String(node.getAttribute("data-match")||"").trim().toUpperCase()===id;
+    })||null;
   }
   function getTeam(item){
     var match=findMatch(item.match);
     if(!match)return null;
-
     var sides=Array.from(match.querySelectorAll(".gdpo-match-body .gdpo-team"));
     if(sides.length!==2)return null;
 
@@ -19227,29 +19231,28 @@ html body .view[data-view="playoff"] .gdpo-match .gdpo-scores i{
       winnerIndex=sides.findIndex(function(side){
         var nameNode=side.querySelector("b");
         var sideName=norm(nameNode&&nameNode.textContent);
-        return sideName && winnerName && (
+        return !!(sideName&&winnerName&&(
           sideName===winnerName ||
           winnerName.indexOf(sideName)>=0 ||
           sideName.indexOf(winnerName)>=0
-        );
+        ));
       });
     }
-
-    /* Gunakan skor sebagai fallback jika label WINNER belum dirender. */
     if(winnerIndex<0){
-      var scores=Array.from(match.querySelectorAll(".gdpo-scores b"));
-      if(scores.length>=2){
-        var a=parseInt(scores[0].textContent,10);
-        var b=parseInt(scores[1].textContent,10);
-        if(Number.isFinite(a)&&Number.isFinite(b)&&a!==b)
-          winnerIndex=a>b?0:1;
+      var scoreNodes=Array.from(match.querySelectorAll(".gdpo-scores b"));
+      if(scoreNodes.length<2)scoreNodes=Array.from(match.querySelectorAll(".gdpo-scores"));
+      if(scoreNodes.length>=2){
+        var scoreA=parseInt(scoreNodes[0].textContent,10);
+        var scoreB=parseInt(scoreNodes[1].textContent,10);
+        if(Number.isFinite(scoreA)&&Number.isFinite(scoreB)&&scoreA!==scoreB)
+          winnerIndex=scoreA>scoreB?0:1;
       }
     }
     if(winnerIndex<0)return null;
 
-    var chosen=sides[item.mode==="winner"?winnerIndex:1-winnerIndex];
-    var nameNode=chosen.querySelector("b");
-    var image=chosen.querySelector("img");
+    var selected=sides[item.mode==="winner"?winnerIndex:1-winnerIndex];
+    var nameNode=selected.querySelector("b");
+    var image=selected.querySelector("img");
     var name=nameNode?nameNode.textContent.replace(/\s+/g," ").trim():"";
     var src=image?(image.currentSrc||image.getAttribute("src")||""):"";
     return name?{name:name,src:src}:null;
@@ -19260,14 +19263,13 @@ html body .view[data-view="playoff"] .gdpo-match .gdpo-scores i{
       if(!card)return;
       var logo=card.querySelector(".prize-cup");
       if(!logo)return;
-
       var data=getTeam(item);
       var label=card.querySelector(".prize-place-team-name");
+
       if(!data){
         if(label)label.textContent="";
         return;
       }
-
       if(!label){
         label=document.createElement("span");
         label.className="prize-place-team-name";
@@ -19276,18 +19278,17 @@ html body .view[data-view="playoff"] .gdpo-match .gdpo-scores i{
       }
       label.textContent=data.name;
 
-      /* Perbarui logo hanya jika sumber gambar playoff tersedia. */
       if(data.src){
         var current=logo.querySelector("img");
         var currentSrc=current&&(current.currentSrc||current.getAttribute("src")||"");
         if(currentSrc!==data.src){
-          var image=document.createElement("img");
-          image.src=data.src;
-          image.alt=data.name+" logo";
-          image.loading="lazy";
-          image.decoding="async";
-          image.onerror=function(){image.remove();};
-          logo.replaceChildren(image);
+          var img=document.createElement("img");
+          img.src=data.src;
+          img.alt=data.name+" logo";
+          img.loading="lazy";
+          img.decoding="async";
+          img.onerror=function(){img.remove();};
+          logo.replaceChildren(img);
         }
         logo.classList.add("is-team-logo");
       }
@@ -19305,18 +19306,19 @@ html body .view[data-view="playoff"] .gdpo-match .gdpo-scores i{
   window.addEventListener("load",queue);
   if(document.readyState!=="loading")queue();
 
-  /* Pantau perubahan bracket saja agar nama ikut diperbarui setelah hasil M5/M6 berubah. */
-  var observer=new MutationObserver(function(records){
-    if(records.some(function(record){
-      return record.target.closest && record.target.closest(".gdpo-live-bracket");
-    }))queue();
-  });
+  var observedRoot=null;
+  var observer=new MutationObserver(queue);
   function attachObserver(){
-    var bracket=document.querySelector('.view[data-view="playoff"] .gdpo-live-bracket');
-    if(bracket)observer.observe(bracket,{subtree:true,childList:true,characterData:true,attributes:true});
+    var root=playoffRoot();
+    if(root&&root!==observedRoot){
+      observer.disconnect();
+      observer.observe(root,{subtree:true,childList:true,characterData:true,attributes:true});
+      observedRoot=root;
+    }
+    queue();
   }
   document.addEventListener("DOMContentLoaded",attachObserver,{once:true});
-  document.addEventListener("groupd-supabase-content-loaded",function(){attachObserver();queue();});
+  document.addEventListener("groupd-supabase-content-loaded",attachObserver);
   if(document.readyState!=="loading")attachObserver();
 })();</script>
 
@@ -19337,22 +19339,26 @@ html body .view[data-view="playoff"] .gdpo-match .gdpo-scores i{
 
 
 <style id="prizepool-juara2-3-team-name-under-logo">
+/* Match the compact gold team-name badge used by TOP SAVAGE and TOP MVP. */
 .view[data-view="prizepool"] .prize-grid > .prize-card:nth-child(2) .prize-place-team-name,
 .view[data-view="prizepool"] .prize-grid > .prize-card:nth-child(3) .prize-place-team-name{
   display:block!important;
+  box-sizing:border-box!important;
   width:max-content!important;
+  min-width:48px!important;
   max-width:100px!important;
-  margin:3px auto 5px!important;
-  padding:2px 5px!important;
-  border:1px solid rgba(229,201,135,.48)!important;
-  border-radius:4px!important;
-  background:rgba(8,35,25,.88)!important;
+  margin:4px auto 5px!important;
+  padding:3px 5px!important;
+  border:1px solid rgba(229,201,135,.38)!important;
+  border-radius:5px!important;
+  background:linear-gradient(180deg,rgba(229,201,135,.16),rgba(8,35,25,.48))!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08)!important;
   color:#FFF0C5!important;
-  font:700 8px/1.2 var(--display,sans-serif)!important;
-  letter-spacing:.035em!important;
+  font:700 9px/1.25 var(--display)!important;
+  letter-spacing:.045em!important;
   text-align:center!important;
   text-transform:uppercase!important;
-  white-space:normal!important;
   overflow-wrap:anywhere!important;
+  word-break:normal!important;
 }
 </style>
